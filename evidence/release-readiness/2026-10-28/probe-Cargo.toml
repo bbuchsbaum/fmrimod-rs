@@ -1,0 +1,11 @@
+[package]
+name = "release-audit-probe"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[dependencies]
+fmri-design = { path = "/Users/bbuchsbaum/code/rust/fmrimod-rs/crates/fmri-design" }
+ndarray = "0.16"
+[profile.dev]
+debug = 0
+incremental = false

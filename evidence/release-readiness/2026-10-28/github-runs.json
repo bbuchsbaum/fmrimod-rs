@@ -1,0 +1,42 @@
+[
+  {
+    "id": 40614700297,
+    "name": "Documentation",
+    "head_sha": "fc1895f19cb2fdd0303457be72a93832e19fe26f",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/40614700297"
+  },
+  {
+    "id": 40613346174,
+    "name": "Rust workspace",
+    "head_sha": "fc1895f19cb2fdd0303457be72a93832e19fe26f",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/40613346174"
+  },
+  {
+    "id": 40607394554,
+    "name": "Rust workspace",
+    "head_sha": "a9f601f415748a5dcf8c66d93ea4fea9135a67a2",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/40607394554"
+  },
+  {
+    "id": 40605926644,
+    "name": "Rust workspace",
+    "head_sha": "f09cac270817343e8b6b3cd069dfbf7d525976ec",
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/40605926644"
+  },
+  {
+    "id": 40605424614,
+    "name": "Rust workspace",
+    "head_sha": "2c87903efad3e5bbb69194108b00c3a56f91724c",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "html_url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/40605424614"
+  }
+]

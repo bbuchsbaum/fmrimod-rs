@@ -1,0 +1,120 @@
+{
+  "assessed_revision": "d000f0f4be974feb215ebf6c635682bd6f46c9a0",
+  "initial_worktree": "clean",
+  "recorded_at": "2026-10-28T14:14:31.871752+00:00",
+  "environment": {
+    "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "cargo": "cargo 1.91.1 (ea2d97820 2025-10-10)",
+    "platform": "ARM64 macOS"
+  },
+  "commands": [
+    {
+      "label": "tests",
+      "command": "cargo test -p fmrimod --features nifti --locked",
+      "exit_code": 0,
+      "log": "tests.log.gz",
+      "uncompressed_sha256": "bd9a8bca5479a3ffd003e44e9d6d5625b80cf9080da0cb05432a1c11ecd38c4a",
+      "totals": {
+        "passed": 34,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    {
+      "label": "core",
+      "command": "cargo test -p fmri-reg -p fmri-noise -p fmri-data --all-features --locked",
+      "exit_code": 0,
+      "log": "core.log.gz",
+      "uncompressed_sha256": "1dc4ac20306521aa375d88695c00d392675b2538f7af4baa688913b74f12ea50",
+      "totals": {
+        "passed": 102,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    {
+      "label": "guide",
+      "command": "cargo run -p fmrimod --example guide_workflow --locked",
+      "exit_code": 0,
+      "log": "guide.log.gz",
+      "uncompressed_sha256": "614954160536d5005a0bf4bf601f9b0c1872c9fe0d35ed3222098591ea51f1f5"
+    },
+    {
+      "label": "repository",
+      "command": "python3 scripts/check_repository.py",
+      "exit_code": 0,
+      "log": "repository.log.gz",
+      "uncompressed_sha256": "1083f6989b32109070b0c9df684f3d0d7756bcd1864de6ea368fc80cf08f29b6"
+    },
+    {
+      "label": "upstream",
+      "command": "python3 scripts/audit_upstream.py",
+      "exit_code": 0,
+      "log": "upstream.log.gz",
+      "uncompressed_sha256": "0c18a40c53d2658d5d0e8395824693ffe6228767e32b3d2086285644f84b09a7"
+    },
+    {
+      "label": "probe",
+      "command": "CARGO_TARGET_DIR=<workspace>/target CARGO_BUILD_JOBS=2 cargo run --offline (disposable consumer)",
+      "exit_code": 0,
+      "log": "probe.log.gz",
+      "uncompressed_sha256": "24354a79482e0838f7e70cc459dac761453538a9c9797da20a5d793f6cb55ac0"
+    },
+    {
+      "label": "final-repository-check",
+      "command": "python3 scripts/check_repository.py",
+      "exit_code": 0,
+      "log": "final-repository-check.log.gz",
+      "uncompressed_sha256": "1083f6989b32109070b0c9df684f3d0d7756bcd1864de6ea368fc80cf08f29b6"
+    }
+  ],
+  "remote_checks": [
+    {
+      "endpoint": "repos/bbuchsbaum/fmrimod-rs/actions/runs?per_page=5",
+      "exit_code": 0,
+      "artifact": "github-runs.json"
+    },
+    {
+      "endpoint": "repos/bbuchsbaum/fmrimod-rs/releases",
+      "exit_code": 0,
+      "artifact": "github-releases.json"
+    }
+  ],
+  "source_hashes": {
+    "crates/fmri-design/src/formula/parser.rs": "0962d945bdd3d8df00618b342ae31d45c4637a74fcfeb6b50c77262277e7364e",
+    "crates/fmri-design/src/formula/context.rs": "eac2d7aa55588a061f58650ffb061edda70d5ed8b85d5d2ed418d90421b10abd",
+    "crates/fmri-design/src/formula/term.rs": "b1f515955d4e100a9a9159d1e7489e8eadb9cee16a0e927132a02f0431e8212c",
+    "crates/fmri-design/src/formula/event_model.rs": "efd0785d58e1efb06c67fa829702e46784d6687b97678b73384ec5a49d3f47ec",
+    "crates/fmrimod/src/session.rs": "77ff8f048fd3d498ff71bbbeb9a872632ff64057f19cb9bfac281dd8434eba6c",
+    "crates/fmrimod/src/ingress.rs": "7b4ca6c407eac5f2a27c9249b3dd4e2b55d6a585749df5ef55db0893d648bc6b",
+    "crates/fmri-data/src/nifti.rs": "e379cca1f8720e44043347fffc648704a0e09562d60fdb7016b1044ae755de72",
+    ".github/workflows/ci.yml": "ba638853f4df76bfaf2fe3ccd87448584778c2e4458fd9fcc4f4b85abc3e2341"
+  },
+  "probe_lock_sha256": "708f537140d3d079605a4b07237c28840cb7fbc16f91e634b8249744837fb80e",
+  "findings": [
+    "Unrecognized/missing-variable filters succeed with all-true masks; conjunction partially interpreted",
+    "Term clone removes attached basis",
+    "poly(x,3) final design equals raw x, both (5,1)"
+  ],
+  "limits": [
+    "Focused checks only; historical full-platform CI and calibration were inspected, not rerun",
+    "Probe exit zero demonstrates current counterexamples, not semantic correctness",
+    "No production source changed; no real-data study, publication, or tracker mutation"
+  ],
+  "artifacts": {
+    "README.md": "cb10624ea172f629591512844579137c9e17719f4ebdc4f010cc0b8939e01ee1",
+    "core.log.gz": "2748a506f74f27167e2290ff92b624581da3544bd9e9e9849bee9131f8b78a08",
+    "final-repository-check.log.gz": "f3c39a422b60889e81698b43bbf31c21b859f5c6ba47ca5e3af419ed0afc46ef",
+    "formula_probe.rs": "68511c7287661a66f30f739b6634a89729f8f87de46baaf525fd3cd53236e96a",
+    "github-releases.json": "8ac92db7f6f925da41d19fc4d9cd97bb7233893409848803d9eb0f07d139bdd8",
+    "github-runs.json": "6ad75afd25e005681042025d1c9a876ae2863f909f123bf4641d77df15d19d70",
+    "guide.log.gz": "0d930e24858f90c71821af6d810830d60ae4a8cdcf9e9b634bbe7ba1d45e15d6",
+    "probe-Cargo.lock.gz": "fd145e01940049d7043f1c952f0b3b1b4cc162c419d22081d271a053acfa1c26",
+    "probe-Cargo.toml": "cd1ede4743225b012b84ebf08199d047824a285f12edd8419b73ec4e6300bb73",
+    "probe.log.gz": "8580357e4df6a862a89e57254329486a9cce2a091f8dca9b8928774688f75bac",
+    "repository.log.gz": "f3c39a422b60889e81698b43bbf31c21b859f5c6ba47ca5e3af419ed0afc46ef",
+    "tests.log.gz": "d3fbf30973feb5ab4cf584b9c56efd77686060fc1f3cc0ab735ebe1a46bb53df",
+    "upstream.log.gz": "bc74368ab824bdfcd499f838dcb85c6b621f4bb578ec0f5f39e38a7097ffd1d3"
+  },
+  "plan_sha256": "f5941e4e7cb5771608c7c6b604090ee48ca2a96ac73be63806d99b6c0137c58d"
+}

@@ -1,0 +1,79 @@
+{
+  "recorded_at": "2026-10-28T14:28:18.249112+00:00",
+  "authority": "Mote; this file is a verified point-in-time receipt, not task state authority",
+  "epic": "bd-01M61E519H4YJ61HPTH8G90HE8",
+  "children": {
+    "R0": "bd-01M61EF71D9YCQ18TSS3YWYMW5",
+    "R1": "bd-01M61EF7H0YD40DBV5R3C8VANY",
+    "R2": "bd-01M61EF807E4TFZ2VK99PA910G",
+    "R3": "bd-01M61EF8FANAG70JQ3TTMKEF6H",
+    "R4": "bd-01M61EF8Z21QZF4QBB5BGA1ZP0",
+    "R5": "bd-01M61EF9G6CWEM9QYJ1GH9BWR7",
+    "R6": "bd-01M61EFA1H1RW1P6GA0VS33VS0",
+    "R7": "bd-01M61EFAM1YTEVQM64CFXDY9KQ",
+    "R8": "bd-01M61EFB6JT3VH4YCA69KTBYVQ",
+    "R9": "bd-01M61EFBQPM8WEKK5PY4VZQF7W",
+    "V1": "bd-01M61EFC970NW49BXEHDEF6H1G",
+    "V2": "bd-01M61EFCXFGV5YRSRT6F70AZDA"
+  },
+  "dependencies": {
+    "R0": [],
+    "R1": [],
+    "V1": [
+      "R0"
+    ],
+    "V2": [
+      "R0"
+    ],
+    "R2": [
+      "R0"
+    ],
+    "R3": [
+      "R2"
+    ],
+    "R4": [
+      "V1",
+      "V2"
+    ],
+    "R5": [
+      "R3",
+      "V1"
+    ],
+    "R6": [
+      "R3",
+      "V1"
+    ],
+    "R7": [
+      "R1",
+      "R3"
+    ],
+    "R8": [
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "V1",
+      "V2"
+    ],
+    "R9": [
+      "R8"
+    ]
+  },
+  "verified": {
+    "children": 12,
+    "status": "all open",
+    "acyclic": true,
+    "ready": [
+      "R0",
+      "R1"
+    ],
+    "per_child_evidence_contract": true,
+    "local_document_links": true,
+    "experimental_apis_require_numerical_evidence": true
+  },
+  "document_sha256": {
+    "docs/RELEASE_READINESS_PLAN.md": "d5b40a47a0f9641662ea85d64bb760424ed63f2c39437bfb253b0ebc93406418",
+    "docs/RELEASE_PARITY_CONTRACT.md": "c7bdea912a06f1889976eb1690baa64f669900a5fa7f194cbaef8825651eaae3"
+  },
+  "scientific_tests": "Not implemented or executed by this planning task"
+}

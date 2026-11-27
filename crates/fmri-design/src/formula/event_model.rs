@@ -42,60 +42,7 @@ pub fn event_model(
     sampling_frame: SamplingFrame,
     tr: f64,
 ) -> Result<EventModel, ValidationError> {
-    // Parse the formula
-    let terms = parse_formula(formula)?;
-
-    // Separate different types of terms
-    let mut event_terms = Vec::new();
-    let mut covariate_terms = Vec::new();
-    let mut trialwise_terms = Vec::new();
-
-    for term in terms {
-        if term.events.contains(&"trialwise".to_string()) {
-            trialwise_terms.push(term);
-        } else if term.events.contains(&"_all_covariates_".to_string()) {
-            // Special marker for covariate() without arguments
-            covariate_terms.push(term);
-        } else if term.events.contains(&"_covariate_placeholder_".to_string()) {
-            // Special marker from covariate() function
-            covariate_terms.push(term);
-        } else if is_explicit_covariate_term(&term) {
-            covariate_terms.push(term);
-        } else {
-            event_terms.push(term);
-        }
-    }
-
-    // Build event specifications
-    let mut all_events: Vec<Box<dyn EventSpec>> = Vec::new();
-
-    // Process regular event terms
-    for term in event_terms {
-        let event_spec = build_event_spec(&term, data, tr, &sampling_frame)?;
-        all_events.push(event_spec);
-    }
-
-    // Process covariates
-    if !covariate_terms.is_empty() {
-        let covariate_specs = build_covariate_spec(&covariate_terms, data, &sampling_frame)?;
-        all_events.extend(covariate_specs);
-    }
-
-    // Process trialwise terms
-    for term in trialwise_terms {
-        let trialwise_spec = build_trialwise_spec(&term, data)?;
-        all_events.push(trialwise_spec);
-    }
-
-    // Create EventTerms from specifications and box them
-    let event_terms: Vec<Box<dyn EventSpec>> = all_events
-        .into_iter()
-        .map(|event| EventTerm::new(vec![event], false))
-        .map(|term| term.map(|t| Box::new(t) as Box<dyn EventSpec>))
-        .collect::<Result<Vec<_>, _>>()?;
-
-    // Create the event model
-    EventModel::new(event_terms, sampling_frame)
+    event_model_from_terms(parse_formula(formula)?, data, sampling_frame, tr)
 }
 
 /// Build event specification from a term.
@@ -162,34 +109,29 @@ fn build_single_event(
         };
 
     // Check if event is categorical or continuous
-    if let Some(values) = data.get(event_name) {
-        // Check if it's categorical (string values)
-        if values.iter().all(|v| v.parse::<f64>().is_err()) {
-            // Categorical event
-            let levels: Vec<&str> = values.iter().map(|s| s.as_str()).collect();
-            Ok(Box::new(EventFactor::new(
-                event_name, onsets, levels, durations,
-            )?))
-        } else {
-            // Continuous event
-            let values: Vec<f64> = values
-                .iter()
-                .map(|v| v.parse::<f64>())
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|_| ValidationError::InvalidType {
-                    expected: "numeric".to_string(),
-                    actual: "mixed".to_string(),
-                })?;
-
-            Ok(Box::new(EventVariable::new(
-                event_name, onsets, values, durations,
-            )?))
-        }
-    } else {
-        // Event name not found in data - create a simple event
-        let levels: Vec<&str> = vec![event_name; onsets.len()];
+    let values = data
+        .get(event_name)
+        .ok_or_else(|| ValidationError::MissingColumn(event_name.into()))?;
+    // Check if it's categorical (string values)
+    if values.iter().all(|v| v.parse::<f64>().is_err()) {
+        // Categorical event
+        let levels: Vec<&str> = values.iter().map(|s| s.as_str()).collect();
         Ok(Box::new(EventFactor::new(
             event_name, onsets, levels, durations,
+        )?))
+    } else {
+        // Continuous event
+        let values: Vec<f64> = values
+            .iter()
+            .map(|v| v.parse::<f64>())
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ValidationError::InvalidType {
+                expected: "numeric".to_string(),
+                actual: "mixed".to_string(),
+            })?;
+
+        Ok(Box::new(EventVariable::new(
+            event_name, onsets, values, durations,
         )?))
     }
 }
@@ -211,29 +153,28 @@ fn apply_hrf_to_event(
                 other => other,
             };
 
-            if normalized_name == "double_gamma" {
-                let mut params = std::collections::HashMap::new();
-                params.insert("peak_shape".to_string(), 6.0);
-                params.insert("peak_scale".to_string(), 1.0);
-                params.insert("undershoot_shape".to_string(), 16.0);
-                params.insert("undershoot_scale".to_string(), 1.0);
-                params.insert("peak_weight".to_string(), 1.0);
-                params.insert("undershoot_weight".to_string(), 0.35);
-                HrfEnumSpec::Named {
-                    name: normalized_name.to_string(),
-                    params,
-                }
-            } else {
-                HrfEnumSpec::Named {
-                    name: normalized_name.to_string(),
-                    params: std::collections::HashMap::new(),
-                }
+            HrfEnumSpec::Named {
+                name: normalized_name.into(),
+                params: Default::default(),
             }
         }
-        HrfSpec::Custom(params) => HrfEnumSpec::Named {
-            name: "gamma".into(),
-            params: params.clone(),
-        },
+        HrfSpec::Custom(params) => {
+            if (params.contains_key("rate") && params.contains_key("scale"))
+                || params.iter().any(|(key, value)| {
+                    !matches!(key.as_str(), "shape" | "rate" | "scale")
+                        || !value.is_finite()
+                        || *value <= 0.
+                })
+            {
+                return Err(ValidationError::InvalidParameter(
+                    "Gamma HRF accepts positive finite shape and one of rate or scale".into(),
+                ));
+            }
+            HrfEnumSpec::Named {
+                name: "gamma".into(),
+                params: params.clone(),
+            }
+        }
     };
 
     // Wrap the event in an HRF-aware EventSpec. The actual HRF convolution is
@@ -282,20 +223,13 @@ fn build_covariate_spec(
     let mut all_covariates = Vec::new();
 
     for term in terms {
-        if term.events.contains(&"_all_covariates_".to_string()) {
-            // Use all numeric columns
-            for (name, values) in data.iter() {
-                if name != "onset" && name != "duration" {
-                    if values.iter().all(|v| v.parse::<f64>().is_ok()) {
-                        all_covariates.push(name.clone());
-                    }
-                }
-            }
-        } else if term.events.contains(&"_covariate_placeholder_".to_string()) {
-            // Extract covariate names from the parameter
-            if let Some(TermParam::String(names_str)) = term.params.get("_covariate_names") {
-                let names: Vec<String> = names_str.split(',').map(|s| s.to_string()).collect();
-                all_covariates.extend(names);
+        if term
+            .events
+            .iter()
+            .any(|name| name == "_covariate_placeholder_")
+        {
+            if let Some(TermParam::String(names)) = term.params.get("_covariate_names") {
+                all_covariates.extend(names.split(',').map(str::to_owned));
             }
         } else {
             // Use specified covariates
@@ -333,56 +267,6 @@ fn build_covariate_spec(
         .into_iter()
         .map(|event| Box::new(event) as Box<dyn EventSpec>)
         .collect())
-}
-
-/// Build trialwise specification from a term.
-///
-/// Creates one regressor per trial by generating an EventFactor with a
-/// unique level for each event row. Equivalent to R's `trialwise()`.
-fn build_trialwise_spec(
-    term: &Term,
-    data: &DataFrame,
-) -> Result<Box<dyn EventSpec>, ValidationError> {
-    use crate::trialwise::{create_trial_factor, get_trialwise_config};
-
-    let config = get_trialwise_config(term).unwrap_or_default();
-
-    // Get onsets from data
-    let onsets_str = data
-        .get("onset")
-        .or_else(|| data.get("onsets"))
-        .ok_or_else(|| ValidationError::MissingColumn("onset".to_string()))?;
-
-    let onsets: Vec<f64> = onsets_str
-        .iter()
-        .map(|s| s.parse::<f64>())
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(|_| ValidationError::InvalidType {
-            expected: "numeric".to_string(),
-            actual: "string".to_string(),
-        })?;
-
-    let n_trials = onsets.len();
-
-    // Get durations
-    let durations: Vec<f64> =
-        if let Some(dur_str) = data.get("duration").or_else(|| data.get("durations")) {
-            dur_str
-                .iter()
-                .map(|s| s.parse::<f64>())
-                .collect::<Result<Vec<_>, _>>()
-                .unwrap_or_else(|_| vec![0.0; n_trials])
-        } else {
-            vec![0.0; n_trials]
-        };
-
-    let onset_arr = ndarray::Array1::from_vec(onsets);
-    let dur_arr = ndarray::Array1::from_vec(durations);
-
-    let trial_factor =
-        create_trial_factor(n_trials, Some(&onset_arr), Some(&dur_arr), &config.label)?;
-
-    Ok(Box::new(trial_factor))
 }
 
 /// Builder pattern for creating event models with formulas.
@@ -456,19 +340,33 @@ fn event_model_from_terms(
     sampling_frame: SamplingFrame,
     tr: f64,
 ) -> Result<EventModel, ValidationError> {
-    // Same logic as event_model but with pre-parsed terms
     let mut event_terms = Vec::new();
     let mut covariate_terms = Vec::new();
-    let mut trialwise_terms = Vec::new();
-
     for term in terms {
-        if term.events.contains(&"trialwise".to_string()) {
-            trialwise_terms.push(term);
-        } else if term.events.contains(&"_all_covariates_".to_string()) {
-            covariate_terms.push(term);
-        } else if term.events.contains(&"_covariate_placeholder_".to_string()) {
-            covariate_terms.push(term);
-        } else if is_explicit_covariate_term(&term) {
+        let covariate = is_explicit_covariate_term(&term);
+        let unsupported_param = term
+            .params
+            .keys()
+            .any(|key| !covariate || !matches!(key.as_str(), "_is_covariate" | "_covariate_names"));
+        if term.basis.is_some()
+            || unsupported_param
+            || (!covariate && term.name.is_some())
+            || (covariate && term.hrf.is_some())
+        {
+            return Err(ValidationError::InvalidParameter(
+                "Unsupported formula term options; build the transformed columns explicitly".into(),
+            ));
+        }
+        if covariate {
+            if term
+                .params
+                .get("_covariate_names")
+                .is_some_and(|names| matches!(names, TermParam::String(s) if s.is_empty()))
+            {
+                return Err(ValidationError::InvalidParameter(
+                    "covariate() requires explicit column names".into(),
+                ));
+            }
             covariate_terms.push(term);
         } else {
             event_terms.push(term);
@@ -485,11 +383,6 @@ fn event_model_from_terms(
     if !covariate_terms.is_empty() {
         let covariate_specs = build_covariate_spec(&covariate_terms, data, &sampling_frame)?;
         all_events.extend(covariate_specs);
-    }
-
-    for term in trialwise_terms {
-        let trialwise_spec = build_trialwise_spec(&term, data)?;
-        all_events.push(trialwise_spec);
     }
 
     let event_terms: Vec<Box<dyn EventSpec>> = all_events

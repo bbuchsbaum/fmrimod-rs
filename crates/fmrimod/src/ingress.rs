@@ -79,14 +79,16 @@ impl NiftiSubject {
             });
         }
         let mut reader = self.source.open_reader()?;
-        LoadedSubject::from_reader(
+        let mut loaded = LoadedSubject::from_reader(
             &mut reader,
             self.rows.clone(),
             self.features.clone(),
             &self.id,
             &self.version,
             budget,
-        )
+        )?;
+        loaded.verified_source_sha256 = self.source.expected_sha256().map(str::to_owned);
+        Ok(loaded)
     }
 }
 #[derive(Clone, Copy, Debug)]

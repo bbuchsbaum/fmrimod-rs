@@ -41,6 +41,7 @@ pub fn fit_receipt() -> FitReceipt {
         model: "synthetic".into(),
         noise: "iid".into(),
         selection: "all".into(),
+        provenance: None,
     }
 }
 pub fn cohort(y: Array2<f64>, v: Option<Array2<f64>>) -> IndependentCohort {

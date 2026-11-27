@@ -6,7 +6,7 @@
 
 use std::{error::Error, fmt, ops::Range, sync::Arc};
 
-use ndarray::{Array2, Axis};
+use ndarray::{Array2, Axis, CowArray, Ix2};
 
 use crate::{
     dataset::{
@@ -15,9 +15,13 @@ use crate::{
     },
     outputs::DesignColumns,
 };
-use fmri_noise::{ArDiagnostics, ArPlan, ArStart, Pooling};
+use fmri_noise::{
+    selected_estimation::SelectedArDiagnostics, ArDiagnostics, ArPlan, ArStart, GapPolicy,
+    ObservationSelection, Pooling, SelectedArPlan,
+};
+use fmri_reg::selected_estimation::{estimate_selected_ar, SelectedArOptions};
 use fmri_reg::{
-    output::{OutputSpec, RetainedFit, Summary, SummaryView, Uncertainty},
+    output::{EstimandSet, OutputSpec, RetainedFit, Summary, SummaryView, Uncertainty},
     ArOptions, FitError, GlsModel, LinearModel, MatrixBackend,
 };
 
@@ -86,6 +90,7 @@ pub struct LoadedSubject {
     features: Arc<FeatureAxis>,
     subject_id: String,
     source_version: String,
+    pub(crate) verified_source_sha256: Option<String>,
     reads: usize,
 }
 impl LoadedSubject {
@@ -192,6 +197,7 @@ impl LoadedSubject {
             features: Arc::new(features),
             subject_id,
             source_version,
+            verified_source_sha256: None,
             reads,
         })
     }
@@ -218,7 +224,7 @@ impl LoadedSubject {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum NoisePolicy {
     Ols,
     FixedAr {
@@ -236,56 +242,119 @@ pub enum NoisePolicy {
         startup: ArStart,
         feature_indices: Vec<usize>,
     },
+    /// Fit only retained original rows. Fit and noise-estimation row sets are
+    /// explicit, and neither changes the original acquisition order.
+    Selected {
+        selection: ObservationSelection,
+        noise: SelectedNoise,
+    },
 }
+
+/// Correlation model for an explicitly selected regression objective.
+#[derive(Clone, Debug, PartialEq)]
+pub enum SelectedNoise {
+    Ols,
+    FixedAr {
+        coefficients: Vec<Vec<f64>>,
+        startup: ArStart,
+        gaps: GapPolicy,
+    },
+    /// Stationary feasible GLS. `noise_rows = None` estimates noise on the
+    /// fit rows. A separate selection must be a subset of those rows.
+    EstimateAr {
+        noise_rows: Option<ObservationSelection>,
+        order: usize,
+        correction_max_lag: usize,
+        pooling: Pooling,
+        gaps: GapPolicy,
+        feature_indices: Vec<usize>,
+    },
+}
+
 impl NoisePolicy {
-    fn same_as(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Self::Ols, Self::Ols) => true,
-            (
-                Self::FixedAr {
-                    run_lengths: a,
-                    coefficients: b,
-                    startup: c,
-                    resets: d,
-                },
-                Self::FixedAr {
-                    run_lengths: e,
-                    coefficients: f,
-                    startup: g,
-                    resets: h,
-                },
-            ) => {
-                a == e && b == f && std::mem::discriminant(c) == std::mem::discriminant(g) && d == h
+    fn selection(&self) -> Option<&ObservationSelection> {
+        match self {
+            Self::Selected { selection, .. } => Some(selection),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn estimates_noise(&self) -> bool {
+        matches!(
+            self,
+            Self::EstimateAr { .. }
+                | Self::Selected {
+                    noise: SelectedNoise::EstimateAr { .. },
+                    ..
+                }
+        )
+    }
+
+    fn whitening(&self) -> bool {
+        !matches!(
+            self,
+            Self::Ols
+                | Self::Selected {
+                    noise: SelectedNoise::Ols,
+                    ..
+                }
+        )
+    }
+
+    pub(crate) fn data_copies(&self) -> usize {
+        1 + usize::from(self.whitening()) + usize::from(self.selection().is_some())
+    }
+
+    pub(crate) fn validate_selection(&self, n: usize, nf: usize) -> Result<()> {
+        let Self::Selected { selection, noise } = self else {
+            return Ok(());
+        };
+        if selection.original_observations() != n {
+            return Err(SessionError::Invalid(
+                "selection does not bind the original observation axis",
+            ));
+        }
+        match noise {
+            SelectedNoise::Ols => Ok(()),
+            SelectedNoise::FixedAr { coefficients, .. } => {
+                if coefficients.len() != selection.original_run_lengths().len()
+                    || coefficients.iter().flatten().any(|v| !v.is_finite())
+                {
+                    return Err(SessionError::Invalid("selected AR coefficients or runs"));
+                }
+                Ok(())
             }
-            (
-                Self::EstimateAr {
-                    run_lengths: a,
-                    noise_valid: b,
-                    order: c,
-                    correction_max_lag: d,
-                    pooling: e,
-                    startup: f,
-                    feature_indices: g,
-                },
-                Self::EstimateAr {
-                    run_lengths: h,
-                    noise_valid: i,
-                    order: j,
-                    correction_max_lag: k,
-                    pooling: l,
-                    startup: m,
-                    feature_indices: n,
-                },
-            ) => {
-                a == h
-                    && b == i
-                    && c == j
-                    && d == k
-                    && std::mem::discriminant(e) == std::mem::discriminant(l)
-                    && std::mem::discriminant(f) == std::mem::discriminant(m)
-                    && g == n
+            SelectedNoise::EstimateAr {
+                noise_rows,
+                order,
+                correction_max_lag,
+                feature_indices,
+                ..
+            } => {
+                if noise_rows.as_ref().is_some_and(|rows| {
+                    rows.original_run_lengths() != selection.original_run_lengths()
+                        || rows
+                            .retained_indices()
+                            .iter()
+                            .any(|i| selection.retained_indices().binary_search(i).is_err())
+                }) {
+                    return Err(SessionError::Invalid(
+                        "noise rows must be a subset of fit rows on the same runs",
+                    ));
+                }
+                let mut seen = std::collections::HashSet::new();
+                if *order == 0
+                    || *correction_max_lag < *order
+                    || *correction_max_lag >= n
+                    || feature_indices.is_empty()
+                    || feature_indices.iter().any(|&i| i >= nf || !seen.insert(i))
+                {
+                    return Err(SessionError::Invalid(
+                        "selected AR lag budget or representative features",
+                    ));
+                }
+                Ok(())
             }
-            _ => false,
         }
     }
 }
@@ -321,7 +390,17 @@ impl ModelSpec {
                 "design, columns, or observation IDs do not match subject",
             ));
         }
-        if self.design.ncols() == 0 || self.design.iter().any(|x| !x.is_finite()) {
+        let finite = match self.noise.selection() {
+            Some(selection) => {
+                selection.original_observations() == rows.len()
+                    && selection
+                        .retained_indices()
+                        .iter()
+                        .all(|&i| self.design.row(i).iter().all(|x| x.is_finite()))
+            }
+            None => self.design.iter().all(|x| x.is_finite()),
+        };
+        if self.design.ncols() == 0 || !finite {
             return Err(SessionError::Invalid("empty or nonfinite design"));
         }
         if !self.tolerance.is_finite() || self.tolerance <= 0. || self.tolerance >= 1. {
@@ -352,14 +431,9 @@ impl ModelSpec {
         let p = self.design.ncols();
         let q = output.estimands().weights().nrows();
         let plan = output_preparation_bytes(n, p, q, output.uncertainty())?;
-        let workspace = output_workspace_bytes(
-            n,
-            p,
-            q,
-            block,
-            output.uncertainty(),
-            !matches!(self.noise, NoisePolicy::Ols),
-        )?;
+        let workspace =
+            output_workspace_bytes(n, p, q, block, output.uncertainty(), self.noise.whitening())?;
+        let workspace = add(workspace, selection_workspace_bytes(&self.noise, n, block)?)?;
         add(
             add(plan, workspace)?,
             add(
@@ -369,10 +443,15 @@ impl ModelSpec {
         )
     }
     fn same_as(&self, other: &Self) -> bool {
-        self.design == other.design
+        self.design.shape() == other.design.shape()
+            && self
+                .design
+                .iter()
+                .zip(&other.design)
+                .all(|(a, b)| a.to_bits() == b.to_bits())
             && self.observation_ids == other.observation_ids
             && self.columns.columns() == other.columns.columns()
-            && self.noise.same_as(&other.noise)
+            && self.noise == other.noise
             && self.tolerance.to_bits() == other.tolerance.to_bits()
             && self.backend == other.backend
     }
@@ -386,13 +465,19 @@ pub struct PreparationCounts {
 #[derive(Debug, Clone)]
 pub struct PreparationReceipt {
     pub source_version: String,
+    pub verified_source_sha256: Option<String>,
     pub model_generation: usize,
     pub estimated_noise: bool,
     pub conditional_noise: bool,
     pub rank: usize,
     pub residual_df: usize,
+    pub rank_tolerance: f64,
+    pub backend: MatrixBackend,
     pub noise_coefficients: Option<Vec<Vec<f64>>>,
     pub noise_diagnostics: Option<Vec<ArDiagnostics>>,
+    pub original_observations: Arc<[ObservationId]>,
+    pub noise_policy: Arc<NoisePolicy>,
+    pub selected_noise_diagnostics: Option<Arc<SelectedArDiagnostics>>,
 }
 #[derive(Debug, Clone)]
 pub enum PrepareStatus {
@@ -410,13 +495,18 @@ impl PrepareStatus {
 enum PreparedModel {
     Ols(LinearModel),
     Ar(GlsModel<ArPlan>),
+    SelectedAr(
+        GlsModel<SelectedArPlan>,
+        Vec<Vec<f64>>,
+        Option<Arc<SelectedArDiagnostics>>,
+    ),
 }
 
 /// One resident subject plus at most one prepared model.  A failed preparation
 /// leaves the previous model intact.
 pub struct SubjectSession {
     subject: LoadedSubject,
-    cached: Option<(ModelSpec, PreparedModel, bool, PreparationReceipt)>,
+    cached: Option<(ModelSpec, PreparedModel, PreparationReceipt)>,
     counts: PreparationCounts,
     generation: usize,
     retained: Vec<(Range<usize>, RetainedFit)>,
@@ -430,7 +520,8 @@ pub struct DetachedSession {
     features: Arc<FeatureAxis>,
     subject_id: String,
     source_version: String,
-    cached: Option<(ModelSpec, PreparedModel, bool, PreparationReceipt)>,
+    verified_source_sha256: Option<String>,
+    cached: Option<(ModelSpec, PreparedModel, PreparationReceipt)>,
     counts: PreparationCounts,
     generation: usize,
     retained: Vec<(Range<usize>, RetainedFit)>,
@@ -440,14 +531,14 @@ impl DetachedSession {
     pub(crate) fn matches_model(&self, spec: &ModelSpec) -> bool {
         self.cached
             .as_ref()
-            .is_some_and(|(old, _, _, _)| old.same_as(spec))
+            .is_some_and(|(old, _, _)| old.same_as(spec))
     }
 
     pub fn resident_numeric_bytes(&self) -> Result<usize> {
         add(
             self.cached
                 .as_ref()
-                .map_or(Ok(0), |(s, _, _, _)| resident_model_bytes(s))?,
+                .map_or(Ok(0), |(s, _, _)| resident_model_bytes(s))?,
             self.retained.iter().map(|(_, f)| f.numeric_bytes()).sum(),
         )
     }
@@ -461,7 +552,7 @@ impl DetachedSession {
         block: usize,
         owned: bool,
     ) -> Result<usize> {
-        let (spec, _, _, receipt) = self
+        let (spec, _, receipt) = self
             .cached
             .as_ref()
             .ok_or(SessionError::Invalid("model has not been prepared"))?;
@@ -531,7 +622,8 @@ impl DetachedSession {
             subject_id: self.subject_id.clone(),
             features: Arc::clone(&self.features),
             blocks,
-            receipt: self.cached.as_ref().unwrap().3.clone(),
+            receipt: self.cached.as_ref().unwrap().2.clone(),
+            columns: self.cached.as_ref().unwrap().0.columns.clone(),
         })
     }
     #[cfg(feature = "nifti")]
@@ -553,6 +645,7 @@ impl DetachedSession {
             || self.features.space() != subject.features.space()
             || self.subject_id != subject.subject_id
             || self.source_version != subject.source_version
+            || self.verified_source_sha256 != subject.verified_source_sha256
         {
             return Err(SessionError::Invalid(
                 "detached session source or axes changed",
@@ -576,7 +669,7 @@ impl SubjectSession {
     pub(crate) fn matches_model(&self, spec: &ModelSpec) -> bool {
         self.cached
             .as_ref()
-            .is_some_and(|(old, _, _, _)| old.same_as(spec))
+            .is_some_and(|(old, _, _)| old.same_as(spec))
     }
 
     pub fn new(subject: LoadedSubject) -> Self {
@@ -600,6 +693,7 @@ impl SubjectSession {
             features,
             subject_id,
             source_version,
+            verified_source_sha256,
             ..
         } = self.subject;
         let shape = [data.nrows(), data.ncols()];
@@ -610,6 +704,7 @@ impl SubjectSession {
             features,
             subject_id,
             source_version,
+            verified_source_sha256,
             cached: self.cached,
             counts: self.counts,
             generation: self.generation,
@@ -639,12 +734,12 @@ impl SubjectSession {
             add(self.data_bytes(), self.retained_numeric_bytes())?,
             self.cached
                 .as_ref()
-                .map_or(Ok(0), |(s, _, _, _)| resident_model_bytes(s))?,
+                .map_or(Ok(0), |(s, _, _)| resident_model_bytes(s))?,
         )
     }
     pub fn prepare(&mut self, spec: &ModelSpec, working_budget: usize) -> Result<PrepareStatus> {
         validate_spec(&self.subject, spec)?;
-        if let Some((old, _, _, receipt)) = &self.cached {
+        if let Some((old, _, receipt)) = &self.cached {
             if old.same_as(spec) {
                 let required = receipt_numeric_bytes(receipt)?;
                 if required > working_budget {
@@ -657,9 +752,10 @@ impl SubjectSession {
                 return Ok(PrepareStatus::Reused(receipt.clone()));
             }
         }
-        let old = self.cached.as_ref().map_or(0, |(s, _, _, _)| {
-            resident_model_bytes(s).unwrap_or(usize::MAX)
-        });
+        let old = self
+            .cached
+            .as_ref()
+            .map_or(0, |(s, _, _)| resident_model_bytes(s).unwrap_or(usize::MAX));
         let required = add(
             add(old, self.retained_numeric_bytes())?,
             preparation_bytes(spec)?,
@@ -670,17 +766,11 @@ impl SubjectSession {
                 budget: working_budget,
             });
         }
-        let (model, estimated) = build_model(&self.subject, spec)?;
+        let model = build_model(&self.subject, spec)?;
         self.generation += 1;
-        let receipt = model_receipt(
-            &model,
-            spec,
-            estimated,
-            self.subject.source_version(),
-            self.generation,
-        )?;
+        let receipt = model_receipt(&model, spec, &self.subject, self.generation);
         self.retained.clear();
-        self.cached = Some((spec.clone(), model, estimated, receipt.clone()));
+        self.cached = Some((spec.clone(), model, receipt.clone()));
         self.counts.prepared += 1;
         Ok(PrepareStatus::Prepared(receipt))
     }
@@ -698,25 +788,14 @@ impl SubjectSession {
         if !self.retained.is_empty() {
             return Ok(0);
         }
-        let (spec, model, _, _) = self
+        let (spec, _, _) = self
             .cached
             .as_ref()
             .ok_or(SessionError::Invalid("model has not been prepared"))?;
-        let n = self.subject.data.nrows();
         let p = spec.design.ncols();
         let v = self.subject.data.ncols();
         let rows = add(
-            add(
-                mul(
-                    n,
-                    if matches!(model, PreparedModel::Ar(_)) {
-                        2
-                    } else {
-                        1
-                    },
-                )?,
-                p,
-            )?,
+            add(mul(spec.design.nrows(), spec.noise.data_copies())?, p)?,
             1,
         )?;
         add(
@@ -738,7 +817,7 @@ impl SubjectSession {
         if !self.retained.is_empty() {
             return Ok(());
         }
-        let (_, model, _, _) = self
+        let (spec, model, _) = self
             .cached
             .as_ref()
             .ok_or(SessionError::Invalid("model has not been prepared"))?;
@@ -750,10 +829,11 @@ impl SubjectSession {
                 let mut workspace = $m.workspace(capacity)?;
                 for start in (0..v).step_by(capacity) {
                     let range = start..(start + capacity).min(v);
-                    let fit = $m.fit_into(
+                    let data = select_rows(
+                        spec.noise.selection(),
                         self.subject.data.slice(ndarray::s![.., range.clone()]),
-                        &mut workspace,
                     )?;
+                    let fit = $m.fit_into(data.view(), &mut workspace)?;
                     retained.push((range, fit.retain_for_outputs()?));
                 }
             }};
@@ -761,6 +841,7 @@ impl SubjectSession {
         match model {
             PreparedModel::Ols(m) => fit_blocks!(m),
             PreparedModel::Ar(m) => fit_blocks!(m),
+            PreparedModel::SelectedAr(m, ..) => fit_blocks!(m),
         }
         self.retained = retained;
         Ok(())
@@ -774,7 +855,7 @@ impl SubjectSession {
         if block_features == 0 {
             return Err(SessionError::Invalid("zero block feature count"));
         }
-        let (spec, model, _, _) = self
+        let (spec, _, receipt) = self
             .cached
             .as_ref()
             .ok_or(SessionError::Invalid("model has not been prepared"))?;
@@ -794,19 +875,22 @@ impl SubjectSession {
                 output.uncertainty(),
             )?
         } else {
-            output_workspace_bytes(
-                n,
-                p,
-                q,
-                block_features,
-                output.uncertainty(),
-                matches!(model, PreparedModel::Ar(_)),
+            add(
+                output_workspace_bytes(
+                    n,
+                    p,
+                    q,
+                    block_features,
+                    output.uncertainty(),
+                    spec.noise.whitening(),
+                )?,
+                selection_workspace_bytes(&spec.noise, n, block_features)?,
             )?
         };
         let retained = if retain {
             add(
                 output_retained_bytes(q, self.subject.data.ncols(), output.uncertainty())?,
-                receipt_numeric_bytes(&self.cached.as_ref().unwrap().3)?,
+                receipt_numeric_bytes(receipt)?,
             )?
         } else {
             0
@@ -827,29 +911,35 @@ impl SubjectSession {
                 budget: working_budget,
             });
         }
-        let (_, model, _, _) = self
+        let (spec, model, _) = self
             .cached
             .as_ref()
             .ok_or(SessionError::Invalid("model has not been prepared"))?;
         if !self.retained.is_empty() {
             return summarize_retained(model, &self.retained, output, block_features, &mut sink);
         }
-        match model {
-            PreparedModel::Ols(model) => run_ols(
-                model,
-                self.subject.data.view(),
-                output,
-                block_features,
-                &mut sink,
-            ),
-            PreparedModel::Ar(model) => run_ar(
-                model,
-                self.subject.data.view(),
-                output,
-                block_features,
-                &mut sink,
-            ),
+        let data = self.subject.data.view();
+        macro_rules! run {
+            ($m:expr) => {{
+                let plan = $m.prepare_outputs(output)?;
+                let mut workspace = plan.workspace(block_features)?;
+                for start in (0..data.ncols()).step_by(block_features) {
+                    let end = (start + block_features).min(data.ncols());
+                    let selected = select_rows(
+                        spec.noise.selection(),
+                        data.slice(ndarray::s![.., start..end]),
+                    )?;
+                    let view = plan.run_into(selected.view(), &mut workspace)?;
+                    sink(start..end, &view)?;
+                }
+            }};
         }
+        match model {
+            PreparedModel::Ols(m) => run!(m),
+            PreparedModel::Ar(m) => run!(m),
+            PreparedModel::SelectedAr(m, ..) => run!(m),
+        }
+        Ok(())
     }
     pub fn run_owned(
         &self,
@@ -864,12 +954,10 @@ impl SubjectSession {
                 budget: working_budget,
             });
         }
-        let receipt = self
+        let (spec, _, receipt) = self
             .cached
             .as_ref()
-            .ok_or(SessionError::Invalid("model has not been prepared"))?
-            .3
-            .clone();
+            .ok_or(SessionError::Invalid("model has not been prepared"))?;
         let mut blocks = Vec::new();
         self.run_blocks(output, block_features, working_budget, |range, view| {
             blocks.push((range, view.to_owned()));
@@ -879,7 +967,8 @@ impl SubjectSession {
             subject_id: self.subject.subject_id.clone(),
             features: Arc::clone(&self.subject.features),
             blocks,
-            receipt,
+            receipt: receipt.clone(),
+            columns: spec.columns.clone(),
         })
     }
 }
@@ -906,46 +995,74 @@ fn summarize_retained(
     match model {
         PreparedModel::Ols(m) => summarize!(m),
         PreparedModel::Ar(m) => summarize!(m),
+        PreparedModel::SelectedAr(m, ..) => summarize!(m),
     }
     Ok(())
 }
 
 fn model_receipt(
     model: &PreparedModel,
-    _spec: &ModelSpec,
-    estimated_noise: bool,
-    source_version: &str,
+    spec: &ModelSpec,
+    subject: &LoadedSubject,
     model_generation: usize,
-) -> Result<PreparationReceipt> {
-    match model {
-        PreparedModel::Ols(x) => Ok(PreparationReceipt {
-            source_version: source_version.into(),
-            model_generation,
-            estimated_noise,
-            conditional_noise: false,
-            rank: x.rank(),
-            residual_df: x.residual_df(),
-            noise_coefficients: None,
-            noise_diagnostics: None,
-        }),
-        PreparedModel::Ar(x) => {
-            let plan = x.noise_plan();
-            Ok(PreparationReceipt {
-                source_version: source_version.into(),
-                model_generation,
-                estimated_noise,
-                conditional_noise: true,
-                rank: x.rank(),
-                residual_df: x.residual_df(),
-                noise_coefficients: Some(plan.coefficients().to_vec()),
-                noise_diagnostics: plan.diagnostics().map(|d| d.to_vec()),
-            })
-        }
+) -> PreparationReceipt {
+    let (rank, residual_df, coefficients, diagnostics, selected_diagnostics) = match model {
+        PreparedModel::Ols(x) => (x.rank(), x.residual_df(), None, None, None),
+        PreparedModel::Ar(x) => (
+            x.rank(),
+            x.residual_df(),
+            Some(x.noise_plan().coefficients().to_vec()),
+            x.noise_plan().diagnostics().map(<[_]>::to_vec),
+            None,
+        ),
+        PreparedModel::SelectedAr(x, coefficients, diagnostics) => (
+            x.rank(),
+            x.residual_df(),
+            Some(coefficients.clone()),
+            None,
+            diagnostics.clone(),
+        ),
+    };
+    PreparationReceipt {
+        source_version: subject.source_version.clone(),
+        verified_source_sha256: subject.verified_source_sha256.clone(),
+        model_generation,
+        estimated_noise: spec.noise.estimates_noise(),
+        conditional_noise: spec.noise.whitening(),
+        rank,
+        residual_df,
+        rank_tolerance: spec.tolerance,
+        backend: spec.backend,
+        noise_coefficients: coefficients,
+        noise_diagnostics: diagnostics,
+        original_observations: spec.observation_ids.clone().into(),
+        noise_policy: Arc::new(spec.noise.clone()),
+        selected_noise_diagnostics: selected_diagnostics,
     }
 }
 
 fn validate_spec(subject: &LoadedSubject, spec: &ModelSpec) -> Result<()> {
-    spec.validate_metadata(&subject.observation_ids)
+    spec.validate_metadata(&subject.observation_ids)?;
+    spec.noise
+        .validate_selection(subject.data.nrows(), subject.data.ncols())
+}
+
+fn select_rows<'a>(
+    selection: Option<&ObservationSelection>,
+    values: ndarray::ArrayView2<'a, f64>,
+) -> Result<CowArray<'a, f64, Ix2>> {
+    match selection {
+        Some(rows) => Ok(CowArray::from(rows.select(values)?)),
+        None => Ok(CowArray::from(values)),
+    }
+}
+
+fn selection_workspace_bytes(noise: &NoisePolicy, n: usize, block: usize) -> Result<usize> {
+    if noise.selection().is_some() {
+        bytes(mul(n, block)?)
+    } else {
+        Ok(0)
+    }
 }
 
 fn preparation_bytes(spec: &ModelSpec) -> Result<usize> {
@@ -990,6 +1107,54 @@ fn preparation_bytes(spec: &ModelSpec) -> Result<usize> {
                 values = add(values, part)?;
             }
         }
+        NoisePolicy::Selected { selection, noise } => {
+            values = add(values, np)?;
+            match noise {
+                SelectedNoise::Ols => {}
+                SelectedNoise::FixedAr { coefficients, .. } => {
+                    let scratch = coefficients
+                        .iter()
+                        .try_fold(0, |sum, phi| add(sum, ar_temporary_values(phi.len())?))?;
+                    values = add(values, add(np, scratch)?)?;
+                }
+                SelectedNoise::EstimateAr {
+                    noise_rows,
+                    order,
+                    correction_max_lag,
+                    pooling,
+                    feature_indices,
+                    ..
+                } => {
+                    let nr = selection.original_run_lengths().len();
+                    let ne = noise_rows
+                        .as_ref()
+                        .unwrap_or(selection)
+                        .retained_indices()
+                        .len();
+                    let k = feature_indices.len();
+                    let lag = add(*correction_max_lag, 1)?;
+                    let dim = mul(lag, if *pooling == Pooling::Global { 1 } else { nr })?;
+                    let rank = add(nr, p)?;
+                    let parts = [
+                        mul(8, np)?,
+                        mul(3, p2)?,
+                        mul(n, k)?,
+                        mul(6, mul(ne, k)?)?,
+                        mul(p, k)?,
+                        mul(6, mul(ne, rank)?)?,
+                        mul(4, mul(rank, rank)?)?,
+                        mul(8, mul(dim, dim)?)?,
+                        mul(8, dim)?,
+                        mul(4, mul(ne, lag)?)?,
+                        mul(ne, selected_step_values(*order)?)?,
+                        mul(nr, ar_temporary_values(*order)?)?,
+                    ];
+                    for part in parts {
+                        values = add(values, part)?;
+                    }
+                }
+            }
+        }
     }
     add(
         add(resident_model_bytes(spec)?, bytes(values)?)?,
@@ -1014,6 +1179,17 @@ fn policy_receipt_bytes(noise: &NoisePolicy) -> Result<usize> {
             bytes(mul(run_lengths.len(), *order)?)?,
             mul(run_lengths.len(), std::mem::size_of::<ArDiagnostics>())?,
         ),
+        NoisePolicy::Selected { selection, noise } => match noise {
+            SelectedNoise::Ols => Ok(0),
+            SelectedNoise::FixedAr { coefficients, .. } => bytes(
+                coefficients
+                    .iter()
+                    .try_fold(0, |n, phi| add(n, phi.len()))?,
+            ),
+            SelectedNoise::EstimateAr { order, .. } => {
+                bytes(mul(selection.original_run_lengths().len(), *order)?)
+            }
+        },
     }
 }
 fn ar_state_values(run_lengths: &[usize], coefficients: &[Vec<f64>]) -> Result<usize> {
@@ -1024,6 +1200,11 @@ fn ar_state_values(run_lengths: &[usize], coefficients: &[Vec<f64>]) -> Result<u
         add(total, add(mul(phi.len(), phi.len())?, mul(3, phi.len())?)?)
     })
 }
+fn selected_step_values(order: usize) -> Result<usize> {
+    let p = order.max(1);
+    add(add(mul(p, p)?, p)?, 1)
+}
+
 fn resident_model_values(spec: &ModelSpec) -> Result<usize> {
     let (n, p) = spec.design.dim();
     // Cached ModelSpec design plus LinearModel design/inverse/covariance/row-space.
@@ -1042,6 +1223,34 @@ fn resident_model_values(spec: &ModelSpec) -> Result<usize> {
             let per_run = add(mul(*order, *order)?, mul(3, *order)?)?;
             mul(run_lengths.len(), per_run)?
         }
+        NoisePolicy::Selected { selection, noise } => {
+            let runs = selection.original_run_lengths().len();
+            let nr = selection.retained_indices().len();
+            match noise {
+                SelectedNoise::Ols => 0,
+                SelectedNoise::FixedAr { coefficients, .. } => {
+                    let order = coefficients.iter().map(Vec::len).max().unwrap_or(0);
+                    add(
+                        mul(nr, selected_step_values(order)?)?,
+                        mul(4, mul(runs, order)?)?,
+                    )?
+                }
+                SelectedNoise::EstimateAr {
+                    order,
+                    correction_max_lag,
+                    ..
+                } => {
+                    let diagnostics = mul(
+                        runs,
+                        add(
+                            add(mul(2, add(*correction_max_lag, 1)?)?, mul(3, *order)?)?,
+                            4,
+                        )?,
+                    )?;
+                    add(mul(nr, selected_step_values(*order)?)?, diagnostics)?
+                }
+            }
+        }
         NoisePolicy::Ols => 0,
     };
     add(base, ar)
@@ -1056,13 +1265,10 @@ fn resident_model_bytes(spec: &ModelSpec) -> Result<usize> {
     };
     add(bytes(resident_model_values(spec)?)?, diagnostic_bytes)
 }
-fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<(PreparedModel, bool)> {
+fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedModel> {
     match &spec.noise {
-        NoisePolicy::Ols => Ok((
-            PreparedModel::Ols(
-                LinearModel::new(spec.design.view(), spec.tolerance)?.with_backend(spec.backend),
-            ),
-            false,
+        NoisePolicy::Ols => Ok(PreparedModel::Ols(
+            LinearModel::new(spec.design.view(), spec.tolerance)?.with_backend(spec.backend),
         )),
         NoisePolicy::FixedAr {
             run_lengths,
@@ -1072,12 +1278,8 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<(PreparedMod
         } => {
             let plan = ArPlan::new(run_lengths.clone(), coefficients.clone(), *startup)?
                 .with_resets(resets)?;
-            Ok((
-                PreparedModel::Ar(
-                    GlsModel::new(spec.design.view(), plan, spec.tolerance)?
-                        .with_backend(spec.backend),
-                ),
-                false,
+            Ok(PreparedModel::Ar(
+                GlsModel::new(spec.design.view(), plan, spec.tolerance)?.with_backend(spec.backend),
             ))
         }
         NoisePolicy::EstimateAr {
@@ -1116,17 +1318,70 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<(PreparedMod
                 pooling: *pooling,
                 startup: *startup,
             };
-            Ok((
-                PreparedModel::Ar(
-                    GlsModel::estimate_ar(
+            Ok(PreparedModel::Ar(
+                GlsModel::estimate_ar(
+                    spec.design.view(),
+                    noise_data.view(),
+                    options,
+                    ESTIMATED_AR_TOLERANCE,
+                )?
+                .with_backend(spec.backend),
+            ))
+        }
+        NoisePolicy::Selected { selection, noise } => {
+            let x = selection.select(spec.design.view())?;
+            let (coefficients, startup, gaps, diagnostics) = match noise {
+                SelectedNoise::Ols => {
+                    return Ok(PreparedModel::Ols(
+                        LinearModel::new(x.view(), spec.tolerance)?.with_backend(spec.backend),
+                    ))
+                }
+                SelectedNoise::FixedAr {
+                    coefficients,
+                    startup,
+                    gaps,
+                } => (coefficients.clone(), *startup, *gaps, None),
+                SelectedNoise::EstimateAr {
+                    noise_rows,
+                    order,
+                    correction_max_lag,
+                    pooling,
+                    gaps,
+                    feature_indices,
+                } => {
+                    let sample = subject.data.select(Axis(1), feature_indices);
+                    let estimated = estimate_selected_ar(
                         spec.design.view(),
-                        noise_data.view(),
-                        options,
-                        ESTIMATED_AR_TOLERANCE,
-                    )?
-                    .with_backend(spec.backend),
-                ),
-                true,
+                        sample.view(),
+                        SelectedArOptions {
+                            selection: noise_rows.as_ref().unwrap_or(selection).clone(),
+                            gaps: *gaps,
+                            pooling: *pooling,
+                            order: *order,
+                            max_lag: *correction_max_lag,
+                            relative_tolerance: spec.tolerance,
+                        },
+                    )?;
+                    if noise_rows.as_ref().is_none_or(|rows| rows == selection) {
+                        return Ok(PreparedModel::SelectedAr(
+                            estimated.model.with_backend(spec.backend),
+                            estimated.diagnostics.coefficients.clone(),
+                            Some(Arc::new(estimated.diagnostics)),
+                        ));
+                    }
+                    (
+                        estimated.diagnostics.coefficients.clone(),
+                        ArStart::Stationary,
+                        *gaps,
+                        Some(Arc::new(estimated.diagnostics)),
+                    )
+                }
+            };
+            let plan = SelectedArPlan::new(selection.clone(), coefficients.clone(), startup, gaps)?;
+            Ok(PreparedModel::SelectedAr(
+                GlsModel::new(x.view(), plan, spec.tolerance)?.with_backend(spec.backend),
+                coefficients,
+                diagnostics,
             ))
         }
     }
@@ -1182,45 +1437,13 @@ fn receipt_numeric_bytes(receipt: &PreparationReceipt) -> Result<usize> {
         .map_or(0usize, |x| x.len() * std::mem::size_of::<ArDiagnostics>());
     add(bytes(coefficient_values)?, diagnostic_bytes)
 }
-fn run_ols(
-    model: &LinearModel,
-    data: ndarray::ArrayView2<'_, f64>,
-    output: &OutputSpec,
-    block: usize,
-    sink: &mut impl for<'a, 'b> FnMut(Range<usize>, &SummaryView<'a, 'b>) -> Result<()>,
-) -> Result<()> {
-    let plan = model.prepare_outputs(output)?;
-    let mut workspace = plan.workspace(block)?;
-    for start in (0..data.ncols()).step_by(block) {
-        let end = (start + block).min(data.ncols());
-        let view = plan.run_into(data.slice(ndarray::s![.., start..end]), &mut workspace)?;
-        sink(start..end, &view)?;
-    }
-    Ok(())
-}
-fn run_ar(
-    model: &GlsModel<ArPlan>,
-    data: ndarray::ArrayView2<'_, f64>,
-    output: &OutputSpec,
-    block: usize,
-    sink: &mut impl for<'a, 'b> FnMut(Range<usize>, &SummaryView<'a, 'b>) -> Result<()>,
-) -> Result<()> {
-    let plan = model.prepare_outputs(output)?;
-    let mut workspace = plan.workspace(block)?;
-    for start in (0..data.ncols()).step_by(block) {
-        let end = (start + block).min(data.ncols());
-        let view = plan.run_into(data.slice(ndarray::s![.., start..end]), &mut workspace)?;
-        sink(start..end, &view)?;
-    }
-    Ok(())
-}
-
 #[derive(Debug)]
 pub struct SubjectOutput {
     subject_id: String,
     features: Arc<FeatureAxis>,
     blocks: Vec<(Range<usize>, Summary)>,
     receipt: PreparationReceipt,
+    columns: DesignColumns,
 }
 impl SubjectOutput {
     pub fn subject_id(&self) -> &str {
@@ -1228,6 +1451,12 @@ impl SubjectOutput {
     }
     pub fn features(&self) -> &FeatureAxis {
         &self.features
+    }
+    pub fn design_columns(&self) -> &DesignColumns {
+        &self.columns
+    }
+    pub fn estimands(&self) -> &EstimandSet {
+        self.blocks[0].1.context().spec().estimands()
     }
     pub fn blocks(&self) -> &[(Range<usize>, Summary)] {
         &self.blocks

@@ -23,6 +23,11 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         .map(|s| s.parse())
         .transpose()?
         .unwrap_or(500);
+    let seed_base = std::env::args()
+        .nth(2)
+        .map(|s| s.parse::<u64>())
+        .transpose()?
+        .unwrap_or(73101);
     for n in [8usize, 30] {
         for scenario in [
             "known_boundary",
@@ -32,7 +37,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             "high_leverage_missing",
             "skew_errors",
         ] {
-            let seed = 73101 + n as u64;
+            let seed = seed_base.wrapping_add(n as u64);
             let mut rng = Rng(seed);
             let tau = if scenario == "known_boundary" {
                 0.0_f64

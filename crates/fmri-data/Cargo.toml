@@ -15,7 +15,11 @@ include = ["src/**", "tests/**", "examples/**", "benches/**", "README.md", "LICE
 thiserror = { workspace = true }
 serde = { workspace = true, features = ["derive", "rc"] }
 serde_json = { workspace = true }
-nifti = { version = "0.17", default-features = false, optional = true }
+nifti = { version = "0.17", default-features = false, features = ["ndarray_volumes"], optional = true }
+ndarray = { workspace = true, optional = true }
+tempfile = { version = "3", optional = true }
+sha2 = { version = "0.10", optional = true }
+flate2 = { version = "1", optional = true }
 
 [dev-dependencies]
 proptest = "1"
@@ -26,4 +30,4 @@ tempfile = "3"
 crate-type = ["rlib"]
 [features]
 default = []
-nifti = ["dep:nifti"]
+nifti = ["dep:nifti", "dep:ndarray", "dep:tempfile", "dep:sha2", "dep:flate2"]

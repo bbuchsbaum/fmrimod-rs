@@ -134,7 +134,7 @@ impl Ar1Plan {
 }
 
 /// Pool run estimates by surviving observations, or retain a coefficient per run.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Pooling {
     Global,
     Run,

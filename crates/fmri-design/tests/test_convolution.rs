@@ -67,32 +67,6 @@ fn test_convolve_options_default() {
 }
 
 #[test]
-fn test_full_convolution_workflow() {
-    // Create events
-    let onsets = vec![1.0, 5.0, 10.0];
-    let values = vec![1.0, 1.0, 1.0];
-    let durations = vec![0.0, 0.0, 0.0];
-    let event = EventVariable::new("impulse", onsets, values, durations).unwrap();
-
-    // Create HRF kernel (simplified)
-    let t = Array1::linspace(0.0, 15.0, 31);
-    let hrf_kernel = t.mapv(|x: f64| {
-        if x < 1.0 {
-            0.0
-        } else {
-            (x - 1.0).exp() * (-0.5 * (x - 1.0)).exp()
-        }
-    });
-
-    // TODO: Complete convolution test once full convolution API is implemented
-    // This would involve:
-    // 1. Creating a sampling frame
-    // 2. Converting events to indicator function
-    // 3. Convolving with HRF
-    // 4. Downsampling to scan times
-}
-
-#[test]
 fn test_convolve_array_scaling() {
     // Test that convolution preserves scaling
     let signal = array![2.0, 0.0, 0.0];

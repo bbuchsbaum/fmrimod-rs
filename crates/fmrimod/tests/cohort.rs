@@ -11,6 +11,10 @@ use fmrimod::{
 };
 use ndarray::{array, Array2};
 fn sessions() -> Vec<SubjectSession> {
+    sessions_with_reordered_columns(false)
+}
+
+fn sessions_with_reordered_columns(reorder_last: bool) -> Vec<SubjectSession> {
     (0..4)
         .map(|s| {
             let rows = (0..8)
@@ -32,7 +36,7 @@ fn sessions() -> Vec<SubjectSession> {
                 2. + x[(i, 1)] * ((s + 1) as f64 + j as f64 / 10.)
                     + if (i / 2) % 2 == 0 { 0.25 } else { -0.25 }
             });
-            let spec = ModelSpec {
+            let mut spec = ModelSpec {
                 design: x,
                 observation_ids: rows.clone(),
                 columns: DesignColumns::new(vec![
@@ -44,6 +48,12 @@ fn sessions() -> Vec<SubjectSession> {
                 tolerance: 1e-12,
                 backend: MatrixBackend::Portable,
             };
+            if reorder_last && s == 3 {
+                spec.design = spec.design.select(ndarray::Axis(1), &[1, 0]);
+                let columns = spec.columns.columns();
+                spec.columns =
+                    DesignColumns::new(vec![columns[1].clone(), columns[0].clone()]).unwrap();
+            }
             let mut session = SubjectSession::new(
                 LoadedSubject::from_f64(y, rows, features, format!("s{s}"), "synthetic-v1")
                     .unwrap(),
@@ -201,4 +211,65 @@ fn estimates_only_bridge_and_errors_keep_sessions_usable() {
     assert!(mismatch
         .push(0, &sessions[1].run_owned(&req[1], 4, 1_000_000).unwrap())
         .is_err());
+}
+
+#[test]
+fn scalar_admission_rejects_reversed_weights_and_preserves_provenance() {
+    let sessions = sessions_with_reordered_columns(true);
+    let mut requests = requests(Uncertainty::Marginal);
+    requests[3] =
+        OutputSpec::new(EstimandSet::contrasts(vec!["task".into()], array![[1., 0.]]).unwrap())
+            .with_uncertainty(Uncertainty::Marginal);
+    let mut collector = builder(&sessions, true);
+    let first = sessions[0].run_owned(&requests[0], 4, 1_000_000).unwrap();
+    collector.push(0, &first).unwrap();
+    let reversed =
+        OutputSpec::new(EstimandSet::contrasts(vec!["task".into()], array![[0., -1.]]).unwrap())
+            .with_uncertainty(Uncertainty::Marginal);
+    assert!(matches!(
+        collector.push(1, &sessions[1].run_owned(&reversed, 4, 1_000_000).unwrap()),
+        Err(group::Error::Invalid(
+            "incompatible first-level estimand binding"
+        ))
+    ));
+    for i in 1..sessions.len() {
+        collector
+            .push(
+                i,
+                &sessions[i].run_owned(&requests[i], 4, 1_000_000).unwrap(),
+            )
+            .unwrap();
+    }
+    let cohort = collector.finish().unwrap();
+    let directory =
+        std::env::temp_dir().join(format!("fmrimod-cohort-binding-{}", std::process::id()));
+    group::write_cohort_bundle(&directory, &cohort, 4, Default::default()).unwrap();
+    let loaded = group::read_cohort_bundle(&directory, Default::default()).unwrap();
+    assert_eq!(cohort.fit_receipts(), loaded.fit_receipts());
+    let binding = loaded.fit_receipts()[0].provenance.as_ref().unwrap();
+    assert_eq!(binding.contrast_columns[0].weight, 1.);
+    assert_eq!(binding.observation_ids.len(), 8);
+    assert_eq!(binding.residual_df, 6);
+    let manifest = directory.join("manifest.json");
+    let mut contents: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&manifest).unwrap()).unwrap();
+    let mut wrong_df = contents.clone();
+    wrong_df["metadata"]["variance_origins"][1]["df"]["value"] = serde_json::json!(7.);
+    std::fs::write(&manifest, serde_json::to_vec(&wrong_df).unwrap()).unwrap();
+    assert!(matches!(
+        group::read_cohort_bundle(&directory, Default::default()),
+        Err(group::Error::Invalid(
+            "first-level residual df differs from variance origin"
+        ))
+    ));
+    contents["metadata"]["fit_receipts"][1]["provenance"]["contrast_columns"][0]["weight"] =
+        serde_json::json!(-1.);
+    std::fs::write(&manifest, serde_json::to_vec(&contents).unwrap()).unwrap();
+    assert!(matches!(
+        group::read_cohort_bundle(&directory, Default::default()),
+        Err(group::Error::Invalid(
+            "incompatible first-level fit provenance"
+        ))
+    ));
+    std::fs::remove_dir_all(&directory).unwrap();
 }

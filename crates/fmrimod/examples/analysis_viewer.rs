@@ -405,11 +405,11 @@ impl App {
             self.support.len() - 1,
         ];
         let mut first_level = Vec::new();
-        let receipt=analysis.run_with_progress(|p|checkpoint(p.phase,p.completed_subjects,p.total_subjects), |i,out,_| {
+        let receipt=analysis.run_with_progress(|p|checkpoint(p.phase,p.completed_subjects,p.total_subjects), |i,out,compiled| {
    let mut estimates=Vec::new();let mut variances=Vec::new();
    for feature in probes {let (range,b)=out.blocks().iter().find(|(r,_)|r.contains(&feature)).unwrap();let j=feature-range.start;estimates.push(b.estimates()[(0,j)]);variances.push(match b {Summary::Estimates(_)=>None,Summary::Marginal(m)=>Some(m.variance(0,j)?),Summary::Joint(m)=>Some(m.variance(0,j)?)});}
    first_level.push(json!({"subject":i,"estimates":estimates,"variances":variances,"df":out.receipt().residual_df,"noise_coefficients":out.receipt().noise_coefficients,"estimated_noise":out.receipt().estimated_noise}));
-   collector.push(i,out).map_err(|_|SessionError::Invalid("group collector"))
+   collector.push_compiled(i,out,compiled).map_err(|_|SessionError::Invalid("group collector"))
   })?;
         let first_level_ms = start.elapsed().as_secs_f64() * 1000.;
         let cohort = collector.finish()?;

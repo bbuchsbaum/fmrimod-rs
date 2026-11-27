@@ -306,12 +306,24 @@ impl ConsumerOutputMap {
 
 #[derive(Clone, Debug)]
 pub struct CompiledOutput {
+    subject_id: String,
+    model_id: String,
+    design_columns: DesignColumns,
     output: OutputSpec,
     resolved_estimands: Vec<ResolvedEstimand>,
     consumer_maps: Vec<ConsumerOutputMap>,
 }
 
 impl CompiledOutput {
+    pub fn subject_id(&self) -> &str {
+        &self.subject_id
+    }
+    pub fn model_id(&self) -> &str {
+        &self.model_id
+    }
+    pub fn design_columns(&self) -> &DesignColumns {
+        &self.design_columns
+    }
     pub fn output(&self) -> &OutputSpec {
         &self.output
     }
@@ -394,6 +406,9 @@ pub fn compile_requirements(
     let estimands = EstimandSet::contrasts(ids, matrix)
         .map_err(|error| OutputRequirementError::Core(error.to_string()))?;
     Ok(CompiledOutput {
+        subject_id: first.subject_id.clone(),
+        model_id: first.model_id.clone(),
+        design_columns: design.clone(),
         output: OutputSpec::new(estimands).with_uncertainty(uncertainty),
         resolved_estimands: unique,
         consumer_maps,

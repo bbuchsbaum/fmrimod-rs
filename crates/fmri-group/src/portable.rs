@@ -21,7 +21,8 @@ use std::io::{BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 
 const FORMAT: &str = "fmri-group-estimate";
-const VERSION: u32 = 1;
+const LEGACY_VERSION: u32 = 1;
+const VERSION: u32 = 2;
 const MANIFEST: &str = "manifest.json";
 const EFFECTS: &str = "effects.f64";
 const VARIANCES: &str = "variances.f64";
@@ -97,6 +98,11 @@ impl PortableMetadata {
         {
             return Err(Error::Invalid("portable metadata dimensions"));
         }
+        crate::cohort::validate_fit_provenance(
+            &self.fit_receipts,
+            &self.estimand,
+            self.variance_origins.as_deref(),
+        )?;
         let mut participants = HashSet::new();
         if self.subjects.iter().any(|s| {
             ![&s.dataset, &s.participant, &s.measurement]
@@ -280,7 +286,16 @@ impl EstimateBundleWriter {
         });
         let manifest = Manifest {
             format: FORMAT.into(),
-            version: VERSION,
+            version: if self
+                .metadata
+                .fit_receipts
+                .iter()
+                .any(|r| r.provenance.is_some())
+            {
+                VERSION
+            } else {
+                LEGACY_VERSION
+            },
             shape: self.metadata.shape(),
             metadata: MetaDto::from_metadata(&self.metadata),
             effects,
@@ -376,7 +391,7 @@ pub fn read_cohort_bundle(
         return Err(Error::Invalid("portable manifest exceeds limit"));
     }
     let manifest: Manifest = serde_json::from_slice(&bytes)?;
-    if manifest.format != FORMAT || manifest.version != VERSION {
+    if manifest.format != FORMAT || !matches!(manifest.version, LEGACY_VERSION | VERSION) {
         return Err(Error::Invalid("unknown portable bundle version"));
     }
     let [n, f] = manifest.shape;
@@ -392,6 +407,15 @@ pub fn read_cohort_bundle(
     }
     let metadata = manifest.metadata.into_metadata()?;
     metadata.validate()?;
+    let has_provenance = metadata
+        .fit_receipts
+        .first()
+        .is_some_and(|r| r.provenance.is_some());
+    if has_provenance != (manifest.version == VERSION) {
+        return Err(Error::Invalid(
+            "portable version and first-level provenance disagree",
+        ));
+    }
     if metadata.shape() != [n, f] {
         return Err(Error::Invalid("portable metadata shape"));
     }
@@ -527,6 +551,8 @@ struct FitDto {
     model: String,
     noise: String,
     selection: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    provenance: Option<crate::FirstLevelProvenance>,
 }
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -605,6 +631,7 @@ impl MetaDto {
                     model: r.model.clone(),
                     noise: r.noise.clone(),
                     selection: r.selection.clone(),
+                    provenance: r.provenance.clone(),
                 })
                 .collect(),
             admission: AdmissionDto {
@@ -646,6 +673,7 @@ impl MetaDto {
                     model: r.model,
                     noise: r.noise,
                     selection: r.selection,
+                    provenance: r.provenance,
                 })
                 .collect(),
             admission: Admission {

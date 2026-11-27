@@ -17,3 +17,17 @@ See [current design contracts](../../docs/HRF_DESIGN_AUDIT.md), the
 [capability matrix](../../docs/CAPABILITIES.md), and the [workspace guide](../../README.md).
 Historical porting notes are kept under [docs/history](../../docs/history/README.md).
 License: MIT OR Apache-2.0; both license texts are included here.
+
+
+## Formula construction
+
+The formula event-model builder accepts existing event columns, plain
+interactions, named HRFs on complete terms, and explicitly named covariates.
+It rejects transformations it cannot apply, including formula polynomial,
+spline, scale, @ expansion, trialwise, and custom term options. For transformed
+columns, build the explicit basis, event and nuisance matrices. The syntax parser
+can inspect a wider set of expressions.
+
+Formula-context filters accept exact quoted condition equality or inequality
+and single-variable numeric comparisons using strict less-than or greater-than
+operators. Contrast filters use the condition-name regex and substring contract.

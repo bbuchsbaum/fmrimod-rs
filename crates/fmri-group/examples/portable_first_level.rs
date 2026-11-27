@@ -51,7 +51,8 @@ fn main() -> Result<()> {
             FitReceipt {
                 model: "intercept + synthetic task".into(),
                 noise: "OLS iid residual model".into(),
-                selection: "all 40 rows".into()
+                selection: "all 40 rows".into(),
+                provenance: None,
             };
             subjects
         ],

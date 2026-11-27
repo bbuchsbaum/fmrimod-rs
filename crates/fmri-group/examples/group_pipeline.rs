@@ -40,6 +40,7 @@ fn main() -> Result<()> {
                 model: "intercept + synthetic task".into(),
                 noise: "OLS iid residual model".into(),
                 selection: "all 24 rows".into(),
+                provenance: None,
             },
             false,
         )?);

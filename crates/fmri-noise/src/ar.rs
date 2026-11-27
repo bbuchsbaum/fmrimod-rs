@@ -4,7 +4,7 @@ use nalgebra::{DMatrix, DVector};
 use ndarray::{Array2, ArrayView2, ArrayViewMut2, Zip};
 
 /// Treatment of the first observations in every independent segment.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ArStart {
     /// Filter with unobserved history set to zero, matching fmriAR's AR(p>1) path.
     ZeroHistory,

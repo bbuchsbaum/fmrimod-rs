@@ -12,6 +12,26 @@ assessment changed no implementation or tracker state. The subsequent user-autho
 Mote epic and mandatory parity requirements are recorded in section 7 below;
 implementation and release qualification remain outstanding.
 
+**2026-11-27 implementation checkpoint**
+
+The first supported workflow target is identified, preprocessed task fMRI with
+explicit events, timing and nuisance covariates, and one scalar contrast per
+independent participant in a common space. Release qualification remains tracked
+under the existing Mote epic.
+
+| Surface | Public path and scope | Acceptance evidence |
+| --- | --- | --- |
+| Design | Explicit HRF/event and nuisance assembly. Formula construction enforces a limited grammar and rejects unapplied options. | Formula-to-design regression cases and source-bound reference fixtures. |
+| First level | SubjectSession and CohortAnalysis accept original-row selection and OLS, known AR(p), or stationary estimated AR(p). Correlated fits carry a gap policy. | Independent covariance fixtures, selected-session integration and unequal-run AR(2) walkthrough. Estimated-noise uncertainty remains conditional. |
+| Group handoff | Scalar effects, optional marginal variance, fitted named weights, row identity and variance origin. Independent-subject OLS and explicit meta-regression policies. | Reversed-weight rejection, reordered-column acceptance, scalar bundle round trip, and retained independent group fixtures. |
+| Spatial output | Explicit mask and transform, scalar NIfTI-1 effect/statistic maps, and an analysis sidecar. | Independent NiBabel readback of support, affine, units and values. |
+| Operational envelope | Bounded batches load one full masked subject per active job. The release candidate still needs compressed-input and larger resource scenarios. | The public stop-signal run records read–fit–write runtime, process RSS, and an independent dense GLS and group OLS comparison. |
+
+Repeated models, wider resampling, automatic noise-order selection and nominal
+coverage claims for plug-in uncertainty remain separate qualification work.
+The October findings below describe the baseline. They remain useful as
+regression witnesses.
+
 **1. Assessed state and release objective**
 
 Assessed checkout: `d000f0f4be974feb215ebf6c635682bd6f46c9a0`, initially clean.

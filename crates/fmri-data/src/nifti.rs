@@ -4,11 +4,16 @@
 //! session from retaining a decompressed 4D image, at the cost of cold-loading
 //! compressed files again for independent reads.
 
-use std::path::{Path, PathBuf};
+use sha2::{Digest, Sha256};
+use std::{
+    fs::File,
+    io::{BufReader, Read, Seek},
+    path::{Path, PathBuf},
+};
 
 use nifti::{
     header::MAGIC_CODE_NIP1, NiftiHeader, NiftiObject, NiftiType, RandomAccessNiftiVolume,
-    ReaderStreamedOptions, Unit,
+    StreamedNiftiObject, Unit,
 };
 
 use crate::array::{ArrayReader, DType, MemoryBudget, NumericBlock, ReadCost, Values};
@@ -24,6 +29,7 @@ pub struct NiftiSource {
     space: VolumeSpace,
     datatype: NiftiType,
     signature: HeaderSignature,
+    sha256: Option<String>,
 }
 
 impl NiftiSource {
@@ -41,7 +47,43 @@ impl NiftiSource {
             space: inspected.space,
             datatype: inspected.datatype,
             signature: inspected.signature,
+            sha256: None,
         })
+    }
+
+    /// Verify these expected file bytes on each nonempty read, using the same
+    /// opened file descriptor for hashing and decoding. The source must remain
+    /// immutable while a read is in progress.
+    pub fn with_sha256(mut self, expected: &str) -> Result<Self> {
+        if expected.len() != 64 || !expected.bytes().all(|v| v.is_ascii_hexdigit()) {
+            return Err(invalid(
+                "NIfTI source SHA-256",
+                "expected 64 hexadecimal digits",
+            ));
+        }
+        self.sha256 = Some(expected.to_ascii_lowercase());
+        Ok(self)
+    }
+    pub fn expected_sha256(&self) -> Option<&str> {
+        self.sha256.as_deref()
+    }
+
+    fn open_data(&self) -> Result<Box<dyn Read>> {
+        let mut file = File::open(&self.path).map_err(nifti_error)?;
+        if let Some(expected) = &self.sha256 {
+            let mut hash = Sha256::new();
+            std::io::copy(&mut file, &mut hash).map_err(nifti_error)?;
+            if format!("{:x}", hash.finalize()) != *expected {
+                return Err(invalid("NIfTI source", "content SHA-256 changed"));
+            }
+            file.rewind().map_err(nifti_error)?;
+        }
+        let raw = BufReader::new(file);
+        if self.path.extension().is_some_and(|x| x == "gz") {
+            Ok(Box::new(flate2::bufread::GzDecoder::new(raw)))
+        } else {
+            Ok(Box::new(raw))
+        }
     }
 
     pub fn shape(&self) -> [usize; 2] {
@@ -154,9 +196,8 @@ impl ArrayReader for NiftiReader {
         let mut values = crate::array::reserved(n)?;
         values.resize(n, 0.0);
 
-        let object = ReaderStreamedOptions::new()
-            .read_file_rank(&self.source.path, 3)
-            .map_err(nifti_error)?;
+        let object =
+            StreamedNiftiObject::from_reader(self.source.open_data()?).map_err(nifti_error)?;
         if HeaderSignature::from_header(object.header()) != self.source.signature {
             return Err(invalid(
                 "NIfTI source",
@@ -216,6 +257,116 @@ struct Inspected {
     space: VolumeSpace,
     datatype: NiftiType,
     signature: HeaderSignature,
+}
+
+/// Write one scalar map in a declared volume space. Support is in the
+/// space's feature order. Excluded voxels are filled explicitly. The affine
+/// is written as an NIfTI-1 sform in millimetres with qform unset.
+pub fn write_nifti_map(
+    path: impl AsRef<std::path::Path>,
+    space: &VolumeSpace,
+    values: &[f64],
+    fill: f64,
+    budget: MemoryBudget,
+) -> Result<()> {
+    use ndarray::{Array3, ShapeBuilder};
+    use nifti::writer::WriterOptions;
+
+    let path = path.as_ref();
+    let name = path
+        .file_name()
+        .and_then(|x| x.to_str())
+        .unwrap_or_default();
+    let suffix = if name.ends_with(".nii.gz") {
+        ".nii.gz"
+    } else if name.ends_with(".nii") {
+        ".nii"
+    } else {
+        return Err(invalid("NIfTI output", "expected .nii or .nii.gz"));
+    };
+    if path.exists() {
+        return Err(invalid("NIfTI output", "destination already exists"));
+    }
+    let affine = space.affine();
+    let rows = [affine[0], affine[1], affine[2]].map(|row| row.map(|x| x as f32));
+    if rows.iter().flatten().any(|v| !v.is_finite()) || affine[3] != [0., 0., 0., 1.] {
+        return Err(invalid(
+            "NIfTI output affine",
+            "not representable in NIfTI-1",
+        ));
+    }
+    let [x, y, z] = space.dimensions();
+    if [x, y, z].iter().any(|d| *d > i16::MAX as usize) {
+        return Err(invalid(
+            "NIfTI output dimensions",
+            "not representable in NIfTI-1",
+        ));
+    }
+    VolumeSpace::new(
+        [x, y, z],
+        [
+            rows[0].map(f64::from),
+            rows[1].map(f64::from),
+            rows[2].map(f64::from),
+            affine[3],
+        ],
+        Some(Vec::new()),
+        None,
+    )?;
+    let dense = space.reconstruct(values, fill, budget)?;
+    let array = Array3::from_shape_vec((x, y, z).f(), dense)
+        .map_err(|_| invalid("NIfTI output", "invalid volume shape"))?;
+    let header = NiftiHeader {
+        sform_code: 2,
+        qform_code: 0,
+        xyzt_units: Unit::Mm as u8,
+        srow_x: rows[0],
+        srow_y: rows[1],
+        srow_z: rows[2],
+        pixdim: [
+            1.,
+            axis_spacing(&rows, 0),
+            axis_spacing(&rows, 1),
+            axis_spacing(&rows, 2),
+            1.,
+            1.,
+            1.,
+            1.,
+        ],
+        ..NiftiHeader::default()
+    };
+    if header.pixdim[1..4]
+        .iter()
+        .any(|d| !d.is_finite() || *d <= 0.)
+    {
+        return Err(invalid(
+            "NIfTI output affine",
+            "invalid spatial voxel sizes",
+        ));
+    }
+    let parent = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| std::path::Path::new("."));
+    let staging = tempfile::Builder::new()
+        .prefix("map-")
+        .suffix(suffix)
+        .tempfile_in(parent)
+        .map_err(nifti_error)?;
+    WriterOptions::new(staging.path())
+        .reference_header(&header)
+        .write_nifti(&array)
+        .map_err(nifti_error)?;
+    staging.as_file().sync_all().map_err(nifti_error)?;
+    staging.persist_noclobber(path).map_err(nifti_error)?;
+    Ok(())
+}
+
+fn axis_spacing(rows: &[[f32; 4]; 3], axis: usize) -> f32 {
+    rows.iter()
+        .map(|r| f64::from(r[axis]).powi(2))
+        .sum::<f64>()
+        .sqrt() as f32
 }
 
 /// Immutable source-relevant header identity checked before streaming and

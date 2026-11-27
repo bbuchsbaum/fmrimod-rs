@@ -1,0 +1,1 @@
+{"actor":"codex-release-plan","entity":"bd-01M61EF807E4TFZ2VK99PA910G","kind":"reserve_open","mode":"exclusive","op":"20261127T172028.152412Z-p90580-c0000-r227c-ha7a593","paths":["crates/fmri-noise/src/ar.rs","crates/fmri-noise/src/lib.rs"],"reservation_id":"rv-01M8F0BMZRK2P15XZ8S90MQC84","ts":"2026-11-27T17:20:28.152412Z","ttl_s":3600,"v":2}

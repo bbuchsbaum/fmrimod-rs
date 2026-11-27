@@ -45,3 +45,7 @@ required-features = ["nifti"]
 [[example]]
 name = "real_cohort"
 required-features = ["nifti"]
+
+[[example]]
+name = "real_multirun"
+required-features = ["nifti"]

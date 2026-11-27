@@ -1,0 +1,95 @@
+{
+  "participants": 3,
+  "features": 7780,
+  "results": {
+    "preserve": {
+      "max_abs_errors": {
+        "design": 2.220446049250313e-16,
+        "effect": 8.907839743610424e-12,
+        "variance": 7.275957614183426e-12,
+        "group_effect_se_tau": [
+          4.7841730577147246e-12,
+          4.689582056016661e-12,
+          9.586074156686664e-10
+        ]
+      },
+      "residual_df": [
+        568,
+        568,
+        567
+      ],
+      "verify_seconds": 2.515456125023775
+    },
+    "restart": {
+      "max_abs_errors": {
+        "design": 2.220446049250313e-16,
+        "effect": 8.453016064891017e-12,
+        "variance": 3.8198777474462986e-11,
+        "group_effect_se_tau": [
+          4.575895218295045e-12,
+          6.007638830851647e-12,
+          1.0313669918105006e-09
+        ]
+      },
+      "residual_df": [
+        568,
+        568,
+        567
+      ],
+      "verify_seconds": 2.9625611670780927
+    }
+  },
+  "max_abs_effect_difference_between_gap_policies": 0.22401209565075675,
+  "rust": {
+    "preserve": {
+      "reserved_numeric_bytes": 206372208,
+      "seconds": 3.207844375,
+      "source_reads": 3,
+      "workers": 3
+    },
+    "restart": {
+      "reserved_numeric_bytes": 206372208,
+      "seconds": 2.5042635410000003,
+      "source_reads": 3,
+      "workers": 3
+    }
+  },
+  "numpy": "2.4.3",
+  "nibabel": "5.3.2",
+  "status": "PASS",
+  "base_commit": "8e1cc334991a0ded019c3380e45c4844b4dbe413",
+  "source_sha256": {
+    "crates/fmrimod/examples/real_multirun.rs": "b76051b5501b45cce932b55eb07f63ce7614eeb41676468a025251509ffcf876",
+    "evidence/real-multirun/check.py": "1ee381b4a9905aec5b50efdd756f8cb9e4146f04b0d4a4599c3903a73a78b8de",
+    "evidence/real-multirun/source-files.json": "006703a9a06588a079287e0177833c8476eb67ece8b09aa677d40eec1b76301d",
+    "crates/fmrimod/Cargo.toml": "b302591da5269379339d76ab96de75a06d9e2c5bb80d910160b96572bac0a98d",
+    "Cargo.lock": "449ca283e0405ff526ddb5409d8b0d7153593fd52ad964126a23b6890242d162"
+  },
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "scope": "One fresh release process for both gap policies, including reading staged compressed sources, fitting, bundling and reloading, and weighted group estimation; excludes staging and reference fitting.",
+  "staged_sha256": {
+    "sub-01": "73c90a5816b8442f7dfde1d84e07ecea1fca0dc9a5cca5568e5cb29f1b05b5d2",
+    "sub-02": "816efa97fbfdbafac81ae482dc2a40de84a4c01e4a8e571c45e8bbe75eedd1da",
+    "sub-03": "b39ee8de3412a988fe4cbcbee4971b24a953414ea6e2cde2a4b1becc777e3b56"
+  },
+  "run_lengths": {
+    "sub-01": [
+      300,
+      300
+    ],
+    "sub-02": [
+      300,
+      300
+    ],
+    "sub-03": [
+      300,
+      300
+    ]
+  },
+  "resource": {
+    "wall_seconds": 6.422271167044528,
+    "peak_rss_bytes": 227983360
+  }
+}

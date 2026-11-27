@@ -32,6 +32,23 @@ coverage claims for plug-in uncertainty remain separate qualification work.
 The October findings below describe the baseline. They remain useful as
 regression witnesses.
 
+**Follow-up qualification**
+
+A clean detached checkout replayed the pinned stop-signal workflow. A separate
+compressed two-run public BART case verified preserve-gap and restart fixed AR(1)
+GLS and the weighted group handoff against independent dense and
+Paule–Mandel references. Local receipts record the commands, sources and
+measured workload. Independent operator replay and the broader capacity
+envelope remain separate gates.
+
+The prespecified simulation screen supports model-based t intervals in the
+matched specified-AR covariance cases, with conditional moderate-panel
+evidence for estimated AR. Coverage under persistent estimated noise, shorter
+runs and heavy censoring limits a general estimated-noise recommendation.
+The two primary 30-person intercept-only Paule–Mandel/modified Knapp–Hartung
+panels passed. The results do not establish a general group calibration claim
+or calibration of the end-to-end plug-in first-level to group pipeline.
+
 **1. Assessed state and release objective**
 
 Assessed checkout: `d000f0f4be974feb215ebf6c635682bd6f46c9a0`, initially clean.

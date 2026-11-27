@@ -1,0 +1,106 @@
+{
+  "sub-01_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz",
+    "sha256": "4792c255cce58d2eda2b062f7261f790ee3b7eb77e60225033d42b8b318c9a92"
+  },
+  "sub-01_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz",
+    "sha256": "fa6c54e011360b54e1c9220a0ef33c84164e742456c18711b05e1d3a8bd78ade"
+  },
+  "sub-01_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv",
+    "sha256": "91737d4c094e1a66935d4c65314964ada0dd8b994fd109ac44af28bbc26dad1f"
+  },
+  "sub-01_task-balloonanalogrisktask_run-01_events.tsv": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-01/func/sub-01_task-balloonanalogrisktask_run-01_events.tsv",
+    "sha256": "d5b98488bd2d7c9ee3a1ca5b7b570f6c4bfa0065351c1d018fc5f9afac1186a4"
+  },
+  "sub-01_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz",
+    "sha256": "eb861de8164330362697015b88fd7287f8923e75f94b10df5107c1010af6c3b6"
+  },
+  "sub-01_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz",
+    "sha256": "47609fcf32834811278fc3f1bf91039f4a997e74739d52ca38c3bb8938be8858"
+  },
+  "sub-01_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv",
+    "sha256": "5826e6c311e6bbf53072246c38a1daac5f610d3561fb6718dba7ea6b8f4a5924"
+  },
+  "sub-01_task-balloonanalogrisktask_run-02_events.tsv": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-01/func/sub-01_task-balloonanalogrisktask_run-02_events.tsv",
+    "sha256": "8487a2b89d0501d2c9873b64378332da3ead68ea3fcf3702d33ffcadc9f792af"
+  },
+  "sub-02_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz",
+    "sha256": "b5a20a287363fd92137d7548fe1e9a0d4bc06b53f3f98eae4aff7d36f18b232e"
+  },
+  "sub-02_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz",
+    "sha256": "ceda13f94582dc63475e27215498f6b9f730c1f38ed436027247122df580e9e0"
+  },
+  "sub-02_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv",
+    "sha256": "bf87c2848b1290bc9eb3f421987fee1ba68ddb232ea7f0991db1f1213e0a7e8f"
+  },
+  "sub-02_task-balloonanalogrisktask_run-01_events.tsv": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-02/func/sub-02_task-balloonanalogrisktask_run-01_events.tsv",
+    "sha256": "71ce381eaee7f1b89b95c5e1625bfd00abbdb2aee15d3734505d26b4141a9768"
+  },
+  "sub-02_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz",
+    "sha256": "e074a75eef3a570c849071de9ad126f9cde7913a9e2fd6275ae534f88310c763"
+  },
+  "sub-02_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz",
+    "sha256": "b9aff3b5be42c26e6876c923b8c470f1ac4feda08fc74a86ec513f9d02a29623"
+  },
+  "sub-02_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv",
+    "sha256": "80acd615d7105ea6bae5b893c329088204b94d358866a5731edcef1b67ba3c19"
+  },
+  "sub-02_task-balloonanalogrisktask_run-02_events.tsv": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-02/func/sub-02_task-balloonanalogrisktask_run-02_events.tsv",
+    "sha256": "b01d9d14dcaca4bc5d12aba2040bbc950452c0d3b1ad9468db89bc1b948d0f61"
+  },
+  "sub-03_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz",
+    "sha256": "1c4189229e56b8103eabfbc7212fd646cf4b1ff22a6dc7379690cef3373c9d6d"
+  },
+  "sub-03_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz",
+    "sha256": "23b2753999750983f2a86a17bd6c17cb568f61bd9bc894f723cdff446820fabe"
+  },
+  "sub-03_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv",
+    "sha256": "7180be472f3e6c69ce89d1905fd69ef155707c953ce0a0e644cd3bd69a4872f2"
+  },
+  "sub-03_task-balloonanalogrisktask_run-01_events.tsv": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-03/func/sub-03_task-balloonanalogrisktask_run-01_events.tsv",
+    "sha256": "6a7aa7662595e11fa87dfa2d36fec59aa37add71a9543ff5397ab36279806912"
+  },
+  "sub-03_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz",
+    "sha256": "6c339ce60b52d74c97fba3f25da2d28273f34471fa93c8425bd6f80ec51ff0c6"
+  },
+  "sub-03_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz",
+    "sha256": "9d9fe6ef297b086255a309ad2ba0df0233f8b471ca78b286a072588a895fc1ee"
+  },
+  "sub-03_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv": {
+    "url": "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv",
+    "sha256": "ef98fd6d14e193fe437be27d6eda62df4df903999a95cec3fb81ea9a822511b2"
+  },
+  "sub-03_task-balloonanalogrisktask_run-02_events.tsv": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-03/func/sub-03_task-balloonanalogrisktask_run-02_events.tsv",
+    "sha256": "5910cddfb61d863f970cb34109f44f13b198a9cf8124088ecb7bc75d5ac0fb57"
+  },
+  "task-balloonanalogrisktask_bold.json": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/task-balloonanalogrisktask_bold.json",
+    "sha256": "ed4db48953f7d3ceaf80c56b5dc0060c658f391860408e7b189620d3602afbca"
+  },
+  "dataset_description.json": {
+    "url": "https://raw.githubusercontent.com/OpenNeuroDerivatives/ds000001-fmriprep/91d44e6193a609acaa07fe6632baec16773d0a6a/dataset_description.json",
+    "sha256": "371d79d98dca95c178bf217e36630d5484b1049b9a65ef8c9019a1b6d59bb00c"
+  }
+}

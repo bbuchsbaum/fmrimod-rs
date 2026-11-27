@@ -1,0 +1,2317 @@
+{
+  "candidate": "8e1cc334991a0ded019c3380e45c4844b4dbe413",
+  "input_sha256": {
+    "ar-screen.jsonl": "229b885b95af03edc8a922e145a7acefa11d86063f536ff20835b930f961d418",
+    "group-screen.jsonl": "4b0404487d2dc5775276e3e4e1140f3805fb58023e696eb5671c4e7e1af4ba2c"
+  },
+  "first_level": [
+    {
+      "scenario": "moderate",
+      "specified_covariance": false,
+      "same_feature": true,
+      "phi": 0.4,
+      "original_rows": 180,
+      "retained_rows": 163,
+      "mean_effect_bias": 0.0006464898284057002,
+      "primary": true,
+      "passed_primary_gate": true,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4718,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9436,
+      "conditional_coverage_wilson95": [
+        0.9368584836941273,
+        0.9496604111402182
+      ],
+      "joint_delivery_and_coverage": 0.9436,
+      "joint_wilson95": [
+        0.9368584836941273,
+        0.9496604111402182
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "moderate",
+      "specified_covariance": false,
+      "same_feature": false,
+      "phi": 0.4,
+      "original_rows": 180,
+      "retained_rows": 163,
+      "mean_effect_bias": 0.002304767845749752,
+      "primary": true,
+      "passed_primary_gate": true,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4705,
+      "failure_reasons": {},
+      "conditional_coverage": 0.941,
+      "conditional_coverage_wilson95": [
+        0.93412411487236,
+        0.9471987720120996
+      ],
+      "joint_delivery_and_coverage": 0.941,
+      "joint_wilson95": [
+        0.93412411487236,
+        0.9471987720120996
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "moderate",
+      "specified_covariance": true,
+      "same_feature": true,
+      "phi": 0.4,
+      "original_rows": 180,
+      "retained_rows": 163,
+      "mean_effect_bias": 0.0006874477367636409,
+      "primary": true,
+      "passed_primary_gate": true,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4756,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9512,
+      "conditional_coverage_wilson95": [
+        0.9448740139966793,
+        0.9568332117681014
+      ],
+      "joint_delivery_and_coverage": 0.9512,
+      "joint_wilson95": [
+        0.9448740139966793,
+        0.9568332117681014
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "persistent",
+      "specified_covariance": false,
+      "same_feature": true,
+      "phi": 0.95,
+      "original_rows": 180,
+      "retained_rows": 163,
+      "mean_effect_bias": 0.011196040716966772,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4270,
+      "failure_reasons": {},
+      "conditional_coverage": 0.854,
+      "conditional_coverage_wilson95": [
+        0.8439407922553399,
+        0.8635156747675596
+      ],
+      "joint_delivery_and_coverage": 0.854,
+      "joint_wilson95": [
+        0.8439407922553399,
+        0.8635156747675596
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "persistent",
+      "specified_covariance": false,
+      "same_feature": false,
+      "phi": 0.95,
+      "original_rows": 180,
+      "retained_rows": 163,
+      "mean_effect_bias": 0.009394295976256115,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4230,
+      "failure_reasons": {},
+      "conditional_coverage": 0.846,
+      "conditional_coverage_wilson95": [
+        0.8357298842962396,
+        0.8557388659577808
+      ],
+      "joint_delivery_and_coverage": 0.846,
+      "joint_wilson95": [
+        0.8357298842962396,
+        0.8557388659577808
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "persistent",
+      "specified_covariance": true,
+      "same_feature": true,
+      "phi": 0.95,
+      "original_rows": 180,
+      "retained_rows": 163,
+      "mean_effect_bias": 0.008524002893243076,
+      "primary": true,
+      "passed_primary_gate": true,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4762,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9524,
+      "conditional_coverage_wilson95": [
+        0.9461430548218944,
+        0.957962328458218
+      ],
+      "joint_delivery_and_coverage": 0.9524,
+      "joint_wilson95": [
+        0.9461430548218944,
+        0.957962328458218
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "short_runs",
+      "specified_covariance": false,
+      "same_feature": true,
+      "phi": 0.4,
+      "original_rows": 40,
+      "retained_rows": 36,
+      "mean_effect_bias": -0.0015814746249716717,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4997,
+      "covered": 4507,
+      "failure_reasons": {
+        "invalid noise input: nonpositive selected AR innovation variance; no repair or fallback": 3
+      },
+      "conditional_coverage": 0.9019411646988192,
+      "conditional_coverage_wilson95": [
+        0.8933841265780011,
+        0.9098806905688506
+      ],
+      "joint_delivery_and_coverage": 0.9014,
+      "joint_wilson95": [
+        0.8928258415339507,
+        0.9093578473445574
+      ],
+      "failure_wilson95": [
+        0.00020407465419434642,
+        0.001762706048528709
+      ]
+    },
+    {
+      "scenario": "short_runs",
+      "specified_covariance": false,
+      "same_feature": false,
+      "phi": 0.4,
+      "original_rows": 40,
+      "retained_rows": 36,
+      "mean_effect_bias": 0.00261370982592715,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4997,
+      "covered": 4562,
+      "failure_reasons": {
+        "invalid noise input: nonpositive selected AR innovation variance; no repair or fallback": 3
+      },
+      "conditional_coverage": 0.9129477686611968,
+      "conditional_coverage_wilson95": [
+        0.9048107318299186,
+        0.920450383521104
+      ],
+      "joint_delivery_and_coverage": 0.9124,
+      "joint_wilson95": [
+        0.9042437718154798,
+        0.9199230276202371
+      ],
+      "failure_wilson95": [
+        0.00020407465419434642,
+        0.001762706048528709
+      ]
+    },
+    {
+      "scenario": "short_runs",
+      "specified_covariance": true,
+      "same_feature": true,
+      "phi": 0.4,
+      "original_rows": 40,
+      "retained_rows": 36,
+      "mean_effect_bias": -0.005002867276669634,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4766,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9532,
+      "conditional_coverage_wilson95": [
+        0.9469896505406614,
+        0.958714504416339
+      ],
+      "joint_delivery_and_coverage": 0.9532,
+      "joint_wilson95": [
+        0.9469896505406614,
+        0.958714504416339
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "heavy_censor",
+      "specified_covariance": false,
+      "same_feature": true,
+      "phi": 0.4,
+      "original_rows": 180,
+      "retained_rows": 72,
+      "mean_effect_bias": null,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 0,
+      "covered": 0,
+      "failure_reasons": {
+        "invalid noise input: unsupported selected lag: reduce explicit lag budget or change selection": 5000
+      },
+      "conditional_coverage": null,
+      "conditional_coverage_wilson95": null,
+      "joint_delivery_and_coverage": 0.0,
+      "joint_wilson95": [
+        0,
+        0.0007677019450571244
+      ],
+      "failure_wilson95": [
+        0.9992322980549431,
+        1
+      ]
+    },
+    {
+      "scenario": "heavy_censor",
+      "specified_covariance": false,
+      "same_feature": false,
+      "phi": 0.4,
+      "original_rows": 180,
+      "retained_rows": 72,
+      "mean_effect_bias": null,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 0,
+      "covered": 0,
+      "failure_reasons": {
+        "invalid noise input: unsupported selected lag: reduce explicit lag budget or change selection": 5000
+      },
+      "conditional_coverage": null,
+      "conditional_coverage_wilson95": null,
+      "joint_delivery_and_coverage": 0.0,
+      "joint_wilson95": [
+        0,
+        0.0007677019450571244
+      ],
+      "failure_wilson95": [
+        0.9992322980549431,
+        1
+      ]
+    },
+    {
+      "scenario": "heavy_censor",
+      "specified_covariance": true,
+      "same_feature": true,
+      "phi": 0.4,
+      "original_rows": 180,
+      "retained_rows": 72,
+      "mean_effect_bias": 0.0011728339327436287,
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4747,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9494,
+      "conditional_coverage_wilson95": [
+        0.9429723017819809,
+        0.9551376877098019
+      ],
+      "joint_delivery_and_coverage": 0.9494,
+      "joint_wilson95": [
+        0.9429723017819809,
+        0.9551376877098019
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    }
+  ],
+  "group": [
+    {
+      "scenario": "known_boundary",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4730,
+      "failure_reasons": {},
+      "conditional_coverage": 0.946,
+      "conditional_coverage_wilson95": [
+        0.9393858810432103,
+        0.9519293288217987
+      ],
+      "joint_delivery_and_coverage": 0.946,
+      "joint_wilson95": [
+        0.9393858810432103,
+        0.9519293288217987
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4921,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9842,
+      "conditional_coverage_wilson95": [
+        0.9803531933480751,
+        0.9873033640883315
+      ],
+      "joint_delivery_and_coverage": 0.9842,
+      "joint_wilson95": [
+        0.9803531933480751,
+        0.9873033640883315
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4801,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9602,
+      "conditional_coverage_wilson95": [
+        0.9544186942432927,
+        0.9652747128864768
+      ],
+      "joint_delivery_and_coverage": 0.9602,
+      "joint_wilson95": [
+        0.9544186942432927,
+        0.9652747128864768
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4924,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9848,
+      "conditional_coverage_wilson95": [
+        0.98101750739618,
+        0.9878381287978928
+      ],
+      "joint_delivery_and_coverage": 0.9848,
+      "joint_wilson95": [
+        0.98101750739618,
+        0.9878381287978928
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4800,
+      "failure_reasons": {},
+      "conditional_coverage": 0.96,
+      "conditional_coverage_wilson95": [
+        0.9542058586128747,
+        0.9650878555976729
+      ],
+      "joint_delivery_and_coverage": 0.96,
+      "joint_wilson95": [
+        0.9542058586128747,
+        0.9650878555976729
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4925,
+      "failure_reasons": {},
+      "conditional_coverage": 0.985,
+      "conditional_coverage_wilson95": [
+        0.9812392386801383,
+        0.9880160904331563
+      ],
+      "joint_delivery_and_coverage": 0.985,
+      "joint_wilson95": [
+        0.9812392386801383,
+        0.9880160904331563
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 3972,
+      "failure_reasons": {},
+      "conditional_coverage": 0.7944,
+      "conditional_coverage_wilson95": [
+        0.7829740423069572,
+        0.8053739347877932
+      ],
+      "joint_delivery_and_coverage": 0.7944,
+      "joint_wilson95": [
+        0.7829740423069572,
+        0.8053739347877932
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4740,
+      "failure_reasons": {},
+      "conditional_coverage": 0.948,
+      "conditional_coverage_wilson95": [
+        0.9414946635808875,
+        0.9538174754763412
+      ],
+      "joint_delivery_and_coverage": 0.948,
+      "joint_wilson95": [
+        0.9414946635808875,
+        0.9538174754763412
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4572,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9144,
+      "conditional_coverage_wilson95": [
+        0.906323561130444,
+        0.9218401674974926
+      ],
+      "joint_delivery_and_coverage": 0.9144,
+      "joint_wilson95": [
+        0.906323561130444,
+        0.9218401674974926
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4788,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9576,
+      "conditional_coverage_wilson95": [
+        0.9516546106918475,
+        0.9628427884880364
+      ],
+      "joint_delivery_and_coverage": 0.9576,
+      "joint_wilson95": [
+        0.9516546106918475,
+        0.9628427884880364
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4573,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9146,
+      "conditional_coverage_wilson95": [
+        0.9065316087728363,
+        0.9220318127743223
+      ],
+      "joint_delivery_and_coverage": 0.9146,
+      "joint_wilson95": [
+        0.9065316087728363,
+        0.9220318127743223
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4776,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9552,
+      "conditional_coverage_wilson95": [
+        0.9491082115835664,
+        0.9605928725656537
+      ],
+      "joint_delivery_and_coverage": 0.9552,
+      "joint_wilson95": [
+        0.9491082115835664,
+        0.9605928725656537
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 8,
+      "sampling_df": 4,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 2841,
+      "failure_reasons": {},
+      "conditional_coverage": 0.5682,
+      "conditional_coverage_wilson95": [
+        0.5544233044353437,
+        0.5818719810193507
+      ],
+      "joint_delivery_and_coverage": 0.5682,
+      "joint_wilson95": [
+        0.5544233044353437,
+        0.5818719810193507
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 8,
+      "sampling_df": 4,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4310,
+      "failure_reasons": {},
+      "conditional_coverage": 0.862,
+      "conditional_coverage_wilson95": [
+        0.8521617579325518,
+        0.8712824258592269
+      ],
+      "joint_delivery_and_coverage": 0.862,
+      "joint_wilson95": [
+        0.8521617579325518,
+        0.8712824258592269
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 8,
+      "sampling_df": 4,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4470,
+      "failure_reasons": {},
+      "conditional_coverage": 0.894,
+      "conditional_coverage_wilson95": [
+        0.8851627730655537,
+        0.9022322778017414
+      ],
+      "joint_delivery_and_coverage": 0.894,
+      "joint_wilson95": [
+        0.8851627730655537,
+        0.9022322778017414
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 8,
+      "sampling_df": 4,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4737,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9474,
+      "conditional_coverage_wilson95": [
+        0.9408617705245412,
+        0.9532512897750218
+      ],
+      "joint_delivery_and_coverage": 0.9474,
+      "joint_wilson95": [
+        0.9408617705245412,
+        0.9532512897750218
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 8,
+      "sampling_df": 4,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4468,
+      "failure_reasons": {},
+      "conditional_coverage": 0.8936,
+      "conditional_coverage_wilson95": [
+        0.8847489338057319,
+        0.9018467312231191
+      ],
+      "joint_delivery_and_coverage": 0.8936,
+      "joint_wilson95": [
+        0.8847489338057319,
+        0.9018467312231191
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 8,
+      "sampling_df": 4,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4696,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9392,
+      "conditional_coverage_wilson95": [
+        0.932233191279953,
+        0.9454924593315089
+      ],
+      "joint_delivery_and_coverage": 0.9392,
+      "joint_wilson95": [
+        0.932233191279953,
+        0.9454924593315089
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 8,
+      "sampling_df": 20,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 3760,
+      "failure_reasons": {},
+      "conditional_coverage": 0.752,
+      "conditional_coverage_wilson95": [
+        0.7398394689144556,
+        0.7637736093052356
+      ],
+      "joint_delivery_and_coverage": 0.752,
+      "joint_wilson95": [
+        0.7398394689144556,
+        0.7637736093052356
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 8,
+      "sampling_df": 20,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4701,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9402,
+      "conditional_coverage_wilson95": [
+        0.9332834978439317,
+        0.9464406173636402
+      ],
+      "joint_delivery_and_coverage": 0.9402,
+      "joint_wilson95": [
+        0.9332834978439317,
+        0.9464406173636402
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 8,
+      "sampling_df": 20,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4563,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9126,
+      "conditional_coverage_wilson95": [
+        0.9044516951132003,
+        0.9201147972417386
+      ],
+      "joint_delivery_and_coverage": 0.9126,
+      "joint_wilson95": [
+        0.9044516951132003,
+        0.9201147972417386
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 8,
+      "sampling_df": 20,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4776,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9552,
+      "conditional_coverage_wilson95": [
+        0.9491082115835664,
+        0.9605928725656537
+      ],
+      "joint_delivery_and_coverage": 0.9552,
+      "joint_wilson95": [
+        0.9491082115835664,
+        0.9605928725656537
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 8,
+      "sampling_df": 20,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4560,
+      "failure_reasons": {},
+      "conditional_coverage": 0.912,
+      "conditional_coverage_wilson95": [
+        0.9038279618504007,
+        0.9195394517468723
+      ],
+      "joint_delivery_and_coverage": 0.912,
+      "joint_wilson95": [
+        0.9038279618504007,
+        0.9195394517468723
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 8,
+      "sampling_df": 20,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4767,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9534,
+      "conditional_coverage_wilson95": [
+        0.9472013721052741,
+        0.9589024757709483
+      ],
+      "joint_delivery_and_coverage": 0.9534,
+      "joint_wilson95": [
+        0.9472013721052741,
+        0.9589024757709483
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4999,
+      "covered": 3819,
+      "failure_reasons": {
+        "InsufficientObservations": 1
+      },
+      "conditional_coverage": 0.7639527905581116,
+      "conditional_coverage_wilson95": [
+        0.7519811871090963,
+        0.7755190388569057
+      ],
+      "joint_delivery_and_coverage": 0.7638,
+      "joint_wilson95": [
+        0.7518271028167427,
+        0.7753678576370453
+      ],
+      "failure_wilson95": [
+        3.530578343936526e-05,
+        0.0011320890808397363
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4999,
+      "covered": 4731,
+      "failure_reasons": {
+        "InsufficientObservations": 1
+      },
+      "conditional_coverage": 0.9463892778555711,
+      "conditional_coverage_wilson95": [
+        0.9397954460935655,
+        0.9522975847841412
+      ],
+      "joint_delivery_and_coverage": 0.9462,
+      "joint_wilson95": [
+        0.9395966497681233,
+        0.952118253016108
+      ],
+      "failure_wilson95": [
+        3.530578343936526e-05,
+        0.0011320890808397363
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4999,
+      "covered": 4479,
+      "failure_reasons": {
+        "InsufficientObservations": 1
+      },
+      "conditional_coverage": 0.8959791958391679,
+      "conditional_coverage_wilson95": [
+        0.8872100989456613,
+        0.9041401832064428
+      ],
+      "joint_delivery_and_coverage": 0.8958,
+      "joint_wilson95": [
+        0.8870255213935774,
+        0.9039667657467156
+      ],
+      "failure_wilson95": [
+        3.530578343936526e-05,
+        0.0011320890808397363
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4999,
+      "covered": 4790,
+      "failure_reasons": {
+        "InsufficientObservations": 1
+      },
+      "conditional_coverage": 0.9581916383276655,
+      "conditional_coverage_wilson95": [
+        0.9522824405991914,
+        0.963397186210303
+      ],
+      "joint_delivery_and_coverage": 0.958,
+      "joint_wilson95": [
+        0.9520794713130137,
+        0.963217313705314
+      ],
+      "failure_wilson95": [
+        3.530578343936526e-05,
+        0.0011320890808397363
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4999,
+      "covered": 4486,
+      "failure_reasons": {
+        "InsufficientObservations": 1
+      },
+      "conditional_coverage": 0.8973794758951791,
+      "conditional_coverage_wilson95": [
+        0.8886598011289124,
+        0.905488890710014
+      ],
+      "joint_delivery_and_coverage": 0.8972,
+      "joint_wilson95": [
+        0.8884748673840587,
+        0.905315270190788
+      ],
+      "failure_wilson95": [
+        3.530578343936526e-05,
+        0.0011320890808397363
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 4999,
+      "covered": 4786,
+      "failure_reasons": {
+        "InsufficientObservations": 1
+      },
+      "conditional_coverage": 0.9573914782956592,
+      "conditional_coverage_wilson95": [
+        0.9514325497584123,
+        0.9626479858014695
+      ],
+      "joint_delivery_and_coverage": 0.9572,
+      "joint_wilson95": [
+        0.9512298846365752,
+        0.9624681287048646
+      ],
+      "failure_wilson95": [
+        3.530578343936526e-05,
+        0.0011320890808397363
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4029,
+      "failure_reasons": {},
+      "conditional_coverage": 0.8058,
+      "conditional_coverage_wilson95": [
+        0.7946021169003438,
+        0.8165283565900593
+      ],
+      "joint_delivery_and_coverage": 0.8058,
+      "joint_wilson95": [
+        0.7946021169003438,
+        0.8165283565900593
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 8,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4736,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9472,
+      "conditional_coverage_wilson95": [
+        0.9406508558971115,
+        0.9530625114832295
+      ],
+      "joint_delivery_and_coverage": 0.9472,
+      "joint_wilson95": [
+        0.9406508558971115,
+        0.9530625114832295
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4546,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9092,
+      "conditional_coverage_wilson95": [
+        0.9009186362296269,
+        0.9168530764985385
+      ],
+      "joint_delivery_and_coverage": 0.9092,
+      "joint_wilson95": [
+        0.9009186362296269,
+        0.9168530764985385
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 8,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4778,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9556,
+      "conditional_coverage_wilson95": [
+        0.9495322908690903,
+        0.9609681791185737
+      ],
+      "joint_delivery_and_coverage": 0.9556,
+      "joint_wilson95": [
+        0.9495322908690903,
+        0.9609681791185737
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4553,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9106,
+      "conditional_coverage_wilson95": [
+        0.9023730076827979,
+        0.9181965554799211
+      ],
+      "joint_delivery_and_coverage": 0.9106,
+      "joint_wilson95": [
+        0.9023730076827979,
+        0.9181965554799211
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 8,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4768,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9536,
+      "conditional_coverage_wilson95": [
+        0.9474131230777582,
+        0.9590904177176861
+      ],
+      "joint_delivery_and_coverage": 0.9536,
+      "joint_wilson95": [
+        0.9474131230777582,
+        0.9590904177176861
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4724,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9448,
+      "conditional_coverage_wilson95": [
+        0.9381217657086575,
+        0.9507952866410198
+      ],
+      "joint_delivery_and_coverage": 0.9448,
+      "joint_wilson95": [
+        0.9381217657086575,
+        0.9507952866410198
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4802,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9604,
+      "conditional_coverage_wilson95": [
+        0.9546315666979023,
+        0.9654615333510893
+      ],
+      "joint_delivery_and_coverage": 0.9604,
+      "joint_wilson95": [
+        0.9546315666979023,
+        0.9654615333510893
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4769,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9538,
+      "conditional_coverage_wilson95": [
+        0.9476249036383626,
+        0.9592783300763037
+      ],
+      "joint_delivery_and_coverage": 0.9538,
+      "joint_wilson95": [
+        0.9476249036383626,
+        0.9592783300763037
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4808,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9616,
+      "conditional_coverage_wilson95": [
+        0.9559095898889262,
+        0.9665816676753972
+      ],
+      "joint_delivery_and_coverage": 0.9616,
+      "joint_wilson95": [
+        0.9559095898889262,
+        0.9665816676753972
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4772,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9544,
+      "conditional_coverage_wilson95": [
+        0.9482604246805078,
+        0.9598418877918244
+      ],
+      "joint_delivery_and_coverage": 0.9544,
+      "joint_wilson95": [
+        0.9482604246805078,
+        0.9598418877918244
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_boundary",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4806,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9612,
+      "conditional_coverage_wilson95": [
+        0.9554834301365837,
+        0.9662084415892959
+      ],
+      "joint_delivery_and_coverage": 0.9612,
+      "joint_wilson95": [
+        0.9554834301365837,
+        0.9662084415892959
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4071,
+      "failure_reasons": {},
+      "conditional_coverage": 0.8142,
+      "conditional_coverage_wilson95": [
+        0.8031794154130172,
+        0.8247381606847091
+      ],
+      "joint_delivery_and_coverage": 0.8142,
+      "joint_wilson95": [
+        0.8031794154130172,
+        0.8247381606847091
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4707,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9414,
+      "conditional_coverage_wilson95": [
+        0.9345445494653359,
+        0.9475777232575677
+      ],
+      "joint_delivery_and_coverage": 0.9414,
+      "joint_wilson95": [
+        0.9345445494653359,
+        0.9475777232575677
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4723,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9446,
+      "conditional_coverage_wilson95": [
+        0.9379111615237397,
+        0.9506061979067155
+      ],
+      "joint_delivery_and_coverage": 0.9446,
+      "joint_wilson95": [
+        0.9379111615237397,
+        0.9506061979067155
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4783,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9566,
+      "conditional_coverage_wilson95": [
+        0.9505930439591347,
+        0.9619058906246393
+      ],
+      "joint_delivery_and_coverage": 0.9566,
+      "joint_wilson95": [
+        0.9505930439591347,
+        0.9619058906246393
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4728,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9456,
+      "conditional_coverage_wilson95": [
+        0.938964415086006,
+        0.9515514089405591
+      ],
+      "joint_delivery_and_coverage": 0.9456,
+      "joint_wilson95": [
+        0.938964415086006,
+        0.9515514089405591
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "known_heterogeneous",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": true,
+      "passed_primary_gate": true,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4773,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9546,
+      "conditional_coverage_wilson95": [
+        0.9484723254351166,
+        0.9600296799564376
+      ],
+      "joint_delivery_and_coverage": 0.9546,
+      "joint_wilson95": [
+        0.9484723254351166,
+        0.9600296799564376
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 30,
+      "sampling_df": 4,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 2468,
+      "failure_reasons": {},
+      "conditional_coverage": 0.4936,
+      "conditional_coverage_wilson95": [
+        0.47975232994734435,
+        0.5074574966375525
+      ],
+      "joint_delivery_and_coverage": 0.4936,
+      "joint_wilson95": [
+        0.47975232994734435,
+        0.5074574966375525
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 30,
+      "sampling_df": 4,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 3950,
+      "failure_reasons": {},
+      "conditional_coverage": 0.79,
+      "conditional_coverage_wilson95": [
+        0.7784897042161103,
+        0.8010650286557568
+      ],
+      "joint_delivery_and_coverage": 0.79,
+      "joint_wilson95": [
+        0.7784897042161103,
+        0.8010650286557568
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 30,
+      "sampling_df": 4,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4695,
+      "failure_reasons": {},
+      "conditional_coverage": 0.939,
+      "conditional_coverage_wilson95": [
+        0.9320231909753299,
+        0.9453027667169099
+      ],
+      "joint_delivery_and_coverage": 0.939,
+      "joint_wilson95": [
+        0.9320231909753299,
+        0.9453027667169099
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 30,
+      "sampling_df": 4,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4773,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9546,
+      "conditional_coverage_wilson95": [
+        0.9484723254351166,
+        0.9600296799564376
+      ],
+      "joint_delivery_and_coverage": 0.9546,
+      "joint_wilson95": [
+        0.9484723254351166,
+        0.9600296799564376
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 30,
+      "sampling_df": 4,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4648,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9296,
+      "conditional_coverage_wilson95": [
+        0.9221744123815461,
+        0.9363659781072609
+      ],
+      "joint_delivery_and_coverage": 0.9296,
+      "joint_wilson95": [
+        0.9221744123815461,
+        0.9363659781072609
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df4",
+      "n": 30,
+      "sampling_df": 4,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4703,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9406,
+      "conditional_coverage_wilson95": [
+        0.9337037645966569,
+        0.9468197364493588
+      ],
+      "joint_delivery_and_coverage": 0.9406,
+      "joint_wilson95": [
+        0.9337037645966569,
+        0.9468197364493588
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 30,
+      "sampling_df": 20,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 3792,
+      "failure_reasons": {},
+      "conditional_coverage": 0.7584,
+      "conditional_coverage_wilson95": [
+        0.7463397140913705,
+        0.770063537543424
+      ],
+      "joint_delivery_and_coverage": 0.7584,
+      "joint_wilson95": [
+        0.7463397140913705,
+        0.770063537543424
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 30,
+      "sampling_df": 20,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4608,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9216,
+      "conditional_coverage_wilson95": [
+        0.9138215488513559,
+        0.9287311248685719
+      ],
+      "joint_delivery_and_coverage": 0.9216,
+      "joint_wilson95": [
+        0.9138215488513559,
+        0.9287311248685719
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 30,
+      "sampling_df": 20,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4684,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9368,
+      "conditional_coverage_wilson95": [
+        0.929714495585086,
+        0.9432148399957121
+      ],
+      "joint_delivery_and_coverage": 0.9368,
+      "joint_wilson95": [
+        0.929714495585086,
+        0.9432148399957121
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 30,
+      "sampling_df": 20,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4752,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9504,
+      "conditional_coverage_wilson95": [
+        0.944028539880243,
+        0.9560799142076497
+      ],
+      "joint_delivery_and_coverage": 0.9504,
+      "joint_wilson95": [
+        0.944028539880243,
+        0.9560799142076497
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 30,
+      "sampling_df": 20,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4674,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9348,
+      "conditional_coverage_wilson95": [
+        0.9276176956598908,
+        0.9413147107286876
+      ],
+      "joint_delivery_and_coverage": 0.9348,
+      "joint_wilson95": [
+        0.9276176956598908,
+        0.9413147107286876
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "estimated_df20",
+      "n": 30,
+      "sampling_df": 20,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": true,
+      "passed_primary_gate": true,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4734,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9468,
+      "conditional_coverage_wilson95": [
+        0.9402291004335007,
+        0.9526848811083962
+      ],
+      "joint_delivery_and_coverage": 0.9468,
+      "joint_wilson95": [
+        0.9402291004335007,
+        0.9526848811083962
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 3993,
+      "failure_reasons": {},
+      "conditional_coverage": 0.7986,
+      "conditional_coverage_wilson95": [
+        0.7872564389745447,
+        0.8094850894238672
+      ],
+      "joint_delivery_and_coverage": 0.7986,
+      "joint_wilson95": [
+        0.7872564389745447,
+        0.8094850894238672
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4659,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9318,
+      "conditional_coverage_wilson95": [
+        0.9244759105924472,
+        0.9384611020078015
+      ],
+      "joint_delivery_and_coverage": 0.9318,
+      "joint_wilson95": [
+        0.9244759105924472,
+        0.9384611020078015
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4675,
+      "failure_reasons": {},
+      "conditional_coverage": 0.935,
+      "conditional_coverage_wilson95": [
+        0.9278272918321532,
+        0.9415048074756472
+      ],
+      "joint_delivery_and_coverage": 0.935,
+      "joint_wilson95": [
+        0.9278272918321532,
+        0.9415048074756472
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4747,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9494,
+      "conditional_coverage_wilson95": [
+        0.9429723017819809,
+        0.9551376877098019
+      ],
+      "joint_delivery_and_coverage": 0.9494,
+      "joint_wilson95": [
+        0.9429723017819809,
+        0.9551376877098019
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4675,
+      "failure_reasons": {},
+      "conditional_coverage": 0.935,
+      "conditional_coverage_wilson95": [
+        0.9278272918321532,
+        0.9415048074756472
+      ],
+      "joint_delivery_and_coverage": 0.935,
+      "joint_wilson95": [
+        0.9278272918321532,
+        0.9415048074756472
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "high_leverage_missing",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4736,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9472,
+      "conditional_coverage_wilson95": [
+        0.9406508558971115,
+        0.9530625114832295
+      ],
+      "joint_delivery_and_coverage": 0.9472,
+      "joint_wilson95": [
+        0.9406508558971115,
+        0.9530625114832295
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4013,
+      "failure_reasons": {},
+      "conditional_coverage": 0.8026,
+      "conditional_coverage_wilson95": [
+        0.7913366701900137,
+        0.8133987165928378
+      ],
+      "joint_delivery_and_coverage": 0.8026,
+      "joint_wilson95": [
+        0.7913366701900137,
+        0.8133987165928378
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 30,
+      "sampling_df": null,
+      "method": "CommonEffect",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4668,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9336,
+      "conditional_coverage_wilson95": [
+        0.9263605009399495,
+        0.9401737479332971
+      ],
+      "joint_delivery_and_coverage": 0.9336,
+      "joint_wilson95": [
+        0.9263605009399495,
+        0.9401737479332971
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4675,
+      "failure_reasons": {},
+      "conditional_coverage": 0.935,
+      "conditional_coverage_wilson95": [
+        0.9278272918321532,
+        0.9415048074756472
+      ],
+      "joint_delivery_and_coverage": 0.935,
+      "joint_wilson95": [
+        0.9278272918321532,
+        0.9415048074756472
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 30,
+      "sampling_df": null,
+      "method": "DerSimonianLaird",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4730,
+      "failure_reasons": {},
+      "conditional_coverage": 0.946,
+      "conditional_coverage_wilson95": [
+        0.9393858810432103,
+        0.9519293288217987
+      ],
+      "joint_delivery_and_coverage": 0.946,
+      "joint_wilson95": [
+        0.9393858810432103,
+        0.9519293288217987
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "Normal",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4670,
+      "failure_reasons": {},
+      "conditional_coverage": 0.934,
+      "conditional_coverage_wilson95": [
+        0.9267794935377381,
+        0.9405541411739525
+      ],
+      "joint_delivery_and_coverage": 0.934,
+      "joint_wilson95": [
+        0.9267794935377381,
+        0.9405541411739525
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    },
+    {
+      "scenario": "skew_errors",
+      "n": 30,
+      "sampling_df": null,
+      "method": "PauleMandel",
+      "inference": "ModifiedKnappHartung",
+      "primary": false,
+      "passed_primary_gate": null,
+      "attempted": 5000,
+      "delivered": 5000,
+      "covered": 4719,
+      "failure_reasons": {},
+      "conditional_coverage": 0.9438,
+      "conditional_coverage_wilson95": [
+        0.9370689738970595,
+        0.9498496138565078
+      ],
+      "joint_delivery_and_coverage": 0.9438,
+      "joint_wilson95": [
+        0.9370689738970595,
+        0.9498496138565078
+      ],
+      "failure_wilson95": [
+        0,
+        0.0007677019450571244
+      ]
+    }
+  ]
+}

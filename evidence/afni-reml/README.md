@@ -58,6 +58,37 @@ The near-exact fixture uses an offset of 10,000, residual SD near 0.001,
 and an F/t tolerance that accounts for amplified roundoff at that scale.
 Regular cases use the tighter tolerances in the test.
 
+## Results
+
+| Workload | Workers | AFNI setup through GLS | Rust prepare plus fit | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| 300 scans, 32 columns, 50,000 voxels, Grid 3, 2 GLTs | 8 | 14.19 s | 1.075 s | 13.2× |
+| 300 scans, 32 columns, 1,000 voxels, Grid 3, 2 GLTs | 1 | 1.08 s | 0.133 s | 8.1× |
+| 1,200 scans, 32 columns, 1,000 voxels, Grid 5, 30 GLTs | 8 | 3.38 s | 2.91 s | 1.16× |
+
+The first two rows are medians of three alternated pairs. The third is one
+stress pilot with dispersed covariance parameters. The primary fit reused
+all 109 candidate factors in 14.17 MiB. The fine-grid pilot retained
+55 factors under its 32 MiB budget and rebuilt 7,000 factors during the
+fit. Primary peak process RSS was 93 MiB in AFNI and 348 MiB in the Rust
+runner, which holds a resident f64 copy and retains the requested outputs.
+The dataset API also supports ordered block delivery without retaining the
+whole result.
+
+[Primary samples and parity](receipts/primary-8.json) ·
+[Single-worker samples](receipts/single-1.json) ·
+[Fine-grid pilot](receipts/stress-pilot.json) ·
+[Executable smoke comparison](receipts/smoke.json) ·
+[Independent map readback](receipts/maps.json) ·
+[Coverage panels](receipts/coverage.json) ·
+[Provenance](receipts/provenance.json).
+
+## Larger workloads
+
+Use `--scans 1200 --voxels 100000 --grid 5 --glts 30 --noise dispersed`
+for the full-size fine-grid case. The same harness checks all requested
+contrasts before writing a timing receipt.
+
 ## Interpretation
 
 The staged timing measures AFNI's elapsed time from REML setup to GLS
@@ -67,7 +98,7 @@ retained scans, 32 design columns, 50,000 features, two GLTs, Grid 3,
 and eight workers. AFNI's extra Ljung–Box diagnostic is validated in a
 separate untimed invocation. AFNI writes NIfTI bricks and the Rust runner
 writes JSON. Their process elapsed times and peak RSS are reported in the
-receipt with those different I/O costs. The stage comparison supports a
+receipts with those different I/O costs. The stage comparison supports a
 fitting speedup. The end-to-end NIfTI example is a separate correctness
 check.
 

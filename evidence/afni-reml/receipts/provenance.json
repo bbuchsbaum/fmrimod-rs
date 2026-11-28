@@ -1,0 +1,13 @@
+{
+  "rust_source_commit": "694840b1814a24d5cc05a64555491cd260a5bbec",
+  "provenance": "This revision supplied the runner and numerical implementation. The evidence commit adds receipts and a public replay driver.",
+  "afni_archive_sha256": "9adc32ebb93699f3e6af763a3d0bb84edf8d636b779bad5377cd509f5398b0ff",
+  "afni_release_commit": "9be280d93e066b46c85d400c42195803fdf25bc5",
+  "physical_cores": 14,
+  "logs": {
+    "rust-test.log": "727e1487618aea675cdaef0149824833554656d77dc510ebc812107e28643cda",
+    "workspace-test.log": "1f6a09d0ba0e620c5c4d63dfb1e8bea876c93ef377aaa290802ebef28ceffd2c",
+    "clippy.log": "5575f172bd075265645417be402e784e8fc569b846629faf8c0fb390df80c4bb",
+    "maps.log": "c2adda54717a0e6eee6e1a07989227a2bd32f5f1833cc4129ea3bb4a1f96b64b"
+  }
+}

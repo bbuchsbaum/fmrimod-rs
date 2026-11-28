@@ -284,3 +284,6 @@ mod selected;
 pub use selected::{GapPolicy, ObservationSelection, SelectedArPlan};
 
 pub mod selected_estimation;
+
+mod stationary_arma;
+pub use stationary_arma::{Arma11, StationaryArma11};

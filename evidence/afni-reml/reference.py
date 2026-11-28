@@ -36,12 +36,12 @@ def design_basis(x, relative_tolerance=1e-12):
     return u[:, keep], (vt[keep, :].T / s[keep]), vt[keep, :]
 
 
-def dense_fit(x, y, cov, contrasts, baseline=(), basis=None):
+def dense_fit(x, y, cov, contrasts, baseline=(), basis=None, offset=None):
     """Fit in the original design's identifiable subspace using dense Cholesky."""
     u, lift, vt = design_basis(x) if basis is None else basis
     chol = np.linalg.cholesky(cov)
     xw = np.linalg.solve(chol, u)
-    yw = np.linalg.solve(chol, y)
+    yw = np.linalg.solve(chol, y if offset is None else y - offset)
     # lstsq/SVD rather than the Rust QR projection and triangular solve.
     alpha = np.linalg.lstsq(xw, yw, rcond=None)[0]
     beta = lift @ alpha
@@ -52,6 +52,7 @@ def dense_fit(x, y, cov, contrasts, baseline=(), basis=None):
     _, s, v = np.linalg.svd(xw, full_matrices=False)
     scaled = (lift @ v.T) / s
     unit_beta_cov = scaled @ scaled.T
+    reported_beta = beta if offset is None else beta + lift @ (u.T @ offset)
     logdet = 2 * np.log(np.diag(chol)).sum()
     score = df * np.log(rss) + logdet + 2 * np.log(s).sum()
     tests = []
@@ -72,8 +73,8 @@ def dense_fit(x, y, cov, contrasts, baseline=(), basis=None):
     base_beta, _, base_rank, _ = np.linalg.lstsq(basew, yw, rcond=1e-12)
     rss_base = np.sum((yw - basew @ base_beta)**2, axis=0)
     full_df = rank - base_rank
-    return dict(beta=beta, residual=residual, variance=rss / df, score=score,
-                logdet=logdet, df=df, tests=tests,
+    return dict(beta=reported_beta, residual=residual, variance=rss / df, score=score,
+                logdet=logdet, df=df, tests=tests, white_probe=np.linalg.solve(chol, y[:, 0]),
                 full_f=(rss_base - rss) / full_df / (rss / df) if full_df else None)
 
 
@@ -90,12 +91,15 @@ def fixture():
     candidates = [[0., 0.], [.5, 0.], [0., .6], [.6, .3], [-.4, -.5],
                   [.9, .9], [.99, .9], [.8, -.8]]
     y = x @ rng.normal(size=(6, len(candidates)))
-    y[:, 1] += 1e4
     for i, (a, b) in enumerate(candidates):
         y[:, i] += np.linalg.cholesky(correlation(a, b, lengths, rows)) @ rng.normal(size=len(rows))
-    y[:, -1] = 1e4 * (x[:, 0] + x[:, 2]) + .001 * rng.normal(size=len(rows))
+    y[:, -1] = .001 * rng.normal(size=len(rows))
+    # Shift only by the common run intercept, which is in all test nulls.
+    offset = np.zeros_like(y)
+    offset[:, [1, -1]] = 1e4
+    y += offset
     basis = design_basis(x)
-    fits = [dense_fit(x, y, correlation(a, b, lengths, rows), contrasts, (0, 1, 2), basis)
+    fits = [dense_fit(x, y, correlation(a, b, lengths, rows), contrasts, (0, 1, 2), basis, offset)
             for a, b in candidates]
     scores = np.array([f["score"] for f in fits])
     winners = np.argmin(scores, axis=0)

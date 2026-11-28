@@ -1,0 +1,79 @@
+# Voxelwise REML evidence
+
+The [implementation plan](../../docs/AFNI_REML_PLAN.md) defines the estimands,
+covariance conventions, search, benchmarks, and qualification boundary.
+The Rust API is available through
+[fmrimod::reml](../../crates/fmrimod/src/reml.rs).
+
+Prepare one original-row design with `BoundReml`, using an
+`ObservationSelection` for original run lengths and retained rows. Pass
+the same declared observation IDs when running an assay or reader.
+`RemlSearch::refined(3, 0.8, 0.8, false)` fits untruncated stationary
+ARMA(1,1) per voxel. Add `.with_afni_cutoff(0.0001)?` to reproduce
+AFNI's bandwidth and candidate eligibility on the tested full-rank designs.
+Covariance and residual variance have the same unit-diagonal convention in
+both cases. Contrast inference conditions on the selected covariance.
+`RemlVoxel` distinguishes regular fits, exact fits with unidentified
+covariance, and invalid voxels. The dataset path emits feature blocks in
+order with a caller-specified working budget, including a separate
+reservation for shared factor storage.
+
+## Reproduce
+
+Use Python with NumPy, NiBabel, and SciPy. The native provider was
+[AFNI 26.3.12](https://github.com/afni/afni/tree/9be280d93e066b46c85d400c42195803fdf25bc5),
+official macOS arm64, compiled November 17, 2026. The release artifact came
+from [AFNI's binary archive](https://afni.nimh.nih.gov/pub/dist/tgz/).
+The downloaded `macos_13_ARM.tgz` SHA-256 was
+`9adc32ebb93699f3e6af763a3d0bb84edf8d636b779bad5377cd509f5398b0ff`.
+Each receipt records the binary hash. The reviewed development source
+`58ecc512` is a separate revision.
+
+From the repository root, set `AFNI_BIN` to the native binary directory.
+Each command expects a new output directory.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+cargo build --release --locked -p fmri-reg --example afni_reml
+rust_runner=target/release/examples/afni_reml
+python3 evidence/afni-reml/afni_baseline.py --afni-bin "$AFNI_BIN" \
+  --rust "$rust_runner" /tmp/afni-reml-smoke
+python3 evidence/afni-reml/benchmark.py --afni-bin "$AFNI_BIN" \
+  --rust "$rust_runner" --voxels 50000 --workers 8 --block 1024 \
+  --drop-diagnostics /tmp/afni-reml-primary
+python3 evidence/afni-reml/benchmark.py --afni-bin "$AFNI_BIN" \
+  --rust "$rust_runner" --drop-diagnostics /tmp/afni-reml-single
+python3 evidence/afni-reml/calibration.py --rust "$rust_runner" /tmp/afni-reml-coverage
+cargo run --locked -p fmrimod --features nifti --example voxelwise_reml_maps -- \
+  /tmp/afni-reml-smoke/input.nii /tmp/afni-reml-smoke/rust_adaptive.json /tmp/afni-reml-maps
+python3 evidence/afni-reml/check_maps.py /tmp/afni-reml-smoke /tmp/afni-reml-maps
+```
+
+The deterministic dense fixture is checked by
+[cargo test reml](../../crates/fmri-reg/tests/reml.rs). Regenerate it with
+`python3 evidence/afni-reml/reference.py crates/fmri-reg/tests/fixtures/arma_reml.json`.
+The source SHA-256 is embedded in the fixture. The dense oracle uses
+explicit Cholesky covariance, SVD fits, and constrained fits for F tests.
+The near-exact fixture uses an offset of 10,000, residual SD near 0.001,
+and an F/t tolerance that accounts for amplified roundoff at that scale.
+Regular cases use the tighter tolerances in the test.
+
+## Interpretation
+
+The staged timing measures AFNI's elapsed time from REML setup to GLS
+completion and Rust's preparation plus fitting time. The primary run uses
+uncompressed AFNI input, the same input samples staged for Rust, 288 of 300
+retained scans, 32 design columns, 50,000 features, two GLTs, Grid 3,
+and eight workers. AFNI's extra Ljung–Box diagnostic is validated in a
+separate untimed invocation. AFNI writes NIfTI bricks and the Rust runner
+writes JSON. Their process elapsed times and peak RSS are reported in the
+receipt with those different I/O costs. The stage comparison supports a
+fitting speedup. The end-to-end NIfTI example is a separate correctness
+check.
+
+The Gaussian coverage screen uses the original retained time distances and
+the same 95% interval rule for 5,000 attempts per panel. Its heterogeneous
+panel mixes four stationary parameter pairs. The held-out panel estimates
+noise from independent data with the same covariance. Coverage and delivery
+are scenario-specific, and broader calibration and shared-AR comparisons
+remain open.

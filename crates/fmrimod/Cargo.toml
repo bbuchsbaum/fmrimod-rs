@@ -49,3 +49,7 @@ required-features = ["nifti"]
 [[example]]
 name = "real_multirun"
 required-features = ["nifti"]
+
+[[example]]
+name = "voxelwise_reml_maps"
+required-features = ["nifti"]

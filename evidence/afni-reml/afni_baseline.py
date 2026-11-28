@@ -85,7 +85,7 @@ def adaptive_winners(x, y, lengths, rows, contrasts, cutoff):
     return results
 
 
-def run_suite(afni_bin, out):
+def run_suite(afni_bin, out, rust=None):
     out.mkdir(parents=True, exist_ok=False)
     executables = ["3dDeconvolve", "3dREMLfit", "3dinfo"]
     refs = {}
@@ -117,7 +117,7 @@ def run_suite(afni_bin, out):
 
     def compare(label, actual, expected):
         np.testing.assert_allclose(actual, expected, err_msg=label, **TOL)
-        errors[label] = float(np.max(np.abs(actual - expected)))
+        errors[label] = float(np.max(np.abs(np.asarray(actual) - expected)))
 
     def bucket(name, expected):
         labels = run("3dinfo", "-label", name).split("|")
@@ -125,15 +125,22 @@ def run_suite(afni_bin, out):
         if len(labels) != len(values):
             raise ValueError((name, labels, values.shape))
         by_name = dict(zip(labels, values))
+        label_suffix = "_GLT" if name == "ols.nii" else ""
+        diff = "difference" + label_suffix
+        joint = "joint" + label_suffix
         compare(name + "_Full_Fstat", by_name["Full_Fstat"], expected["full_f"])
-        compare(name + "_difference_effect", by_name["difference#0_Coef"], expected["tests"][0]["effect"][0])
-        compare(name + "_difference_t", by_name["difference#0_Tstat"], expected["tests"][0]["t"][0])
-        compare(name + "_joint_f", by_name["joint_Fstat"], expected["tests"][1]["f"])
+        compare(name + "_difference_effect", by_name[diff + "#0_Coef"], expected["tests"][0]["effect"][0])
+        compare(name + "_difference_t", by_name[diff + "#0_Tstat"], expected["tests"][0]["t"][0])
+        compare(name + "_joint_f", by_name[joint + "_Fstat"], expected["tests"][1]["f"])
         return labels
 
     lengths, rows, y, cs = make_fixture(out)
     for name in refs:
-        refs[name]["version"] = run(name, "-ver")
+        help_text = run(name, "-help")
+        refs[name]["version"] = next(line.strip() for line in help_text.splitlines()
+                                     if "Compile date" in line)
+        if "AFNI_26.3.12" not in refs[name]["version"]:
+            raise ValueError(f"{name} does not match the pinned AFNI release")
     run("3dDeconvolve", "-input", "input.nii", "-mask", "mask.nii",
         "-polort", "1", "-concat", "runs.1D", "-censor", "censor.1D",
         "-num_stimts", "2", "-stim_file", "1", "stim1.1D", "-stim_label", "1", "A",
@@ -183,9 +190,51 @@ def run_suite(afni_bin, out):
                            {"f": np.array([fit["tests"][1]["f"][j]
                                            for j, (_, fit) in zip(v, winners)])}])
     labels["adaptive"] = bucket("adaptive.nii", selected)
+    rust_receipt = None
+    if rust is not None:
+        rust_receipt = {"sha256": digest(rust), "cases": {}}
+        for mode, expected, beta, variance, parameters in [
+            ("ols", ols, ols["beta"], ols["variance"], np.zeros_like(expected_ab)),
+            ("fixed", fixed, fixed["beta"], fixed["variance"],
+             np.repeat(np.array([[a], [b]]), ys.shape[1], axis=1)),
+            ("adaptive", selected, expected_beta, expected_variance, expected_ab),
+        ]:
+            case = f"rust_{mode}.json"
+            info = dict(x=x, y=ys, rows=rows, run_lengths=lengths, contrasts=cs,
+                        baseline=[0, 1, 2, 3], mode=mode)
+            (out / case).write_text(json.dumps(info, default=encode) + "\n")
+            result = subprocess.run([str(rust), case], cwd=out, env=env, capture_output=True,
+                                    check=True, text=True)
+            actual = json.loads(result.stdout)
+            (out / f"rust_{mode}_result.json").write_text(result.stdout)
+            voxels = actual.pop("voxels")
+            assert actual["df"] == len(rows) - x.shape[1] and actual["full_df"] == 2
+            compare(f"rust_{mode}_parameters", [[v["a"] for v in voxels],
+                                                 [v["b"] for v in voxels]], parameters)
+            compare(f"rust_{mode}_beta", np.array([v["beta"] for v in voxels]).T, beta)
+            compare(f"rust_{mode}_variance", [v["variance"] for v in voxels], variance)
+            compare(f"rust_{mode}_Full_Fstat", [v["full_f"] for v in voxels], expected["full_f"])
+            compare(f"rust_{mode}_diff_effect", [v["tests"][0]["effect"][0] for v in voxels],
+                    expected["tests"][0]["effect"][0])
+            compare(f"rust_{mode}_diff_t", [v["tests"][0]["t"][0] for v in voxels],
+                    expected["tests"][0]["t"][0])
+            compare(f"rust_{mode}_joint_F", [v["tests"][1]["f"] for v in voxels],
+                    expected["tests"][1]["f"])
+            rust_receipt["cases"][mode] = actual
+        adaptive_score = np.array([fit["score"][j] for j, (_, fit) in zip(v, winners)])
+        rust_adaptive = json.loads((out / "rust_adaptive_result.json").read_text())
+        compare("rust_adaptive_objective", [v["objective"] for v in rust_adaptive["voxels"]],
+                adaptive_score)
+        # AFNI's logged score uses its original columns. The dense and Rust
+        # scores use the orthonormal column-space basis for the same design.
+        design_offset = 2 * np.log(np.linalg.svd(x, compute_uv=False)).sum()
+        compare("afni_adaptive_objective", ab_var[4], adaptive_score + design_offset)
     report = dict(architecture=platform.machine(), platform=platform.platform(),
                   numpy=np.__version__, nibabel=nib.__version__, executables=refs,
-                  declared_source="58ecc512ae2d0fc11d70c9c4ed01b4bc38ff06cc",
+                  rust=rust_receipt,
+                  source_review="58ecc512ae2d0fc11d70c9c4ed01b4bc38ff06cc",
+                  provider_release="AFNI_26.3.12",
+                  provider_release_commit="9be280d93e066b46c85d400c42195803fdf25bc5",
                   generator_sha256=digest(Path(__file__)),
                   reference_sha256=digest(Path(__file__).with_name("reference.py")),
                   runs=runs, output_labels=labels, tolerance=TOL, maximum_abs_errors=errors,
@@ -198,9 +247,10 @@ def run_suite(afni_bin, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--afni-bin", type=Path, default=None)
+    parser.add_argument("--rust", type=Path, help="Release afni_reml example executable")
     parser.add_argument("output", type=Path, help="New directory for outputs and receipt")
     args = parser.parse_args()
     directory = args.afni_bin or (Path(exe).parent if (exe := shutil.which("3dREMLfit")) else None)
     if directory is None:
         parser.error("Specify --afni-bin or put AFNI on PATH")
-    run_suite(directory.resolve(), args.output.resolve())
+    run_suite(directory.resolve(), args.output.resolve(), args.rust.resolve() if args.rust else None)

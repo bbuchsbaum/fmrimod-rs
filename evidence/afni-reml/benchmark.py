@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native AFNI and Rust Grid 3 pilot with matched input and numerical outputs."""
+"""Native AFNI and Rust timing with matched input and numerical outputs."""
 
 import argparse
 import json
@@ -72,6 +72,7 @@ def pilot(args):
     env = dict(os.environ, AFNI_DONT_LOGFILE="YES", AFNI_COMPRESSOR="NONE",
                OMP_NUM_THREADS=str(args.workers), OPENBLAS_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1")
     errors = {}
+    capped_counts = {}
 
     def run(executable, *cmd, label=None):
         command = [str(executable), *cmd]
@@ -113,7 +114,8 @@ def pilot(args):
     ai, bi = columns.index("A#0"), columns.index("B#0")
     assert x.shape == (len(rows), 32)
     c = np.eye(32)[[ai, bi]]
-    case = dict(x=x, y_f32le="selected.f32le", features=args.voxels, mode="adaptive", grid=args.grid,
+    is_ols = args.mode == "ols"
+    case = dict(x=x, y_f32le="selected.f32le", features=args.voxels, mode=args.mode, grid=args.grid,
                 rows=rows, run_lengths=lengths, contrasts=[c[:1] - c[1:], c] +
                 [a_weight * c[:1] - c[1:] for _, a_weight in extra],
                 baseline=[i for i in range(32) if i not in (ai, bi)],
@@ -121,42 +123,81 @@ def pilot(args):
     (root / "case.json").write_text(json.dumps(case, default=encode) + "\n")
     afni_common = ["-input", "input.nii", "-mask", "mask.nii", "-matrix", "design.xmat.1D",
                    "-Grid", str(args.grid), "-tout", "-fout", "-noFDR"]
-    if args.drop_diagnostics:
+    if args.drop_diagnostics and not is_ols:
         run(afni / "3dREMLfit", *afni_common, "-Rvar", "validation_var.nii", label="validation")
         validation_var = image("validation_var.nii")
+    if is_ols:
+        y = np.fromfile(root / "selected.f32le", "<f4").reshape((len(rows), args.voxels))
+        check_beta = np.linalg.lstsq(x, y, rcond=None)[0]
+        rss = np.sum((y - x @ check_beta)**2, axis=0)
+        expected_variance = rss / (len(rows) - x.shape[1])
+        baseline = x[:, case["baseline"]]
+        reduced_beta = np.linalg.lstsq(baseline, y, rcond=None)[0]
+        reduced_rss = np.sum((y - baseline @ reduced_beta)**2, axis=0)
+        uncapped_full_f = (reduced_rss - rss) / 2 / expected_variance
+        del y, check_beta
     samples = []
     for rep in range(args.repeats):
         tag = f"afni_{rep}"
-        afni_args = [*afni_common, "-Rbeta", f"{tag}_beta.nii", "-Rbuck", f"{tag}_stat.nii"]
-        if not args.drop_diagnostics:
-            afni_args.extend(["-Rvar", f"{tag}_var.nii"])
+        if is_ols:
+            executable = afni / "3dDeconvolve"
+            afni_args = [*design_args[:-3], "-x1D", f"{tag}_design.xmat.1D",
+                         "-jobs", str(args.workers), "-float", "-tout", "-fout", "-noFDR",
+                         "-cbucket", f"{tag}_beta.nii", "-bucket", f"{tag}_stat.nii"]
+        else:
+            executable = afni / "3dREMLfit"
+            afni_args = [*afni_common, "-Rbeta", f"{tag}_beta.nii", "-Rbuck", f"{tag}_stat.nii"]
+            if not args.drop_diagnostics:
+                afni_args.extend(["-Rvar", f"{tag}_var.nii"])
         if rep % 2:
             rp, rust_wall = run(rust, "case.json", label=f"rust_{rep}")
-            ap, afni_wall = run(afni / "3dREMLfit", *afni_args, label=tag)
+            ap, afni_wall = run(executable, *afni_args, label=tag)
         else:
-            ap, afni_wall = run(afni / "3dREMLfit", *afni_args, label=tag)
+            ap, afni_wall = run(executable, *afni_args, label=tag)
             rp, rust_wall = run(rust, "case.json", label=f"rust_{rep}")
         rust_fit = json.loads(rp.stdout)
         voxels = rust_fit.pop("voxels")
-        absvar = validation_var if args.drop_diagnostics else image(f"{tag}_var.nii")
-        compare("a_b", np.array([[v["a"], v["b"]] for v in voxels]).T, absvar[:2])
-        compare("variance", np.array([v["variance"] for v in voxels]), absvar[3]**2)
+        if is_ols:
+            compare("variance_dense", np.array([v["variance"] for v in voxels]), expected_variance)
+        else:
+            absvar = validation_var if args.drop_diagnostics else image(f"{tag}_var.nii")
+            compare("a_b", np.array([[v["a"], v["b"]] for v in voxels]).T, absvar[:2])
+            compare("variance", np.array([v["variance"] for v in voxels]), absvar[3]**2)
         compare("beta", np.array([v["beta"] for v in voxels]).T, image(f"{tag}_beta.nii"))
         stat_labels = run(afni / "3dinfo", "-label", f"{tag}_stat.nii")[0].stdout.strip().split("|")
         stats = dict(zip(stat_labels, image(f"{tag}_stat.nii")))
-        compare("full_f", np.array([v["full_f"] for v in voxels]), stats["Full_Fstat"])
-        compare("difference_t", np.array([v["tests"][0]["t"][0] for v in voxels]), stats["difference#0_Tstat"])
-        compare("joint_f", np.array([v["tests"][1]["f"] for v in voxels]), stats["joint_Fstat"])
+        full_f = np.array([v["full_f"] for v in voxels])
+        joint_f = np.array([v["tests"][1]["f"] for v in voxels])
+        if is_ols:
+            compare("uncapped_full_f_dense", full_f, uncapped_full_f)
+            compare("uncapped_joint_f_dense", joint_f, uncapped_full_f)
+            capped_counts = {"full_f": int(np.count_nonzero(full_f > 1000)),
+                             "joint_f": int(np.count_nonzero(joint_f > 1000))}
+            full_f = np.minimum(full_f, 1000)
+            joint_f = np.minimum(joint_f, 1000)
+        compare("full_f", full_f, stats["Full_Fstat"])
+        suffix = "_GLT" if is_ols else ""
+        compare("difference_t", np.array([v["tests"][0]["t"][0] for v in voxels]),
+                stats[f"difference{suffix}#0_Tstat"])
+        compare("joint_f", joint_f, stats[f"joint{suffix}_Fstat"])
         for i, (label, _) in enumerate(extra, start=2):
             compare(label + "_t", np.array([v["tests"][i]["t"][0] for v in voxels]),
-                    stats[f"{label}#0_Tstat"])
+                    stats[f"{label}{suffix}#0_Tstat"])
             compare(label + "_effect", np.array([v["tests"][i]["effect"][0] for v in voxels]),
-                    stats[f"{label}#0_Coef"])
-        times = {name: float(re.search(r"Elapsed=([0-9.]+)",
-                                        next(line for line in ap.stderr.splitlines() if prefix in line)).group(1))
-                 for name, prefix in [("setup_start", "starting REML setup"),
-                                      ("search_done", "ARMA voxel parameters estimated"),
-                                      ("gls_done", "GLSQ regression done")]}
+                    stats[f"{label}{suffix}#0_Coef"])
+        if is_ols:
+            def elapsed(prefix):
+                return float(re.search(r"elapsed time=([0-9.]+)",
+                                       next(line for line in ap.stderr.splitlines() if prefix in line)).group(1))
+            matrix_setup = float(re.search(r"Matrix setup time = ([0-9.]+)", ap.stderr).group(1))
+            times = dict(setup_start=elapsed("Calculations starting")-matrix_setup,
+                         gls_done=elapsed("Calculations finished"))
+        else:
+            times = {name: float(re.search(r"Elapsed=([0-9.]+)",
+                                            next(line for line in ap.stderr.splitlines() if prefix in line)).group(1))
+                     for name, prefix in [("setup_start", "starting REML setup"),
+                                          ("search_done", "ARMA voxel parameters estimated"),
+                                          ("gls_done", "GLSQ regression done")]}
         rss = {}
         for label, proc in [("afni", ap), ("rust", rp)]:
             match = re.search(r"([0-9]+)\s+maximum resident set size", proc.stderr)
@@ -167,14 +208,16 @@ def pilot(args):
         samples.append(dict(afni_wall=afni_wall, rust_wall=rust_wall,
                             afni_stage_times=times, rss_bytes=rss, rust=rust_fit))
         print(f"rep {rep + 1}: AFNI {times}; Rust fit {rust_fit['fit_seconds']:.4f}s", flush=True)
-    report = dict(scope=("staged compute comparison; Rvar validated separately; Rust emits JSON"
+    report = dict(mode=args.mode, scope=("staged OLS compute comparison; Rust emits JSON" if is_ols else
+                         "staged compute comparison; Rvar validated separately; Rust emits JSON"
                          if args.drop_diagnostics else "pilot with Rvar diagnostic in AFNI timed trials"),
-                  grid=args.grid, timed_rvar=not args.drop_diagnostics,
+                  grid=None if is_ols else args.grid, timed_rvar=not is_ols and not args.drop_diagnostics,
                   shape=[args.scans, 32, args.voxels], retained=len(rows), workers=args.workers,
                   glts=args.glts, noise=args.noise,
                   block=args.block, cache_bytes=args.cache_bytes, platform=platform.platform(), tolerance=TOL,
-                  afni_sha256=digest(afni / "3dREMLfit"), rust_sha256=digest(rust),
+                  afni_sha256=digest(executable), rust_sha256=digest(rust),
                   design_args=design_args, afni_args=afni_args, errors=errors, samples=samples,
+                  capped_afni_ols_outputs=capped_counts,
                   source_hashes={f: digest(root / f) for f in
                                  ("input.nii", "mask.nii", "design.xmat.1D", "censor.1D",
                                   "selected.f32le", "case.json")},
@@ -193,6 +236,7 @@ if __name__ == "__main__":
     cli.add_argument("--scans", type=int, choices=(300, 1200), default=300)
     cli.add_argument("--glts", type=int, choices=(2, 30), default=2)
     cli.add_argument("--noise", choices=("clustered", "dispersed"), default="clustered")
+    cli.add_argument("--mode", choices=("adaptive", "ols"), default="adaptive")
     cli.add_argument("--grid", type=int, choices=(3, 5), default=3)
     cli.add_argument("--drop-diagnostics", action="store_true",
                      help="Validate Rvar separately so its Ljung-Box diagnostic is outside timing")
@@ -204,4 +248,6 @@ if __name__ == "__main__":
     args = cli.parse_args()
     if args.voxels <= 0 or args.voxels % 100 or min(args.block, args.workers, args.repeats) <= 0 or args.cache_bytes < 0:
         cli.error("voxel count must be a positive multiple of 100; other settings must be positive")
+    if args.mode == "ols" and args.workers != 1:
+        cli.error("OLS stage timing currently requires one worker")
     pilot(args)

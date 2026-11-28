@@ -26,6 +26,56 @@ fn indices(value: &Value) -> Vec<usize> {
         .collect()
 }
 
+fn shared_ar(
+    x: &Array2<f64>,
+    y: &Array2<f64>,
+    selection: ObservationSelection,
+    contrast: &Array2<f64>,
+    targets: usize,
+) -> Result<(), Box<dyn Error>> {
+    use fmri_noise::{GapPolicy, Pooling};
+    use fmri_reg::selected_estimation::{estimate_selected_ar, SelectedArOptions};
+    if targets == 0 || targets >= y.ncols() || contrast.nrows() != 1 {
+        return Err(
+            "shared AR comparison needs a t contrast and independent noise features".into(),
+        );
+    }
+    let n = selection.original_observations();
+    let mut original_x = Array2::zeros((n, x.ncols()));
+    let mut noise = Array2::zeros((n, y.ncols() - targets));
+    for (i, &row) in selection.retained_indices().iter().enumerate() {
+        original_x.row_mut(row).assign(&x.row(i));
+        noise.row_mut(row).assign(&y.slice(s![i, targets..]));
+    }
+    let fit = estimate_selected_ar(
+        original_x.view(),
+        noise.view(),
+        SelectedArOptions {
+            selection,
+            gaps: GapPolicy::Preserve,
+            pooling: Pooling::Global,
+            order: 1,
+            max_lag: 12,
+            relative_tolerance: 1e-12,
+        },
+    )?;
+    let a = fit.diagnostics.coefficients[0][0];
+    let contrast = fit
+        .model
+        .fit(y.slice(s![.., ..targets]))?
+        .t_contrast(contrast.row(0))?;
+    let voxels: Vec<_> = (0..targets)
+        .map(|j| {
+            json!({
+                "a": a, "b": 0.,
+                "tests": [{ "effect": [contrast.effect[j]], "se": [contrast.standard_error[j]] }],
+            })
+        })
+        .collect();
+    println!("{}", json!({"voxels": voxels, "df": contrast.df}));
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let path = std::env::args()
         .nth(1)
@@ -59,6 +109,19 @@ fn main() -> Result<(), Box<dyn Error>> {
         .collect();
     let views: Vec<_> = contrasts.iter().map(|m| m.view()).collect();
     let selection = ObservationSelection::new(indices(&f["run_lengths"]), indices(&f["rows"]))?;
+    let mode = f["mode"].as_str().ok_or("missing comparison mode")?;
+    if mode == "shared_ar" {
+        let targets = f["target_features"]
+            .as_u64()
+            .ok_or("missing target count")? as usize;
+        return shared_ar(
+            &x,
+            &y,
+            selection,
+            contrasts.first().ok_or("missing t contrast")?,
+            targets,
+        );
+    }
     let start = Instant::now();
     let model = RemlDesign::new(
         x.view(),
@@ -68,7 +131,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         1e-12,
     )?;
 
-    let mode = f["mode"].as_str().ok_or("missing comparison mode")?;
     let grid = f["grid"].as_u64().unwrap_or(3) as u32;
     let search = match mode {
         "ols" => RemlSearch::exhaustive([Arma11::new(0., 0.)?])?,

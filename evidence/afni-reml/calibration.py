@@ -48,11 +48,11 @@ def screen(rust, root):
                "threshold": "95% Wilson interval inside [0.93,0.97] and 95% fit failure upper bound <= 0.01",
                "panels": {}}
 
-    def generate(truth):
-        y = np.empty((len(x), ATTEMPTS))
+    def generate(truth, attempts=ATTEMPTS):
+        y = np.empty((len(x), attempts))
         for j, (a, b) in enumerate(truth):
             group = slice(j, None, len(truth))
-            size = len(range(j, ATTEMPTS, len(truth)))
+            size = len(range(j, attempts, len(truth)))
             chol = np.linalg.cholesky(correlation(a, b, lengths, rows))
             y[:, group] = EFFECT * x[:, 2:3] + chol @ rng.normal(size=(len(x), size))
         return y
@@ -62,7 +62,7 @@ def screen(rust, root):
         y.astype("<f4").tofile(signal)
         case = dict(x=x, y_f32le=signal.name, features=y.shape[1], mode=mode,
                     rows=rows, run_lengths=lengths, contrasts=[c], baseline=[0, 1],
-                    block_features=512, workers=1, cache_bytes=32*1024*1024)
+                    block_features=512, workers=1, cache_bytes=32*1024*1024, target_features=ATTEMPTS)
         path = root / f"{name}.json"
         path.write_text(json.dumps(case, default=encode) + "\n")
         result = subprocess.run([str(rust), path.name], cwd=root, env=env, check=True,
@@ -91,6 +91,7 @@ def screen(rust, root):
         failure_upper = wilson(ATTEMPTS-delivered, ATTEMPTS)[1]
         result = dict(delivered=delivered, covered=covered,
                       conditional_coverage=covered/delivered if delivered else None,
+                      conditional_null_rejection=(delivered-covered)/delivered if delivered else None,
                       joint_delivery_and_coverage=covered/ATTEMPTS,
                       conditional_coverage_wilson=[lo, hi],
                       failure_upper=failure_upper,
@@ -112,6 +113,7 @@ def screen(rust, root):
             result["acf_lag_1_2_rmse"] = np.sqrt(np.mean(np.square(error), axis=0))
         receipt["panels"][name] = result
 
+    reference_rng = np.random.default_rng(SEED + 1)
     for panel, specifications in truth_panels.items():
         y = generate(specifications).astype(np.float32).astype(float)
         actual_params = [specifications[j % len(specifications)] for j in range(ATTEMPTS)]
@@ -130,6 +132,20 @@ def screen(rust, root):
             heldout = generate(specifications).astype(np.float32).astype(float)
             effect, se = fit_given(heldout, exact_params)
             assess(panel + "_exact_independent_noise", effect, se)
+        # Use 64 independent representative voxels once per panel. Inference
+        # in this arm conditions on that shared estimate.
+        representatives = np.empty((len(x), 64))
+        for group, (a, b) in enumerate(specifications):
+            chol = np.linalg.cholesky(correlation(a, b, lengths, rows))
+            ids = np.arange(group, 64, len(specifications))
+            representatives[:, ids] = EFFECT * x[:, 2:3] + chol @ reference_rng.normal(size=(len(x), len(ids)))
+        pooled = fit_rust(np.column_stack([y, representatives]), "shared_ar", panel + "_shared_ar")
+        pooled_effect = np.array([v["tests"][0]["effect"][0] for v in pooled])
+        pooled_se = np.array([v["tests"][0]["se"][0] for v in pooled])
+        pooled_params = [(v["a"], v["b"]) for v in pooled]
+        assess(panel + "_shared_ar", pooled_effect, pooled_se, pooled_params, actual_params)
+        receipt["panels"][panel + "_shared_ar"]["shared_coefficient"] = pooled_params[0][0]
+
     receipt["hashes"] = {p.name: digest(p) for p in sorted(root.iterdir())}
     (root / "receipt.json").write_text(json.dumps(receipt, indent=2, default=encode) + "\n")
     print(json.dumps(receipt["panels"], indent=2, default=encode))

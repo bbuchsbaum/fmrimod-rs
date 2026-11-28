@@ -30,7 +30,10 @@ Each receipt records the binary hash. The reviewed development source
 `58ecc512` is a separate revision.
 
 From the repository root, set `AFNI_BIN` to the native binary directory.
-Each command expects a new output directory.
+Each command expects a new output directory. Add `--mode ols` to the
+benchmark command for `3dDeconvolve` and choose one worker so its matrix
+setup and fitting times are available separately. The public replay
+command takes the staged directory from the pinned multirun fixture.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
@@ -43,6 +46,8 @@ python3 evidence/afni-reml/benchmark.py --afni-bin "$AFNI_BIN" \
   --drop-diagnostics /tmp/afni-reml-primary
 python3 evidence/afni-reml/benchmark.py --afni-bin "$AFNI_BIN" \
   --rust "$rust_runner" --drop-diagnostics /tmp/afni-reml-single
+python3 evidence/afni-reml/real_replay.py --afni-bin "$AFNI_BIN" \
+  --rust "$rust_runner" /path/to/staged-bart /tmp/afni-reml-real
 python3 evidence/afni-reml/calibration.py --rust "$rust_runner" /tmp/afni-reml-coverage
 cargo run --locked -p fmrimod --features nifti --example voxelwise_reml_maps -- \
   /tmp/afni-reml-smoke/input.nii /tmp/afni-reml-smoke/rust_adaptive.json /tmp/afni-reml-maps
@@ -60,27 +65,32 @@ Regular cases use the tighter tolerances in the test.
 
 ## Results
 
-| Workload | Workers | AFNI setup through GLS | Rust prepare plus fit | Ratio |
+| Workload | Workers | AFNI setup plus fit | Rust prepare plus fit | Ratio |
 | --- | ---: | ---: | ---: | ---: |
+| OLS, 300 scans, 32 columns, 50,000 voxels, 2 GLTs | 1 | 10.19 s | 0.842 s | 12.1× |
 | 300 scans, 32 columns, 50,000 voxels, Grid 3, 2 GLTs | 8 | 14.19 s | 1.075 s | 13.2× |
 | 300 scans, 32 columns, 1,000 voxels, Grid 3, 2 GLTs | 1 | 1.08 s | 0.133 s | 8.1× |
+| 1,200 scans, 32 columns, 100,000 voxels, Grid 5, 30 GLTs | 8 | 318.75 s | 99.95 s | 3.19× |
 | 1,200 scans, 32 columns, 1,000 voxels, Grid 5, 30 GLTs | 8 | 3.38 s | 2.91 s | 1.16× |
 
-The first two rows are medians of three alternated pairs. The third is one
-stress pilot with dispersed covariance parameters. The primary fit reused
+The OLS and Grid 3 rows are medians of three alternated pairs. Each Grid 5
+stress case was run once with dispersed covariance parameters. The primary fit reused
 all 109 candidate factors in 14.17 MiB. The fine-grid pilot retained
 55 factors under its 32 MiB budget and rebuilt 7,000 factors during the
-fit. Primary peak process RSS was 93 MiB in AFNI and 348 MiB in the Rust
+fit. The full stress case also retained 55 factors and rebuilt 397,262. Primary peak process RSS was 93 MiB in AFNI and 348 MiB in the Rust
 runner, which holds a resident f64 copy and retains the requested outputs.
 The dataset API also supports ordered block delivery without retaining the
 whole result.
 
+[OLS samples and parity](receipts/ols-1.json) ·
 [Primary samples and parity](receipts/primary-8.json) ·
 [Single-worker samples](receipts/single-1.json) ·
+[Full fine-grid case](receipts/stress-full.json) ·
 [Fine-grid pilot](receipts/stress-pilot.json) ·
 [Executable smoke comparison](receipts/smoke.json) ·
 [Independent map readback](receipts/maps.json) ·
-[Coverage panels](receipts/coverage.json) ·
+[Public BART replay](receipts/real-bart.json) ·
+[Coverage and shared-AR comparison](receipts/coverage-with-shared-ar.json) ·
 [Provenance](receipts/provenance.json).
 
 ## Larger workloads
@@ -91,8 +101,11 @@ contrasts before writing a timing receipt.
 
 ## Interpretation
 
-The staged timing measures AFNI's elapsed time from REML setup to GLS
-completion and Rust's preparation plus fitting time. The primary run uses
+The staged timing uses AFNI's reported setup and fitting phases and Rust's
+preparation plus fitting time. OLS parity checked uncapped F values by
+independently refitting the reduced model, then applied AFNI's cap of
+1,000 for map comparisons. AFNI capped 185 Full F and 185 joint GLT F
+values. [AFNI OLS statistic caps](https://github.com/afni/afni/blob/58ecc512ae2d0fc11d70c9c4ed01b4bc38ff06cc/src/RegAna.c#L553). The primary run uses
 uncompressed AFNI input, the same input samples staged for Rust, 288 of 300
 retained scans, 32 design columns, 50,000 features, two GLTs, Grid 3,
 and eight workers. AFNI's extra Ljung–Box diagnostic is validated in a
@@ -102,9 +115,19 @@ receipts with those different I/O costs. The stage comparison supports a
 fitting speedup. The end-to-end NIfTI example is a separate correctness
 check.
 
+The public BART replay uses the first subject of the pinned
+[multirun fixture](../real-multirun/README.md), with 588 of 600 scans and
+7,780 masked lattice voxels. Its shared input design comes from AFNI and
+includes four task columns, run intercepts, linear drift, and run-specific
+motion. The programs agreed on the selected ARMA parameters, beta and
+variance maps, task effect and t, and Full F.
+
 The Gaussian coverage screen uses the original retained time distances and
 the same 95% interval rule for 5,000 attempts per panel. Its heterogeneous
 panel mixes four stationary parameter pairs. The held-out panel estimates
-noise from independent data with the same covariance. Coverage and delivery
-are scenario-specific, and broader calibration and shared-AR comparisons
-remain open.
+noise from independent data with the same covariance. A shared-AR
+comparison estimates one correlation parameter from 64 independent
+representative series per panel. Voxelwise REML gave coverage of 93.84%
+for homogeneous and 94.12% for heterogeneous noise. Coverage for that
+shared-AR procedure was 97.74% and 83.56%, respectively. These results
+apply to the specified scenarios and the particular shared estimate.

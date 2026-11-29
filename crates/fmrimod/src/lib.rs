@@ -11,6 +11,7 @@ pub use fmri_reg as regression;
 pub mod outputs;
 
 pub mod cohort;
+pub mod confounds;
 pub mod session;
 
 #[cfg(feature = "nifti")]

@@ -9,6 +9,7 @@ use std::{error::Error, fmt, ops::Range, sync::Arc};
 use ndarray::{Array2, Axis, CowArray, Ix2};
 
 use crate::{
+    confounds::{grid_hash, CompCorModel, CompCorReceipt},
     dataset::{
         ArrayReader, ExecutionContext, FeatureAxis, MemoryBudget, ObservationId, ReadSelection,
         Values,
@@ -215,6 +216,9 @@ impl LoadedSubject {
     }
     pub fn source_version(&self) -> &str {
         &self.source_version
+    }
+    pub(crate) fn verified_source_sha256(&self) -> Option<&str> {
+        self.verified_source_sha256.as_deref()
     }
     pub fn data_bytes(&self) -> usize {
         self.data.len() * 8
@@ -469,6 +473,8 @@ pub struct PreparationReceipt {
     pub model_generation: usize,
     pub estimated_noise: bool,
     pub conditional_noise: bool,
+    /// Data-derived nuisance regressors. Inference is conditional on these columns.
+    pub compcor: Option<Arc<CompCorReceipt>>,
     pub rank: usize,
     pub residual_df: usize,
     pub rank_tolerance: f64,
@@ -531,7 +537,7 @@ impl DetachedSession {
     pub(crate) fn matches_model(&self, spec: &ModelSpec) -> bool {
         self.cached
             .as_ref()
-            .is_some_and(|(old, _, _)| old.same_as(spec))
+            .is_some_and(|(old, _, receipt)| old.same_as(spec) && receipt.compcor.is_none())
     }
 
     pub fn resident_numeric_bytes(&self) -> Result<usize> {
@@ -669,7 +675,7 @@ impl SubjectSession {
     pub(crate) fn matches_model(&self, spec: &ModelSpec) -> bool {
         self.cached
             .as_ref()
-            .is_some_and(|(old, _, _)| old.same_as(spec))
+            .is_some_and(|(old, _, receipt)| old.same_as(spec) && receipt.compcor.is_none())
     }
 
     pub fn new(subject: LoadedSubject) -> Self {
@@ -738,9 +744,37 @@ impl SubjectSession {
         )
     }
     pub fn prepare(&mut self, spec: &ModelSpec, working_budget: usize) -> Result<PrepareStatus> {
+        self.prepare_bound(spec, None, working_budget)
+    }
+
+    /// Prepare a design augmented with image-derived nuisance regressors.
+    pub fn prepare_compcor(
+        &mut self,
+        model: &CompCorModel,
+        working_budget: usize,
+    ) -> Result<PrepareStatus> {
+        let receipt = &model.receipt;
+        if receipt.subject_id != self.subject.subject_id()
+            || receipt.source_version != self.subject.source_version()
+            || receipt.verified_source_sha256.as_deref() != self.subject.verified_source_sha256()
+            || receipt.source_grid_sha256 != grid_hash(self.subject.features().space())
+        {
+            return Err(SessionError::Invalid(
+                "CompCor reference and analysis source identity differs",
+            ));
+        }
+        self.prepare_bound(&model.spec, Some(receipt), working_budget)
+    }
+
+    fn prepare_bound(
+        &mut self,
+        spec: &ModelSpec,
+        compcor: Option<&Arc<CompCorReceipt>>,
+        working_budget: usize,
+    ) -> Result<PrepareStatus> {
         validate_spec(&self.subject, spec)?;
         if let Some((old, _, receipt)) = &self.cached {
-            if old.same_as(spec) {
+            if old.same_as(spec) && receipt.compcor.as_ref() == compcor {
                 let required = receipt_numeric_bytes(receipt)?;
                 if required > working_budget {
                     return Err(SessionError::Budget {
@@ -768,7 +802,8 @@ impl SubjectSession {
         }
         let model = build_model(&self.subject, spec)?;
         self.generation += 1;
-        let receipt = model_receipt(&model, spec, &self.subject, self.generation);
+        let mut receipt = model_receipt(&model, spec, &self.subject, self.generation);
+        receipt.compcor = compcor.cloned();
         self.retained.clear();
         self.cached = Some((spec.clone(), model, receipt.clone()));
         self.counts.prepared += 1;
@@ -1029,6 +1064,7 @@ fn model_receipt(
         model_generation,
         estimated_noise: spec.noise.estimates_noise(),
         conditional_noise: spec.noise.whitening(),
+        compcor: None,
         rank,
         residual_df,
         rank_tolerance: spec.tolerance,

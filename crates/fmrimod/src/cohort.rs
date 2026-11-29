@@ -332,8 +332,13 @@ impl ScalarCohortBuilder {
         if self.variance.is_some() {
             self.origins.push(VarianceOrigin::Estimated {
                 df: DegreesOfFreedom::Scalar(output.receipt().residual_df as f64),
-                method: "first-level explicit residual scale".into(),
-                approximate: output.receipt().estimated_noise,
+                method: if output.receipt().compcor.is_some() {
+                    "first-level residual scale conditional on data-derived CompCor"
+                } else {
+                    "first-level explicit residual scale"
+                }
+                .into(),
+                approximate: output.receipt().estimated_noise || output.receipt().compcor.is_some(),
             });
         }
         let receipt = output.receipt();
@@ -360,18 +365,27 @@ impl ScalarCohortBuilder {
             rank: receipt.rank,
             residual_df: receipt.residual_df,
         };
+        let mut noise = format!(
+            "{:?}; coefficients={:?}; selected noise diagnostics={:?}",
+            receipt.noise_policy, receipt.noise_coefficients, receipt.selected_noise_diagnostics
+        );
+        if let Some(compcor) = &receipt.compcor {
+            let ranks: Vec<_> = compcor.runs.iter().map(|run| run.effective_rank).collect();
+            use std::fmt::Write;
+            write!(
+                noise,
+                "; CompCor={:?}; requested rank={}; run ranks={ranks:?}; inputs={}",
+                compcor.method, compcor.requested_rank, compcor.input_sha256,
+            )
+            .expect("writing to a String is infallible");
+        }
         self.fits.push(FitReceipt {
             model: format!(
                 "session:{}:generation:{}",
                 output.receipt().source_version,
                 output.receipt().model_generation
             ),
-            noise: format!(
-                "{:?}; coefficients={:?}; selected noise diagnostics={:?}",
-                output.receipt().noise_policy,
-                output.receipt().noise_coefficients,
-                output.receipt().selected_noise_diagnostics
-            ),
+            noise,
             selection: if provenance.fit_rows.is_some() {
                 "explicit retained original observations".into()
             } else {

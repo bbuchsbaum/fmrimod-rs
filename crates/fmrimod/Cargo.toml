@@ -14,6 +14,9 @@ include = ["src/**", "tests/**", "examples/**", "benches/**", "README.md", "LICE
 [dependencies]
 fmri-group = { workspace = true }
 ndarray = { workspace = true }
+nalgebra = { workspace = true }
+thiserror = { workspace = true }
+sha2 = "0.10"
 fmri-hrf = { workspace = true }
 fmri-reg = { workspace = true, features = ["dataset"] }
 fmri-noise = { workspace = true }
@@ -21,7 +24,6 @@ fmri-data = { workspace = true }
 fmri-design = { workspace = true, optional = true, default-features = false }
 
 [dev-dependencies]
-sha2 = "0.10"
 serde_json = { workspace = true }
 
 [features]

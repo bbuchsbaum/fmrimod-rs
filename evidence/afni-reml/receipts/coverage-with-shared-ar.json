@@ -1,0 +1,193 @@
+{
+  "seed": 20261130,
+  "attempted_per_panel": 5000,
+  "rust_sha256": "1b964c16475ec310bd56e0228272a5014dcbbf26b573e819b433519cbf84fd04",
+  "script_sha256": "1fb9e2237bee8d9acbfe1bf1bad5a02b366b6e72dd2bf9e7f6e62e434e92d3fd",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "reference_sha256": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+  "threshold": "95% Wilson interval inside [0.93,0.97] and 95% fit failure upper bound <= 0.01",
+  "panels": {
+    "homogeneous_known_stationary": {
+      "delivered": 5000,
+      "covered": 4741,
+      "conditional_coverage": 0.9482,
+      "conditional_null_rejection": 0.0518,
+      "joint_delivery_and_coverage": 0.9482,
+      "conditional_coverage_wilson": [
+        0.9417056781071299,
+        0.9540061538693211
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0031020218783794993,
+      "effect_rmse": 0.1922013367705286,
+      "passes": true
+    },
+    "homogeneous_exact": {
+      "delivered": 5000,
+      "covered": 4692,
+      "conditional_coverage": 0.9384,
+      "conditional_null_rejection": 0.0616,
+      "joint_delivery_and_coverage": 0.9384,
+      "conditional_coverage_wilson": [
+        0.931393310404438,
+        0.944733568530136
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0031287831023210687,
+      "effect_rmse": 0.19222081016505538,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.06094962596317544,
+        0.09557684916731958
+      ]
+    },
+    "homogeneous_adaptive": {
+      "delivered": 5000,
+      "covered": 4692,
+      "conditional_coverage": 0.9384,
+      "conditional_null_rejection": 0.0616,
+      "joint_delivery_and_coverage": 0.9384,
+      "conditional_coverage_wilson": [
+        0.931393310404438,
+        0.944733568530136
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.003131989193701606,
+      "effect_rmse": 0.19222144107835662,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.06095035148321244,
+        0.09558350670136803
+      ]
+    },
+    "homogeneous_exact_independent_noise": {
+      "delivered": 5000,
+      "covered": 4757,
+      "conditional_coverage": 0.9514,
+      "conditional_null_rejection": 0.0486,
+      "joint_delivery_and_coverage": 0.9514,
+      "conditional_coverage_wilson": [
+        0.9450854509915316,
+        0.9570214676924709
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": -0.005181343369083085,
+      "effect_rmse": 0.19143550516732957,
+      "passes": true
+    },
+    "homogeneous_shared_ar": {
+      "delivered": 5000,
+      "covered": 4887,
+      "conditional_coverage": 0.9774,
+      "conditional_null_rejection": 0.0226,
+      "joint_delivery_and_coverage": 0.9774,
+      "conditional_coverage_wilson": [
+        0.9728992185701278,
+        0.9811677796127317
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0030077586859833657,
+      "effect_rmse": 0.1922622955955004,
+      "passes": false,
+      "acf_lag_1_2_rmse": [
+        0.014304264030883335,
+        0.11117294675309433
+      ],
+      "shared_coefficient": 0.6191586329629228
+    },
+    "heterogeneous_known_stationary": {
+      "delivered": 5000,
+      "covered": 4762,
+      "conditional_coverage": 0.9524,
+      "conditional_null_rejection": 0.0476,
+      "joint_delivery_and_coverage": 0.9524,
+      "conditional_coverage_wilson": [
+        0.9461430548218944,
+        0.957962328458218
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0024343837545123797,
+      "effect_rmse": 0.22555546945774352,
+      "passes": true
+    },
+    "heterogeneous_exact": {
+      "delivered": 5000,
+      "covered": 4706,
+      "conditional_coverage": 0.9412,
+      "conditional_null_rejection": 0.0588,
+      "joint_delivery_and_coverage": 0.9412,
+      "conditional_coverage_wilson": [
+        0.9343343215790255,
+        0.9473882582246563
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.002378515486594924,
+      "effect_rmse": 0.22583588050088793,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.06510107766273922,
+        0.07877352911248822
+      ]
+    },
+    "heterogeneous_adaptive": {
+      "delivered": 5000,
+      "covered": 4706,
+      "conditional_coverage": 0.9412,
+      "conditional_null_rejection": 0.0588,
+      "joint_delivery_and_coverage": 0.9412,
+      "conditional_coverage_wilson": [
+        0.9343343215790255,
+        0.9473882582246563
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.002379861432090286,
+      "effect_rmse": 0.22583411819380664,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.0651074468378974,
+        0.07877736011250198
+      ]
+    },
+    "heterogeneous_shared_ar": {
+      "delivered": 5000,
+      "covered": 4178,
+      "conditional_coverage": 0.8356,
+      "conditional_null_rejection": 0.1644,
+      "joint_delivery_and_coverage": 0.8356,
+      "conditional_coverage_wilson": [
+        0.8250696954201525,
+        0.8456150230343252
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0026333062362660135,
+      "effect_rmse": 0.22665373754039558,
+      "passes": false,
+      "acf_lag_1_2_rmse": [
+        0.32409963822355814,
+        0.27468979330856597
+      ],
+      "shared_coefficient": 0.49773505987967276
+    }
+  },
+  "hashes": {
+    "heterogeneous_adaptive.f32le": "093d0be08bfbffc023250231157049dde612ad88082ca2b6853afef2dc471cd5",
+    "heterogeneous_adaptive.json": "fe96f16f24c2425641fdeb22d2970ca6bb1849d8c0574e763d2e110400438ae1",
+    "heterogeneous_adaptive_result.json": "30b17dbae24a07e8a6655df490268f6b20bf239f1af88adf8e4e4beb0e5ffafb",
+    "heterogeneous_exact.f32le": "093d0be08bfbffc023250231157049dde612ad88082ca2b6853afef2dc471cd5",
+    "heterogeneous_exact.json": "3ec58c96a4302080ada795329eb5c2247636cd986b572ec59081f01a058eedc8",
+    "heterogeneous_exact_result.json": "0d48a15c07782320343a89a58b50b732f9d3f8d320071a02ab57daccb6dfc1e5",
+    "heterogeneous_shared_ar.f32le": "0e57c49aea60cf2e870f9efd39f0a947083c374b2dfb8dcacc3b29b1b4fcaca5",
+    "heterogeneous_shared_ar.json": "bc3d970320764d815596c2dbc484fbd25efcc8977afe0af672fb2ffbd85d967a",
+    "heterogeneous_shared_ar_result.json": "467c6bf294736d88b8082ec25a1515f5be17843f2b3ca094cda55abf4d585953",
+    "homogeneous_adaptive.f32le": "74fe9d676441e478f5000851518e6ac5660a307f9ea52f4c8e5b112484e26789",
+    "homogeneous_adaptive.json": "4523522abb3faa24d6ce4d824f8d26f6f8b9ae654a41094f949e8b4aba02f4f2",
+    "homogeneous_adaptive_result.json": "a59b5f7b91a7e28a1adaaccae79c6bf4e42d909ad8e044ff276845bd9c322d4b",
+    "homogeneous_exact.f32le": "74fe9d676441e478f5000851518e6ac5660a307f9ea52f4c8e5b112484e26789",
+    "homogeneous_exact.json": "5ac0b2e735f47a7fa06666a48adee353c24b294e97421e5754451679902060e3",
+    "homogeneous_exact_result.json": "24236e50068b1012fd6ed444576808ee68e556635e2ec131f4114af99d4646e5",
+    "homogeneous_shared_ar.f32le": "16c9bd44e63bce3120c79e5bd60503657d415a50aed77d29c6057c1600973cb4",
+    "homogeneous_shared_ar.json": "44974ad0a77aea252821f541d956162558b480068165cdffeafd1731d4036be9",
+    "homogeneous_shared_ar_result.json": "8901b0eb9e5fdf56b28c0d34a471c7a4d1c0767818e09eb84add41e3f459b2ae"
+  }
+}

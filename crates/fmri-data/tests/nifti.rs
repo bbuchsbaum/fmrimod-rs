@@ -315,3 +315,24 @@ fn typed_float_frames_match_scalar_provider_and_analytic_scaling() {
         }
     }
 }
+
+#[test]
+fn verified_source_detects_unchanged_header_with_replaced_values() {
+    use sha2::{Digest, Sha256};
+
+    let temp = tempdir().unwrap();
+    let path = temp.path().join("runs.nii");
+    let original = fixture(2, 1, &(0..24).collect::<Vec<_>>());
+    fs::write(&path, &original).unwrap();
+    let digest = format!("{:x}", Sha256::digest(&original));
+    let source = source(&path).with_sha256(&digest).unwrap();
+    let selection = ReadSelection::all(source.shape()).unwrap();
+    let mut reader = source.open_reader().unwrap();
+    let budget = MemoryBudget::new(4096);
+    reader.read(&selection, budget).unwrap();
+    let mut mutated = original;
+    mutated[352] ^= 1;
+    fs::write(&path, mutated).unwrap();
+    let error = reader.read(&selection, budget).unwrap_err();
+    assert!(error.to_string().contains("content SHA-256 changed"));
+}

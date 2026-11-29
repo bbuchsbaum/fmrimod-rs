@@ -600,3 +600,164 @@ fn progress_cancels_dispatch_and_resumes_completed_detached_fits() {
         );
     }
 }
+
+#[test]
+fn selected_ar_facade_applies_selection_and_invalidates_cache() {
+    use fmrimod::{
+        noise::{GapPolicy, ObservationSelection, SelectedArPlan},
+        regression::GlsModel,
+        session::SelectedNoise,
+    };
+    let (_fixture, sources) = fixture();
+    let sources = &sources[..2];
+    let runs = vec![31, 33];
+    let indices = (0..64)
+        .filter(|i| ![2, 8, 29, 31, 34, 61].contains(i))
+        .collect();
+    let selection = ObservationSelection::new(runs, indices).unwrap();
+    let coefficients = vec![vec![0.4], vec![0.3]];
+    let make_requests = |gaps| {
+        requests(sources, 1., false)
+            .into_iter()
+            .map(|mut request| {
+                request.model.noise = NoisePolicy::Selected {
+                    selection: selection.clone(),
+                    noise: SelectedNoise::FixedAr {
+                        coefficients: coefficients.clone(),
+                        startup: ArStart::Stationary,
+                        gaps,
+                    },
+                };
+                request
+            })
+            .collect::<Vec<_>>()
+    };
+    let check = |analysis: &mut CohortAnalysis, gaps| {
+        let direct = make_requests(gaps);
+        analysis
+            .run(|i, output, compiled| {
+                let original = sources[i].load(usize::MAX).unwrap();
+                let x = selection.select(direct[i].model.design.view()).unwrap();
+                let y = selection.select(original.data()).unwrap();
+                let plan = SelectedArPlan::new(
+                    selection.clone(),
+                    coefficients.clone(),
+                    ArStart::Stationary,
+                    gaps,
+                )
+                .unwrap();
+                let dense = GlsModel::new(x.view(), plan, 1e-12).unwrap();
+                let prepared = dense.prepare_outputs(compiled.output()).unwrap();
+                let mut work = prepared.workspace(y.ncols()).unwrap();
+                let expected = prepared.run_into(y.view(), &mut work).unwrap().to_owned();
+                assert_eq!(output.receipt().residual_df, 56);
+                for (range, summary) in output.blocks() {
+                    for (column, full) in range.clone().enumerate() {
+                        assert!(
+                            (summary.estimates()[(0, column)] - expected.estimates()[(0, full)])
+                                .abs()
+                                < 1e-10
+                        );
+                    }
+                }
+                Ok(())
+            })
+            .unwrap()
+    };
+    let mut analysis = CohortAnalysis::new(
+        subjects(sources, make_requests(GapPolicy::Preserve)),
+        policy(),
+    )
+    .unwrap();
+    assert_eq!(
+        check(&mut analysis, GapPolicy::Preserve).model_preparations,
+        2
+    );
+    assert_eq!(
+        check(&mut analysis, GapPolicy::Preserve).model_preparations,
+        0
+    );
+    analysis.update(make_requests(GapPolicy::Restart)).unwrap();
+    assert_eq!(
+        check(&mut analysis, GapPolicy::Restart).model_preparations,
+        2
+    );
+}
+
+#[test]
+fn selected_noise_estimation_uses_declared_subset_and_reports_conditional_fit() {
+    use fmrimod::{
+        noise::{GapPolicy, ObservationSelection},
+        regression::selected_estimation::{estimate_selected_ar, SelectedArOptions},
+        session::SelectedNoise,
+    };
+    let (_fixture, sources) = fixture();
+    let sources = &sources[..1];
+    let runs = vec![32, 32];
+    let fit =
+        ObservationSelection::new(runs.clone(), (0..64).filter(|&i| i != 3).collect()).unwrap();
+    let noise_rows = ObservationSelection::new(
+        runs.clone(),
+        (0..64).filter(|&i| i != 3 && i != 17).collect(),
+    )
+    .unwrap();
+    let feature_indices = vec![0, 40, 100];
+    let mut request = requests(sources, 1., false).pop().unwrap();
+    request.model.noise = NoisePolicy::Selected {
+        selection: fit.clone(),
+        noise: SelectedNoise::EstimateAr {
+            noise_rows: Some(noise_rows.clone()),
+            order: 1,
+            correction_max_lag: 2,
+            pooling: Pooling::Global,
+            gaps: GapPolicy::Preserve,
+            feature_indices: feature_indices.clone(),
+        },
+    };
+    let data = sources[0].load(usize::MAX).unwrap();
+    let representative = data.data().select(ndarray::Axis(1), &feature_indices);
+    let oracle = estimate_selected_ar(
+        request.model.design.view(),
+        representative.view(),
+        SelectedArOptions {
+            selection: noise_rows,
+            gaps: GapPolicy::Preserve,
+            pooling: Pooling::Global,
+            order: 1,
+            max_lag: 2,
+            relative_tolerance: 1e-12,
+        },
+    )
+    .unwrap();
+    let mut analysis =
+        CohortAnalysis::new(subjects(sources, vec![request.clone()]), policy()).unwrap();
+    let receipt = analysis
+        .run(|_, output, _| {
+            let receipt = output.receipt();
+            assert!(receipt.estimated_noise && receipt.conditional_noise);
+            assert_eq!(receipt.residual_df, 61);
+            assert_eq!(
+                receipt.noise_coefficients.as_ref(),
+                Some(&oracle.diagnostics.coefficients)
+            );
+            assert_eq!(
+                receipt
+                    .selected_noise_diagnostics
+                    .as_ref()
+                    .unwrap()
+                    .pair_counts,
+                oracle.diagnostics.pair_counts
+            );
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(receipt.model_preparations, 1);
+    if let NoisePolicy::Selected {
+        noise: SelectedNoise::EstimateAr { noise_rows, .. },
+        ..
+    } = &mut request.model.noise
+    {
+        *noise_rows = Some(ObservationSelection::new(runs, (0..64).collect()).unwrap());
+    }
+    assert!(analysis.update(vec![request]).is_err());
+}

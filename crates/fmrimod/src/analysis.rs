@@ -390,7 +390,7 @@ impl CohortAnalysis {
                 data: data_action,
                 model: if reused {
                     ModelAction::Reuse
-                } else if matches!(model.noise, NoisePolicy::EstimateAr { .. }) {
+                } else if model.noise.estimates_noise() {
                     ModelAction::EstimateNoise
                 } else {
                     ModelAction::Prepare
@@ -453,14 +453,7 @@ impl CohortAnalysis {
                 )?;
                 let rows = add(
                     add(
-                        mul(
-                            model.design.nrows(),
-                            if matches!(model.noise, NoisePolicy::Ols) {
-                                1
-                            } else {
-                                2
-                            },
-                        )?,
+                        mul(model.design.nrows(), model.noise.data_copies())?,
                         model.design.ncols(),
                     )?,
                     1,
@@ -533,20 +526,7 @@ impl CohortAnalysis {
                 // are committed individually. Decoder/data, prepare, fit and output work
                 // are conservatively summed; active jobs cannot exceed this forecast.
                 base = add(base, add(model.resident_bytes()?, retained)?)?;
-                let rows = add(
-                    add(
-                        mul(
-                            n,
-                            if matches!(model.noise, NoisePolicy::Ols) {
-                                1
-                            } else {
-                                2
-                            },
-                        )?,
-                        p,
-                    )?,
-                    1,
-                )?;
+                let rows = add(add(mul(n, model.noise.data_copies())?, p)?, 1)?;
                 let fit_work = mul(mul(rows, self.policy.block_features.min(v))?, 8)?;
                 jobs.push(add(
                     add(source.load_required_bytes(), model.preparation_bytes()?)?,
@@ -860,6 +840,9 @@ fn compile(sources: &[NiftiSubject], requests: Vec<SubjectRequest>) -> Result<Co
 fn validate_noise(model: &ModelSpec, shape: [usize; 2]) -> Result<()> {
     let runs = match &model.noise {
         NoisePolicy::Ols => return Ok(()),
+        NoisePolicy::Selected { .. } => {
+            return Ok(model.noise.validate_selection(shape[0], shape[1])?)
+        }
         NoisePolicy::FixedAr { run_lengths, .. } | NoisePolicy::EstimateAr { run_lengths, .. } => {
             run_lengths
         }
@@ -906,7 +889,7 @@ fn validate_noise(model: &ModelSpec, shape: [usize; 2]) -> Result<()> {
                 ));
             }
         }
-        NoisePolicy::Ols => {}
+        NoisePolicy::Ols | NoisePolicy::Selected { .. } => {}
     }
     Ok(())
 }

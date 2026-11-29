@@ -71,33 +71,41 @@ fn evaluate_where_expr(expr: &str, conditions: &[String]) -> Result<Vec<bool>, V
         return Ok(sub.iter().map(|&b| !b).collect());
     }
 
-    // --- Equality: "var == value" (with or without quotes) ---
-    if let Some(caps) = Regex::new(r#"^\s*\w+\s*==\s*['"]?([^'"]+?)['"]?\s*$"#)
-        .unwrap()
-        .captures(trimmed)
-    {
-        let target = caps.get(1).unwrap().as_str().trim();
-        let mask: Vec<bool> = conditions.iter().map(|c| c.contains(target)).collect();
-        return Ok(mask);
+    static COMPARISON: once_cell::sync::Lazy<Regex> = once_cell::sync::Lazy::new(|| {
+        Regex::new(r#"^(cond|condition)\s*(==|!=)\s*(?:'([^']+)'|"([^"]+)"|([^\s=!<>"']+))$"#)
+            .unwrap()
+    });
+    if let Some(captures) = COMPARISON.captures(trimmed) {
+        let target = [3, 4, 5]
+            .into_iter()
+            .find_map(|i| captures.get(i))
+            .unwrap()
+            .as_str();
+        let equal = &captures[2] == "==";
+        return Ok(conditions
+            .iter()
+            .map(|c| c.contains(target) == equal)
+            .collect());
     }
-
-    // --- Inequality: "var != value" ---
-    if let Some(caps) = Regex::new(r#"^\s*\w+\s*!=\s*['"]?([^'"]+?)['"]?\s*$"#)
-        .unwrap()
-        .captures(trimmed)
+    static NUMERIC_OR_ASSIGNMENT: once_cell::sync::Lazy<Regex> =
+        once_cell::sync::Lazy::new(|| Regex::new(r"^[[:alpha:]_][[:alnum:]_.]*\s*[<>=]").unwrap());
+    if trimmed.is_empty()
+        || NUMERIC_OR_ASSIGNMENT.is_match(trimmed)
+        || ["==", "!=", "&&", ">=", "<="]
+            .iter()
+            .any(|op| trimmed.contains(op))
     {
-        let target = caps.get(1).unwrap().as_str().trim();
-        let mask: Vec<bool> = conditions.iter().map(|c| !c.contains(target)).collect();
-        return Ok(mask);
+        return Err(ValidationError::InvalidParameter(format!(
+            "Unsupported condition filter: {trimmed}"
+        )));
     }
 
     // --- Bare token: try as regex first, fall back to substring match ---
-    if let Ok(re) = Regex::new(&format!("^(?:{})$", trimmed)) {
-        let mask: Vec<bool> = conditions.iter().map(|c| re.is_match(c)).collect();
-        // If regex matched at least one, use it
-        if mask.iter().any(|&b| b) {
-            return Ok(mask);
-        }
+    let re = Regex::new(&format!("^(?:{})$", trimmed))
+        .map_err(|e| ValidationError::InvalidParameter(format!("Invalid condition regex: {e}")))?;
+    let mask: Vec<bool> = conditions.iter().map(|c| re.is_match(c)).collect();
+    if mask.iter().any(|&b| b) {
+        return Ok(mask);
     }
 
     // Fallback: substring containment
@@ -939,6 +947,24 @@ mod tests {
     }
 
     // ---- evaluate_where_clause tests ----
+
+    #[test]
+    fn where_clause_rejects_malformed_or_unsupported_predicates() {
+        let conditions = vec!["A".into(), "B".into()];
+        for expression in [
+            "missing != A",
+            "!missing > 3",
+            "cond != A && cond != B",
+            "cond != 'A",
+            "A | ![",
+            "A | !",
+        ] {
+            assert!(
+                evaluate_where_clause(expression, &conditions).is_err(),
+                "{expression}"
+            );
+        }
+    }
 
     #[test]
     fn test_where_clause_equality() {

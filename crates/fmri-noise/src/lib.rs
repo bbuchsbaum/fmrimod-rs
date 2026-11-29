@@ -134,7 +134,7 @@ impl Ar1Plan {
 }
 
 /// Pool run estimates by surviving observations, or retain a coefficient per run.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Pooling {
     Global,
     Run,
@@ -284,3 +284,6 @@ mod selected;
 pub use selected::{GapPolicy, ObservationSelection, SelectedArPlan};
 
 pub mod selected_estimation;
+
+mod stationary_arma;
+pub use stationary_arma::{Arma11, StationaryArma11};

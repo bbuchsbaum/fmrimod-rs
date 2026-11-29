@@ -597,3 +597,5 @@ impl GlsModel<fmri_noise::ArPlan> {
 pub mod selection;
 
 pub mod selected_estimation;
+
+pub mod reml;

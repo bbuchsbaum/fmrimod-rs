@@ -100,6 +100,7 @@ fn metadata(n: usize, f: usize) -> PortableMetadata {
                 model: "deterministic generator".into(),
                 noise: "known variance".into(),
                 selection: "all generated features".into(),
+                provenance: None,
             };
             n
         ],

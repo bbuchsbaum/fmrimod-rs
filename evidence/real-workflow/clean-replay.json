@@ -1,0 +1,44 @@
+{
+  "ar_coefficient": 0.3,
+  "ar_startup": "stationary",
+  "effect_units": "BOLD intensity",
+  "elapsed_seconds": 4.591600709,
+  "estimand": "stop-minus-go",
+  "excluded_voxel_fill": "NaN",
+  "features": 52323,
+  "file_sha256": {
+    "effect.nii": "a7a16aa19510790af1144e6ce68288ca3fc65710da0efc118832e14f951937c7",
+    "estimates/manifest.json": "e68464edc701d714be01bfe432539edb449154c00729af566ff9443c967fbf1b",
+    "statistic.nii.gz": "e4e27c5efe40a3e1d104f371d5db93d7663f8b11c75d3165d849853918fdf159",
+    "sub-10159-design.json": "717023b04cc7b7d42b8c0ccc6793ae878cd99d4f6176f2a045cc841745be1b4c",
+    "sub-10171-design.json": "cf3eb1bffb8f370e87b150b256a4639dbbf5622c8774570109dd69d41762c189",
+    "sub-10189-design.json": "d0091b5f7b7c12f0fdfb5ee8268928efc85863442c95867c041ffc31b973df36"
+  },
+  "first_scan_seconds": 0,
+  "fixture_sha256": "e566b2bc08ddae71af6b677d3e5bc48481a6fa59007ff0b5a29c8531db2f5eb5",
+  "gap_policy": "preserve",
+  "method": "independent-subject intercept-only OLS on selected-row AR(1) first-level effects",
+  "numeric_budget": 536870912,
+  "reserved_numeric_bytes": 245915136,
+  "schema_version": 2,
+  "source_reads": 3,
+  "statistic": "two-sided t, df = subjects - 1",
+  "subjects": 3,
+  "max_errors": {
+    "design": 1.1102230246251565E-16,
+    "first_level_effect": 2.6965096822095802E-12,
+    "first_level_variance": 3.456079866737127E-11,
+    "effect.nii": 1.226574397605873E-12,
+    "statistic.nii.gz": 1.249475189979421E-9
+  },
+  "nibabel": "5.3.2",
+  "numpy": "2.4.3",
+  "retained_scans": [
+    175,
+    180,
+    183
+  ],
+  "candidate": "8e1cc334991a0ded019c3380e45c4844b4dbe413",
+  "checkout": "clean detached local clone",
+  "result": "PASS"
+}

@@ -41,12 +41,178 @@ pub enum VarianceOrigin {
         reason: String,
     },
 }
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct FitReceipt {
     pub model: String,
     pub noise: String,
     pub selection: String,
+    pub provenance: Option<FirstLevelProvenance>,
 }
+/// A nonzero contrast coefficient tied to its fitted design column.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ContrastColumn {
+    pub id: String,
+    pub unit: String,
+    pub coding: String,
+    pub weight: f64,
+}
+
+/// Scientific definition supplied by a named analysis request.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ContrastSemantics {
+    pub label: String,
+    pub unit: String,
+    pub coding: String,
+    pub normalization: String,
+    pub run_aggregation: String,
+    pub semantic_version: String,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FirstLevelProvenance {
+    pub source_version: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verified_source_sha256: Option<String>,
+    pub estimand_id: String,
+    pub contrast_columns: Vec<ContrastColumn>,
+    pub contrast_equivalence: Option<String>,
+    pub model_id: Option<String>,
+    pub rank_tolerance: f64,
+    pub matrix_backend: String,
+    pub semantics: Option<ContrastSemantics>,
+    pub observation_ids: Vec<String>,
+    pub run_lengths: Option<Vec<usize>>,
+    pub fit_rows: Option<Vec<usize>>,
+    pub noise_rows: Option<Vec<usize>>,
+    pub gaps: Option<String>,
+    pub rank: usize,
+    pub residual_df: usize,
+}
+
+impl FirstLevelProvenance {
+    pub(crate) fn validate(&self) -> Result<()> {
+        let n = self.observation_ids.len();
+        let mut ids = HashSet::new();
+        let mut columns = HashSet::new();
+        let valid_rows = |rows: &[usize]| {
+            !rows.is_empty() && rows.iter().all(|&r| r < n) && rows.windows(2).all(|w| w[0] < w[1])
+        };
+        let fit_n = self.fit_rows.as_ref().map_or(n, Vec::len);
+        if !nonblank(&self.source_version)
+            || self.verified_source_sha256.as_ref().is_some_and(|hash| {
+                hash.len() != 64 || !hash.bytes().all(|v| v.is_ascii_hexdigit())
+            })
+            || self
+                .contrast_equivalence
+                .as_ref()
+                .is_some_and(|s| !nonblank(s))
+            || self.model_id.as_ref().is_some_and(|s| !nonblank(s))
+            || !self.rank_tolerance.is_finite()
+            || self.rank_tolerance <= 0.
+            || self.rank_tolerance >= 1.
+            || !nonblank(&self.matrix_backend)
+            || n == 0
+            || self.rank == 0
+            || self.residual_df == 0
+            || self.rank.checked_add(self.residual_df) != Some(fit_n)
+            || self
+                .observation_ids
+                .iter()
+                .any(|id| !nonblank(id) || !ids.insert(id))
+            || self.contrast_columns.is_empty()
+            || self.contrast_columns.iter().any(|c| {
+                ![&c.id, &c.unit, &c.coding].iter().all(|s| nonblank(s))
+                    || !columns.insert(&c.id)
+                    || !c.weight.is_finite()
+                    || c.weight == 0.
+            })
+            || self.run_lengths.as_ref().is_some_and(|runs| {
+                runs.contains(&0)
+                    || runs.iter().try_fold(0usize, |a, b| a.checked_add(*b)) != Some(n)
+            })
+            || self
+                .fit_rows
+                .as_ref()
+                .is_some_and(|r| self.run_lengths.is_none() || !valid_rows(r))
+            || self.noise_rows.as_ref().is_some_and(|r| {
+                !valid_rows(r)
+                    || self
+                        .fit_rows
+                        .as_ref()
+                        .is_some_and(|fit| r.iter().any(|i| fit.binary_search(i).is_err()))
+            })
+            || self.gaps.as_ref().is_some_and(|g| {
+                self.fit_rows.is_none() || !matches!(g.as_str(), "preserve" | "restart")
+            })
+            || self.semantics.as_ref().is_some_and(|s| {
+                [
+                    &s.label,
+                    &s.unit,
+                    &s.coding,
+                    &s.normalization,
+                    &s.run_aggregation,
+                    &s.semantic_version,
+                ]
+                .iter()
+                .any(|v| !nonblank(v))
+            })
+        {
+            return Err(Error::Invalid("invalid first-level fit provenance"));
+        }
+        Ok(())
+    }
+}
+
+pub(crate) fn validate_fit_provenance(
+    fits: &[FitReceipt],
+    estimand: &Estimand,
+    origins: Option<&[VarianceOrigin]>,
+) -> Result<()> {
+    let reference = fits.first().and_then(|fit| fit.provenance.as_ref());
+    for (index, fit) in fits.iter().enumerate() {
+        match (reference, &fit.provenance) {
+            (None, None) => {}
+            (Some(reference), Some(provenance)) => {
+                provenance.validate()?;
+                if provenance.estimand_id != estimand.id
+                    || provenance.semantics != reference.semantics
+                    || (provenance.contrast_columns != reference.contrast_columns
+                        && provenance.contrast_equivalence.is_none())
+                    || provenance
+                        .semantics
+                        .as_ref()
+                        .is_some_and(|s| s.unit != estimand.units)
+                {
+                    return Err(Error::Invalid("incompatible first-level fit provenance"));
+                }
+                if let Some(VarianceOrigin::Estimated { df, .. }) =
+                    origins.and_then(|origins| origins.get(index))
+                {
+                    let fitted_df = provenance.residual_df as f64;
+                    let valid = match df {
+                        DegreesOfFreedom::Scalar(df) => *df == fitted_df,
+                        DegreesOfFreedom::ByFeature(dfs) => dfs.iter().all(|df| *df == fitted_df),
+                    };
+                    if !valid {
+                        return Err(Error::Invalid(
+                            "first-level residual df differs from variance origin",
+                        ));
+                    }
+                }
+            }
+            _ => {
+                return Err(Error::Invalid(
+                    "mixed legacy and bound first-level fit provenance",
+                ))
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Caller-supplied scientific admission; matching coordinates cannot establish
 /// registration or participant independence on their own.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -119,6 +285,11 @@ impl IndependentCohort {
         }) {
             return Err(Error::Invalid("incomplete fit receipt"));
         }
+        validate_fit_provenance(
+            &fits,
+            &estimand,
+            uncertainty.as_ref().map(|(_, origins)| origins.as_slice()),
+        )?;
         frame.assay(&effect)?;
         let (variance, origins) = if let Some((name, origins)) = uncertainty {
             if name == effect || origins.len() != n {

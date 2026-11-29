@@ -4,7 +4,7 @@ use nalgebra::{DMatrix, DVector};
 use ndarray::{Array2, ArrayView2, ArrayViewMut2, Axis};
 
 /// Validated original run lengths and strictly increasing retained row indices.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ObservationSelection {
     lengths: Vec<usize>,
     rows: Vec<usize>,
@@ -54,7 +54,7 @@ impl ObservationSelection {
     }
 }
 /// Covariance model for gaps between retained observations within a run.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GapPolicy {
     /// Marginalize missing observations; retain the original run's covariance.
     Preserve,

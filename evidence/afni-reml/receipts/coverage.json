@@ -1,0 +1,140 @@
+{
+  "seed": 20261130,
+  "attempted_per_panel": 5000,
+  "rust_sha256": "5ab08c6775fb6528ad570af84dac3e9a0cd6a6c37a2006394d9613980d3b5b70",
+  "script_sha256": "67c8ec877798e65e952247569fcfd923ea24f80159a3c42b69dc741964b18323",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "reference_sha256": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+  "threshold": "95% Wilson interval inside [0.93,0.97] and 95% fit failure upper bound <= 0.01",
+  "panels": {
+    "homogeneous_known_stationary": {
+      "delivered": 5000,
+      "covered": 4741,
+      "conditional_coverage": 0.9482,
+      "joint_delivery_and_coverage": 0.9482,
+      "conditional_coverage_wilson": [
+        0.9417056781071299,
+        0.9540061538693211
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0031020218783794993,
+      "effect_rmse": 0.1922013367705286,
+      "passes": true
+    },
+    "homogeneous_exact": {
+      "delivered": 5000,
+      "covered": 4692,
+      "conditional_coverage": 0.9384,
+      "joint_delivery_and_coverage": 0.9384,
+      "conditional_coverage_wilson": [
+        0.931393310404438,
+        0.944733568530136
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0031287831023210687,
+      "effect_rmse": 0.19222081016505538,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.06094962596317544,
+        0.09557684916731958
+      ]
+    },
+    "homogeneous_adaptive": {
+      "delivered": 5000,
+      "covered": 4692,
+      "conditional_coverage": 0.9384,
+      "joint_delivery_and_coverage": 0.9384,
+      "conditional_coverage_wilson": [
+        0.931393310404438,
+        0.944733568530136
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.003131989193701606,
+      "effect_rmse": 0.19222144107835662,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.06095035148321244,
+        0.09558350670136803
+      ]
+    },
+    "homogeneous_exact_independent_noise": {
+      "delivered": 5000,
+      "covered": 4757,
+      "conditional_coverage": 0.9514,
+      "joint_delivery_and_coverage": 0.9514,
+      "conditional_coverage_wilson": [
+        0.9450854509915316,
+        0.9570214676924709
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": -0.005181343369083085,
+      "effect_rmse": 0.19143550516732957,
+      "passes": true
+    },
+    "heterogeneous_known_stationary": {
+      "delivered": 5000,
+      "covered": 4762,
+      "conditional_coverage": 0.9524,
+      "joint_delivery_and_coverage": 0.9524,
+      "conditional_coverage_wilson": [
+        0.9461430548218944,
+        0.957962328458218
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.0024343837545123797,
+      "effect_rmse": 0.22555546945774352,
+      "passes": true
+    },
+    "heterogeneous_exact": {
+      "delivered": 5000,
+      "covered": 4706,
+      "conditional_coverage": 0.9412,
+      "joint_delivery_and_coverage": 0.9412,
+      "conditional_coverage_wilson": [
+        0.9343343215790255,
+        0.9473882582246563
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.002378515486594924,
+      "effect_rmse": 0.22583588050088793,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.06510107766273922,
+        0.07877352911248822
+      ]
+    },
+    "heterogeneous_adaptive": {
+      "delivered": 5000,
+      "covered": 4706,
+      "conditional_coverage": 0.9412,
+      "joint_delivery_and_coverage": 0.9412,
+      "conditional_coverage_wilson": [
+        0.9343343215790255,
+        0.9473882582246563
+      ],
+      "failure_upper": 0.0007677019450571244,
+      "mean_effect_error": 0.002379861432090286,
+      "effect_rmse": 0.22583411819380664,
+      "passes": true,
+      "acf_lag_1_2_rmse": [
+        0.0651074468378974,
+        0.07877736011250198
+      ]
+    }
+  },
+  "hashes": {
+    "heterogeneous_adaptive.f32le": "093d0be08bfbffc023250231157049dde612ad88082ca2b6853afef2dc471cd5",
+    "heterogeneous_adaptive.json": "5e96d329959e2c659aea1b71746b14291b402670a88938d5e3131459817df2e4",
+    "heterogeneous_adaptive_result.json": "d3bdd2e83578e82912e610f893e49b858195231f50ea399dc58f5b6c50a6833f",
+    "heterogeneous_exact.f32le": "093d0be08bfbffc023250231157049dde612ad88082ca2b6853afef2dc471cd5",
+    "heterogeneous_exact.json": "669029f4a2cb5ed8ec9f280677691e49753562e419903ab6a10d6cc1e6c031f8",
+    "heterogeneous_exact_result.json": "33fdbb86ba28050d35a63010301981f1333fcb7d3d301befee59116e8b5a754f",
+    "homogeneous_adaptive.f32le": "74fe9d676441e478f5000851518e6ac5660a307f9ea52f4c8e5b112484e26789",
+    "homogeneous_adaptive.json": "9cbfab3486f409ddd1365eb898d098f16094b119353e0c9f0bebd7aae85acd56",
+    "homogeneous_adaptive_result.json": "199aed9b02a6bd7d0befd3c9b7b13ad47a181846d861132167ae4dc81fb48be9",
+    "homogeneous_exact.f32le": "74fe9d676441e478f5000851518e6ac5660a307f9ea52f4c8e5b112484e26789",
+    "homogeneous_exact.json": "11c4101a17509159d94b1c934f4862944a8d7cba976051e9908a7fe8e6eff15a",
+    "homogeneous_exact_result.json": "ac8a302440d9b440dc3224392b213ea8faa882ef50b90f717ceb4350c211341f"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "date": "2026-11-27",
+  "git_base": "df1f71f669f69c32e08607cc5044c6cb1ff2e6cf",
+  "revision": "working tree on git_base; executed source anchors are hashed below",
+  "source_anchors": {
+    "Cargo.lock": "500ae2f44bf022b382e693981cacce890e495ef81964f7ca8a024e580ef216b0",
+    "crates/fmrimod/examples/real_cohort.rs": "12aa83edc9042ecb515f87571c3329642d9595b0ef3361f2a8e8fd54aa0d761e",
+    "crates/fmrimod/src/session.rs": "510a98d42102a2cd149c683d9d81f88f2ea9a22b3be862849d785b526b2000b2",
+    "crates/fmrimod/src/cohort.rs": "7c8c464c59a958a4324b363b81c1823f20cb6297b61546c033f895457ef21ae4",
+    "crates/fmrimod/src/analysis.rs": "882f9d30997e969c66718085e104d6a61f4d51986c806fb0c4cc4ce73fa5335c",
+    "crates/fmri-data/src/nifti.rs": "5810a1afe401602669b59e787814070015c90444df754b99d152fd323351ece7",
+    "crates/fmri-group/src/portable.rs": "56b8f43025533601eb8ddfc51263a40a3492bc248c973defd0e81a9e1bd73f7d",
+    "evidence/real-workflow/check.py": "da0f020c84f65dc681fe24e5e317474b9c8bb58c2bfbf5f1c762a71884589834",
+    "evidence/real-workflow/source-sha256.json": "b23eda3a1158fba586247cf6eb5152755535bbb6415107b8f95071cfb6eee437"
+  },
+  "executable_sha256": "b6a4eba57d31663fdbfc65d46802d5f8ad977c86b108f34f13042d9641ef2ea5",
+  "staged_source_sha256": {
+    "sub-10159": "119b6cd6c5843d7c47a89a6ef900d19dcf60868823e36bb513cddb0ef5ef9ad0",
+    "sub-10171": "ffe65d4d521223c8b0949ca2d421e3b5def26f7661ef3747b1b8dc5f5823fd3d",
+    "sub-10189": "46c04cef57b382d3343a5e5e4f7a82b3b11c153731c68f95f914793e4fa7428c"
+  },
+  "rust_toolchain": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "python": "3.14.7",
+  "os": "Darwin",
+  "arch": "arm64",
+  "build": "cargo build --release --locked -p fmrimod --features nifti --example real_cohort",
+  "measurement_scope": "Three fresh Rust processes, uncompressed staged NIfTI reads and hash verification through group bundle, reload and map write, one subject worker, warm filesystem possible, excludes staging/independent verification",
+  "peak_memory_source": "Darwin wait4 ru_maxrss in bytes",
+  "reference_threads": {
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "median_wall_seconds": 1.3687851669965312,
+  "max_peak_rss_bytes": 352026624,
+  "runs": [
+    {
+      "wall_seconds": 1.9687036670511588,
+      "peak_rss_bytes": 344850432,
+      "independent_verification": {
+        "ar_coefficient": 0.3,
+        "ar_startup": "stationary",
+        "effect_units": "BOLD intensity",
+        "elapsed_seconds": 1.285701917,
+        "estimand": "stop-minus-go",
+        "excluded_voxel_fill": "NaN",
+        "features": 52323,
+        "first_scan_seconds": 0,
+        "gap_policy": "preserve",
+        "method": "independent-subject intercept-only OLS on selected-row AR(1) first-level effects",
+        "numeric_budget": 536870912,
+        "reserved_numeric_bytes": 245915136,
+        "schema_version": 1,
+        "source_reads": 3,
+        "statistic": "two-sided t, df = subjects - 1",
+        "subjects": 3,
+        "max_errors": {
+          "design": 1.1102230246251565e-16,
+          "first_level_effect": 2.6965096822095802e-12,
+          "first_level_variance": 3.456079866737127e-11,
+          "effect.nii": 1.226574397605873e-12,
+          "statistic.nii.gz": 1.249475189979421e-09
+        },
+        "nibabel": "5.3.2",
+        "numpy": "2.4.3",
+        "retained_scans": [
+          175,
+          180,
+          183
+        ]
+      }
+    },
+    {
+      "wall_seconds": 1.3507271660491824,
+      "peak_rss_bytes": 352026624,
+      "independent_verification": {
+        "ar_coefficient": 0.3,
+        "ar_startup": "stationary",
+        "effect_units": "BOLD intensity",
+        "elapsed_seconds": 1.151307042,
+        "estimand": "stop-minus-go",
+        "excluded_voxel_fill": "NaN",
+        "features": 52323,
+        "first_scan_seconds": 0,
+        "gap_policy": "preserve",
+        "method": "independent-subject intercept-only OLS on selected-row AR(1) first-level effects",
+        "numeric_budget": 536870912,
+        "reserved_numeric_bytes": 245915136,
+        "schema_version": 1,
+        "source_reads": 3,
+        "statistic": "two-sided t, df = subjects - 1",
+        "subjects": 3,
+        "max_errors": {
+          "design": 1.1102230246251565e-16,
+          "first_level_effect": 2.6965096822095802e-12,
+          "first_level_variance": 3.456079866737127e-11,
+          "effect.nii": 1.226574397605873e-12,
+          "statistic.nii.gz": 1.249475189979421e-09
+        },
+        "nibabel": "5.3.2",
+        "numpy": "2.4.3",
+        "retained_scans": [
+          175,
+          180,
+          183
+        ]
+      }
+    },
+    {
+      "wall_seconds": 1.3687851669965312,
+      "peak_rss_bytes": 339509248,
+      "independent_verification": {
+        "ar_coefficient": 0.3,
+        "ar_startup": "stationary",
+        "effect_units": "BOLD intensity",
+        "elapsed_seconds": 1.165366959,
+        "estimand": "stop-minus-go",
+        "excluded_voxel_fill": "NaN",
+        "features": 52323,
+        "first_scan_seconds": 0,
+        "gap_policy": "preserve",
+        "method": "independent-subject intercept-only OLS on selected-row AR(1) first-level effects",
+        "numeric_budget": 536870912,
+        "reserved_numeric_bytes": 245915136,
+        "schema_version": 1,
+        "source_reads": 3,
+        "statistic": "two-sided t, df = subjects - 1",
+        "subjects": 3,
+        "max_errors": {
+          "design": 1.1102230246251565e-16,
+          "first_level_effect": 2.6965096822095802e-12,
+          "first_level_variance": 3.456079866737127e-11,
+          "effect.nii": 1.226574397605873e-12,
+          "statistic.nii.gz": 1.249475189979421e-09
+        },
+        "nibabel": "5.3.2",
+        "numpy": "2.4.3",
+        "retained_scans": [
+          175,
+          180,
+          183
+        ]
+      }
+    }
+  ]
+}

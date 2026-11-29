@@ -2,35 +2,24 @@
 
 use crate::types::{BasisFunction, ValidationError};
 use std::collections::HashMap;
+use std::sync::Arc;
 
 /// Represents a term in an event model formula.
 ///
 /// A term specifies how one or more events are transformed and combined
 /// to create columns in the design matrix.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Term {
     /// Event variable name(s). If multiple, creates an interaction.
     pub events: Vec<String>,
     /// HRF specification (name or parameters)
     pub hrf: Option<HrfSpec>,
     /// Basis function for continuous variables
-    pub basis: Option<Box<dyn BasisFunction>>,
+    pub basis: Option<Arc<dyn BasisFunction>>,
     /// Custom name for this term
     pub name: Option<String>,
     /// Additional parameters
     pub params: HashMap<String, TermParam>,
-}
-
-impl Clone for Term {
-    fn clone(&self) -> Self {
-        Self {
-            events: self.events.clone(),
-            hrf: self.hrf.clone(),
-            basis: None, // Cannot clone trait objects, so we skip basis
-            name: self.name.clone(),
-            params: self.params.clone(),
-        }
-    }
 }
 
 /// HRF specification
@@ -106,7 +95,7 @@ impl Term {
 
     /// Set basis function for this term.
     pub fn with_basis(mut self, basis: Box<dyn BasisFunction>) -> Self {
-        self.basis = Some(basis);
+        self.basis = Some(Arc::from(basis));
         self
     }
 

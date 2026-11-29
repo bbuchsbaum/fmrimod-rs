@@ -141,7 +141,8 @@ fn cohort(n: usize, nf: usize, y: Vec<f64>, v: Vec<f64>) -> IndependentCohort {
             FitReceipt {
                 model: "simulation".into(),
                 noise: "independent".into(),
-                selection: "all".into()
+                selection: "all".into(),
+                provenance: None,
             };
             n
         ],

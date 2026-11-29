@@ -1,0 +1,212 @@
+{
+  "mode": "ols",
+  "scope": "staged OLS compute comparison; Rust emits JSON",
+  "grid": null,
+  "timed_rvar": false,
+  "shape": [
+    300,
+    32,
+    50000
+  ],
+  "retained": 288,
+  "workers": 1,
+  "glts": 2,
+  "noise": "clustered",
+  "block": 1024,
+  "cache_bytes": 33554432,
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 3e-05
+  },
+  "afni_sha256": "d5db4c8fd6685aef8db00e78906a5aa687c0ca849aea212b79343c8529f57f5b",
+  "rust_sha256": "1b964c16475ec310bd56e0228272a5014dcbbf26b573e819b433519cbf84fd04",
+  "design_args": [
+    "-input",
+    "input.nii",
+    "-mask",
+    "mask.nii",
+    "-polort",
+    "1",
+    "-concat",
+    "runs.1D",
+    "-censor",
+    "censor.1D",
+    "-ortvec",
+    "nuisance.1D",
+    "N",
+    "-num_stimts",
+    "2",
+    "-stim_file",
+    "1",
+    "stim1.1D",
+    "-stim_label",
+    "1",
+    "A",
+    "-stim_file",
+    "2",
+    "stim2.1D",
+    "-stim_label",
+    "2",
+    "B",
+    "-num_glt",
+    "2",
+    "-gltsym",
+    "SYM: +A -B",
+    "-glt_label",
+    "1",
+    "difference",
+    "-gltsym",
+    "SYM: +A | +B",
+    "-glt_label",
+    "2",
+    "joint",
+    "-x1D",
+    "design.xmat.1D",
+    "-x1D_stop"
+  ],
+  "afni_args": [
+    "-input",
+    "input.nii",
+    "-mask",
+    "mask.nii",
+    "-polort",
+    "1",
+    "-concat",
+    "runs.1D",
+    "-censor",
+    "censor.1D",
+    "-ortvec",
+    "nuisance.1D",
+    "N",
+    "-num_stimts",
+    "2",
+    "-stim_file",
+    "1",
+    "stim1.1D",
+    "-stim_label",
+    "1",
+    "A",
+    "-stim_file",
+    "2",
+    "stim2.1D",
+    "-stim_label",
+    "2",
+    "B",
+    "-num_glt",
+    "2",
+    "-gltsym",
+    "SYM: +A -B",
+    "-glt_label",
+    "1",
+    "difference",
+    "-gltsym",
+    "SYM: +A | +B",
+    "-glt_label",
+    "2",
+    "joint",
+    "-x1D",
+    "afni_2_design.xmat.1D",
+    "-jobs",
+    "1",
+    "-float",
+    "-tout",
+    "-fout",
+    "-noFDR",
+    "-cbucket",
+    "afni_2_beta.nii",
+    "-bucket",
+    "afni_2_stat.nii"
+  ],
+  "errors": {
+    "variance_dense": 4.8183679268731794e-14,
+    "beta": 3.814696313497734e-06,
+    "uncapped_full_f_dense": 8.412825991399586e-11,
+    "uncapped_joint_f_dense": 7.16227077646181e-11,
+    "full_f": 0.0001321879756233102,
+    "difference_t": 6.107997776894081e-06,
+    "joint_f": 0.0001321879473152876
+  },
+  "samples": [
+    {
+      "afni_wall": 10.408255792106502,
+      "rust_wall": 1.4711484999861568,
+      "afni_stage_times": {
+        "setup_start": 0.09,
+        "gls_done": 10.28
+      },
+      "rss_bytes": {
+        "afni": 122699776,
+        "rust": 241205248
+      },
+      "rust": {
+        "cached_bytes": 88832,
+        "cached_factors": 1,
+        "df": 256,
+        "evaluations": 50000,
+        "fit_seconds": 0.840605458,
+        "full_df": 2,
+        "preparation_seconds": 0.001737917,
+        "preparations": 0
+      }
+    },
+    {
+      "afni_wall": 10.232610834063962,
+      "rust_wall": 1.350488999974914,
+      "afni_stage_times": {
+        "setup_start": 0.07200000000000001,
+        "gls_done": 10.114
+      },
+      "rss_bytes": {
+        "afni": 126894080,
+        "rust": 238026752
+      },
+      "rust": {
+        "cached_bytes": 88832,
+        "cached_factors": 1,
+        "df": 256,
+        "evaluations": 50000,
+        "fit_seconds": 0.834231666,
+        "full_df": 2,
+        "preparation_seconds": 0.00203675,
+        "preparations": 0
+      }
+    },
+    {
+      "afni_wall": 14.240229959017597,
+      "rust_wall": 1.803410749998875,
+      "afni_stage_times": {
+        "setup_start": 0.081,
+        "gls_done": 14.022
+      },
+      "rss_bytes": {
+        "afni": 132743168,
+        "rust": 238108672
+      },
+      "rust": {
+        "cached_bytes": 88832,
+        "cached_factors": 1,
+        "df": 256,
+        "evaluations": 50000,
+        "fit_seconds": 0.892639291,
+        "full_df": 2,
+        "preparation_seconds": 0.003945084,
+        "preparations": 0
+      }
+    }
+  ],
+  "capped_afni_ols_outputs": {
+    "full_f": 185,
+    "joint_f": 185
+  },
+  "source_hashes": {
+    "input.nii": "557d1023a9865ec7575d7a9028c52216985c97b71a0bcfac9c16c23d614e0161",
+    "mask.nii": "bbc29387f4c5d9bd80451d03926093058b915ecfc4f2a1420654dd5e37419ce6",
+    "design.xmat.1D": "9ccd77604c81a4da372603288fb8a097906df90afab02c3105f0de0d4d9ded10",
+    "censor.1D": "abfa335a095bc204de6b34f5053dd4f7e56461719e53193e07e649c009d760ef",
+    "selected.f32le": "3b3a782425bab68b8cd19b9e3185bb55ba5a6aa329e73f068a80bc9e3dcbf881",
+    "case.json": "a13f535c1d656fddb98b90c30e22f981eef1595ec857f2b4e72cb0539242f875"
+  },
+  "median_afni_setup_search_fit": 10.19,
+  "median_rust_prepare_fit": 0.842343375
+}

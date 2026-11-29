@@ -1,14 +1,19 @@
 use fmrimod::design::{contrast::Contrast, types::ContrastSpec};
 use fmrimod::{
     dataset::{
-        Assay, AssayAnnotations, FeatureId, NumericBlock, ObservationId, SourceSpec, Values,
+        Assay, AssayAnnotations, FeatureAxis, FeatureId, FeatureSpace, IndexSpace, NumericBlock,
+        ObservationId, SourceSpec, Values,
     },
     noise::{GapPolicy, ObservationSelection, Pooling},
+    outputs::{DesignColumn, DesignColumns},
     regression::{
         dataset::{BlockOptions, BoundModel},
+        output::{EstimandSet, OutputSpec, Uncertainty},
         selected_estimation::{estimate_selected_ar, SelectedArOptions},
         selection::select_assay,
+        MatrixBackend,
     },
+    session::{LoadedSubject, ModelSpec, NoisePolicy, SelectedNoise, SubjectSession},
 };
 // Complete first-level design, selected AR(2) estimation and streamed contrasts.
 use fmrimod::design::{
@@ -167,10 +172,62 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Ok(())
         },
     )?;
+    let columns = DesignColumns::new(
+        design
+            .column_names
+            .iter()
+            .map(|id| DesignColumn::new(id, "synthetic signal", id))
+            .collect::<Result<Vec<_>, _>>()?,
+    )?;
+    let axis = FeatureAxis::from_space(FeatureSpace::Index(IndexSpace::new("demo", fids)?))?;
+    let loaded = LoadedSubject::from_f64(response, ids.clone(), axis, "demo", "generated-v1")?;
+    let mut session = SubjectSession::new(loaded);
+    session.prepare(
+        &ModelSpec {
+            design: design.data.clone(),
+            observation_ids: ids,
+            columns,
+            noise: NoisePolicy::Selected {
+                selection: selection.clone(),
+                noise: SelectedNoise::EstimateAr {
+                    noise_rows: None,
+                    order: 2,
+                    correction_max_lag: 10,
+                    pooling: Pooling::Global,
+                    gaps: GapPolicy::Preserve,
+                    feature_indices: (0..features).collect(),
+                },
+            },
+            tolerance: 1e-12,
+            backend: MatrixBackend::Portable,
+        },
+        8 << 20,
+    )?;
+    let output = session.run_owned(
+        &OutputSpec::new(EstimandSet::contrasts(
+            vec!["task".into()],
+            contrast.insert_axis(ndarray::Axis(0)),
+        )?)
+        .with_uncertainty(Uncertainty::Marginal),
+        7,
+        8 << 20,
+    )?;
+    for (range, summary) in output.blocks() {
+        let fmri_reg::output::Summary::Marginal(summary) = summary else {
+            return Err("expected a marginal summary".into());
+        };
+        for (local, feature) in range.clone().enumerate() {
+            assert!((summary.estimates()[(0, local)] - reference.effect[feature]).abs() < 1e-9);
+            assert!(
+                (summary.variance(0, local)? - reference.standard_error[feature].powi(2)).abs()
+                    < 1e-9
+            );
+        }
+    }
     assert_eq!(delivered, features);
     println!(
         "{}",
-        serde_json::json!({"original_scans":150,"retained_scans":selection.retained_indices().len(),"column_names":design.column_names,"rank":estimated.diagnostics.design_rank,"residual_df":dense.residual_df(),"estimated_ar":estimated.diagnostics.coefficients,"delivered_features":delivered,"task_effects":reference.effect.to_vec(),"task_t":reference.statistic.to_vec(),"streamed_equals_dense":true})
+        serde_json::json!({"original_scans":150,"retained_scans":selection.retained_indices().len(),"column_names":design.column_names,"rank":estimated.diagnostics.design_rank,"residual_df":dense.residual_df(),"estimated_ar":estimated.diagnostics.coefficients,"delivered_features":delivered,"task_effects":reference.effect.to_vec(),"task_t":reference.statistic.to_vec(),"streamed_equals_dense":true,"session_equals_dense":true})
     );
     Ok(())
 }

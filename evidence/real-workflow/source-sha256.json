@@ -1,0 +1,17 @@
+{
+  "sub-10159_task-stopsignal_bold.json": "253658077563c10a777b5d67926a6fc8341adbddaa81bd7c2aa09bd326ece18e",
+  "sub-10159_task-stopsignal_bold_confounds.tsv": "151086d74aa003946fecff0f9675db78e7107ff1c998c7f2b224a735240f03c3",
+  "sub-10159_task-stopsignal_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "ff235bc36859dfff4513012dea5aea53fa79dab868cdd0d19af453c528ecd3b6",
+  "sub-10159_task-stopsignal_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "97cb9baece30c075ed9d7f68f871a870c0813c1d3588f70f77f717ef63c344f8",
+  "sub-10159_task-stopsignal_events.tsv": "ff92f7559a0bda53f1d8d68c333fad94673bdea9ef9ff82b5ca3d95713ba12cb",
+  "sub-10171_task-stopsignal_bold.json": "84ae1748f3cc080bd5118f93792b953954b9ae20455c85747e076417cfbf5d91",
+  "sub-10171_task-stopsignal_bold_confounds.tsv": "64437545a1cbac4913473627f3e29e96ac944566933d16169bdc043e258b1d9f",
+  "sub-10171_task-stopsignal_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "115e22f3f4ddb215505a214a3c83a79cb457c25a803be103abac4bbdd159abee",
+  "sub-10171_task-stopsignal_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "7e504a27543ec5b2ba186193d2f02a7c1238cd3b8cb5c857276eba63701176ec",
+  "sub-10171_task-stopsignal_events.tsv": "6b994a862b91bb3796780e2a04df6a1df07ec8dd97982314a48c2554a0557e1d",
+  "sub-10189_task-stopsignal_bold.json": "4e49d0477059150b33b514438a6fb7f0ce187f96c1af42f743fa0e20e6837186",
+  "sub-10189_task-stopsignal_bold_confounds.tsv": "37ff9714c586b2704fd9acdc3a6effecfd395a90e9125946e85f3b87d0869986",
+  "sub-10189_task-stopsignal_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "574a7e8f5d13a7afe28530b092a48b4123f851cdfd37cb425a56cd0889b51d29",
+  "sub-10189_task-stopsignal_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "0ec1ad04893736ed621884148f7e4a5579604180a5e873c7a5057724b89f339b",
+  "sub-10189_task-stopsignal_events.tsv": "2d5e5b0427538953de156ccd5e8104580369463add79798839cce1f5e439e6e7"
+}

@@ -368,92 +368,62 @@ impl FormulaContext {
         }
     }
 
-    /// Evaluate a where clause expression to create a boolean mask.
+    /// Evaluate one predicate. Use `condition == 'label'`, `condition != "label"`,
+    /// or a numeric variable with `<` or `>` and a finite threshold.
+    /// Condition labels use exact equality. Compound expressions are unsupported.
     pub fn evaluate_where_clause(
         &self,
         expr: &str,
         conditions: &[String],
     ) -> Result<Vec<bool>, ValidationError> {
-        let n = conditions.len();
-        let mut mask = vec![true; n];
+        use once_cell::sync::Lazy;
+        use regex::Regex;
 
-        // Simple implementation for common patterns
-        // TODO: Full expression evaluation
-
-        // Pattern: variable == 'value'
-        if let Some(caps) = regex::Regex::new(r#"(\w+)\s*==\s*['"]([^'"]+)['"]"#)
-            .unwrap()
-            .captures(expr)
-        {
-            let _var_name = &caps[1];
-            let target_value = &caps[2];
-
-            // Check if it's a condition-based filter
-            for (i, cond) in conditions.iter().enumerate() {
-                if !cond.contains(target_value) {
-                    mask[i] = false;
-                }
+        static PREDICATE: Lazy<Regex> = Lazy::new(|| {
+            Regex::new(r"^([[:alpha:]_][[:alnum:]_.]*)\s*(==|!=|[<>])\s*(.+)$").unwrap()
+        });
+        let invalid =
+            || ValidationError::InvalidParameter(format!("Invalid where predicate: {expr}"));
+        let captures = PREDICATE.captures(expr.trim()).ok_or_else(invalid)?;
+        let variable = &captures[1];
+        let value = captures[3].trim();
+        match &captures[2] {
+            op @ ("==" | "!=") if variable == "condition" => {
+                let quote = value.chars().next().ok_or_else(invalid)?;
+                let target = value
+                    .strip_prefix(quote)
+                    .and_then(|s| s.strip_suffix(quote))
+                    .filter(|s| matches!(quote, '\'' | '"') && !s.contains(quote))
+                    .ok_or_else(invalid)?;
+                Ok(conditions
+                    .iter()
+                    .map(|c| (c == target) == (op == "=="))
+                    .collect())
             }
-
-            return Ok(mask);
-        }
-
-        // Pattern: variable != 'value'
-        if let Some(caps) = regex::Regex::new(r#"(\w+)\s*!=\s*['"]([^'"]+)['"]"#)
-            .unwrap()
-            .captures(expr)
-        {
-            let _var_name = &caps[1];
-            let target_value = &caps[2];
-
-            for (i, cond) in conditions.iter().enumerate() {
-                if cond.contains(target_value) {
-                    mask[i] = false;
+            op @ (">" | "<") => {
+                let threshold: f64 = value.parse().map_err(|_| invalid())?;
+                let Variable::Numeric(values) = self.resolve_variable(variable)? else {
+                    return Err(invalid());
+                };
+                if !threshold.is_finite()
+                    || values.len() != conditions.len()
+                    || values.iter().any(|v| !v.is_finite())
+                {
+                    return Err(invalid());
                 }
-            }
-
-            return Ok(mask);
-        }
-
-        // Pattern: variable > value (numeric)
-        if let Some(caps) = regex::Regex::new(r"(\w+)\s*>\s*(\d+\.?\d*)")
-            .unwrap()
-            .captures(expr)
-        {
-            let var_name = &caps[1];
-            if let Ok(threshold) = caps[2].parse::<f64>() {
-                // Try to get numeric variable
-                if let Ok(Variable::Numeric(values)) = self.resolve_variable(var_name) {
-                    if values.len() == n {
-                        for (i, &val) in values.iter().enumerate() {
-                            mask[i] = val > threshold;
+                Ok(values
+                    .iter()
+                    .map(|v| {
+                        if op == ">" {
+                            *v > threshold
+                        } else {
+                            *v < threshold
                         }
-                        return Ok(mask);
-                    }
-                }
+                    })
+                    .collect())
             }
+            _ => Err(invalid()),
         }
-
-        // Pattern: variable < value (numeric)
-        if let Some(caps) = regex::Regex::new(r"(\w+)\s*<\s*(\d+\.?\d*)")
-            .unwrap()
-            .captures(expr)
-        {
-            let var_name = &caps[1];
-            if let Ok(threshold) = caps[2].parse::<f64>() {
-                if let Ok(Variable::Numeric(values)) = self.resolve_variable(var_name) {
-                    if values.len() == n {
-                        for (i, &val) in values.iter().enumerate() {
-                            mask[i] = val < threshold;
-                        }
-                        return Ok(mask);
-                    }
-                }
-            }
-        }
-
-        // If we can't parse the expression, return all true
-        Ok(mask)
     }
 
     /// Create events from variables in context.
@@ -530,6 +500,16 @@ impl TermDataBinding for Term {
         &self,
         context: &FormulaContext,
     ) -> Result<Vec<Box<dyn EventSpec>>, ValidationError> {
+        if self.is_interaction()
+            || self.hrf.is_some()
+            || self.basis.is_some()
+            || self.name.is_some()
+            || !self.params.is_empty()
+        {
+            return Err(ValidationError::InvalidParameter(
+                "Context binding supports plain terms only; use the event-model builder for design construction".into(),
+            ));
+        }
         let mut events = Vec::new();
 
         for event_name in &self.events {

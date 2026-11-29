@@ -24,6 +24,6 @@ pub use axis::{
 pub use errors::{FmriDatasetError, Result};
 pub use frame::{Assay, AssayAnnotations, FmriFrame};
 #[cfg(feature = "nifti")]
-pub use nifti::{NiftiReader, NiftiSource};
+pub use nifti::{write_nifti_map, NiftiReader, NiftiSource};
 pub use selection::{AxisSelection, ReadSelection, Selection};
 pub use space::{FeatureAxis, FeatureSpace, IndexSpace, VolumeSpace};

@@ -6,7 +6,7 @@ use nom::{
     branch::alt,
     bytes::complete::take_while1,
     character::complete::{char, multispace0},
-    combinator::{map, opt, recognize},
+    combinator::{map, map_res, opt, recognize},
     multi::{many0, separated_list0},
     sequence::{delimited, preceded, separated_pair, tuple},
     IResult,
@@ -98,13 +98,16 @@ fn identifier(input: &str) -> IResult<&str, &str> {
 
 /// Parse a number.
 fn number(input: &str) -> IResult<&str, f64> {
-    map(
+    map_res(
         recognize(tuple((
             opt(char('-')),
-            take_while1(|c: char| c.is_numeric()),
-            opt(tuple((char('.'), take_while1(|c: char| c.is_numeric())))),
+            take_while1(|c: char| c.is_ascii_digit()),
+            opt(tuple((
+                char('.'),
+                take_while1(|c: char| c.is_ascii_digit()),
+            ))),
         ))),
-        |s: &str| s.parse::<f64>().unwrap(),
+        |s: &str| s.parse::<f64>(),
     )(input)
 }
 
@@ -356,22 +359,21 @@ fn expr_to_terms(expr: &FormulaExpr) -> Result<Vec<Term>, ValidationError> {
             let left_term = &left_terms[0];
             let right_term = &right_terms[0];
 
+            if [left_term, right_term].iter().any(|term| {
+                term.hrf.is_some()
+                    || term.basis.is_some()
+                    || term.name.is_some()
+                    || term.params.keys().any(|key| key.starts_with('_'))
+            }) {
+                return Err(ValidationError::InvalidParameter(
+                    "Unsupported transformed interaction operands; apply HRF to the complete interaction".into(),
+                ));
+            }
             let mut all_vars = left_term.events.clone();
             all_vars.extend(right_term.events.clone());
-
             let mut term = Term::interaction(all_vars)?;
-
-            if let Some(hrf) = left_term.hrf.clone().or_else(|| right_term.hrf.clone()) {
-                term = term.with_hrf(hrf);
-            }
-
-            for (key, value) in &left_term.params {
-                term.params.insert(key.clone(), value.clone());
-            }
-            for (key, value) in &right_term.params {
-                term.params.insert(key.clone(), value.clone());
-            }
-
+            term.params.extend(left_term.params.clone());
+            term.params.extend(right_term.params.clone());
             Ok(vec![term])
         }
         FormulaExpr::FunctionCall { name, args, kwargs } => {
@@ -389,42 +391,11 @@ fn expr_to_terms(expr: &FormulaExpr) -> Result<Vec<Term>, ValidationError> {
                             "hrf() argument must resolve to exactly one term".to_string(),
                         ));
                     }
-                    let mut term = inner_terms.into_iter().next().unwrap();
-
-                    // Check for HRF type in second positional argument
-                    if args.len() > 1 {
-                        if let FormulaExpr::StringLiteral(hrf_name) = &args[1] {
-                            term = term.with_hrf(hrf_name.as_str());
-                        }
-                    } else {
-                        // Default to canonical HRF
-                        term = term.with_hrf("canonical");
+                    let term = inner_terms.into_iter().next().unwrap();
+                    if term.get_param("_is_trialwise").is_some() {
+                        return Ok(vec![term]);
                     }
-
-                    // Process keyword arguments
-                    for (key, value) in kwargs {
-                        match key.as_str() {
-                            "hrf" | "basis" => {
-                                if let FormulaExpr::StringLiteral(s) = value {
-                                    term = term.with_hrf(s.as_str());
-                                }
-                            }
-                            _ => {
-                                // Store other kwargs as parameters
-                                match value {
-                                    FormulaExpr::StringLiteral(s) => {
-                                        term = term.set_param(key, s.as_str());
-                                    }
-                                    FormulaExpr::Number(n) => {
-                                        term = term.set_param(key, *n);
-                                    }
-                                    _ => {}
-                                }
-                            }
-                        }
-                    }
-
-                    Ok(vec![term])
+                    Ok(vec![apply_hrf(term, &args[1..], kwargs)?])
                 }
                 "trialwise" => {
                     // Trialwise single-trial regressors
@@ -595,29 +566,28 @@ fn expr_to_terms(expr: &FormulaExpr) -> Result<Vec<Term>, ValidationError> {
                     use crate::covariate::CovariateConfig;
                     let mut config = CovariateConfig::default();
 
-                    // Extract variable names from args
-                    let mut covariate_names = Vec::new();
                     for arg in args {
-                        if let Ok(vars) = extract_variables(arg) {
-                            covariate_names.extend(vars);
+                        match arg {
+                            FormulaExpr::Variable(name) => config.covariates.push(name.clone()),
+                            _ => {
+                                return Err(ValidationError::InvalidParameter(
+                                    "covariate() requires named columns".into(),
+                                ))
+                            }
                         }
                     }
-
-                    // If no arguments, we'll use all numeric columns from the data later
-                    // For now, use a special marker
-                    if covariate_names.is_empty() {
-                        covariate_names.push("_all_covariates_".to_string());
-                    }
-
-                    config.covariates = covariate_names;
-
-                    // Process kwargs
                     for (key, value) in kwargs {
                         match (key.as_str(), value) {
-                            ("prefix", FormulaExpr::StringLiteral(s)) => {
+                            ("prefix", FormulaExpr::StringLiteral(s))
+                                if config.prefix.is_none() =>
+                            {
                                 config.prefix = Some(s.clone());
                             }
-                            _ => {}
+                            _ => {
+                                return Err(ValidationError::InvalidParameter(format!(
+                                    "Unsupported covariate option: {key}"
+                                )))
+                            }
                         }
                     }
 
@@ -762,46 +732,7 @@ fn apply_function_to_term(
     kwargs: &[(String, FormulaExpr)],
 ) -> Result<Term, ValidationError> {
     match func_name {
-        "hrf" => {
-            // Apply HRF to the term
-            let hrf_name = if !args.is_empty() {
-                if let FormulaExpr::StringLiteral(s) = &args[0] {
-                    s.as_str()
-                } else {
-                    "canonical"
-                }
-            } else {
-                // Check kwargs for hrf specification
-                kwargs
-                    .iter()
-                    .find(|(k, _)| k == "hrf" || k == "basis")
-                    .and_then(|(_, v)| {
-                        if let FormulaExpr::StringLiteral(s) = v {
-                            Some(s.as_str())
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or("canonical")
-            };
-
-            term = term.with_hrf(hrf_name);
-
-            // Apply any other parameters
-            for (key, value) in kwargs {
-                match value {
-                    FormulaExpr::StringLiteral(s) => {
-                        term = term.set_param(key, s.as_str());
-                    }
-                    FormulaExpr::Number(n) => {
-                        term = term.set_param(key, *n);
-                    }
-                    _ => {}
-                }
-            }
-
-            Ok(term)
-        }
+        "hrf" => apply_hrf(term, args, kwargs),
         "scale" => {
             // Apply scaling parameters
             let center = kwargs
@@ -886,6 +817,42 @@ fn apply_function_to_term(
             func_name
         ))),
     }
+}
+
+fn apply_hrf(
+    mut term: Term,
+    args: &[FormulaExpr],
+    kwargs: &[(String, FormulaExpr)],
+) -> Result<Term, ValidationError> {
+    let invalid = || {
+        ValidationError::InvalidParameter(
+            "HRF requires a single optional name (positional, hrf, or basis)".into(),
+        )
+    };
+    if term.hrf.is_some() {
+        return Err(invalid());
+    }
+    let mut name = match args {
+        [] => None,
+        [FormulaExpr::StringLiteral(name)] => Some(name.as_str()),
+        _ => return Err(invalid()),
+    };
+    for (key, value) in kwargs {
+        if matches!(key.as_str(), "hrf" | "basis") {
+            match value {
+                FormulaExpr::StringLiteral(value) if name.is_none() => name = Some(value),
+                _ => return Err(invalid()),
+            }
+        } else {
+            term = match value {
+                FormulaExpr::StringLiteral(value) => term.set_param(key, value.as_str()),
+                FormulaExpr::Number(value) => term.set_param(key, *value),
+                FormulaExpr::Boolean(value) => term.set_param(key, *value),
+                _ => return Err(invalid()),
+            };
+        }
+    }
+    Ok(term.with_hrf(name.unwrap_or("canonical")))
 }
 
 /// Extract variable names from an expression.

@@ -841,10 +841,12 @@ name = "fmri-data"
 version = "0.1.0-alpha.1"
 dependencies = [
  "flate2",
+ "ndarray 0.16.1",
  "nifti",
  "proptest",
  "serde",
  "serde_json",
+ "sha2",
  "tempfile",
  "thiserror 1.0.69",
 ]
@@ -983,6 +985,7 @@ dependencies = [
  "fmri-reg",
  "ndarray 0.16.1",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -1599,6 +1602,7 @@ version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "882ed72dce9365842bf196bdeedf5055305f11fc8c03dee7bb0194a6cad34841"
 dependencies = [
+ "approx 0.5.1",
  "matrixmultiply",
  "num-complex 0.4.6",
  "num-integer",
@@ -1636,6 +1640,7 @@ dependencies = [
  "byteordered",
  "either",
  "flate2",
+ "ndarray 0.16.1",
  "num-complex 0.4.6",
  "num-derive",
  "num-traits",

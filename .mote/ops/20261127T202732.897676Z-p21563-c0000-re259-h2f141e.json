@@ -1,0 +1,1 @@
+{"actor":"codex-release-plan","entity":"bd-01M61EF9G6CWEM9QYJ1GH9BWR7","kind":"reserve_open","mode":"exclusive","op":"20261127T202732.897676Z-p21563-c0000-re259-h2f141e","paths":["crates/fmrimod/examples/real_multirun.rs","crates/fmrimod/Cargo.toml","evidence/real-multirun"],"reservation_id":"rv-01M8FB26N1C26DZPJJH1CVRPTN","ts":"2026-11-27T20:27:32.897676Z","ttl_s":3600,"v":2}

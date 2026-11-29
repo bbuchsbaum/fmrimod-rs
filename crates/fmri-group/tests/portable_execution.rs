@@ -42,6 +42,7 @@ fn metadata(n: usize, f: usize) -> PortableMetadata {
                 model: "fixture".into(),
                 noise: "known".into(),
                 selection: "all".into(),
+                provenance: None,
             };
             n
         ],

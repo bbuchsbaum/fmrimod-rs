@@ -1,0 +1,173 @@
+{
+  "scope": "staged compute comparison; Rvar validated separately; Rust emits JSON",
+  "grid": 3,
+  "timed_rvar": false,
+  "shape": [
+    300,
+    32,
+    50000
+  ],
+  "retained": 288,
+  "workers": 8,
+  "glts": 2,
+  "noise": "clustered",
+  "block": 1024,
+  "cache_bytes": 33554432,
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 3e-05
+  },
+  "afni_sha256": "a378c256798ac89b3cd2eb89be3ce5a5ac18f016b6205b2c708ef7082e45790c",
+  "rust_sha256": "5ab08c6775fb6528ad570af84dac3e9a0cd6a6c37a2006394d9613980d3b5b70",
+  "design_args": [
+    "-input",
+    "input.nii",
+    "-mask",
+    "mask.nii",
+    "-polort",
+    "1",
+    "-concat",
+    "runs.1D",
+    "-censor",
+    "censor.1D",
+    "-ortvec",
+    "nuisance.1D",
+    "N",
+    "-num_stimts",
+    "2",
+    "-stim_file",
+    "1",
+    "stim1.1D",
+    "-stim_label",
+    "1",
+    "A",
+    "-stim_file",
+    "2",
+    "stim2.1D",
+    "-stim_label",
+    "2",
+    "B",
+    "-num_glt",
+    "2",
+    "-gltsym",
+    "SYM: +A -B",
+    "-glt_label",
+    "1",
+    "difference",
+    "-gltsym",
+    "SYM: +A | +B",
+    "-glt_label",
+    "2",
+    "joint",
+    "-x1D",
+    "design.xmat.1D",
+    "-x1D_stop"
+  ],
+  "afni_args": [
+    "-input",
+    "input.nii",
+    "-mask",
+    "mask.nii",
+    "-matrix",
+    "design.xmat.1D",
+    "-Grid",
+    "3",
+    "-tout",
+    "-fout",
+    "-noFDR",
+    "-Rbeta",
+    "afni_2_beta.nii",
+    "-Rbuck",
+    "afni_2_stat.nii"
+  ],
+  "errors": {
+    "a_b": 2.3841857821338408e-08,
+    "variance": 1.514710401551156e-07,
+    "beta": 3.8146699949948015e-06,
+    "full_f": 5.9175308706471696e-05,
+    "difference_t": 1.8961726624411313e-06,
+    "joint_f": 5.9175336673433776e-05
+  },
+  "samples": [
+    {
+      "afni_wall": 14.382784750079736,
+      "rust_wall": 1.9341890420764685,
+      "afni_stage_times": {
+        "setup_start": 0.11,
+        "search_done": 10.87,
+        "gls_done": 14.3
+      },
+      "rss_bytes": {
+        "afni": 97124352,
+        "rust": 364625920
+      },
+      "rust": {
+        "cached_bytes": 14854248,
+        "cached_factors": 109,
+        "df": 256,
+        "evaluations": 2137648,
+        "fit_seconds": 1.0486425,
+        "full_df": 2,
+        "preparation_seconds": 0.026473416,
+        "preparations": 0
+      }
+    },
+    {
+      "afni_wall": 13.837814625003375,
+      "rust_wall": 1.4534960420569405,
+      "afni_stage_times": {
+        "setup_start": 0.11,
+        "search_done": 10.23,
+        "gls_done": 13.71
+      },
+      "rss_bytes": {
+        "afni": 96763904,
+        "rust": 362872832
+      },
+      "rust": {
+        "cached_bytes": 14854248,
+        "cached_factors": 109,
+        "df": 256,
+        "evaluations": 2137648,
+        "fit_seconds": 1.006028,
+        "full_df": 2,
+        "preparation_seconds": 0.032025875,
+        "preparations": 0
+      }
+    },
+    {
+      "afni_wall": 14.711957457941025,
+      "rust_wall": 1.5962371249916032,
+      "afni_stage_times": {
+        "setup_start": 0.17,
+        "search_done": 10.96,
+        "gls_done": 14.61
+      },
+      "rss_bytes": {
+        "afni": 97828864,
+        "rust": 358694912
+      },
+      "rust": {
+        "cached_bytes": 14854248,
+        "cached_factors": 109,
+        "df": 256,
+        "evaluations": 2137648,
+        "fit_seconds": 1.048485125,
+        "full_df": 2,
+        "preparation_seconds": 0.027202208,
+        "preparations": 0
+      }
+    }
+  ],
+  "source_hashes": {
+    "input.nii": "557d1023a9865ec7575d7a9028c52216985c97b71a0bcfac9c16c23d614e0161",
+    "mask.nii": "bbc29387f4c5d9bd80451d03926093058b915ecfc4f2a1420654dd5e37419ce6",
+    "design.xmat.1D": "9ccd77604c81a4da372603288fb8a097906df90afab02c3105f0de0d4d9ded10",
+    "censor.1D": "abfa335a095bc204de6b34f5053dd4f7e56461719e53193e07e649c009d760ef",
+    "selected.f32le": "3b3a782425bab68b8cd19b9e3185bb55ba5a6aa329e73f068a80bc9e3dcbf881",
+    "case.json": "e04b5ddfe27a977b46309a81f207cc617636db752dfc0a7f58267b16bf0d1843"
+  },
+  "median_afni_setup_search_fit": 14.190000000000001,
+  "median_rust_prepare_fit": 1.075115916
+}

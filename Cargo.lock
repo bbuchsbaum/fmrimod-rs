@@ -983,9 +983,11 @@ dependencies = [
  "fmri-hrf",
  "fmri-noise",
  "fmri-reg",
+ "nalgebra 0.32.6",
  "ndarray 0.16.1",
  "serde_json",
  "sha2",
+ "thiserror 1.0.69",
 ]
 
 [[package]]

@@ -1,19 +1,22 @@
 use std::num::NonZeroUsize;
 
 use fmrimod::{
+    cohort::ScalarCohortBuilder,
     confounds::{
-        estimate_compcor, estimate_compcor_reader, CompCorError, CompCorOptions, CompCorPool,
-        CompCorSource, PoolSize,
+        estimate_compcor, estimate_compcor_reader, select_compcor_rank, CompCorError,
+        CompCorOptions, CompCorPool, CompCorRankOptions, CompCorSource, PoolSize,
     },
     dataset::{
         ExecutionContext, FeatureAxis, FeatureSpace, MemoryBudget, NumericBlock, ObservationId,
         SourceSpec, Values, VolumeSpace,
     },
+    group,
     noise::{ArStart, GapPolicy, ObservationSelection},
     outputs::{DesignColumn, DesignColumns},
     regression::output::{EstimandSet, OutputSpec, Summary, Uncertainty},
     session::{
-        LoadedSubject, ModelSpec, NoisePolicy, PrepareStatus, SelectedNoise, SubjectSession,
+        LoadedSubject, ModelSpec, NoisePolicy, PrepareStatus, SelectedNoise, SubjectOutput,
+        SubjectSession,
     },
 };
 use ndarray::{s, Array2};
@@ -109,7 +112,12 @@ fn assert_span(left: &Array2<f64>, right: &Array2<f64>) {
         close(a / scale, b / scale, 3e-11);
     }
 }
-fn assert_fit(session: &SubjectSession, weight_index: usize, columns: usize, expected: &Value) {
+fn assert_fit(
+    session: &SubjectSession,
+    weight_index: usize,
+    columns: usize,
+    expected: &Value,
+) -> SubjectOutput {
     let estimands =
         EstimandSet::coefficients(vec!["task".into()], vec![weight_index], columns).unwrap();
     let request = OutputSpec::new(estimands).with_uncertainty(Uncertainty::Marginal);
@@ -140,6 +148,7 @@ fn assert_fit(session: &SubjectSession, weight_index: usize, columns: usize, exp
             );
         }
     }
+    output
 }
 
 #[test]
@@ -156,6 +165,15 @@ fn anatomical_and_temporal_match_pinned_phynd_and_independent_r_ols() {
         data.slice(s![.., 0..20]).to_owned(),
         analysis.clone(),
     ));
+    let source = SourceSpec::memory(
+        NumericBlock::new(
+            [data.nrows(), data.ncols()],
+            Values::F64(data.iter().copied().collect()),
+        )
+        .unwrap(),
+    );
+    let context = ExecutionContext::new(MemoryBudget::new(BUDGET));
+    let mut reader = context.open(&source);
     for (pool, key) in [
         (CompCorPool::Anatomical(&reference), "anatomical"),
         (
@@ -169,6 +187,16 @@ fn anatomical_and_temporal_match_pinned_phynd_and_independent_r_ols() {
         let confounds =
             estimate_compcor(&full, &all, baseline.view(), pool, options(2, 3)).unwrap();
         assert_span(&confounds.scores()[0], &array(&f[key]["scores"]));
+        let streamed = estimate_compcor_reader(
+            &mut reader,
+            (&full).into(),
+            &all,
+            baseline.view(),
+            pool,
+            options(2, 2),
+        )
+        .unwrap();
+        assert_span(&streamed.scores()[0], &array(&f[key]["scores"]));
         let run = &confounds.receipt().runs[0];
         let expected_ids = space(numbers(&f[key]["reference"]));
         assert_eq!(run.reference_voxels, expected_ids.ids());
@@ -374,4 +402,120 @@ fn empty_or_misaligned_pools_are_errors_and_ties_are_explicit() {
             fmrimod::dataset::FmriDatasetError::BudgetExceeded { .. }
         ))
     ));
+}
+
+#[test]
+fn glmdenoise_style_rank_matches_independent_r_predictions_and_refit() {
+    let f = fixture();
+    let r = &f["rank_selection"];
+    let data = array(&r["source"]);
+    let n = data.nrows();
+    let selection =
+        ObservationSelection::new(numbers(&f["selected"]["lengths"]), (0..n).collect()).unwrap();
+    let baseline = Array2::from_shape_fn((n, 1), |(i, _)| (i + 1) as f64);
+    let reference = space(20..26);
+    let reference_source = loaded(data.slice(s![.., 20..26]).to_owned(), reference.clone());
+    let candidates = estimate_compcor(
+        &reference_source,
+        &selection,
+        baseline.view(),
+        CompCorPool::Anatomical(&reference),
+        options(2, 2),
+    )
+    .unwrap();
+    let analysis_space = space(0..20);
+    let analysis_data = data.slice(s![.., 0..20]).to_owned();
+    let subject = loaded(analysis_data, analysis_space.clone());
+    let base = spec(array(&f["selected"]["design"]), NoisePolicy::Ols);
+    let rank_options = || CompCorRankOptions {
+        task_columns: &[2],
+        scoring_drift_columns: &[0, 1, 3, 4],
+        scoring_space: &analysis_space,
+        gain_fraction: 0.95,
+        block_features: count(7),
+        budget: MemoryBudget::new(BUDGET),
+    };
+    let model = select_compcor_rank(&subject, &candidates, &base, rank_options()).unwrap();
+    let ranks = model.receipt().rank_selection.as_ref().unwrap();
+    assert_eq!(ranks.chosen_rank, r["chosen"].as_u64().unwrap() as usize);
+    assert_eq!(ranks.scoring_voxels, 20);
+    assert_eq!(ranks.invalid_runs, vec![None; 3]);
+    for (computed, expected) in ranks
+        .median_r_squared
+        .iter()
+        .zip(r["medians"].as_array().unwrap())
+    {
+        close(computed.unwrap(), expected.as_f64().unwrap(), 3e-11);
+    }
+    assert!(model
+        .receipt()
+        .runs
+        .iter()
+        .all(|run| run.effective_rank == ranks.chosen_rank));
+    let mut bad_design = base.clone();
+    bad_design.design.slice_mut(s![19.., 2]).fill(0.0);
+    assert!(matches!(
+        select_compcor_rank(&subject, &candidates, &bad_design, rank_options()),
+        Err(CompCorError::NonestimableBaselineFold { run: 1 })
+    ));
+
+    let noise_free = Array2::from_shape_fn((n, 20), |(i, j)| {
+        100.0 + (i as f64) / 8.0 + (j + 1) as f64 * base.design[(i, 2)]
+    });
+    let no_gain = loaded(noise_free, analysis_space.clone());
+    let zero = select_compcor_rank(&no_gain, &candidates, &base, rank_options()).unwrap();
+    assert_eq!(
+        zero.receipt().rank_selection.as_ref().unwrap().chosen_rank,
+        0
+    );
+    assert_eq!(zero.design().ncols(), base.design.ncols());
+
+    let mut session = SubjectSession::new(subject);
+    session.prepare_compcor(&model, BUDGET).unwrap();
+    let output = assert_fit(&session, 2, model.columns().len(), r);
+    let mut collector = ScalarCohortBuilder::new(
+        vec![group::Subject {
+            observation: ObservationId::new("synthetic").unwrap(),
+            dataset: "fixture".into(),
+            participant: "synthetic".into(),
+            measurement: "two runs".into(),
+        }],
+        group::Estimand {
+            id: "task".into(),
+            definition: "shared task coefficient".into(),
+            units: "BOLD".into(),
+        },
+        session.features().clone(),
+        group::Admission {
+            target: "fixture grid".into(),
+            evidence: "identical synthetic support".into(),
+        },
+        true,
+        BUDGET,
+    )
+    .unwrap();
+    collector.push(0, &output).unwrap();
+    let cohort = collector.finish().unwrap();
+    let path = std::env::temp_dir().join(format!(
+        "fmrimod-compcor-bundle-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos(),
+    ));
+    group::write_cohort_bundle(&path, &cohort, 7, Default::default()).unwrap();
+    let reloaded = group::read_cohort_bundle(&path, Default::default()).unwrap();
+    std::fs::remove_dir_all(&path).unwrap();
+    assert!(matches!(
+        reloaded.variance_origins(),
+        [group::VarianceOrigin::Estimated {
+            approximate: true,
+            ..
+        }]
+    ));
+    assert!(reloaded.fit_receipts()[0].noise.contains("selected rank=1"));
+    assert!(reloaded.fit_receipts()[0]
+        .noise
+        .contains(&ranks.scoring_sha256));
 }

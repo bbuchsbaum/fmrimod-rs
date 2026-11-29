@@ -21,6 +21,9 @@ use crate::{
     session::{LoadedSubject, ModelSpec, NoisePolicy, SelectedNoise},
 };
 
+mod rank;
+pub use rank::{select_compcor_rank, CompCorRankOptions, CompCorRankSelection};
+
 const MIN_SCALE_RATIO: f64 = 1e-8;
 const MIN_SINGULAR_RATIO: f64 = 1e-6;
 const BASELINE_RANK_TOLERANCE: f64 = 1e-12;
@@ -33,12 +36,16 @@ pub enum CompCorError {
     EmptyPool { run: usize },
     #[error("run {run} {operation} did not converge")]
     Decomposition { run: usize, operation: &'static str },
+    #[error("zero-PC task model is not estimable with run {run} held out")]
+    NonestimableBaselineFold { run: usize },
     #[error("CompCor working size overflow")]
     Overflow,
     #[error(transparent)]
     Data(#[from] crate::dataset::FmriDatasetError),
     #[error(transparent)]
     Design(#[from] OutputRequirementError),
+    #[error(transparent)]
+    Fit(#[from] crate::regression::FitError),
 }
 
 type Result<T> = std::result::Result<T, CompCorError>;
@@ -46,6 +53,7 @@ type Result<T> = std::result::Result<T, CompCorError>;
 /// Reference support in the source grid. Anatomical support may be disjoint
 /// from the analysis support. The temporal selector ranks eligible voxels by
 /// detrended variance and uses the number of eligible voxels for the fraction.
+#[derive(Clone, Copy)]
 pub enum CompCorPool<'a> {
     Anatomical(&'a FeatureSpace),
     HighVariance {
@@ -134,6 +142,16 @@ pub struct CompCorReceipt {
     /// Hash of candidate identities and the baseline on retained rows.
     pub input_sha256: String,
     pub runs: Vec<CompCorRunDiagnostics>,
+    pub rank_selection: Option<CompCorRankSelection>,
+}
+
+impl CompCorReceipt {
+    pub(crate) fn matches_source(&self, subject: &LoadedSubject) -> bool {
+        self.subject_id == subject.subject_id()
+            && self.source_version == subject.source_version()
+            && self.verified_source_sha256.as_deref() == subject.verified_source_sha256()
+            && self.source_grid_sha256 == grid_hash(subject.features().space())
+    }
 }
 
 #[derive(Debug)]
@@ -157,6 +175,32 @@ impl CompCor {
     /// Append block-diagonal nuisance columns. Excluded rows are storage
     /// sentinels guarded by the exact selection on the attached model.
     pub fn augment(&self, base: &ModelSpec, budget: MemoryBudget) -> Result<CompCorModel> {
+        self.augment_prefix(base, self.receipt.requested_rank, budget)
+    }
+
+    fn augment_prefix(
+        &self,
+        base: &ModelSpec,
+        prefix: usize,
+        budget: MemoryBudget,
+    ) -> Result<CompCorModel> {
+        let spec = self.augmented_spec(base, prefix, budget)?;
+        let mut receipt = self.receipt.clone();
+        if prefix < receipt.requested_rank {
+            for run in &mut Arc::make_mut(&mut receipt).runs {
+                run.effective_rank = run.effective_rank.min(prefix);
+                run.tied_cutoff = tied_cutoff(&run.singular_values, run.effective_rank);
+            }
+        }
+        Ok(CompCorModel { spec, receipt })
+    }
+
+    fn augmented_spec(
+        &self,
+        base: &ModelSpec,
+        prefix: usize,
+        budget: MemoryBudget,
+    ) -> Result<ModelSpec> {
         if base.observation_ids != self.observation_ids
             || base.design.nrows() != self.observation_ids.len()
             || base.design.ncols() != base.columns.len()
@@ -185,7 +229,10 @@ impl CompCor {
         }
 
         let original_columns = base.design.ncols();
-        let extra = self.scores.iter().map(Array2::ncols).sum::<usize>();
+        let extra = self.scores.iter().try_fold(0_usize, |sum, scores| {
+            sum.checked_add(scores.ncols().min(prefix))
+                .ok_or(CompCorError::Overflow)
+        })?;
         let total_columns = original_columns
             .checked_add(extra)
             .ok_or(CompCorError::Overflow)?;
@@ -200,6 +247,7 @@ impl CompCor {
         let mut columns = base.columns.columns().to_vec();
         let (mut row_offset, mut column_offset) = (0, original_columns);
         for (run, scores) in self.scores.iter().enumerate() {
+            let scores = scores.slice(ndarray::s![.., ..scores.ncols().min(prefix)]);
             let rows = &selection.retained_indices()[row_offset..row_offset + scores.nrows()];
             for (i, &row) in rows.iter().enumerate() {
                 design
@@ -219,16 +267,13 @@ impl CompCor {
             row_offset += scores.nrows();
             column_offset += scores.ncols();
         }
-        Ok(CompCorModel {
-            spec: ModelSpec {
-                design,
-                observation_ids: base.observation_ids.clone(),
-                columns: DesignColumns::new(columns)?,
-                noise: base.noise.clone(),
-                tolerance: base.tolerance,
-                backend: base.backend,
-            },
-            receipt: self.receipt.clone(),
+        Ok(ModelSpec {
+            design,
+            observation_ids: base.observation_ids.clone(),
+            columns: DesignColumns::new(columns)?,
+            noise: base.noise.clone(),
+            tolerance: base.tolerance,
+            backend: base.backend,
         })
     }
 }
@@ -412,11 +457,12 @@ fn estimate(
             source_grid_sha256: grid_hash(source.features.space()),
             input_sha256: input_hash(source.features, &candidates, rows, baseline),
             runs: diagnostics,
+            rank_selection: None,
         }),
     })
 }
 
-pub(crate) fn grid_hash(space: &FeatureSpace) -> String {
+fn grid_hash(space: &FeatureSpace) -> String {
     let mut digest = Sha256::new();
     digest.update(b"fmrimod/feature-grid/v1");
     match space {
@@ -553,7 +599,7 @@ impl RunInput<'_> {
             self.options.budget.bytes() - reserve + numeric_bytes(&[product(n, width)?])?,
         );
 
-        let mut baseline = DMatrix::from_fn(n, p, |i, j| {
+        let baseline = DMatrix::from_fn(n, p, |i, j| {
             if j == 0 {
                 1.0
             } else {
@@ -565,23 +611,11 @@ impl RunInput<'_> {
                 "nonfinite CompCor baseline on a retained row",
             ));
         }
-        for mut column in baseline.column_iter_mut() {
-            let scale = column.amax();
-            if scale > 0.0 {
-                column /= scale;
-            }
-        }
-        let svd = self.svd(baseline, "baseline SVD")?;
-        let rank = svd
-            .singular_values
-            .iter()
-            .take_while(|&&d| d > svd.singular_values[0] * BASELINE_RANK_TOLERANCE)
-            .count();
-        if rank >= n {
+        let basis = orthonormal_span(baseline, BASELINE_RANK_TOLERANCE, self.run, "baseline SVD")?;
+        if basis.ncols() >= n {
             return Err(CompCorError::EmptyPool { run: self.run });
         }
-        let basis = svd.u.unwrap().columns(0, rank).into_owned();
-        let mut scratch = DVector::zeros(rank);
+        let mut scratch = DVector::zeros(basis.ncols());
 
         let (ranked, known_eligible) = if let CompCorMethod::HighVariance(size) = self.method {
             let mut variances = Vec::with_capacity(self.candidates.len());
@@ -658,7 +692,7 @@ impl RunInput<'_> {
             ));
         }
         let factor = factor.ok_or(CompCorError::EmptyPool { run: self.run })?;
-        let svd = self.svd(factor.transpose(), "component SVD")?;
+        let svd = left_svd(factor.transpose(), self.run, "component SVD")?;
         let spectrum = svd.singular_values;
         let top = spectrum[0];
         let rank = spectrum
@@ -695,19 +729,37 @@ impl RunInput<'_> {
             },
         ))
     }
+}
 
-    fn svd(
-        &self,
-        matrix: DMatrix<f64>,
-        operation: &'static str,
-    ) -> Result<SVD<f64, nalgebra::Dyn, nalgebra::Dyn>> {
-        SVD::try_new(matrix, true, false, f64::EPSILON * 5.0, 10_000).ok_or(
-            CompCorError::Decomposition {
-                run: self.run,
-                operation,
-            },
-        )
+fn left_svd(
+    matrix: DMatrix<f64>,
+    run: usize,
+    operation: &'static str,
+) -> Result<SVD<f64, nalgebra::Dyn, nalgebra::Dyn>> {
+    SVD::try_new(matrix, true, false, f64::EPSILON * 5.0, 10_000)
+        .ok_or(CompCorError::Decomposition { run, operation })
+}
+
+fn orthonormal_span(
+    mut columns: DMatrix<f64>,
+    tolerance: f64,
+    run: usize,
+    operation: &'static str,
+) -> Result<DMatrix<f64>> {
+    for mut column in columns.column_iter_mut() {
+        let scale = column.amax();
+        if scale > 0.0 {
+            column /= scale;
+        }
     }
+    let svd = left_svd(columns, run, operation)?;
+    let cutoff = svd.singular_values[0] * tolerance;
+    let rank = svd
+        .singular_values
+        .iter()
+        .take_while(|&&d| d > cutoff)
+        .count();
+    Ok(svd.u.unwrap().columns(0, rank).into_owned())
 }
 
 /// Detrend one voxel, unit-normalize it for PCA, and return log residual scale
@@ -751,6 +803,13 @@ fn standardize(
     }
     voxel /= residual;
     Some(scale.ln() + residual.ln())
+}
+
+fn tied_cutoff(spectrum: &[f64], rank: usize) -> bool {
+    rank > 0
+        && rank < spectrum.len()
+        && spectrum[rank] > spectrum[0] * MIN_SINGULAR_RATIO
+        && spectrum[rank - 1] - spectrum[rank] <= spectrum[0] * MIN_SINGULAR_RATIO
 }
 
 fn product(a: usize, b: usize) -> Result<usize> {

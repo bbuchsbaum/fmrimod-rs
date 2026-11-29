@@ -40,6 +40,49 @@ Rebuild the fixture with
 See the [runnable example](../crates/fmrimod/examples/compcor.rs) and
 [tests](../crates/fmrimod/tests/compcor.rs).
 
+## Selecting a component count across task runs
+
+`select_compcor_rank` accepts a fixed anatomical component estimate, an
+explicit analysis scoring mask, and the base full-grid OLS model. Mark the
+shared task columns and the fixed drift columns. Each non-task design column
+belongs to one run. Reference and scoring voxels are disjoint. The selector
+scores held-out task prediction on a common target, then returns a model
+ready for `SubjectSession::prepare_compcor`. Its receipt records the score
+curve, the chosen rank, invalid candidates, and scoring support. Request a
+fraction of peak gain such as 0.95. Rank zero is valid when no candidate
+improves baseline prediction.
+
+The independent R fixture selected one PC. Median held-out R² was 0.094,
+0.302 and 0.148 for zero, one and two PCs. The Rust test checks the three
+scores, the final coefficients and marginal variance, a nonestimable
+training fold, and the zero-gain case. The portable cohort round trip
+preserves the conditional variance flag and rank-selection provenance.
+Automatic noise-pool discovery, voxelwise HRF tuning, and adaptive
+whitening remain future work. This selector has its own fixed-mask contract.
+
+## Synthetic resource measurement
+
+On arm64 macOS with Rust 1.91.1, the portable release build estimated two
+aCompCor components from a resident synthetic f64 matrix of 180 scans by
+8,000 reference voxels. Measurements used one thread, three fresh processes
+per block size, and the same input and output for each run. Estimation time
+excludes input construction and verification. Peak RSS includes the entire
+process and was read with `wait4`.
+
+| Feature block | Median estimation time | Maximum process RSS |
+| --- | ---: | ---: |
+| 64 | 0.360 s | 28.73 MiB |
+| 256 | 0.136 s | 28.89 MiB |
+| 8,000 | 0.097 s | 37.73 MiB |
+
+The full temporal subspace projector agreed with the analytic two-factor
+span to within 3e-16 in all runs. Both reported singular values agreed across
+block sizes to eight decimal places. These measurements cover resident
+synthetic estimation. Disk and gzip-reader cost, long runs, and whole-brain
+processing still need their own measurements. See the
+[synthetic workload](../evidence/compcor/benchmark.rs) and
+[process measurements](../evidence/compcor/resource.csv).
+
 ## What the existing implementations give us
 
 - **phynd.** At `ca7e0f0dd29551b495f1050a1fdb2171dcf1ee35`,

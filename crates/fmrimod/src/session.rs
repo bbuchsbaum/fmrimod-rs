@@ -9,7 +9,7 @@ use std::{error::Error, fmt, ops::Range, sync::Arc};
 use ndarray::{Array2, Axis, CowArray, Ix2};
 
 use crate::{
-    confounds::{grid_hash, CompCorModel, CompCorReceipt},
+    confounds::{CompCorModel, CompCorReceipt},
     dataset::{
         ArrayReader, ExecutionContext, FeatureAxis, MemoryBudget, ObservationId, ReadSelection,
         Values,
@@ -754,11 +754,7 @@ impl SubjectSession {
         working_budget: usize,
     ) -> Result<PrepareStatus> {
         let receipt = &model.receipt;
-        if receipt.subject_id != self.subject.subject_id()
-            || receipt.source_version != self.subject.source_version()
-            || receipt.verified_source_sha256.as_deref() != self.subject.verified_source_sha256()
-            || receipt.source_grid_sha256 != grid_hash(self.subject.features().space())
-        {
+        if !receipt.matches_source(&self.subject) {
             return Err(SessionError::Invalid(
                 "CompCor reference and analysis source identity differs",
             ));

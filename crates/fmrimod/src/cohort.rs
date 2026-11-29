@@ -378,6 +378,14 @@ impl ScalarCohortBuilder {
                 compcor.method, compcor.requested_rank, compcor.input_sha256,
             )
             .expect("writing to a String is infallible");
+            if let Some(selection) = &compcor.rank_selection {
+                write!(
+                    noise,
+                    "; selected rank={}; rank scoring inputs={}",
+                    selection.chosen_rank, selection.scoring_sha256,
+                )
+                .expect("writing to a String is infallible");
+            }
         }
         self.fits.push(FitReceipt {
             model: format!(

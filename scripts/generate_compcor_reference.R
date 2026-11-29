@@ -75,9 +75,57 @@ selected <- list(lengths = lengths, rows = keep - 1L, phi = phi,
                  design = selected_base, task_beta = fit$coefficients[3, ],
                  task_var = variance, rank = fit$rank, df = fit$df.residual)
 
+# An independent leave-one-run-out prediction oracle. Use a fixed anatomical
+# reference and a single shared task coefficient, plus polynomial drift.
+cv_source <- x
+for (j in 1:20) {
+  cv_source[, j] <- 100 + t * j / 40 + (0.5 + j / 40) * task +
+    ifelse(run == 1, 1.3, -0.8) * (1 + j / 60) * q[, 3] +
+    (0.4 + j / 200) * q[, 6]
+}
+cv_pcs <- matrix(0, n, 4)
+for (fold in 1:2) {
+  held <- which(run == fold)
+  B <- qr(cbind(1, t[held]))
+  nuisance <- qr.resid(B, cv_source[held, 21:26])
+  nuisance <- scale(nuisance, center = FALSE, scale = TRUE)
+  cv_pcs[held, (2 * fold - 1):(2 * fold)] <- svd(nuisance)$u[, 1:2] * sqrt(length(held) - 1)
+}
+cv_scores <- lapply(0:2, function(k) {
+  columns <- if (k == 0) integer() else c(seq_len(k), 2 + seq_len(k))
+  design <- cbind(selected_base, cv_pcs[, columns, drop = FALSE])
+  denom <- error <- numeric(20)
+  for (fold in 1:2) {
+    held <- which(run == fold)
+    train <- which(run != fold)
+    b <- lm.fit(design[train, ], cv_source[train, 1:20])$coefficients[3, ]
+    projection <- qr(cbind(1, t[held]))
+    target <- qr.resid(projection, cv_source[held, 1:20])
+    prediction <- qr.resid(projection, outer(task[held], b))
+    denom <- denom + colSums(target^2)
+    error <- error + colSums((target - prediction)^2)
+  }
+  median(1 - error / denom)
+})
+cv_scores <- unlist(cv_scores)
+gain <- cv_scores - cv_scores[1]
+chosen <- which(gain >= 0.95 * max(gain))[1] - 1L
+stopifnot(chosen >= 1L, cv_scores[chosen + 1L] > cv_scores[1])
+columns <- c(seq_len(chosen), 2 + seq_len(chosen))
+cv_design <- cbind(selected_base, cv_pcs[, columns, drop = FALSE])
+cv_fit <- lm.fit(cv_design, cv_source[, 1:20])
+cv_var <- diag(chol2inv(chol(crossprod(cv_design))))[3] *
+  colSums(cv_fit$residuals^2) / cv_fit$df.residual
+rank_selection <- list(
+  source = cv_source, medians = cv_scores, chosen = chosen,
+  task_beta = cv_fit$coefficients[3, ], task_var = cv_var,
+  rank = cv_fit$rank, df = cv_fit$df.residual
+)
+
 jsonlite::write_json(list(
   provider = list(revision = revision, R = R.version.string,
                   sha256 = as.list(setNames(hashes, basename(files)))),
   source = x, baseline = baseline, design = base,
-  anatomical = ref("acompcor"), temporal = ref("tcompcor"), selected = selected
+  anatomical = ref("acompcor"), temporal = ref("tcompcor"), selected = selected,
+  rank_selection = rank_selection
 ), args[[2]], digits = NA, auto_unbox = TRUE, pretty = FALSE)

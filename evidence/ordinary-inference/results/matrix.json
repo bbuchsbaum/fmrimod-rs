@@ -1,0 +1,1044 @@
+[
+  {
+    "index": 0,
+    "cell": {
+      "id": "white",
+      "noise": [
+        0.0,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 1,
+    "cell": {
+      "id": "low",
+      "noise": [
+        0.45,
+        0.25
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 2,
+    "cell": {
+      "id": "cancel",
+      "noise": [
+        0.7,
+        -0.2
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 3,
+    "cell": {
+      "id": "memory",
+      "noise": [
+        0.8,
+        0.6
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 4,
+    "cell": {
+      "id": "moderate",
+      "noise": [
+        0.4,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 5,
+    "cell": {
+      "id": "persistent",
+      "noise": [
+        0.95,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 6,
+    "cell": {
+      "id": "block",
+      "noise": [
+        0.8,
+        0.6
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "legacy_block",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.5,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 2.961764340429757
+  },
+  {
+    "index": 7,
+    "cell": {
+      "id": "event",
+      "noise": [
+        0.8,
+        0.6
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "legacy_event",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.5,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 3.0125469017776734
+  },
+  {
+    "index": 8,
+    "cell": {
+      "id": "offgrid",
+      "noise": [
+        0.963,
+        -0.135
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 9,
+    "cell": {
+      "id": "near_white",
+      "noise": [
+        0.79,
+        -0.785
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 10,
+    "cell": {
+      "id": "edge",
+      "noise": [
+        0.99,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 11,
+    "cell": {
+      "id": "brief",
+      "noise": [
+        0.55,
+        0.1
+      ],
+      "tr": 3.0,
+      "minutes": 3,
+      "runs": 1,
+      "task": "block",
+      "gaps": "none",
+      "nuisance": "drift",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      60,
+      3
+    ],
+    "condition": 2.565762390262761
+  },
+  {
+    "index": 12,
+    "cell": {
+      "id": "rapid",
+      "noise": [
+        0.91,
+        -0.35
+      ],
+      "tr": 0.5,
+      "minutes": 3,
+      "runs": 1,
+      "task": "rapid",
+      "gaps": "cluster",
+      "nuisance": "motion",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      306,
+      9
+    ],
+    "condition": 20.166906154895404
+  },
+  {
+    "index": 13,
+    "cell": {
+      "id": "slow",
+      "noise": [
+        0.48,
+        0.29
+      ],
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 2,
+      "task": "slow",
+      "gaps": "scatter",
+      "nuisance": "motion",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      270,
+      19
+    ],
+    "condition": 17.619749805893562
+  },
+  {
+    "index": 14,
+    "cell": {
+      "id": "multiband",
+      "noise": [
+        0.78,
+        0.22
+      ],
+      "tr": 0.8,
+      "minutes": 5,
+      "runs": 1,
+      "task": "mixed",
+      "gaps": "none",
+      "nuisance": "full",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      375,
+      19
+    ],
+    "condition": 37.638116108252625
+  },
+  {
+    "index": 15,
+    "cell": {
+      "id": "mixed",
+      "noise": [
+        0.73,
+        -0.27
+      ],
+      "tr": 1.5,
+      "minutes": 5,
+      "runs": 2,
+      "task": "mixed",
+      "gaps": "cluster",
+      "nuisance": "full",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      340,
+      37
+    ],
+    "condition": 37.69096297955432
+  },
+  {
+    "index": 16,
+    "cell": {
+      "id": "longrun",
+      "noise": [
+        0.55,
+        0.23
+      ],
+      "tr": 2.0,
+      "minutes": 20,
+      "runs": 1,
+      "task": "block",
+      "gaps": "scatter",
+      "nuisance": "full",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      540,
+      26
+    ],
+    "condition": 51.01061451905006
+  },
+  {
+    "index": 17,
+    "cell": {
+      "id": "tenmin",
+      "noise": [
+        0.89,
+        -0.16
+      ],
+      "tr": 1.5,
+      "minutes": 10,
+      "runs": 1,
+      "task": "rapid",
+      "gaps": "cluster",
+      "nuisance": "motion",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      340,
+      12
+    ],
+    "condition": 19.4957436658157
+  },
+  {
+    "index": 18,
+    "cell": {
+      "id": "fir",
+      "noise": [
+        0.66,
+        0.24
+      ],
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 2,
+      "task": "fir",
+      "gaps": "scatter",
+      "nuisance": "motion",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      270,
+      26
+    ],
+    "condition": 28.40483747559188
+  },
+  {
+    "index": 19,
+    "cell": {
+      "id": "four",
+      "noise": [
+        0.4,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 4,
+      "task": "block",
+      "gaps": "none",
+      "nuisance": "drift",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      360,
+      9
+    ],
+    "condition": 2.2999285207143485
+  },
+  {
+    "index": 20,
+    "cell": {
+      "id": "eight",
+      "noise": [
+        0.95,
+        0.0
+      ],
+      "tr": 3.0,
+      "minutes": 3,
+      "runs": 8,
+      "task": "slow",
+      "gaps": "scatter",
+      "nuisance": "drift",
+      "arm": "primary",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      432,
+      17
+    ],
+    "condition": 2.18652551288325
+  },
+  {
+    "index": 21,
+    "cell": {
+      "id": "above",
+      "noise": [
+        0.995,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 22,
+    "cell": {
+      "id": "short",
+      "noise": [
+        0.4,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "legacy_short",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      36,
+      3
+    ],
+    "condition": 5.695479335811146
+  },
+  {
+    "index": 23,
+    "cell": {
+      "id": "heavy",
+      "noise": [
+        0.4,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "legacy_heavy",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      72,
+      3
+    ],
+    "condition": 1.0086748117375037
+  },
+  {
+    "index": 24,
+    "cell": {
+      "id": "multi_scale",
+      "noise": "long",
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 25,
+    "cell": {
+      "id": "pink_slow",
+      "noise": "pink",
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 26,
+    "cell": {
+      "id": "pink_event",
+      "noise": "fractional",
+      "tr": 0.8,
+      "minutes": 5,
+      "runs": 1,
+      "task": "rapid",
+      "gaps": "scatter",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      338,
+      10
+    ],
+    "condition": 20.31636265235613
+  },
+  {
+    "index": 27,
+    "cell": {
+      "id": "respiratory",
+      "noise": "resp",
+      "tr": 0.5,
+      "minutes": 3,
+      "runs": 1,
+      "task": "mixed",
+      "gaps": "cluster",
+      "nuisance": "full",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      306,
+      18
+    ],
+    "condition": 48.864480496347916
+  },
+  {
+    "index": 28,
+    "cell": {
+      "id": "cardiac",
+      "noise": "alias",
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 2,
+      "task": "block",
+      "gaps": "scatter",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      270,
+      19
+    ],
+    "condition": 18.533557756761827
+  },
+  {
+    "index": 29,
+    "cell": {
+      "id": "oscillatory",
+      "noise": "osc",
+      "tr": 1.5,
+      "minutes": 5,
+      "runs": 2,
+      "task": "block",
+      "gaps": "cluster",
+      "nuisance": "full",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      340,
+      37
+    ],
+    "condition": 45.22691186361251
+  },
+  {
+    "index": 30,
+    "cell": {
+      "id": "second",
+      "noise": "order2",
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 1,
+      "task": "slow",
+      "gaps": "none",
+      "nuisance": "drift",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      150,
+      4
+    ],
+    "condition": 2.6091713249063675
+  },
+  {
+    "index": 31,
+    "cell": {
+      "id": "mixed_time",
+      "noise": "long_short",
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 2,
+      "task": "mixed",
+      "gaps": "cluster",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      264,
+      19
+    ],
+    "condition": 24.343508352981367
+  },
+  {
+    "index": 32,
+    "cell": {
+      "id": "alternating",
+      "noise": "alternating",
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 1,
+      "task": "rapid",
+      "gaps": "none",
+      "nuisance": "drift",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      90,
+      3
+    ],
+    "condition": 6.3605923913960964
+  },
+  {
+    "index": 33,
+    "cell": {
+      "id": "state",
+      "noise": "change",
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 4,
+      "task": "slow",
+      "gaps": "none",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      360,
+      33
+    ],
+    "condition": 23.141545883202642
+  },
+  {
+    "index": 34,
+    "cell": {
+      "id": "variance",
+      "noise": "scale",
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 8,
+      "task": "block",
+      "gaps": "scatter",
+      "nuisance": "drift",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      648,
+      17
+    ],
+    "condition": 2.756315106113689
+  },
+  {
+    "index": 35,
+    "cell": {
+      "id": "high_motion",
+      "noise": [
+        0.84,
+        0.12
+      ],
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 1,
+      "task": "mixed",
+      "gaps": "severe",
+      "nuisance": "full",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      90,
+      19
+    ],
+    "condition": 33.984869185628945
+  },
+  {
+    "index": 36,
+    "cell": {
+      "id": "tails",
+      "noise": [
+        0.8,
+        0.3
+      ],
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 1,
+      "task": "rapid",
+      "gaps": "cluster",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "t4"
+    },
+    "design": [
+      132,
+      10
+    ],
+    "condition": 20.737687783012138
+  },
+  {
+    "index": 37,
+    "cell": {
+      "id": "motion_burst",
+      "noise": [
+        0.7,
+        -0.2
+      ],
+      "tr": 1.5,
+      "minutes": 5,
+      "runs": 2,
+      "task": "mixed",
+      "gaps": "scatter",
+      "nuisance": "full",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "outliers"
+    },
+    "design": [
+      360,
+      37
+    ],
+    "condition": 40.089639023603674
+  },
+  {
+    "index": 38,
+    "cell": {
+      "id": "hrf_delay",
+      "noise": [
+        0.65,
+        0.2
+      ],
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 2,
+      "task": "slow",
+      "gaps": "scatter",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 1.0,
+      "err": "delay"
+    },
+    "design": [
+      270,
+      19
+    ],
+    "condition": 21.748252137607565
+  },
+  {
+    "index": 39,
+    "cell": {
+      "id": "task_locked",
+      "noise": [
+        0.55,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 5,
+      "runs": 2,
+      "task": "block",
+      "gaps": "none",
+      "nuisance": "motion",
+      "arm": "stress",
+      "n": 20000,
+      "signal": 0.0,
+      "err": "confound"
+    },
+    "design": [
+      300,
+      19
+    ],
+    "condition": 14.21060420257808
+  },
+  {
+    "index": 40,
+    "cell": {
+      "id": "tail_white",
+      "noise": [
+        0.0,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "tail",
+      "n": 200000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 41,
+    "cell": {
+      "id": "tail_persistent",
+      "noise": [
+        0.95,
+        0.0
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "sin",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "tail",
+      "n": 200000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 1.0382433713612993
+  },
+  {
+    "index": 42,
+    "cell": {
+      "id": "tail_event",
+      "noise": [
+        0.8,
+        0.6
+      ],
+      "tr": 2.0,
+      "minutes": 3,
+      "runs": 2,
+      "task": "legacy_event",
+      "gaps": "old",
+      "nuisance": "constant",
+      "arm": "tail",
+      "n": 200000,
+      "signal": 0.0,
+      "err": "gaussian"
+    },
+    "design": [
+      158,
+      3
+    ],
+    "condition": 3.0125469017776734
+  }
+]

@@ -9,17 +9,18 @@ from panel import CELLS,DESIGNS
 ROOT=Path(__file__).resolve().parent
 LABELS={'white':'Slow sinusoid','respiratory':'Rapid mixed task','cardiac':'40 s block',
         'faster':'Faster sinusoid','repeat4':'Four runs','repeat8':'Eight runs',
-        'event':'Event task','oscillatory':'Block at TR 1.5 s','transfer30':'30 s block'}
-PANELS=['simulations','focus','bands','joint','alignment']
-SIZES=[111,52,66,115,58]
-COUNTS=[613,364,330,460,406]
+        'event':'Event task','oscillatory':'Block at TR 1.5 s','transfer30':'30 s block','transfer28':'28 s block'}
+PANELS=['simulations','focus','bands','joint','alignment','folded']
+SIZES=[111,52,66,115,58,135]
+COUNTS=[613,364,330,460,406,675]
 NAMES={'fixed':'Fixed template','fixed1':'Fixed template, bank 1','known':'Known shape',
        'directional':'Directional ARMA','old_hull':'19-shape envelope','fixed_hull':'Template envelope',
        'earlier':'New rule on 19 shapes','no_lines':'No periodic paths','population':'Population grid',
        'wider':'Extra backgrounds','cap45':'45% cap','informed':'First-session peaks',
        'assignment':'Assignment inversion','continuous':'Full box','lattice':'Lattice',
        'discrete':'Discrete lines','typical':'Narrow bands','wide':'Wide bands',
-       'uniform':'Uniform','peak0':'Task peak, bank 0','peak1':'Task peak, bank 1'}
+       'uniform':'Uniform','peak0':'Task peak, bank 0','peak1':'Task peak, bank 1',
+       'mean0':'Mean, bank 0','mean1':'Mean, bank 1','balanced0':'Balanced, bank 0','balanced1':'Balanced, bank 1'}
 
 
 def read(path):
@@ -39,6 +40,8 @@ def failure(m):
     if m['power']['2.8']['loss']['interval'][1]>.1:
         reasons.append('power')
     assert m['passes']==(not reasons)
+    if not m.get('prepared',True):
+        reasons.append('preparation failed')
     return ', '.join(reasons) or 'Pass'
 
 
@@ -47,7 +50,8 @@ def extract(panel,name,g,index,truth,row,key,m):
            tr_seconds=g['tr'],case_index=index,case_label=truth,law=json.dumps(row['truth'],separators=(',',':')),
            method=key,seed='-'.join(map(str,row['seed'])),input_sha256=row['input_sha256'],
            covariance_sha256=row['covariance_sha256'],unit_gls_sd=row['unit'],
-           absolute_effect=row.get('absolute_effect'),decision=failure(m))
+           absolute_effect=row.get('absolute_effect'),decision=failure(m),
+           prepared=m.get('prepared',True),accepted=m.get('accepted',m['passes']))
     for k in ['attempts','success','paired','conditional_misses','joint','bias','sd',
               'mean_se','se_ratio','mean_width','median_width','coverage_pass','se_pass','precision_pass','passes']:
         r[k]=m[k]
@@ -129,11 +133,11 @@ def display(v,mul=100.,digits=2):
 
 def grouped(name,study,method,ids):
     fits=[study['results'][i]['methods'][method] for i in ids]
-    return [LABELS[name],NAMES[method],str(sum(f['passes'] for f in fits))+'/'+str(len(fits)),
+    return [LABELS[name],NAMES[method],str(sum(f.get('accepted',f['passes']) for f in fits))+'/'+str(len(fits)),
             display([m['coverage']['rate'] for m in fits]),
             display([m['relative_width']['value'] for m in fits],1.,3),
             display([m['power']['2.8']['rejection']['rate'] for m in fits]),
-            ', '.join(str(i) for i,m in zip(ids,fits) if not m['passes']) or '—']
+            ', '.join(str(i) for i,m in zip(ids,fits) if not m.get('accepted',m['passes'])) or '—']
 
 
 def render(panels,scans,staged):
@@ -212,6 +216,46 @@ def render(panels,scans,staged):
          ['cardiac','transfer30'],['uniform','peak0','peak1'],[*range(5,17),*range(22,29)])]:
         out.extend(['## '+title,'',text+' Ranges span the specified cases. Each row is scored separately.',''])
         table(out,headers,[grouped(name,panels[section][name],method,ids) for name in designs for method in methods])
+    out.extend(['## Balancing the worst expected width','',
+                '[Revised grid comparison](FOLDED.md) using two independent preparations per '
+                'objective. A fit requires convergence as well as the original per-case conditions. '
+                'The [135 new cases](results/folded.json) use 40,000 fresh outcomes each.',''])
+    methods=['mean0','mean1','balanced0','balanced1']
+    names=['cardiac','transfer30','transfer28']
+    sets=[('Previous frequency and task checks',[*range(5,17),*range(22,29)]),
+          ('New stratified frequencies',range(29,45)),
+          ('Original examples and controls',range(5)),
+          ('Outside-family stresses',range(17,22))]
+    pairs=[]
+    for name in names:
+        rows=panels['folded'][name]['results']
+        for objective in ['mean','balanced']:
+            summary=[LABELS[name],objective.capitalize()]
+            for _,ids in sets:
+                passed=sum(all(rows[i]['methods'][objective+str(j)]['accepted'] for j in range(2))
+                           for i in ids)
+                summary.append(f'{passed}/{len(ids)}')
+            pairs.append(summary)
+    out.extend(['Each count requires that the **same case pass in both banks**. '
+                'The primary comparison requires 19/19 in the balanced rows on the first two '
+                'designs. Transfer additionally requires 19/19 on the 28 s design and 16/16 '
+                'new cases on all three. Controls and stresses are shown separately.',''])
+    table(out,['Design','Objective','Frequency and task','New frequencies','Controls','Stresses'],pairs)
+    for title,ids in sets:
+        out.extend(['### '+title,''])
+        table(out,headers,[grouped(n,panels['folded'][n],m,ids) for n in names for m in methods])
+    timings=[]
+    for name in names:
+        for i,bank in enumerate(panels['folded'][name]['preparation']):
+            g=bank['guard']
+            timings.append([LABELS[name],i,len(bank['grid']),g['nodes'],
+                            ' / '.join('yes' if fit['success'] else 'no' for fit in bank['optimizer']),
+                            ' / '.join(f'{f:.4f}' for f in g['scales']),f"{bank['seconds']:.1f}"])
+    out.extend(['### Shared preparation cost','',
+                'Each pair of objectives uses one set of Gaussian endpoint projections. '
+                'The times include both training objectives and continuous calibration.',''])
+    table(out,['Design','Bank','Fitted shapes','Nodes','Converged (mean / balanced)',
+               'Multipliers (mean / balanced)','Seconds'],timings)
     out.extend(['## Computation for the continuous extensions','',
                 'These are elapsed preparation times from the experiments, once per design and '
                 'bank, with other workers active. They include training and nested calibration '

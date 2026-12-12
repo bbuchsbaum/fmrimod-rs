@@ -87,7 +87,7 @@ python "$Q/timing.py" "$D/cost.json"
 After following [the design example](USE.md) in the same shell, run
 the following to check all 120,000 example simulations with independent
 GLS and shifted refits. These are demonstration data, excluded from
-the five experimental panels.
+the six experimental panels.
 
 ```sh
 python "$Q/test_design.py" "$EXAMPLE/example.json" "$EXAMPLE" "$D/example_checks.json"
@@ -205,3 +205,74 @@ python "$Q/peaks.py" "$D/development"
 The [focused weights](results/weighting.json) and
 [task-frequency comparison](results/peak_screen.json) informed the
 two later protocols. Those protocols use their own fresh draws.
+
+## Final block-design comparison
+
+The [folded-grid protocol](FOLDED.md) followed a failed transfer study.
+The development programs compare frequency spacing, temperature and
+training objectives. Their numeric power predictions are approximate.
+One denser grid did not converge under the original objective. That
+candidate is recorded as unscored. The following replays the diagnostics.
+
+```sh
+mkdir "$D/oscillators"
+python "$Q/alias_pilot.py" "$D/alias_pilot.json"
+for design in 0 1
+do
+  python "$Q/density.py" "$D/oscillators" "$design" peak 1.0 0.75 1.5 check
+  python "$Q/minwidth.py" "$D/oscillators" "$design"
+done
+```
+
+The corresponding records are collected by filename in
+[folded_pilot.json](results/folded_pilot.json). Repeat the independent
+dense checks, the study and the audit with the following commands.
+
+```sh
+python "$Q/folded_check.py" "$D/folded_checks.json"
+python -u "$Q/folded_study.py" "$D/folded" 3
+python "$Q/audit_folded.py" "$D/folded/folded.json" "$D/audit_folded.json"
+```
+
+The runner checks source hashes from [the archived small
+fixture](results/folded_checks.json). On this fixture the mean objective
+reached its iteration cap. The check required rejection of that bank,
+and used the converged balanced rule for the serialization check.
+[audit_folded.py](audit_folded.py) checks all input hashes, the projected
+GLS reference, coverage and precision decisions, training support,
+frequency margins and held-out strata. It reconstructs the binding
+calibration draws and compares their roots and risks with independent
+dense precision calculations. It additionally replays cases 10 and 29
+through the separate one-bank interval path on every design.
+
+## Rebuild tables and figures
+
+Run the offline integrity check within the released tree. It checks
+the ledger, internal source and audit hashes, CSV entries, local links,
+SVG structure, comparison counts and seed uniqueness. It does not
+download external data or repeat the fits. The JSON contains timing
+fields, so a new run normally has a different file hash. To compare
+reports, regenerate derivatives of the archived JSON in scratch space.
+
+```sh
+python "$Q/integrity.py"
+python "$Q/tabulate.py" "$D/display"
+python "$Q/chart.py" "$D/display/results/summary.svg"
+python "$Q/alias_plot.py" "$D/display/results/alias.svg"
+for name in TABLES.md results/estimates.csv results/summary.svg results/alias.svg
+do
+  cmp "$Q/$name" "$D/display/$name"
+done
+```
+
+The CSV is one row per case and method. Cases in the main and focused
+experiments use [panel.py](panel.py) labels. Other case numbers are
+zero-based indices from their protocols. The law field is either an
+[earlier covariance identifier](../ordinary-inference/broader.py),
+an ARMA parameter pair, or a sum of variance fraction, time constant
+in seconds and frequency in Hz triples. Rates and limits are proportions.
+`unit_gls_sd` uses unit marginal covariance scale. `joint` is successful
+and covered per attempt. `passes` scores the statistical conditions
+and `accepted` also requires preparation success. A missing SE or
+optional absolute-effect comparison is left blank. An empty case
+label denotes a numbered scenario.

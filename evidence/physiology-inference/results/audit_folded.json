@@ -1,0 +1,66 @@
+{
+  "panel": "folded",
+  "input": "b18faa3cdce60ae62afd011004de79eb3013c26c704c803da10b6889854cb5b8",
+  "auditor": "bdad539824bd8bec0082b53dd952e7658db508bc3a862d955867ad560046a318",
+  "helpers": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "loader": "bb0d5a33f0d300c84898268f6af637a77f127bb13a7e371aa2a191eb984bd316",
+  "max_unit_sd_difference": 6.938893903907228e-16,
+  "counts": {
+    "cells": 135,
+    "independent_datasets": 5400000,
+    "known_failed": 0,
+    "comparisons": 675,
+    "failed_fits": 0
+  },
+  "independent_refits": 960000,
+  "binding_checks": [
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515606936991
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515408991604
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515504494214
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.047535153791981616
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515491819804
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.047535155804261285
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515558971423
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.0475351562410286
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.0475351559334006
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515386014501
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515353488966
+    },
+    {
+      "max_multiplier_error": 0.0,
+      "risk": 0.04753515421399219
+    }
+  ]
+}

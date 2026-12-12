@@ -151,6 +151,102 @@ These rows use both independent banks of the [40%-focused objective](FOCUS.md). 
 | 30 s block | Task peak, bank 0 | 13/19 | 95.57–97.18 | 1.050–1.184 | 66.58–75.67 | 6, 11, 22, 23, 27, 28 |
 | 30 s block | Task peak, bank 1 | 13/19 | 95.53–97.23 | 1.050–1.193 | 66.02–75.83 | 6, 11, 22, 23, 27, 28 |
 
+## Balancing the worst expected width
+
+[Revised grid comparison](FOLDED.md) using two independent preparations per objective. A fit requires convergence as well as the original per-case conditions. The [135 new cases](results/folded.json) use 40,000 fresh outcomes each.
+
+Each count requires that the **same case pass in both banks**. The primary comparison requires 19/19 in the balanced rows on the first two designs. Transfer additionally requires 19/19 on the 28 s design and 16/16 new cases on all three. Controls and stresses are shown separately.
+
+| Design | Objective | Frequency and task | New frequencies | Controls | Stresses |
+| --- | --- | --- | --- | --- | --- |
+| 40 s block | Mean | 18/19 | 16/16 | 5/5 | 5/5 |
+| 40 s block | Balanced | 19/19 | 16/16 | 5/5 | 5/5 |
+| 30 s block | Mean | 19/19 | 16/16 | 5/5 | 5/5 |
+| 30 s block | Balanced | 19/19 | 16/16 | 5/5 | 5/5 |
+| 28 s block | Mean | 9/19 | 10/16 | 4/5 | 2/5 |
+| 28 s block | Balanced | 9/19 | 8/16 | 4/5 | 2/5 |
+
+### Previous frequency and task checks
+
+| Design | Method | Passes | Coverage (%) | Relative width | Rejection (%) | Failed rows |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 s block | Mean, bank 0 | 18/19 | 95.11–96.59 | 1.015–1.144 | 69.75–78.94 | 10 |
+| 40 s block | Mean, bank 1 | 18/19 | 95.30–96.70 | 1.023–1.151 | 69.32–78.50 | 10 |
+| 40 s block | Balanced, bank 0 | 19/19 | 95.27–96.32 | 1.021–1.113 | 71.33–78.62 | — |
+| 40 s block | Balanced, bank 1 | 19/19 | 95.23–96.20 | 1.021–1.108 | 71.59–78.61 | — |
+| 30 s block | Mean, bank 0 | 19/19 | 95.19–96.35 | 1.026–1.135 | 70.16–77.67 | — |
+| 30 s block | Mean, bank 1 | 19/19 | 95.24–96.22 | 1.027–1.122 | 70.32–77.68 | — |
+| 30 s block | Balanced, bank 0 | 19/19 | 95.20–96.39 | 1.025–1.128 | 70.14–77.86 | — |
+| 30 s block | Balanced, bank 1 | 19/19 | 95.25–96.42 | 1.030–1.126 | 70.21–77.53 | — |
+| 28 s block | Mean, bank 0 | 9/19 | 95.14–96.88 | 1.021–1.278 | 59.43–78.31 | 9, 10, 11, 22, 23, 24, 25, 26, 27, 28 |
+| 28 s block | Mean, bank 1 | 9/19 | 95.23–97.19 | 1.020–1.285 | 59.28–78.32 | 9, 10, 11, 22, 23, 24, 25, 26, 27, 28 |
+| 28 s block | Balanced, bank 0 | 9/19 | 95.09–97.30 | 1.018–1.284 | 59.34–78.51 | 9, 10, 11, 22, 23, 24, 25, 26, 27, 28 |
+| 28 s block | Balanced, bank 1 | 9/19 | 95.14–97.36 | 1.017–1.307 | 57.96–78.55 | 9, 10, 11, 22, 23, 24, 25, 26, 27, 28 |
+
+### New stratified frequencies
+
+| Design | Method | Passes | Coverage (%) | Relative width | Rejection (%) | Failed rows |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 s block | Mean, bank 0 | 16/16 | 95.25–96.41 | 1.015–1.139 | 70.43–78.80 | — |
+| 40 s block | Mean, bank 1 | 16/16 | 95.33–96.47 | 1.023–1.144 | 70.15–78.37 | — |
+| 40 s block | Balanced, bank 0 | 16/16 | 95.37–96.30 | 1.021–1.115 | 71.36–78.48 | — |
+| 40 s block | Balanced, bank 1 | 16/16 | 95.31–96.17 | 1.020–1.113 | 71.72–78.51 | — |
+| 30 s block | Mean, bank 0 | 16/16 | 95.32–96.23 | 1.032–1.137 | 70.10–77.47 | — |
+| 30 s block | Mean, bank 1 | 16/16 | 95.32–96.19 | 1.030–1.134 | 70.24–77.56 | — |
+| 30 s block | Balanced, bank 0 | 16/16 | 95.27–96.52 | 1.031–1.134 | 70.36–77.50 | — |
+| 30 s block | Balanced, bank 1 | 16/16 | 95.35–96.50 | 1.034–1.134 | 70.34–77.39 | — |
+| 28 s block | Mean, bank 0 | 10/16 | 95.25–97.73 | 1.020–1.338 | 55.98–78.48 | 37, 38, 39, 40, 41, 42 |
+| 28 s block | Mean, bank 1 | 10/16 | 95.25–97.95 | 1.019–1.368 | 54.02–78.57 | 37, 38, 39, 40, 41, 42 |
+| 28 s block | Balanced, bank 0 | 8/16 | 95.19–97.02 | 1.017–1.266 | 61.07–78.63 | 36, 37, 38, 39, 40, 41, 42, 43 |
+| 28 s block | Balanced, bank 1 | 9/16 | 95.19–97.15 | 1.016–1.293 | 59.22–78.70 | 37, 38, 39, 40, 41, 42, 43 |
+
+### Original examples and controls
+
+| Design | Method | Passes | Coverage (%) | Relative width | Rejection (%) | Failed rows |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 s block | Mean, bank 0 | 5/5 | 95.23–95.67 | 1.024–1.080 | 74.05–78.18 | — |
+| 40 s block | Mean, bank 1 | 5/5 | 95.29–95.77 | 1.031–1.089 | 73.38–77.76 | — |
+| 40 s block | Balanced, bank 0 | 5/5 | 95.32–96.25 | 1.029–1.112 | 72.09–77.88 | — |
+| 40 s block | Balanced, bank 1 | 5/5 | 95.24–96.26 | 1.028–1.105 | 72.56–77.91 | — |
+| 30 s block | Mean, bank 0 | 5/5 | 95.19–95.88 | 1.030–1.105 | 72.01–77.69 | — |
+| 30 s block | Mean, bank 1 | 5/5 | 95.25–95.95 | 1.030–1.107 | 72.00–77.68 | — |
+| 30 s block | Balanced, bank 0 | 5/5 | 95.11–96.20 | 1.032–1.123 | 70.96–77.48 | — |
+| 30 s block | Balanced, bank 1 | 5/5 | 95.25–96.34 | 1.032–1.131 | 70.42–77.64 | — |
+| 28 s block | Mean, bank 0 | 4/5 | 95.12–97.26 | 1.027–1.261 | 60.86–77.92 | 2 |
+| 28 s block | Mean, bank 1 | 4/5 | 95.08–97.40 | 1.024–1.271 | 60.25–78.05 | 2 |
+| 28 s block | Balanced, bank 0 | 4/5 | 95.04–97.59 | 1.022–1.273 | 60.41–78.16 | 2 |
+| 28 s block | Balanced, bank 1 | 4/5 | 94.99–97.62 | 1.021–1.296 | 58.79–78.23 | 2 |
+
+### Outside-family stresses
+
+| Design | Method | Passes | Coverage (%) | Relative width | Rejection (%) | Failed rows |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 s block | Mean, bank 0 | 5/5 | 94.22–96.30 | 0.996–1.096 | 73.26–79.48 | — |
+| 40 s block | Mean, bank 1 | 5/5 | 94.30–96.35 | 1.003–1.099 | 73.08–79.15 | — |
+| 40 s block | Balanced, bank 0 | 5/5 | 94.54–96.41 | 0.991–1.136 | 69.93–79.83 | — |
+| 40 s block | Balanced, bank 1 | 5/5 | 94.55–95.98 | 0.992–1.095 | 72.40–79.76 | — |
+| 30 s block | Mean, bank 0 | 5/5 | 94.23–96.19 | 1.006–1.131 | 70.03–78.03 | — |
+| 30 s block | Mean, bank 1 | 5/5 | 94.12–96.07 | 0.999–1.126 | 70.43–78.41 | — |
+| 30 s block | Balanced, bank 0 | 5/5 | 94.41–96.17 | 1.022–1.120 | 70.72–76.88 | — |
+| 30 s block | Balanced, bank 1 | 5/5 | 94.33–96.24 | 1.016–1.118 | 70.89–77.31 | — |
+| 28 s block | Mean, bank 0 | 2/5 | 82.56–96.14 | 0.725–1.171 | 67.50–90.18 | 18, 19, 20 |
+| 28 s block | Mean, bank 1 | 3/5 | 82.51–96.13 | 0.725–1.158 | 68.53–90.13 | 18, 19 |
+| 28 s block | Balanced, bank 0 | 2/5 | 82.31–96.45 | 0.720–1.235 | 63.15–90.42 | 18, 19, 20 |
+| 28 s block | Balanced, bank 1 | 2/5 | 82.32–96.42 | 0.722–1.247 | 62.41–90.29 | 18, 19, 20 |
+
+### Shared preparation cost
+
+Each pair of objectives uses one set of Gaussian endpoint projections. The times include both training objectives and continuous calibration.
+
+| Design | Bank | Fitted shapes | Nodes | Converged (mean / balanced) | Multipliers (mean / balanced) | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 s block | 0 | 64 | 13114 | yes / yes | 1.0054 / 1.0101 | 259.8 |
+| 40 s block | 1 | 64 | 13114 | yes / yes | 1.0120 / 1.0095 | 232.4 |
+| 30 s block | 0 | 67 | 7300 | yes / yes | 1.0042 / 1.0034 | 128.6 |
+| 30 s block | 1 | 67 | 7300 | yes / yes | 1.0057 / 1.0066 | 117.8 |
+| 28 s block | 0 | 67 | 9164 | yes / yes | 1.0094 / 1.0058 | 166.9 |
+| 28 s block | 1 | 67 | 9164 | yes / yes | 1.0078 / 1.0047 | 124.8 |
+
 ## Computation for the continuous extensions
 
 These are elapsed preparation times from the experiments, once per design and bank, with other workers active. They include training and nested calibration on the same fit. Nodes count evaluations including any repeats. The multiplier expands the learned half-width. These times exclude application.

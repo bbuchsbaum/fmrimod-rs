@@ -784,3 +784,5 @@ pub mod selection;
 pub mod selected_estimation;
 
 pub mod reml;
+pub mod spatial;
+pub mod temporal;

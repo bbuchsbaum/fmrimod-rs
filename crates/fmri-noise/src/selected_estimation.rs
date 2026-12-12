@@ -240,7 +240,11 @@ impl SelectedAr1Estimator {
         )?;
         Ok((plan, diagnostics))
     }
-    fn moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
+    /// Return corrected covariance moments before choosing an AR order. The
+    /// coefficients vector is empty. These estimates can be indefinite; pool or
+    /// regularize them explicitly before constructing a stationary transform.
+    /// Residual columns are scaled together by the reported maximum magnitude.
+    pub fn moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
         let (n, features) = residuals.dim();
         if n != self.q.nrows() || features == 0 || residuals.iter().any(|v| !v.is_finite()) {
             return Err(NoiseError::Invalid(

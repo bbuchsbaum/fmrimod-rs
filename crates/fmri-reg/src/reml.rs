@@ -1,12 +1,12 @@
 //! Voxelwise stationary ARMA(1,1) restricted likelihood on retained rows.
-use crate::{FitError, MatrixBackend, Result};
+use crate::{FitError, FitWorkspace, MatrixBackend, Result};
 #[path = "reml_band.rs"]
 mod band;
 use band::{lag_one, BandedArma11};
 use fmri_noise::factor::checked_matrix_svd;
 use fmri_noise::{Arma11, ObservationSelection, StationaryArma11, WhiteningPlan};
 use nalgebra::DMatrix;
-use ndarray::{Array2, ArrayView2};
+use ndarray::{Array2, ArrayView2, ArrayViewMut2, Zip};
 use std::{collections::BTreeMap, sync::Arc};
 
 /// Candidate order for either a small exhaustive grid or a coarse-to-fine search.
@@ -213,6 +213,86 @@ struct Factor {
     log_determinants: f64,
 }
 
+// Compact prefixes keep arbitrary candidate groups and tail blocks contiguous.
+// The gathered data is dead after whitening, so the same storage can hold
+// explicit residuals for near cancellation and for the winning fit.
+struct CandidateBlock<'w> {
+    work: ArrayViewMut2<'w, f64>,
+    whitened: ArrayViewMut2<'w, f64>,
+    gamma: ArrayViewMut2<'w, f64>,
+    innovation: &'w mut [f64],
+}
+
+impl<'w> CandidateBlock<'w> {
+    fn buffers(workspace: &'w mut FitWorkspace, width: usize) -> Self {
+        let (n, r) = (workspace.n, workspace.p);
+        let time =
+            |v: &'w mut [f64]| ArrayViewMut2::from_shape((n, width), &mut v[..n * width]).unwrap();
+        Self {
+            work: time(&mut workspace.fitted),
+            innovation: &mut workspace.variance[..width],
+            whitened: time(&mut workspace.transformed),
+            gamma: ArrayViewMut2::from_shape((r, width), &mut workspace.coefficients[..r * width])
+                .unwrap(),
+        }
+    }
+
+    fn project(
+        backend: MatrixBackend,
+        factor: &Factor,
+        residual: &Array2<f64>,
+        features: &[usize],
+        workspace: &'w mut FitWorkspace,
+    ) -> Result<Self> {
+        let mut block = Self::buffers(workspace, features.len());
+        let identity =
+            features.len() == residual.ncols() && features.iter().copied().eq(0..residual.ncols());
+        let gather = |dest: &mut ArrayViewMut2<'_, f64>| {
+            for (mut target, source) in dest.rows_mut().into_iter().zip(residual.rows()) {
+                for (out, &index) in target.iter_mut().zip(features) {
+                    *out = source[index];
+                }
+            }
+        };
+        match &factor.noise {
+            CovarianceFactor::Exact(plan) => {
+                let innovation = &mut *block.innovation;
+                if identity {
+                    plan.apply_into_with_workspace(
+                        residual.view(),
+                        block.whitened.view_mut(),
+                        innovation,
+                    )?;
+                } else {
+                    gather(&mut block.work);
+                    plan.apply_into_with_workspace(
+                        block.work.view(),
+                        block.whitened.view_mut(),
+                        innovation,
+                    )?;
+                }
+            }
+            CovarianceFactor::Banded(plan) => {
+                if identity {
+                    block.whitened.assign(residual);
+                } else {
+                    gather(&mut block.whitened);
+                }
+                plan.apply_in_place(block.whitened.view_mut());
+            }
+        }
+        backend.multiply(factor.q.t(), block.whitened.view(), block.gamma.view_mut());
+        Ok(block)
+    }
+
+    fn explicit_residuals(&mut self, backend: MatrixBackend, q: &Array2<f64>) {
+        backend.multiply(q.view(), self.gamma.view(), self.work.view_mut());
+        Zip::from(&mut self.work)
+            .and(&self.whitened)
+            .for_each(|pred, &value| *pred = value - *pred);
+    }
+}
+
 /// Read-only factor cache shared by bounded voxel blocks. Only factors
 /// that fit the requested byte limit are retained.
 pub struct PreparedReml<'a> {
@@ -230,6 +310,29 @@ impl PreparedReml<'_> {
     /// Numeric data retained by the cache. Excludes allocator metadata.
     pub fn cached_numeric_bytes(&self) -> usize {
         self.numeric_bytes
+    }
+
+    /// Allocate reusable candidate buffers for one worker. Working bytes
+    /// exclude the selected response, search bookkeeping, outputs and cache.
+    pub fn workspace(&self, capacity: usize) -> Result<FitWorkspace> {
+        let (n, r) = self.design.basis.dim();
+        FitWorkspace::new(n, r, capacity, true)
+    }
+
+    /// Reuse projection and whitening buffers across blocks. A smaller tail
+    /// block can use a workspace sized for the largest preceding block.
+    pub fn fit_block_with_workspace(
+        &self,
+        data: ArrayView2<'_, f64>,
+        workspace: &mut FitWorkspace,
+    ) -> Result<RemlFit> {
+        let (n, r) = self.design.basis.dim();
+        if data.nrows() != n {
+            return Err(FitError::Invalid("REML block dimensions"));
+        }
+        workspace.check(n, r, data.ncols(), true)?;
+        self.design
+            .fit_using(data.to_owned(), self.search, &self.factors, workspace)
     }
 
     pub fn fit_block(&self, data: ArrayView2<'_, f64>) -> Result<RemlFit> {
@@ -433,17 +536,18 @@ impl RemlDesign {
             .and_then(|rows| rows.checked_mul(r))
             .and_then(|values| values.checked_mul(std::mem::size_of::<f64>()))
             .ok_or_else(overflow)?;
-        // All exact transforms have one fixed-size step per retained row.
-        // Learn its actual allocation once. Banded transforms can be smaller
-        // later in the grid, so only their diagonal and offsets are mandatory.
-        let mut minimum_bytes = qr_bytes;
-        if search.afni_cutoff.is_some() {
-            minimum_bytes = n
-                .checked_mul(std::mem::size_of::<usize>() + std::mem::size_of::<f64>())
+        let minimum_transform = if search.afni_cutoff.is_none() {
+            StationaryArma11::required_coefficient_bytes(n).ok_or_else(overflow)?
+        } else {
+            // A later band can be narrower. Only the diagonal and offsets
+            // are mandatory across all widths.
+            n.checked_mul(std::mem::size_of::<usize>() + std::mem::size_of::<f64>())
                 .and_then(|v| v.checked_add(std::mem::size_of::<usize>()))
-                .and_then(|v| v.checked_add(qr_bytes))
-                .ok_or_else(overflow)?;
-        }
+                .ok_or_else(overflow)?
+        };
+        let minimum_bytes = qr_bytes
+            .checked_add(minimum_transform)
+            .ok_or_else(overflow)?;
         for i in order {
             let remaining = cache_bytes - numeric_bytes;
             if remaining < minimum_bytes {
@@ -468,9 +572,6 @@ impl RemlDesign {
             if bytes > remaining {
                 return Err(FitError::Invalid("REML transform exceeded its reservation"));
             }
-            if search.afni_cutoff.is_none() {
-                minimum_bytes = bytes;
-            }
             let factor = self.factor_transform(noise)?;
             numeric_bytes += bytes;
             factors.insert(i, Arc::new(factor));
@@ -481,28 +582,6 @@ impl RemlDesign {
             factors,
             numeric_bytes,
         })
-    }
-
-    fn project(&self, q: &Array2<f64>, data: &Array2<f64>) -> Array2<f64> {
-        let mut gamma = Array2::zeros((q.ncols(), data.ncols()));
-        self.backend.multiply(q.t(), data.view(), gamma.view_mut());
-        gamma
-    }
-
-    fn fitted(&self, q: &Array2<f64>, gamma: &Array2<f64>) -> Array2<f64> {
-        let mut fitted = Array2::zeros((q.nrows(), gamma.ncols()));
-        self.backend
-            .multiply(q.view(), gamma.view(), fitted.view_mut());
-        fitted
-    }
-
-    fn remove_projection(
-        &self,
-        data: &Array2<f64>,
-        q: &Array2<f64>,
-        gamma: &Array2<f64>,
-    ) -> Array2<f64> {
-        data - &self.fitted(q, gamma)
     }
 
     /// Fit one bounded contiguous block. The caller chooses its feature
@@ -521,32 +600,59 @@ impl RemlDesign {
         if n != self.basis.nrows() || count == 0 {
             return Err(FitError::Invalid("REML block dimensions"));
         }
+        let mut workspace = FitWorkspace::new(n, self.basis.ncols(), count, true)?;
+        self.fit_using(data.to_owned(), search, cache, &mut workspace)
+    }
+
+    fn fit_using(
+        &self,
+        mut residual: Array2<f64>,
+        search: &RemlSearch,
+        cache: &BTreeMap<usize, Arc<Factor>>,
+        workspace: &mut FitWorkspace,
+    ) -> Result<RemlFit> {
+        let (n, count) = residual.dim();
+        let r = self.basis.ncols();
+        workspace.check(n, r, count, true)?;
         let mut voxels: Vec<_> = (0..count).map(|_| RemlVoxel::Invalid).collect();
-        let mut y = data.to_owned();
         let mut valid = vec![true; count];
-        for (v, mut col) in y.columns_mut().into_iter().enumerate() {
+        let mut y_scale = vec![0_f64; count];
+        for (v, mut col) in residual.columns_mut().into_iter().enumerate() {
             if col.iter().any(|x| !x.is_finite()) {
                 valid[v] = false;
                 col.fill(0.);
+            } else {
+                y_scale[v] = col.iter().map(|x| x.abs()).fold(0., f64::max);
             }
         }
-        let mut alpha_ols = self.project(&self.basis, &y);
-        let residual = self.remove_projection(&y, &self.basis, &alpha_ols);
-        let redo = self.project(&self.basis, &residual);
-        alpha_ols += &redo;
-        let mut residual = self.remove_projection(&residual, &self.basis, &redo);
+        // Deflate twice to protect small residuals next to large fitted signals.
+        // Retain only the original coordinates and the deflated response.
+        let mut alpha_ols = Array2::zeros((r, count));
+        {
+            let mut block = CandidateBlock::buffers(workspace, count);
+            self.backend
+                .multiply(self.basis.t(), residual.view(), alpha_ols.view_mut());
+            self.backend
+                .multiply(self.basis.view(), alpha_ols.view(), block.work.view_mut());
+            residual -= &block.work;
+            self.backend
+                .multiply(self.basis.t(), residual.view(), block.gamma.view_mut());
+            alpha_ols += &block.gamma;
+            self.backend
+                .multiply(self.basis.view(), block.gamma.view(), block.work.view_mut());
+            residual -= &block.work;
+        }
         let mut scales = vec![0.; count];
         for (v, mut col) in residual.columns_mut().into_iter().enumerate() {
             if !valid[v] {
                 continue;
             }
             let scale = col.iter().map(|x| x.abs()).fold(0., f64::max);
-            let y_scale = y.column(v).iter().map(|x| x.abs()).fold(0., f64::max);
             if !col.iter().all(|x| x.is_finite())
                 || !alpha_ols.column(v).iter().all(|x| x.is_finite())
             {
                 valid[v] = false;
-            } else if scale <= 32. * f64::EPSILON * y_scale {
+            } else if scale <= 32. * f64::EPSILON * y_scale[v] {
                 valid[v] = false;
                 let alpha = DMatrix::from_fn(self.basis.ncols(), 1, |i, _| alpha_ols[(i, v)]);
                 let beta = &self.lift * alpha;
@@ -560,7 +666,6 @@ impl RemlDesign {
                 col.mapv_inplace(|x| x / scale);
             }
         }
-        drop(y);
         let active: Vec<_> = (0..count).filter(|&v| valid[v]).collect();
         let mut best: Vec<_> = (0..count)
             .map(|_| Best {
@@ -580,51 +685,49 @@ impl RemlDesign {
             )?))
         };
         let mut evaluations = 0;
-        let mut seen = vec![Vec::new(); count];
-        let mut positions = vec![(0, 0); search.candidates.len()];
+        let mut visit = |candidate: usize, features: &[usize], best: &mut [Best]| -> Result<()> {
+            if features.is_empty() {
+                return Ok(());
+            }
+            let factor = acquire(candidate)?;
+            let mut block =
+                CandidateBlock::project(self.backend, &factor, &residual, features, workspace)?;
+            let error_multiplier = 64. * f64::EPSILON * (n + r) as f64;
+            let mut direct = false;
+            for (local, &v) in features.iter().enumerate() {
+                let energy = norm_squared(block.whitened.column(local));
+                let projection = norm_squared(block.gamma.column(local));
+                let difference = energy - projection;
+                let rss = if difference > 1e8 * error_multiplier * (energy + projection) {
+                    difference
+                } else {
+                    if !direct {
+                        block.explicit_residuals(self.backend, &factor.q);
+                        direct = true;
+                    }
+                    norm_squared(block.work.column(local))
+                };
+                let score = self.residual_df() as f64 * rss.ln() + factor.log_determinants;
+                if !score.is_finite() {
+                    return Err(FitError::Invalid("nonfinite REML candidate score"));
+                }
+                evaluations += 1;
+                if score < best[v].score {
+                    best[v] = Best { candidate, score };
+                }
+            }
+            Ok(())
+        };
         if let Some(grid) = &search.grid {
+            let mut seen = vec![Vec::new(); count];
+            let mut positions = vec![(0, 0); search.candidates.len()];
             for (flat, slot) in grid.slots.iter().enumerate() {
                 if let Some(candidate) = slot {
                     positions[*candidate] =
                         (flat % (grid.ar_steps + 1), flat / (grid.ar_steps + 1));
                 }
             }
-        }
-        let mut visit = |requests: BTreeMap<usize, Vec<usize>>, best: &mut [Best]| -> Result<()> {
-            for (candidate, features) in requests {
-                if features.is_empty() {
-                    continue;
-                }
-                let factor = acquire(candidate)?;
-                let w = self.whiten_features(&factor, &residual, &features)?;
-                let gamma = self.project(&factor.q, &w);
-                let error_multiplier = 64. * f64::EPSILON * (w.nrows() + gamma.nrows()) as f64;
-                let mut direct = None;
-                for (local, v) in features.into_iter().enumerate() {
-                    let energy = norm_squared(w.column(local));
-                    let projection = norm_squared(gamma.column(local));
-                    let difference = energy - projection;
-                    let rss = if difference > 1e8 * error_multiplier * (energy + projection) {
-                        difference
-                    } else {
-                        let residual = direct
-                            .get_or_insert_with(|| self.remove_projection(&w, &factor.q, &gamma));
-                        norm_squared(residual.column(local))
-                    };
-                    let score = self.residual_df() as f64 * rss.ln() + factor.log_determinants;
-                    if !score.is_finite() {
-                        return Err(FitError::Invalid("nonfinite REML candidate score"));
-                    }
-                    evaluations += 1;
-                    if score < best[v].score {
-                        best[v] = Best { candidate, score };
-                    }
-                }
-            }
-            Ok(())
-        };
-        if let Some(grid) = &search.grid {
-            visit(BTreeMap::from([(0, active.clone())]), &mut best)?;
+            visit(0, &active, &mut best)?;
             for &v in &active {
                 seen[v].push(0);
             }
@@ -661,7 +764,9 @@ impl RemlDesign {
                         }
                     }
                 }
-                visit(requests, &mut best)?;
+                for (candidate, features) in requests {
+                    visit(candidate, &features, &mut best)?;
+                }
                 if stride == 1 {
                     break;
                 }
@@ -670,7 +775,7 @@ impl RemlDesign {
             }
         } else {
             for k in 0..search.candidates.len() {
-                visit(BTreeMap::from([(k, active.clone())]), &mut best)?;
+                visit(k, &active, &mut best)?;
             }
         }
         let mut winners: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
@@ -680,18 +785,21 @@ impl RemlDesign {
         for (candidate, features) in winners {
             let arma = search.candidates[candidate];
             let factor = acquire(candidate)?;
-            let w = self.whiten_features(&factor, &residual, &features)?;
-            let gamma = self.project(&factor.q, &w);
-            let resid = self.remove_projection(&w, &factor.q, &gamma);
-            let delta = factor
-                .r
-                .solve_upper_triangular(&DMatrix::from_fn(gamma.nrows(), gamma.ncols(), |i, j| {
-                    gamma[(i, j)]
-                }))
-                .ok_or(FitError::Invalid("singular whitened REML design"))?;
-            let alpha = DMatrix::from_fn(gamma.nrows(), gamma.ncols(), |i, j| {
-                alpha_ols[(i, features[j])] + scales[features[j]] * delta[(i, j)]
-            });
+            let mut block =
+                CandidateBlock::project(self.backend, &factor, &residual, &features, workspace)?;
+            block.explicit_residuals(self.backend, &factor.q);
+            let gamma = block.gamma;
+            // Solve in place, then convert the residual correction to the full
+            // response coefficients without another rank-by-block allocation.
+            let mut alpha = DMatrix::from_fn(r, features.len(), |i, j| gamma[(i, j)]);
+            if !factor.r.solve_upper_triangular_mut(&mut alpha) {
+                return Err(FitError::Invalid("singular whitened REML design"));
+            }
+            for (j, &v) in features.iter().enumerate() {
+                for i in 0..r {
+                    alpha[(i, j)] = alpha_ols[(i, v)] + scales[v] * alpha[(i, j)];
+                }
+            }
             let gamma_full = &factor.r * &alpha;
             let beta = &self.lift * &alpha;
             let geometry = self
@@ -705,8 +813,8 @@ impl RemlDesign {
                 .map(|c| ContrastGeometry::new(&factor.r, c))
                 .transpose()?;
             for (j, v) in features.into_iter().enumerate() {
-                let sigma =
-                    (norm_squared(resid.column(j)) / self.residual_df() as f64).sqrt() * scales[v];
+                let sigma = (norm_squared(block.work.column(j)) / self.residual_df() as f64).sqrt()
+                    * scales[v];
                 let variance = sigma.powi(2);
                 let objective = best[v].score + 2. * self.residual_df() as f64 * scales[v].ln();
                 if variance <= 0.
@@ -716,7 +824,7 @@ impl RemlDesign {
                 {
                     continue;
                 }
-                let gamma = gamma_full.column(j).into_owned();
+                let gamma = gamma_full.column(j);
                 let tests = geometry
                     .iter()
                     .map(|g| g.test(&gamma, sigma))
@@ -751,21 +859,9 @@ impl RemlDesign {
             candidate_preparations: preparations,
         })
     }
-
-    fn whiten_features(
-        &self,
-        factor: &Factor,
-        residual: &Array2<f64>,
-        features: &[usize],
-    ) -> Result<Array2<f64>> {
-        let x = Array2::from_shape_fn((residual.nrows(), features.len()), |(i, j)| {
-            residual[(i, features[j])]
-        });
-        factor.noise.apply(x.view())
-    }
 }
 
-type Column = nalgebra::DVector<f64>;
+type Column<'a> = nalgebra::DVectorView<'a, f64>;
 
 struct ContrastGeometry {
     mapped: DMatrix<f64>,
@@ -795,21 +891,28 @@ impl ContrastGeometry {
         })
     }
 
-    fn f(&self, gamma: &Column, sigma: f64) -> f64 {
-        let z = self.orthonormal.transpose() * gamma / sigma;
-        z.norm_squared() / self.orthonormal.ncols() as f64
+    fn f(&self, gamma: &Column<'_>, sigma: f64) -> f64 {
+        self.orthonormal
+            .column_iter()
+            .map(|column| (column.dot(gamma) / sigma).powi(2))
+            .sum::<f64>()
+            / self.orthonormal.ncols() as f64
     }
 
-    fn test(&self, gamma: &Column, sigma: f64) -> RemlTest {
-        let effect = self.mapped.transpose() * gamma;
+    fn test(&self, gamma: &Column<'_>, sigma: f64) -> RemlTest {
+        let effects: Vec<_> = self
+            .mapped
+            .column_iter()
+            .map(|column| column.dot(gamma))
+            .collect();
         let standard_errors: Vec<_> = self.norms.iter().map(|s| s * sigma).collect();
         RemlTest {
-            effects: effect.as_slice().to_vec(),
-            t: effect
+            t: effects
                 .iter()
                 .zip(&standard_errors)
                 .map(|(e, s)| e / s)
                 .collect(),
+            effects,
             standard_errors,
             f: self.f(gamma, sigma),
             numerator_df: self.orthonormal.ncols(),
@@ -932,9 +1035,14 @@ impl BoundReml {
                 .ok_or(FitError::Invalid(
                     "REML factor cache exceeds working budget",
                 ))?;
-        let prepared = self.design.prepare_search(search, self.cache_bytes)?;
+        let kernel = RemlKernel {
+            design: &self.design,
+            search,
+            cache_bytes: self.cache_bytes,
+            prepared: std::sync::OnceLock::new(),
+        };
         crate::dataset::run_blocks(
-            &RemlKernel(&prepared),
+            &kernel,
             reader,
             crate::dataset::BlockOptions {
                 working_bytes,
@@ -946,36 +1054,47 @@ impl BoundReml {
 }
 
 #[cfg(feature = "dataset")]
-struct RemlKernel<'a>(&'a PreparedReml<'a>);
+struct RemlKernel<'a> {
+    design: &'a RemlDesign,
+    search: &'a RemlSearch,
+    cache_bytes: usize,
+    prepared: std::sync::OnceLock<PreparedReml<'a>>,
+}
+
+#[cfg(feature = "dataset")]
+struct Worker {
+    scratch: FitWorkspace,
+    output: Option<RemlFit>,
+}
 
 #[cfg(feature = "dataset")]
 impl crate::dataset::BlockKernel for RemlKernel<'_> {
-    type Workspace = Option<RemlFit>;
+    type Workspace = Worker;
     type View<'k, 'w>
         = &'w RemlFit
     where
         Self: 'k;
 
     fn observations(&self) -> usize {
-        self.0.design.selection.original_observations()
+        self.design.selection.original_observations()
     }
 
     // Conservative bound on the documented direct numeric buffers. As in
     // the shared executor, this excludes allocator overhead and sink retention.
     fn workspace_bytes(&self, capacity: usize) -> Result<usize> {
-        let (n, r) = self.0.design.basis.dim();
-        let p = self.0.design.lift.nrows();
+        let (n, r) = self.design.basis.dim();
+        let p = self.design.lift.nrows();
         let overflow = || FitError::Invalid("REML working byte overflow");
         let mul = |a: usize, b: usize| a.checked_mul(b).ok_or_else(overflow);
         let sum = |xs: &[usize]| {
             xs.iter()
                 .try_fold(0usize, |a, b| a.checked_add(*b).ok_or_else(overflow))
         };
-        let contrast_rows = self.0.design.contrasts.iter().try_fold(0usize, |a, c| {
+        let contrast_rows = self.design.contrasts.iter().try_fold(0usize, |a, c| {
             a.checked_add(c.weights.nrows()).ok_or_else(overflow)
         })?;
-        let contrast_tests = self.0.design.contrasts.len();
-        let visits_per_feature = if let Some(grid) = &self.0.search.grid {
+        let contrast_tests = self.design.contrasts.len();
+        let visits_per_feature = if let Some(grid) = &self.search.grid {
             let first = mul(
                 grid.ar_steps / grid.first_stride + 1,
                 grid.ma_steps / grid.first_stride + 1,
@@ -984,16 +1103,18 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
         } else {
             1
         };
-        let width = self.0.search.afni_cutoff.map_or(0, |c| {
-            self.0
-                .search
+        let width = self.search.afni_cutoff.map_or(0, |c| {
+            self.search
                 .candidates
                 .iter()
                 .map(|&a| band::bandwidth(a, c))
                 .max()
                 .unwrap_or(0)
         });
-        let time_buffers = mul(mul(8, n)?, capacity)?;
+        // One reusable time-by-block gather/residual buffer, a whitening
+        // buffer, rank coordinates and the innovation vector, plus selected Y.
+        let scratch = FitWorkspace::required_bytes(n, r, capacity, true)?;
+        let selected = mul(n, capacity)?;
         let block_rows = sum(&[
             mul(8, r)?,
             p,
@@ -1009,18 +1130,38 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
             mul(mul(8, contrast_rows)?, r)?,
             mul(n, width.min(n.saturating_sub(1)) + 10)?,
             width,
-            mul(2, self.0.search.candidates.len())?,
+            mul(2, self.search.candidates.len())?,
         ])?;
-        mul(8, sum(&[time_buffers, block, factors])?)
+        sum(&[scratch, mul(8, sum(&[selected, block, factors])?)?])
     }
 
-    fn workspace(&self, _: usize) -> Result<Self::Workspace> {
-        Ok(None)
+    fn workspace(&self, capacity: usize) -> Result<Self::Workspace> {
+        // run_blocks creates workspaces only after validating reader costs
+        // and the full worker budget. Share one cache across all workers.
+        if self.prepared.get().is_none() {
+            let prepared = self.design.prepare_search(self.search, self.cache_bytes)?;
+            let _ = self.prepared.set(prepared);
+        }
+        let (n, r) = self.design.basis.dim();
+        Ok(Worker {
+            scratch: FitWorkspace::new(n, r, capacity, true)?,
+            output: None,
+        })
     }
 
     fn execute(&self, data: ArrayView2<'_, f64>, workspace: &mut Self::Workspace) -> Result<()> {
-        let selected = data.select(ndarray::Axis(0), self.0.design.selection.retained_indices());
-        *workspace = Some(self.0.fit_block(selected.view())?);
+        workspace.output = None;
+        let prepared = self
+            .prepared
+            .get()
+            .ok_or(FitError::Invalid("missing REML search cache"))?;
+        let selected = data.select(ndarray::Axis(0), self.design.selection.retained_indices());
+        workspace.output = Some(self.design.fit_using(
+            selected,
+            self.search,
+            &prepared.factors,
+            &mut workspace.scratch,
+        )?);
         Ok(())
     }
 
@@ -1030,6 +1171,7 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
         _: usize,
     ) -> Result<Self::View<'k, 'w>> {
         workspace
+            .output
             .as_ref()
             .ok_or(FitError::Invalid("REML workspace was not fitted"))
     }
@@ -1122,5 +1264,59 @@ mod cache_screen {
                 assert_eq!(fit.residual_df, reference.residual_df);
             }
         }
+    }
+
+    #[test]
+    #[cfg(feature = "dataset")]
+    fn rejected_worker_budget_never_initializes_the_shared_cache() {
+        use crate::dataset::{BlockKernel, BlockOptions};
+        use fmri_data::{
+            ExecutionContext, MemoryBudget, NumericBlock, ObservationId, SourceSpec, Values,
+        };
+        let ids: Vec<_> = (0..32)
+            .map(|i| ObservationId::new(format!("row{i}")).unwrap())
+            .collect();
+        let selection = ObservationSelection::new(vec![16; 2], (0..32).collect()).unwrap();
+        let bound = BoundReml::new(
+            Array2::ones((32, 1)).view(),
+            selection,
+            ids.clone(),
+            &[],
+            None,
+            1e-12,
+        )
+        .unwrap()
+        .with_factor_cache_bytes(8192);
+        let search =
+            RemlSearch::exhaustive([Arma11::new(0., 0.).unwrap(), Arma11::new(0.2, 0.1).unwrap()])
+                .unwrap();
+        let kernel = RemlKernel {
+            design: &bound.design,
+            search: &search,
+            cache_bytes: 8192,
+            prepared: std::sync::OnceLock::new(),
+        };
+        assert!(kernel.workspace_bytes(usize::MAX).is_err());
+        let src =
+            SourceSpec::memory(NumericBlock::new([32, 5], Values::F64(vec![0.; 32 * 5])).unwrap());
+        let ctx = ExecutionContext::new(MemoryBudget::new(1 << 20));
+        let mut reader = ctx.open(&src);
+        let mut opts = BlockOptions {
+            block_features: 2,
+            workers: 2,
+            working_bytes: 8192 + 2 * kernel.workspace_bytes(2).unwrap(),
+        };
+        ATTEMPTS.set(0);
+        assert!(bound
+            .run_reader(&ids, &mut reader, &search, opts, |_, _| panic!(
+                "sink invoked"
+            ))
+            .is_err());
+        assert_eq!(ATTEMPTS.get(), 0);
+        opts.working_bytes += 1 << 20;
+        bound
+            .run_reader(&ids, &mut reader, &search, opts, |_, _| Ok(()))
+            .unwrap();
+        assert_eq!(ATTEMPTS.get(), 2, "one cache shared by all workers");
     }
 }

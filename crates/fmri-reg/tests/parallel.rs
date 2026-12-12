@@ -230,3 +230,79 @@ fn sinks_can_retain_owned_results_with_the_models_lifetime() {
         .unwrap();
     assert_eq!(retained[0].coefficients()[(0, 0)], first);
 }
+
+#[test]
+fn reml_worker_budgets_and_failures_do_not_deliver_stale_blocks() {
+    use fmri_data::ObservationId;
+    use fmri_noise::{Arma11, ObservationSelection};
+    use fmri_reg::reml::{BoundReml, RemlSearch, RemlVoxel};
+    let ids: Vec<_> = (0..24)
+        .map(|i| ObservationId::new(format!("t{i}")).unwrap())
+        .collect();
+    let x = Array2::from_shape_fn((24, 2), |(i, j)| if j == 0 { 1. } else { i as f64 / 24. });
+    let selection =
+        ObservationSelection::new(vec![12; 2], (0..24).filter(|&i| i != 5).collect()).unwrap();
+    let search =
+        RemlSearch::exhaustive([Arma11::new(0., 0.).unwrap(), Arma11::new(0.5, 0.1).unwrap()])
+            .unwrap();
+    for workers in [1, 3] {
+        for bytes in [0, 8192] {
+            let bound = BoundReml::new(x.view(), selection.clone(), ids.clone(), &[], None, 1e-12)
+                .unwrap()
+                .with_factor_cache_bytes(bytes);
+            let make = |fail_at| Reader {
+                reads: Rc::new(Cell::new(0)),
+                fail_at,
+                nonfinite: false,
+            };
+            let mut reader = make(None);
+            let tiny = BlockOptions {
+                working_bytes: bytes + 1,
+                ..options(workers)
+            };
+            assert!(bound
+                .run_reader(&ids, &mut reader, &search, tiny, |_, _| panic!(
+                    "preflight must fail"
+                ))
+                .is_err());
+            assert_eq!(reader.reads.get(), 0);
+            let mut calls = 0;
+            let err = bound.run_reader(&ids, &mut reader, &search, options(workers), |_, _| {
+                calls += 1;
+                Err(FitError::Invalid("sink stopped"))
+            });
+            assert!(matches!(err, Err(FitError::Invalid("sink stopped"))));
+            assert_eq!(calls, 1);
+            let mut failing = make(Some(1));
+            let mut delivered = 0;
+            let err = bound.run_reader(&ids, &mut failing, &search, options(workers), |r, _| {
+                assert_eq!(r.start, 0);
+                delivered += 1;
+                Ok(())
+            });
+            assert!(matches!(err, Err(FitError::Invalid("dataset read failed"))));
+            assert!(delivered <= 1);
+            let mut recovery = make(None);
+            recovery.nonfinite = true;
+            let mut next = 0;
+            bound
+                .run_reader(
+                    &ids,
+                    &mut recovery,
+                    &search,
+                    options(workers),
+                    |range, fit| {
+                        assert_eq!(next, range.start);
+                        assert_eq!(range.len(), fit.voxels.len());
+                        for (v, voxel) in range.clone().zip(&fit.voxels) {
+                            assert_eq!(matches!(voxel, RemlVoxel::Invalid), v == 4);
+                        }
+                        next = range.end;
+                        Ok(())
+                    },
+                )
+                .unwrap();
+            assert_eq!(next, 17);
+        }
+    }
+}

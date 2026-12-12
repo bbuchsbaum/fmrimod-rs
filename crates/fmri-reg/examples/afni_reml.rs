@@ -220,13 +220,14 @@ fn main() -> Result<(), Box<dyn Error>> {
         for worker in 0..workers.min(blocks) {
             let (prepared, y) = (&prepare_search, &y);
             handles.push(scope.spawn(move || -> fmri_reg::Result<Vec<_>> {
+                let mut workspace = prepared.workspace(width.min(y.ncols()))?;
                 (worker..blocks)
                     .step_by(workers)
                     .map(|i| {
                         let start = i * width;
                         let end = start.saturating_add(width).min(y.ncols());
                         prepared
-                            .fit_block(y.slice(s![.., start..end]))
+                            .fit_block_with_workspace(y.slice(s![.., start..end]), &mut workspace)
                             .map(|fit| (i, fit))
                     })
                     .collect()

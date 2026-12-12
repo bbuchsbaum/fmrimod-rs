@@ -1,7 +1,7 @@
 //! AFNI-compatible truncated-correlation backend for controlled comparisons.
 use crate::{FitError, Result};
 use fmri_noise::{Arma11, ObservationSelection};
-use ndarray::{Array2, ArrayView2, Zip};
+use ndarray::{Array2, ArrayView2, ArrayViewMut2, Zip};
 
 #[derive(Debug)]
 pub(super) struct BandedArma11 {
@@ -128,6 +128,11 @@ impl BandedArma11 {
 
     pub(super) fn apply(&self, values: ArrayView2<'_, f64>) -> Array2<f64> {
         let mut out = values.to_owned();
+        self.apply_in_place(out.view_mut());
+        out
+    }
+
+    pub(super) fn apply_in_place(&self, mut out: ArrayViewMut2<'_, f64>) {
         for (i, row) in self.rows.windows(2).enumerate() {
             let end = row[1] - 1;
             let coefficients = &self.lower[row[0]..end];
@@ -142,6 +147,5 @@ impl BandedArma11 {
             let inverse = self.lower[end].recip();
             target.mapv_inplace(|x| x * inverse);
         }
-        out
     }
 }

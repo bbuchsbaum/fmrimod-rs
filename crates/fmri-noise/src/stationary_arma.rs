@@ -120,34 +120,31 @@ impl StationaryArma11 {
     pub fn log_determinant(&self) -> f64 {
         self.log_determinant
     }
-}
 
-impl WhiteningPlan for StationaryArma11 {
-    fn observations(&self) -> usize {
-        self.steps.len()
+    /// Storage needed by a transform on this many retained observations.
+    pub fn required_coefficient_bytes(rows: usize) -> Option<usize> {
+        rows.checked_mul(std::mem::size_of::<Step>())
     }
 
-    fn apply(&self, values: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
-        let mut result = Array2::zeros(values.raw_dim());
-        self.apply_into(values, result.view_mut())?;
-        Ok(result)
-    }
-
-    fn apply_into(
+    /// Like whitening into an output view, reusing one scalar per feature.
+    /// Previous contents are overwritten on the first retained observation.
+    pub fn apply_into_with_workspace(
         &self,
         values: ArrayView2<'_, f64>,
         mut out: ArrayViewMut2<'_, f64>,
+        innovation: &mut [f64],
     ) -> Result<()> {
         if values.nrows() != self.observations()
             || values.ncols() == 0
             || values.dim() != out.dim()
-            || values.iter().any(|x| !x.is_finite())
+            || innovation.len() < values.ncols()
+            || !crate::finite::all_finite(values)
         {
             return Err(NoiseError::Invalid(
                 "ARMA input or output dimensions or values",
             ));
         }
-        let mut innovation = ndarray::Array1::zeros(values.ncols());
+        let mut innovation = ndarray::ArrayViewMut1::from(&mut innovation[..values.ncols()]);
         for (i, step) in self.steps.iter().enumerate() {
             let current = values.row(i);
             let mut target = out.row_mut(i);
@@ -171,9 +168,30 @@ impl WhiteningPlan for StationaryArma11 {
                     });
             }
         }
-        if out.iter().any(|x| !x.is_finite()) {
+        if !crate::finite::all_finite(out.view()) {
             return Err(NoiseError::Invalid("ARMA whitening overflow"));
         }
         Ok(())
+    }
+}
+
+impl WhiteningPlan for StationaryArma11 {
+    fn observations(&self) -> usize {
+        self.steps.len()
+    }
+
+    fn apply(&self, values: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
+        let mut result = Array2::zeros(values.raw_dim());
+        self.apply_into(values, result.view_mut())?;
+        Ok(result)
+    }
+
+    fn apply_into(&self, values: ArrayView2<'_, f64>, out: ArrayViewMut2<'_, f64>) -> Result<()> {
+        if values.dim() != out.dim() || values.nrows() != self.observations() {
+            return Err(NoiseError::Invalid(
+                "ARMA input or output dimensions or values",
+            ));
+        }
+        self.apply_into_with_workspace(values, out, &mut vec![0.; values.ncols()])
     }
 }

@@ -331,3 +331,133 @@ fn stationary_cosine_design_is_identified_in_reml() {
         assert!(matches!(voxel, RemlVoxel::ExactFit { .. }));
     }
 }
+
+#[test]
+fn reused_scratch_matches_fresh_hot_and_uncached_tail_blocks() {
+    let fixture: Value = serde_json::from_str(include_str!("fixtures/arma_reml.json")).unwrap();
+    let selection =
+        ObservationSelection::new(indices(&fixture["run_lengths"]), indices(&fixture["rows"]))
+            .unwrap();
+    let x = matrix(&fixture["x"]);
+    let mut y = matrix(&fixture["y"]);
+    y.column_mut(0).assign(&x.column(0));
+    y[(1, 1)] = f64::NAN;
+    let contrasts: Vec<_> = fixture["contrasts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(matrix)
+        .collect();
+    let views: Vec<_> = contrasts.iter().map(|c| c.view()).collect();
+    let design = RemlDesign::new(
+        x.view(),
+        selection.clone(),
+        &views,
+        Some(&indices(&fixture["baseline"])),
+        1e-12,
+    )
+    .unwrap();
+    let (n, b) = y.dim();
+    for banded in [false, true] {
+        let mut search = RemlSearch::refined(3, 0.8, 0.8, false).unwrap();
+        if banded {
+            search = search.with_afni_cutoff(0.0001).unwrap();
+        }
+        for budget in [0, 8 << 20] {
+            let prepared = design.prepare_search(&search, budget).unwrap();
+            let mut workspace = prepared.workspace(b).unwrap();
+            let bytes = workspace.working_bytes();
+            assert_eq!(bytes, (2 * n + n - design.residual_df() + 1) * b * 8);
+            assert!(prepared.workspace(usize::MAX).is_err());
+            assert!(prepared
+                .fit_block_with_workspace(y.view(), &mut prepared.workspace(b - 1).unwrap())
+                .is_err());
+            assert!(prepared
+                .fit_block_with_workspace(y.slice(s![1.., ..]), &mut workspace)
+                .is_err());
+            for data in [
+                y.view(),
+                y.slice(s![.., 0..2]),
+                y.slice(s![.., 2..]),
+                y.slice(s![..,..;-1]),
+                y.slice(s![.., 2..3]),
+                y.view(),
+            ] {
+                let got = prepared
+                    .fit_block_with_workspace(data, &mut workspace)
+                    .unwrap();
+                let reference = design.fit_block(data, &search).unwrap();
+                assert_eq!(got.voxels, reference.voxels);
+                assert_eq!(got.candidate_evaluations, reference.candidate_evaluations);
+                assert_eq!(bytes, workspace.working_bytes());
+                if budget > 0 {
+                    assert_eq!(got.candidate_preparations, 0);
+                }
+            }
+        }
+    }
+    let plan = StationaryArma11::new(&selection, Arma11::new(0.4, 0.1).unwrap()).unwrap();
+    let mut out = Array2::zeros(x.dim());
+    let mut innovation = vec![f64::NAN; x.ncols()];
+    assert!(plan
+        .apply_into_with_workspace(x.view(), out.view_mut(), &mut innovation[1..])
+        .is_err());
+    plan.apply_into_with_workspace(x.view(), out.view_mut(), &mut innovation)
+        .unwrap();
+    assert_eq!(out, plan.apply(x.view()).unwrap());
+    assert_eq!(
+        StationaryArma11::required_coefficient_bytes(n),
+        Some(plan.coefficient_bytes())
+    );
+    assert_eq!(
+        StationaryArma11::required_coefficient_bytes(usize::MAX),
+        None
+    );
+}
+
+#[test]
+fn almost_collinear_whitened_response_uses_explicit_rss() {
+    // Strong persistence makes the alternating part dominate both whitened
+    // vectors. The tiny orthogonal component still determines the likelihood.
+    let n = 32;
+    let rho = 1. - 1e-11_f64;
+    let sign = |i: usize| if i.is_multiple_of(2) { 1. } else { -1. };
+    let x = Array2::from_shape_fn((n, 1), |(i, _)| 1. + 0.05 * sign(i));
+    let y = Array2::from_shape_fn((n, 1), |(i, _)| sign(i) - 0.05);
+    let innovation = (1. - rho) * (1. + rho);
+    let whiten = |a: &Array2<f64>| {
+        ndarray::Array1::from_shape_fn(n, |i| {
+            if i == 0 {
+                a[(0, 0)]
+            } else {
+                (a[(i, 0)] - rho * a[(i - 1, 0)]) / innovation.sqrt()
+            }
+        })
+    };
+    let (wx, wy) = (whiten(&x), whiten(&y));
+    let beta = wx.dot(&wy) / wx.dot(&wx);
+    let rss = (&wy - &(&wx * beta)).mapv(|v| v * v).sum();
+    assert!(rss < 1e-8 * wy.dot(&wy));
+    let df = (n - 1) as f64;
+    let objective =
+        df * rss.ln() + df * innovation.ln() + (wx.dot(&wx) / x.column(0).dot(&x.column(0))).ln();
+    let selection = ObservationSelection::new(vec![n], (0..n).collect()).unwrap();
+    let design = RemlDesign::new(x.view(), selection, &[array![[1.]].view()], None, 1e-12).unwrap();
+    let search = RemlSearch::exhaustive([Arma11::new(rho, 0.).unwrap()]).unwrap();
+    let fit = design.fit_block(y.view(), &search).unwrap();
+    let RemlVoxel::Fit {
+        variance,
+        coefficients,
+        objective: score,
+        ..
+    } = &fit.voxels[0]
+    else {
+        panic!("expected finite fit")
+    };
+    close(coefficients[0], beta);
+    near_relative(*variance, rss / df);
+    assert!(
+        (score - objective).abs() < 1e-7,
+        "score {score}, oracle {objective}"
+    );
+}

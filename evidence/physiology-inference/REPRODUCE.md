@@ -245,6 +245,43 @@ calibration draws and compares their roots and risks with independent
 dense precision calculations. It additionally replays cases 10 and 29
 through the separate one-bank interval path on every design.
 
+## Balanced application and pulse power limit
+
+[Test the balanced runner](test_balanced.py) on a separate small fixture.
+This runs both consumers of a saved preparation. It checks the binding
+root, serialization, censor pattern, changed batch size, unavailable
+outputs and rejection of an archive with outcomes. The one additional
+40,000-draw software test is outside the study counts. Its result is
+in [balanced_check.json](results/balanced_check.json).
+
+```sh
+python "$Q/test_balanced.py" "$D/balanced_check.json"
+python "$Q/pulse_power.py" "$D/pulse_power.json" 3
+python "$Q/check_pulse.py" "$D/pulse_power.json" "$D/pulse_checks.json"
+```
+
+The [post hoc power calculation](PULSE_POWER.md) evaluates six bounds
+on fresh draws with fixed designs. It checks directional log likelihood
+ratios against original GLS residuals and against a separate whitening
+transformation to 10⁻⁹. It also checks the optimum for identical
+shapes against the noncentral Student probability to 10⁻¹⁰. Row 2,
+the legacy alias shape, and row 22 on the 40 s design represent the
+same covariance within roundoff. Both identifiers are retained.
+Repeated shapes do not change the mathematical bound.
+
+[check_pulse.py](check_pulse.py) checks nonnegative multipliers,
+normalized mixture weights, all source pins and numerical decisions.
+It passes the design, retained seconds, pulse parameters and active
+weights for the 28 s schedule and 5% size to a separate
+[base R calculation](pulse_reference.R). R rebuilds all covariances,
+projects nuisance effects out of full signals by dense precision
+matrices, and computes the two-sign likelihood using the noncentral
+F density ratio. It draws 131,072 new signals of both signs with
+seed 4610101. Require absolute agreement to .01 for the two Monte
+Carlo estimates, 10⁻⁸ for reference power and the same exclusion
+after R's separate one-sided 99.9% Hoeffding allowance.
+[Full bounds](results/pulse_power.json) and [R verification](results/pulse_checks.json).
+
 ## Rebuild tables and figures
 
 Run the offline integrity check within the released tree. It checks

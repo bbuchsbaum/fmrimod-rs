@@ -204,3 +204,42 @@ set. It averages over independent calibration randomness. It cannot
 establish protection for one particular saved bank, an unknown scanner
 spectrum, a selected contrast or a thresholded spatial map. No
 general-purpose 95% recommendation follows from this example.
+
+## Alternative for continuous frequency uncertainty
+
+The [balanced block study](FOLDED.md) used the same noise components
+with a different grid and width objective. To test **that specific
+assumption**, substitute this preparation for the one in step 3.
+Use the resulting bank in steps 4 and 5. The command takes a
+design-only archive with the same five keys. As with the earlier
+example, any outputs must be new.
+
+```sh
+python "$Q/prepare_balanced.py" "$EXAMPLE/design.npz" "$EXAMPLE/balanced.json" \
+  --seed 4610102
+python "$Q/check_design.py" "$EXAMPLE/design.npz" "$EXAMPLE/balanced.json" \
+  "$Q/scenarios.json" "$EXAMPLE/balanced-example.json" --seed 4610103 --effect .5
+python "$Q/research.py" apply "$EXAMPLE/balanced.json" "$EXAMPLE/data.npz" \
+  "$EXAMPLE/balanced-intervals.npz" --batch 32
+```
+
+This preparation fixes breathing at .236–.336 Hz with up to 40% of
+variance, or pulse at .941–1.091 Hz with up to 30%. It also includes
+the original drift path and controls. It assumes one of these paths
+at a time. The chosen bands and damping times are assumptions. The
+earlier `bands` option uses a different grid and calibration. Neither
+command estimates a person's breathing or pulse from the fMRI data.
+
+In the [saved example](results/balanced_example.json), at a pulse of
+1.091 Hz the interval covered 95.64% of targets, with 70.06% power
+at 2.8 standard deviations. It missed the power goal with white
+noise and mixed drift. This is one example bank on the slow design.
+The comparison illustrates the price of widening the model.
+
+[prepare_balanced.py](prepare_balanced.py) keeps both training records
+for reproducibility and saves only the balanced rule for application.
+A failed balanced optimization stops preparation. These checks can
+take minutes. The [three block schedules](TABLES.md#balancing-the-worst-expected-width)
+show why using the actual design is important. Success on one schedule
+cannot establish acceptable power on another. Select the family for
+independent scientific reasons before seeing the targets.

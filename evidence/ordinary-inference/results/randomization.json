@@ -1,0 +1,497 @@
+{
+  "candidate": "ed055f87509de56f37a1914ffe26908b0c18a5df",
+  "hashes": {
+    "evidence/ordinary-inference/check_randomization.py": "a7a4ff73bb1bae6992bac078e6541a1d710f20d4fbe4806e447a2d4409dd41e2",
+    "evidence/ordinary-inference/assignment.py": "df1b241a3c1365d083d4c74a9db7af11287685181ac1d5dd64123555a398011a",
+    "evidence/ordinary-inference/randomized.R": "b12ba68af5cdfde2b963e9e48ccb7f7798784d112a4a3989b54f0a552b92eb9a",
+    "evidence/ordinary-inference/external.py": "308bdab1e5fb7e73721c3ebe713ca8b24ec025d734f8dae17ae626f7b64498ed",
+    "evidence/ordinary-inference/results/sources.json": "25d3c1d65eebf91efcd56af1a7f7ee259a77e4a5b169f24d67b0954688d443b6",
+    "crates/fmri-reg/src/output/randomization.rs": "6236958bac0ccae330f8eee3ead79c19bd92c3823bc8632aedde59afb21481fa",
+    "crates/fmri-reg/src/output.rs": "7e1f83b7425fa262b2eb45ee4e6eaa53c82908749fef27c8c5bac1634ca178ea",
+    "crates/fmri-reg/src/lib.rs": "60cdb735f9906b66b3cf573f94702f3dfe4163c8eef5c20963138eaefd9cb9ae",
+    "crates/fmri-reg/tests/randomization.rs": "b88a15acf868b8cd556c863b22ebf07edfb0ce40e631f98a97ff99c0dc9479ed",
+    "crates/fmri-reg/examples/randomized_labels.rs": "e4633d729e4add2c9a898587900501640feafa3d9c2d095dc1b35763b390292c"
+  },
+  "binary": "afc7b7a1deb6cb5517ff0e425af9c6e8bcdceceab410b947378cd22f189000dd",
+  "synthetic": {
+    "input_sha256": "7f4d2573cc14b2bd93e9ce6c94ece47c7c034328f0630b0f1fb41bdc2934495a",
+    "checks": [
+      {
+        "backend": "portable",
+        "output_sha256": "7dfdd95d4469b4f868f8454d1ef632910e7270dbd7afb1b5380ac1b49d702b34",
+        "max_error": 1.0160094987554658e-11
+      },
+      {
+        "backend": "accelerate",
+        "output_sha256": "267eab8d81bd18cb3ba84c6ecd4f0fe1e140d6201f87237b59326e3a6d642495",
+        "max_error": 1.0160094987554658e-11
+      }
+    ],
+    "attempts": 40,
+    "ties": 1,
+    "schedules": 128,
+    "rejections": 33,
+    "R": "R version 4.5.1 (2025-06-13)",
+    "provider": "8a3e80365a0d27981fce8c699efd89a41ecd116eb347fe920e5ec536da511458",
+    "decisions": 520,
+    "ranks_sha256": "9cfbf7a802761341ba1541be43eaa5e2d29c092b6ddbdb4ea41294992a6d4eae"
+  },
+  "rest": [
+    {
+      "input_sha256": "c98db7b9a26101ba10f73a160e7d9cad2247fcba322ca89f0611be77975f607f",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "64244247354472fcc8da1254e847ff6d48daa579e99590f7666f22595a505da2",
+          "max_error": 1.950262173977535e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "aa1cb3427686a40625f06944995e9fd3658de500fc076a131443f715a4f738b3",
+          "max_error": 1.950262173977535e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 14
+    },
+    {
+      "input_sha256": "f390433286d2483fd2bb71f30616fdbfa1a53fe99f78ef52462c432542f67402",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "81572a830c09ba05ab42a34f2d62850593b13fc2bae16968e56e4e4351524677",
+          "max_error": 9.93267690319044e-11
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "76a9bcf5a73ae1802b38ed7eb9d2ee8d2b11b57367010adb2d7c4d3be387f38d",
+          "max_error": 9.93267690319044e-11
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 11
+    },
+    {
+      "input_sha256": "214956992c227c056da8a80d979d6b99682a795ea7964c6398a74ffa6ad2b9ae",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "0d9ab48419a8d8db68a1542ce2531a7ef6d22e9d03efc148485cc56d57066056",
+          "max_error": 3.837925532934605e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "0daeec8a794800d5622392ca9466b64b9ad1fe02367223e2624e9486a289ca26",
+          "max_error": 3.837925532934605e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 11
+    },
+    {
+      "input_sha256": "9340b827cdca9ec3b015611627a6c8e825672aee6cebc5e87c281d74ee1b9f34",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "71fb921f5ac7d21111fd1208b7770f00995b535160c48df044cf04b85aa1a9c9",
+          "max_error": 1.0775025316434039e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "75615386ece73a5c2f08b4611f9bbcdb4a53fb7150ade697b8c8ba5d1d8659ce",
+          "max_error": 1.0775025316434039e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 12
+    },
+    {
+      "input_sha256": "72af9394fd42950c57e2fe6406ba4b203efd96c4fd48d19addd5228bb8d89745",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "6c5be4562ebb5988c6d821147d2c8ac07f479037a5751190f0a83ddd713069f1",
+          "max_error": 1.680220407251909e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "cfe6d1f1bdffabb6ea11df00528d09e79a247fbe71278159e04809870dc4ff5e",
+          "max_error": 1.680220407251909e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 15
+    },
+    {
+      "input_sha256": "b51dd6e76790898dca4314d8617d7c0a3e161ce6494cbbb37365975b4cce095c",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "36007c7bb796ae3c682464e552e53f4060955f5d384bf6e6164bb7deceb3289a",
+          "max_error": 2.9043789595561975e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "cac0ac889968c972c5319d9bdeeb57719781b8f59ef5fd708bdaaed3eb5ea275",
+          "max_error": 2.9043789595561975e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 16
+    },
+    {
+      "input_sha256": "731fe99e95c3d1d45871906fc4f120bc91427a04a97fd11e470152f2154b461e",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "2144cb42c25961e10fd3263871dfba9e6635fa1226e184539943e483382de6c7",
+          "max_error": 3.3801939025579486e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "de13bd4ffa0f6498deae21b10e9b8fb1757cd0991cce5e0dd67d98984663c256",
+          "max_error": 3.3801939025579486e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 7
+    },
+    {
+      "input_sha256": "8bee9b0dbdb3f8cc2d1c11edbea99759b39079d2a1b5b89b84e2f12e86a867f9",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "872d9fbbfd5b2fd7fd92ccbbdbcf07c46243ee581957d7e9197b8e3960f6dba8",
+          "max_error": 3.728963804405794e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "e8bb3f01e31f468b2dd958f0c2d632b6ee7e9f912e21bce99240c5b628ed2e53",
+          "max_error": 3.728963804405794e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 16
+    },
+    {
+      "input_sha256": "16fe33693c3039e529b6ee493621d1570ed0b1b232a2cf55a0b820552f02acee",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "2d61d5663ca9fdd4835c2f2327dab4afa2bdb855ddb02035a8738b4570957e4e",
+          "max_error": 1.491791579155688e-09
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "7f9e499d6596b0f2860b465f7623d2c88f57d2499d27506532ad2461c8ced2fa",
+          "max_error": 1.491791579155688e-09
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 19
+    },
+    {
+      "input_sha256": "781fae7c73be55a0cbc6f17c0ec23d8ece644f242ba50821ed3ed65367bf8538",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "e2f0eb51711cce15e042bc34dde0e039f91d673ec41389c33c7351e7c2880733",
+          "max_error": 8.947154128691182e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "095cba38a5fbb2c686a7392fbf706d3280b5146a8e65889b6b744d9fdfeff26a",
+          "max_error": 8.947154128691182e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 13
+    },
+    {
+      "input_sha256": "e5c03ad19db554807bfa642457f13bd9ece74ff70493e4197ecbfb41a65f3ca4",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "b5a743c5b548836d59302e010a2b2552d819f2a43715ce00718e68e23c514ff0",
+          "max_error": 2.596095782791963e-09
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "6dc838da2cfe49c2499134a4f0a9aa05b3e9f756e05f1c27a6c10b57ba4178dd",
+          "max_error": 2.596095782791963e-09
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 10
+    },
+    {
+      "input_sha256": "c433591d0710f840ce714571bcd0f4699e3ad1ff29e4eccf40a69148721200d0",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "74d6fb33e85f7f326d07e63362fc79a973b70f8e6b70de2881b057deb7e83c9b",
+          "max_error": 1.8611956420500064e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "9f52c80fba7ab8aedd5fd98f38939c4e14fbb97c75de2fa658d419f64a174a6a",
+          "max_error": 1.8611956420500064e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 14
+    },
+    {
+      "input_sha256": "a5330fab1f16b235eafa37be8720d46c0c107e3c5673a0fa56c8bc2d3d13b76e",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "c1bedb6e9b6910567cc6c484476c740651c1bfd2f7ecd9d553c69bcbd765601b",
+          "max_error": 9.999183703257586e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "7c67c352fea1901109a144410276c0a8cf78c5a6d535460f81ce822dbe1e3e0b",
+          "max_error": 9.999183703257586e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 14
+    },
+    {
+      "input_sha256": "4026f7606ba5039457287ee50af2b18d9aa1ed07f1fc092be01e4bfdedc667a5",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "e5e54c97a507e2baf080cbfddd49ab84e15f91979ad3aba648618ae37e8dcaf8",
+          "max_error": 2.505320395584931e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "f3b98d04615ca0428d80aa54402213ff1414b6fc72b22ea6386ab13425034b64",
+          "max_error": 2.505320395584931e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 12
+    },
+    {
+      "input_sha256": "ca71a558ad544d40690b7c1de4a2d46d9b02da226e18aca632ec35022aa17ef0",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "bd48f846fbf9b87a61445afae0be776ae1bfb449bcdc1ff17dc200e77694ea71",
+          "max_error": 2.1027446450716525e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "9a220aa1d8777ce2cd0f10dfbf946fed2ed8e56253a1c3508e58c8e5312fdf45",
+          "max_error": 2.1027446450716525e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 8
+    },
+    {
+      "input_sha256": "43f16000464d293842e59790de03f98d8912061c38a07599b170689a80bec8bd",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "7950375f38e918f15ca88389f9e6f4c03c53b2dc040b4c8fb5b4bc948f2f326d",
+          "max_error": 4.2102499264728976e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "2ed076ff5ebc08fbb73defb17402863de4cfbd9951085b7ff12c0ba4752853b7",
+          "max_error": 4.2102499264728976e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 11
+    },
+    {
+      "input_sha256": "2923c4c7724a1c252ebf952cbe34694dde116970b655b638be4746524d0e8e4d",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "51c07225c728098016b7b8ffef72b8e241f8f65882b423c141115414cabc0f1c",
+          "max_error": 5.112994472256105e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "b10568a3437f32e656a1549349120bdf9f97f4dc538199a44e3004f8a3a5a11f",
+          "max_error": 5.112994472256105e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 11
+    },
+    {
+      "input_sha256": "c09b1db15336b7899e13c6553666ffdafd1bebae0354beeb53381cdd736106b1",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "0641949ce08d91cd98b2e52a0be3d77c90f8c0a2a77e2d5e484f57e84c52c942",
+          "max_error": 1.0919478654614068e-09
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "b8a8c5d0a5571771c382004d66e17c2e07e0cc4f1851caa3b61f2645e2afde89",
+          "max_error": 1.0919478654614068e-09
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 9
+    },
+    {
+      "input_sha256": "afaff800c7c91f4ab65b5bfd38afd4bf529e5b6fee107ba22c2bb8cf00265cb4",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "edfcb8ac0c96a02c5b0bc25716ab1cb37d0c8e1ec70fa2adce2877816aa650c0",
+          "max_error": 6.138876074146538e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "11a0d17f38e5168066cc0840fbe2a8a3d072d0de2bfbb94443da49f178e681a7",
+          "max_error": 6.138876074146538e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 16
+    },
+    {
+      "input_sha256": "de8ea5d1ddd047e824d25f8bf37990b905ba3b696d33c07655fd9b203aabd7b0",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "a5bdd3c2891cfc7bb5adb058b69ee1d7391ff79db85f1f77f68b2f70a6edc2f3",
+          "max_error": 1.6158985260972258e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "1266d2af3d6eaf9e3657b9da0eb779fd359b2fc7e64f3c7591e2af100b72289c",
+          "max_error": 1.6158985260972258e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 11
+    },
+    {
+      "input_sha256": "56ca8d95e0296db71b366bcf1a125205632761678eb6e2e1b844441ff4d2c3db",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "4a94f1fb2b0e52124b12973e6294c6cf5a523c9a981317384566bd4fc28aa98a",
+          "max_error": 3.099867029732195e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "30828aab39ed5540fdbd4b3133a949fbc9fd79062e0c71ea3dfa7a77e9a76c76",
+          "max_error": 3.099867029732195e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 11
+    },
+    {
+      "input_sha256": "12e78a966f9bc03837cb57dd6782037f89d145145d5fe810666cb1138b4936fd",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "5b72112e7122707efaeb6f878e226f7ff65bb4fa2a2c8aa6dddc30a7535b0bf3",
+          "max_error": 1.7692158849058615e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "1311a1142116b6bcb66142ba2f48b1139da0b72b7ef02a346205f340f4336f07",
+          "max_error": 1.7692158849058615e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 18
+    },
+    {
+      "input_sha256": "51710e77c2be0330dd0d4fd49cef14ff5690049be4adcdfa9b4328ba56af6ab0",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "b1a091bd7310ce2965623cc426d67f3ce345bcab8dc813fd2eccbff12d089f91",
+          "max_error": 6.829292686916233e-11
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "8e82b5aab2c19d2b9e532d8d8b2bb218da420bc7eb70c2470839c2defaf3988a",
+          "max_error": 6.829292686916233e-11
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 16
+    },
+    {
+      "input_sha256": "6c3e96ae016b1065ffa7a0824d680e961e0d10a7aec0667a98719434577af895",
+      "checks": [
+        {
+          "backend": "portable",
+          "output_sha256": "5761b6267b2f6fd711228d7fc25a2dad2209164feb4d45880db46e33cda2cafa",
+          "max_error": 2.3366553136838775e-10
+        },
+        {
+          "backend": "accelerate",
+          "output_sha256": "1345629fa740ab463b1bddf6edb37563e9c59d60e5bd851de4fd5ffecc294142",
+          "max_error": 2.3366553136838775e-10
+        }
+      ],
+      "attempts": 256,
+      "ties": 0,
+      "schedules": 2000,
+      "rejections": 7
+    }
+  ]
+}

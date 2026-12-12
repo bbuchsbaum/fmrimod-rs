@@ -92,71 +92,71 @@
   },
   "samples": [
     {
-      "afni_wall": 12.886100959032774,
-      "rust_wall": 1.6364223749842495,
+      "afni_wall": 8.565170499961823,
+      "rust_wall": 1.0188069171272218,
       "afni_stage_times": {
-        "setup_start": 0.11,
-        "search_done": 9.84,
-        "gls_done": 12.81
+        "setup_start": 0.08,
+        "search_done": 6.18,
+        "gls_done": 8.48
       },
       "rss_bytes": {
-        "afni": 94437376,
-        "rust": 359038976
+        "afni": 98140160,
+        "rust": 368148480
       },
       "rust": {
         "cached_bytes": 14854248,
         "cached_factors": 109,
         "df": 256,
         "evaluations": 2137648,
-        "fit_seconds": 0.867573583,
+        "fit_seconds": 0.617441875,
         "full_df": 2,
-        "preparation_seconds": 0.027531875,
+        "preparation_seconds": 0.019827584,
         "preparations": 0
       }
     },
     {
-      "afni_wall": 10.633504083147272,
-      "rust_wall": 1.1969987500924617,
+      "afni_wall": 8.196654584025964,
+      "rust_wall": 1.0083721249829978,
       "afni_stage_times": {
-        "setup_start": 0.11,
-        "search_done": 7.72,
-        "gls_done": 10.53
+        "setup_start": 0.08,
+        "search_done": 5.78,
+        "gls_done": 8.11
       },
       "rss_bytes": {
-        "afni": 97878016,
-        "rust": 367984640
+        "afni": 98025472,
+        "rust": 380272640
       },
       "rust": {
         "cached_bytes": 14854248,
         "cached_factors": 109,
         "df": 256,
         "evaluations": 2137648,
-        "fit_seconds": 0.776060833,
+        "fit_seconds": 0.696939625,
         "full_df": 2,
-        "preparation_seconds": 0.031723583,
+        "preparation_seconds": 0.018318666,
         "preparations": 0
       }
     },
     {
-      "afni_wall": 10.312944333069026,
-      "rust_wall": 1.072464041179046,
+      "afni_wall": 8.081999791087583,
+      "rust_wall": 0.8811247500125319,
       "afni_stage_times": {
-        "setup_start": 0.1,
-        "search_done": 7.51,
-        "gls_done": 10.23
+        "setup_start": 0.08,
+        "search_done": 5.7,
+        "gls_done": 8.01
       },
       "rss_bytes": {
-        "afni": 97484800,
-        "rust": 372473856
+        "afni": 97714176,
+        "rust": 370868224
       },
       "rust": {
         "cached_bytes": 14854248,
         "cached_factors": 109,
         "df": 256,
         "evaluations": 2137648,
-        "fit_seconds": 0.73981075,
+        "fit_seconds": 0.581007917,
         "full_df": 2,
-        "preparation_seconds": 0.025489959,
+        "preparation_seconds": 0.019487375,
         "preparations": 0
       }
     }
@@ -170,6 +170,6 @@
     "selected.f32le": "3b3a782425bab68b8cd19b9e3185bb55ba5a6aa329e73f068a80bc9e3dcbf881",
     "case.json": "e04b5ddfe27a977b46309a81f207cc617636db752dfc0a7f58267b16bf0d1843"
   },
-  "median_afni_setup_search_fit": 10.42,
-  "median_rust_prepare_fit": 0.807784416
+  "median_afni_setup_search_fit": 8.03,
+  "median_rust_prepare_fit": 0.637269459
 }

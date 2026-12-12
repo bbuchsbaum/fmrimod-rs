@@ -31,10 +31,23 @@ def main():
     for name, expected in ledger['sha256'].items():
         assert sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
 
+    previous = read('initial/ledger.json')
+    assert previous['candidate'] == ledger['initial_pass']['source']
+    assert previous['baseline'] == ledger['baseline']
+    prefix = 'evidence/glm-efficiency/'
+    for old, expected in previous['sha256'].items():
+        if old.startswith(prefix + 'receipts/') or old == prefix + 'checks.json':
+            path = HERE / 'initial' / old[len(prefix):]
+            assert sha256(path.read_bytes()).hexdigest() == expected, path
     checks = read('checks.json')
     assert checks['revision'] == ledger['candidate']
-    assert len(checks['commands']) == 18
+    assert len(checks['commands']) == 19
+    assert any(r['baseline'] == '068f037' and r['observed'] == 0. and r['expected'] == 1.
+               for r in checks['red_regressions'])
     assert all(r['exit_code'] == 0 and not r.get('failed') for r in checks['commands'])
+    extra = checks['compatibility']
+    assert extra['base'] == ledger['baseline'] and extra['exit_code'] == 0
+    assert extra['passed'] == 115 and extra['failed'] == 0
     hosted = checks['hosted']
     assert hosted['commit'] == ledger['candidate'] and hosted['conclusion'] == 'success'
     assert len(hosted['jobs']) == 3 and all(job['conclusion'] == 'success' for job in hosted['jobs'])
@@ -82,7 +95,11 @@ def main():
     session = receipt('session')
     assert session['max_scaled'] <= LIMIT
     assert len(session['measurements']) == len(session['svd_calls']['after']) == 4
+    prior_setups = read('initial/receipts/session.json')['measurements']
     for key, setup in session['measurements'].items():
+        # Each qualified setup has at least 64 rows and exactly 64 representatives.
+        prior = prior_setups[key]['after']['values']['required_numeric_bytes']
+        assert setup['after']['values']['required_numeric_bytes'] == prior + 64 * 64 * 8
         n = 4 if key.endswith('true') else 3
         assert session['svd_calls']['before'][key] == [n] * 6
         assert session['svd_calls']['after'][key] == [2] * 6
@@ -108,7 +125,17 @@ def main():
         assert report['rust_sha256'] == pairs[side + '_sha256'] == ledger['binaries'][side]['afni_reml']
         assert report['afni_sha256'] == receipt('smoke')['executables']['3dREMLfit']['sha256']
     assert len(pairs['pairs']) == 3
-    for pair in pairs['pairs']:
+    repeats = receipt('repeats')
+    assert len(repeats['pairs']) == 9
+    for key in ('case_sha256', 'data_sha256', 'before_sha256', 'after_sha256'):
+        assert repeats[key] == pairs[key]
+    # Each JSON object preserves the invocation order from paired.py.
+    for i, pair in enumerate(pairs['pairs'] + repeats['pairs']):
+        assert list(pair)[:2] == (['after', 'before'] if i % 2 else ['before', 'after'])
+        for side in ('before', 'after'):
+            sample = pair[side]
+            assert sample['output_f64_sha256'] == pairs['pairs'][0][side]['output_f64_sha256']
+            assert 0 < sample['fit_seconds'] < sample['wall'] and sample['rss'] > 0
         assert pair['identical_grid_points'] == 50000 and pair['max_scaled'] <= LIMIT
         for key in ('cached_factors', 'df', 'full_df', 'preparations', 'evaluations'):
             assert pair['before'][key] == pair['after'][key]

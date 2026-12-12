@@ -1,0 +1,417 @@
+{
+  "epic": "bd-01M9NB01Q8RGF08950JA7F20V1",
+  "baseline": "fc0473c5fc5d584a59c9e01ce024b252b2ac4414",
+  "candidate": "068f03739c234aa3bb3288a76372383c1b61bb10",
+  "platform": "Apple M3 Max, 14 cores (10 performance), 36 GiB RAM, macOS 27.2 arm64",
+  "toolchain": {
+    "rustc": "1.91.1 ed61e7d7e",
+    "cargo": "1.91.1",
+    "profile": "release --locked",
+    "blas": "Accelerate or ndarray portable",
+    "nalgebra": "0.32.6",
+    "ndarray": "0.16.1",
+    "statrs": "0.16.1",
+    "python": "3.12.11",
+    "numpy": "2.5.5 Accelerate",
+    "scipy": "1.18.1",
+    "nibabel": "5.5.0",
+    "nilearn": "0.12.1",
+    "R": "4.5.1 arm64 Accelerate BLAS and libRlapack",
+    "jsonlite": "2.0.0",
+    "fmriAR": "0.3.3",
+    "AFNI": "AFNI_26.3.16 macos_13_ARM"
+  },
+  "threads": {
+    "single_thread": [
+      "VECLIB_MAXIMUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "RAYON_NUM_THREADS"
+    ],
+    "native_comparison": "benchmark.py sets OMP_NUM_THREADS=8 for both children. Rust uses eight explicit workers. Other BLAS limits remain one. Reader comparisons use eight Rust workers and OMP_NUM_THREADS=1."
+  },
+  "fmriAR_commit": "ca27f2772bb4675573fae717a992c993c2f986c8",
+  "fmriAR_archive": "26e2e476ee489b8f50ace39abeadd7502e72f6b827a17ccc32618f3d2063edfa",
+  "AFNI_archive": "2034403bfde711afba01fafd58a03bed60885db000b9a1a8b773124e586dc87a",
+  "public_BART_staged_manifest": "09f96158aef83f2884eba9650d1ff2ecedd22e876dd4ef7abe131b28c3a88e2c",
+  "binaries": {
+    "before": {
+      "afni_reml": "4d34f54bd1013800e27776cd43e709a8c906a67d86eaf62d3c4882e47a02ff14",
+      "algebra_gls": "df988989b8c5d49b0207bc53cb7dd48fe268490ace4ade8156ecb6c08122b567",
+      "glm_probe": "bd0d7a5e823b5d93b27fb24d6a6b14a58bfcfc91b2d144e94f8ebb4af28fc2bc",
+      "repeat_contrasts": "ee1c5ba9aca35d75378c71d3bc2d26c05c414d3d29164a41316e01fad0328007",
+      "selected_setup": "a15669f6f6cec500f9646bc2ea4ca0a258bdde8420adf4e38174c01ac0868058",
+      "stream_reml": "a8cac94821c276514c2908dcef046c963693e35b4fb7a02291ad7959b833fa93",
+      "transpose": "c6d20eba0844a7fc2973475b5519e44d7eae27e949d8dc35ca524926221c1f88"
+    },
+    "after": {
+      "afni_reml": "5399dffb4aac960e2f8fccfd903713a94077376bc3db7a0b9eff3bd60318a10c",
+      "algebra_gls": "e7c382067020ac80c17973b7e085ba8956548f995e31075c985495b3918fa447",
+      "glm_probe": "612c5e7933d53e13472283e783a1d91b44935a560ca369bd56155a0c6da00604",
+      "repeat_contrasts": "ae79fff8aa67840fa0886bbcc788f86f0c1a4734e1b0f7dd81e3018a47961c72",
+      "selected_setup": "d2156d5caa01e9238edd730c64f6a26e09381deb210bf7ab1f559958a1d82f5a",
+      "stream_reml": "0859d2b2cc18135f8791da753f7c08397e6b5c71e4dd42529ee209dfbfa902f4",
+      "transpose": "8aa004633fb02e97e7d37430f3e9551f1c48a3d2a22089155ef4c0ae81625d4a"
+    }
+  },
+  "binding": "All rows use the candidate above, the hash map below and the reproduction steps in REPRODUCE.md. Hashes include oracle inputs, generators, verification scripts and receipts. Rebuilds can have distinct binary hashes.",
+  "controls": [
+    {
+      "issue": "bd-01M9NB28Y67W28H0G9Q66JF917",
+      "title": "Verify checked factorization across GLM, AR correction and REML",
+      "entry_points": [
+        "fmri_reg::LinearModel::new",
+        "fmri_reg::GlsModel::new",
+        "fmri_reg::reml::RemlDesign::new",
+        "fmri_noise::selected_estimation::SelectedAr1Estimator::new"
+      ],
+      "scope": "Reconstruct before rank selection for OLS, full and selected AR, correction and REML. Require full rank in both 490-design screens.",
+      "classification": "partial peer",
+      "oracle": "R QR, fmriAR, analytic identity, stationary dense covariance and independent in-test QR",
+      "tolerances": "2e-8 maximum absolute self-fit error. Rank and alias decisions are exact. At condition number near 1e8, the full-rank fixture allows 1e-7 effect and 1e-5 t, see arp.rs.",
+      "command": [
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/cosine.json",
+        "receipts/r-fixtures.json",
+        "receipts/preliminary-setup.json",
+        "receipts/micro.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2ABXNCCRDAN77JVED9KE",
+      "title": "Separate contrast estimability from the design rank tolerance",
+      "entry_points": [
+        "fmri_reg::Fit::t_contrast",
+        "fmri_reg::Fit::f_contrast",
+        "fmri_reg::reml::RemlDesign::new"
+      ],
+      "scope": "OLS and GLS direct, prepared, map and REML estimability, including design cutoff 0.1, rescaling, aliases and rotated near-aliases.",
+      "classification": "partial peer",
+      "oracle": "Analytic aliased row space, nested R QR and Nilearn equivalent span controls",
+      "tolerances": "Exact rejection of an individual duplicate and acceptance of its sum. Scale-aware rank and uncertainty limits in tests/output.rs and tests/arp.rs. R nested probabilities and F agree with the peer at 1e-7 absolute plus 1e-10 relative.",
+      "command": [
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/peer.json",
+        "receipts/paths.json",
+        "receipts/r-fixtures.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2BV98DVS8363BK037203",
+      "title": "Stop preparing REML factors that cannot fit the cache",
+      "entry_points": [
+        "fmri_reg::reml::RemlDesign::prepare_search"
+      ],
+      "scope": "Deterministic factor reservation. Include transforms in exact and variable-width banded cache costs.",
+      "classification": "partial peer",
+      "oracle": "Uncached search and dense stationary covariance. AFNI 26.3.16 truncated covariance subset.",
+      "tolerances": "Exact cache counts and model keys. Dense objective, variance, effect and SE allow 1e-9 absolute plus 1e-8 relative. AFNI uses 3e-5 absolute plus 2e-4 relative for f32 interchange.",
+      "command": [
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/micro.json",
+        "receipts/dense.json",
+        "receipts/smoke.json",
+        "receipts/after-afni.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2DCQ2X0AJ1VCKRXRW9X6",
+      "title": "Reuse fast AR row kernels for contiguous and restarted selections",
+      "entry_points": [
+        "fmri_noise::SelectedArPlan::new",
+        "fmri_noise::WhiteningPlan::apply_into"
+      ],
+      "scope": "Stationary and zero-history starts, complete runs, independent restarts and marginal preservation through gaps. Mixed orders and empty runs.",
+      "classification": "equivalent peer",
+      "oracle": "Independent R covariance and Cholesky GLS. Dense impulse covariance. Three-subject known AR(1) BART check.",
+      "tolerances": "2e-9 times (1 + absolute reference) in selected_gls.rs, 2e-12 absolute for the impulse control, 1e-7 absolute plus 1e-9 relative for the multirun inputs.",
+      "command": [
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/r-fixtures.json",
+        "receipts/micro.json",
+        "receipts/multirun.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2EXEC476EKVKWQF3S2T4",
+      "title": "Keep accelerated matrix products for compatible OLS slices and transposes",
+      "entry_points": [
+        "fmri_reg::LinearModel::fit_into",
+        "fmri_reg::MatrixBackend::Accelerate"
+      ],
+      "scope": "Legal pitched and transposed inputs, compact and tail blocks, fallback strides and negative layouts.",
+      "classification": "partial peer",
+      "oracle": "Analytic Walsh coefficients and contrasts, ordinary contiguous controls, independent REML GLS.",
+      "tolerances": "2e-12 absolute for Walsh coefficients and effects, 2e-13 for variance and SE. Q transpose microtest allows 1e-11 absolute against ndarray.",
+      "command": [
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/micro.json",
+        "receipts/projection.json",
+        "receipts/dense.json",
+        "receipts/algebra.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2GCRARYS1QN35BW5WGNT",
+      "title": "Share the retained OLS basis in selected AR estimation and avoid discarded fits",
+      "entry_points": [
+        "fmri_reg::selected_estimation::estimate_selected_ar1",
+        "fmri_reg::selected_estimation::estimate_selected_ar_parameters",
+        "fmrimod::session::SubjectSession::prepare",
+        "fmri_noise::selected_estimation::SelectedAr1Estimator::residualize_into"
+      ],
+      "scope": "Selected representative residuals and correction use one basis. Distinct noise rows and fitting rows, both pooling modes, both gap policies.",
+      "classification": "equivalent peer",
+      "oracle": "Dense retained-row R projection, bias correction, fixed-order Yule-Walker and GLS. Separate instrumented counts.",
+      "tolerances": "Exact rank, residual df and pair counts. Per-field limits for corrected moments, phi, contrasts and fitted variance in selected_estimation.rs and selected_arp_estimation.rs. Setup comparisons use 2e-8 times max(1, abs(reference)).",
+      "command": [
+        "cargo test --locked --release -p fmrimod --all-features --test analysis --test session",
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/r-fixtures.json",
+        "receipts/session.json",
+        "receipts/micro.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2HZZRX6X2NF14NVTEAPD",
+      "title": "Reuse bounded REML scratch buffers across candidate evaluations",
+      "entry_points": [
+        "fmri_reg::reml::PreparedReml::workspace",
+        "fmri_reg::reml::PreparedReml::fit_block_with_workspace",
+        "fmri_reg::reml::BoundReml::run_reader"
+      ],
+      "scope": "Full and partial groups, exact and banded transforms, cache limits, execution errors and streaming equality.",
+      "classification": "partial peer",
+      "oracle": "Dense stationary covariance, AFNI truncated-grid comparisons and independent high-precision residual stress cases.",
+      "tolerances": "Grid selections identical across paired Rust builds. Streamed records exactly equal to resident records. Separate adverse relative variance limit 2e-8. Known extreme failures retained.",
+      "command": [
+        "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/algebra.json",
+        "receipts/dense.json",
+        "receipts/smoke.json",
+        "receipts/bart.json",
+        "receipts/paired.json",
+        "receipts/paths.json",
+        "receipts/io.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "RETAIN",
+      "status": "PASS"
+    },
+    {
+      "issue": "bd-01M9NB2KJ9G8KF8MWDSYKQ1GKP",
+      "title": "Verify combined numerical accuracy, throughput and memory against matched baselines",
+      "entry_points": [
+        "fmrimod::session::SubjectSession::prepare",
+        "fmri_reg::reml::RemlDesign::prepare_search",
+        "fmri_reg::reml::BoundReml::run_reader"
+      ],
+      "scope": "Matched performance subset and numerical qualification. Broader release and fitted-noise calibration remain open.",
+      "classification": "partial peer",
+      "oracle": "AFNI, dense GLS, source-bound R fixtures, analytic controls and Python Nilearn subset",
+      "tolerances": "All binary fit values finite within 2e-8 times max(1, abs(reference)), identical model choices. See individual rows and the matched protocol.",
+      "command": [
+        "cargo test --workspace --all-features --locked --release"
+      ],
+      "receipts": [
+        "checks.json",
+        "receipts/before-afni.json",
+        "receipts/after-afni.json",
+        "receipts/paths.json",
+        "receipts/peer.json",
+        "receipts/paired.json",
+        "receipts/io.json",
+        "receipts/consumer.json",
+        "receipts/development.json"
+      ],
+      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "decision": "MATCHED SUBSET",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    {
+      "status": "FAIL",
+      "scope": "Extreme offsets and near-dependent columns in the Decimal variance screen",
+      "evidence": "receipts/algebra.json",
+      "decision": "Keep explicit residuals. Reject both unrestricted shortcuts. All failure cases matched baseline."
+    },
+    {
+      "status": "NOT_APPLICABLE",
+      "scope": "General noise calibration and the full R6 release gate",
+      "evidence": "../afni-reml/qualification/README.md",
+      "decision": "Outside the matched subset. Keep estimated-noise inference conditional outside passing panels and leave R6 open."
+    }
+  ],
+  "sha256": {
+    "Cargo.lock": "bbe832addc0e0253ba486dd6919a31653e94cf9601d01dd5551db9b70db9839b",
+    "Cargo.toml": "ef4f341ebf0fbdbeada45e520ee40f9575fefdc1dd272daf19d1ae121cc7ad11",
+    "crates/fmri-data/src/array.rs": "71fc1350d404ae4500f80641a0f8ed87fac28c1d46870d9f6e6b11e439965c68",
+    "crates/fmri-noise/Cargo.toml": "78d14b666cceb9bb12e467d8fc042bf68bd568f259abc1403edf4d4885043464",
+    "crates/fmri-noise/src/ar.rs": "b0ca282983dda970856bc2d4dfa20f8268f6c70dcff1de8b7deebaed54f07a92",
+    "crates/fmri-noise/src/correction.rs": "9d7b5a636687e395f54bb7fd1b953ad5fbe9a898f3059eaef46a7e1d3dae10b9",
+    "crates/fmri-noise/src/extensions.rs": "0265dd16628b119fd7b2d2b1ede7c7e19b4aefdaf613c0037eb0da6cf50df8d0",
+    "crates/fmri-noise/src/factor.rs": "82ce192d3cba6029af9c1841c218e1b16b3a937b365ad321611930db18acf2f4",
+    "crates/fmri-noise/src/finite.rs": "dd6f8813b259cd6273ce2698a467d71213abdd82cacf856aa9be78f9ed8c4035",
+    "crates/fmri-noise/src/lib.rs": "753ebc25af21f39720f4222550095e15932511c549ea940c9422fc36da2c2f51",
+    "crates/fmri-noise/src/selected.rs": "4cfb0be9a3289c9c8dab76689d7f64352f3e0b17e126f79ed1eb11ad5a179e26",
+    "crates/fmri-noise/src/selected_estimation.rs": "a93647f4698e9343c80aecb9a92bc953f8f39814da8ee4de552ab3ccc614a6d0",
+    "crates/fmri-noise/src/stationary_arma.rs": "d3df216ae6fd53c42c2cd6e62dce7a2149fcc533431a872926c9a3ec2d2f6692",
+    "crates/fmri-noise/tests/ar_small_orders.rs": "d6e85f24dddbf0cadc5c0f9838391a5335341b9081cb15b4efa05efa958be1aa",
+    "crates/fmri-noise/tests/arp.rs": "43f0be30503523f308ccb13b71cb17644d33712d57d3e0e3fb66f7a85fcfc7c4",
+    "crates/fmri-noise/tests/contracts.rs": "9e69d584408c9a3e103d384332ad69de0af1e5502cde26fffcd430a0e00929c1",
+    "crates/fmri-noise/tests/extensions.rs": "4c32407ea86eddb994a08052db67ff81c36fd790211a55c8bffa16652d65141a",
+    "crates/fmri-noise/tests/fixtures/arp.json": "7172e6ef880034c9fcfb3254b5da619f49582a34dd148e7677810e4d304f4676",
+    "crates/fmri-noise/tests/fixtures/correction.json": "42eea3b43f03eb37210ff4f4fd54a79ab74bfa8fa0d542f831a26adc2c393e54",
+    "crates/fmri-noise/tests/fixtures/estimation.json": "ba53dc4cdd79e38a62762fe32da5b55bae0295871a16c6d5306f06c7ad6826c4",
+    "crates/fmri-noise/tests/fixtures/noise_extensions.json": "56fb929bf45ba339b821539b898fe51c5d430a5449874bc831795bd4b80a7a2d",
+    "crates/fmri-noise/tests/whitening_into.rs": "44a50aadaedbddc4eba7450592117cac1ccb795a756d7b978961e2721cca122e",
+    "crates/fmri-reg/ALGEBRA.md": "d3b9ad96fce197ab60efa74c036f71d37687b411ac523fe604c88cc617ebbb04",
+    "crates/fmri-reg/Cargo.toml": "d595737ee9202b21a6ecfdef8f84931dadb0cdd939692b9c1264ba4c8f8cf4cc",
+    "crates/fmri-reg/examples/afni_reml.rs": "d22ce71883ef55355cb01bf8936eeec344007a96996a164b84e458e4cb681c82",
+    "crates/fmri-reg/examples/algebra_gls.rs": "9aa86da4b7ea4fa3c16d3d605316b1afdb3f4134e88c673b089279aaa1353195",
+    "crates/fmri-reg/examples/glm_probe.rs": "316f503463fd786cd077e7c9a9cb3b46d8f23e3dc79a2398f3fe378c92c2a825",
+    "crates/fmri-reg/examples/repeat_contrasts.rs": "90dac9e5ce79bd280f80203b04c742ff2baf625c97800493add5a6ce06a14925",
+    "crates/fmri-reg/examples/stream_reml.rs": "4e66784ed89d4c5076feb2b1ca511b1a85ac6013bc34b784c7e077d60de1b984",
+    "crates/fmri-reg/scripts/qualify_algebra.py": "d146fd5509b01b44d0365d0ec0aff5768b247233991d80366b68ffaeac8a1e30",
+    "crates/fmri-reg/src/backend.rs": "2b182eb83208c32eb2f293f8cb8d799c8e7a596c41e765346f186053b6cf3fdc",
+    "crates/fmri-reg/src/dataset.rs": "984eaac17e00343e111a9589a4937ee3f9f58b033a6d8689d3a11539a23345a5",
+    "crates/fmri-reg/src/finite.rs": "a1447fb0fb01d8851b71d3a0943daaeab5df4bd8241744e3ec11e85dcabd1f9c",
+    "crates/fmri-reg/src/lib.rs": "b6c3f7cb1158cc8f40933c14ead7225f3e48bf09d05bcf204ce1dff11ca03474",
+    "crates/fmri-reg/src/output.rs": "58d9c33a85de910ae6a51060875957b0ef2d51bfe6fc533e2b329f341cf0dd0a",
+    "crates/fmri-reg/src/output_dataset.rs": "555987dd4bdcb039303cde690694086a6fcc92f5a2ac3cc157005ba68382e723",
+    "crates/fmri-reg/src/reml.rs": "92aae79b39c77774e0fb8fabdfeac8e308d3d4c163eb8af07a531d50f4f1bbe4",
+    "crates/fmri-reg/src/reml_band.rs": "7307cec204551eda102cc906d00c2496576e45643100f33940209f0078702a3e",
+    "crates/fmri-reg/src/selected_estimation.rs": "0efe34109330dc470f8aac8675f80a1988e2973e186fc24615049eb7c525f791",
+    "crates/fmri-reg/src/selection.rs": "1a9d7651da1ce8c42d3d7c34651e6ba812984c80945f73486a93d001f39b185e",
+    "crates/fmri-reg/src/workspace.rs": "cd8b91d566cec19e3c70b399be8ce9cc172fb3e5a2e84ad3d75e2feeac550ecd",
+    "crates/fmri-reg/tests/arp.rs": "acb3d11adfd225906eed47891768b65a85275f301b1394ac8c947aa3118d8175",
+    "crates/fmri-reg/tests/contracts.rs": "f5d5349022788b9f8f1eacc92b3d9f558f70d0d2ea5461cab2f3484ef6b52bd9",
+    "crates/fmri-reg/tests/fixtures/arma_reml.json": "b48a5b17b36c890c5fe717868fb8d34eb30ad42f1cd77be285a32c09a02061ae",
+    "crates/fmri-reg/tests/fixtures/arp.json": "7172e6ef880034c9fcfb3254b5da619f49582a34dd148e7677810e4d304f4676",
+    "crates/fmri-reg/tests/fixtures/estimation.json": "3c62bd7d39b1a51fc02c0c7e0e6dceb6c5c1af971166c98bbaa792f24e054a61",
+    "crates/fmri-reg/tests/fixtures/rank_ar.json": "2c259cddd5a205108224ee8e163640756bb3c17e864e7f586443c4105491fda2",
+    "crates/fmri-reg/tests/fixtures/selected_arp_estimation.json": "8cffc418c169f373d6278f25be6993e9d415f638909a50b1ac2371dbecb554f9",
+    "crates/fmri-reg/tests/fixtures/selected_estimation.json": "6a81465e196e10b9e0685132a9c5870340f0506a0a2bda0c163c6aa9f6564cd9",
+    "crates/fmri-reg/tests/fixtures/selected_gls.json": "2ca9373be15867f562a38bc5dc0e22a84c345bea461841dd6bd7150c3fe8e90c",
+    "crates/fmri-reg/tests/invalid_allocation.rs": "3d3549ddcbc233ea9c34f11256aca31a963d0b239cbbf22bfe227288952144cf",
+    "crates/fmri-reg/tests/output.rs": "df6b11b1d1593fc90c8a86685f2d12b9f1a649fc6ef327e1b49226c3b5230d65",
+    "crates/fmri-reg/tests/output_dataset.rs": "ae5d1e1f44f14e077d487484b63632fa115a4ff8631f7c1cbc2ed0c85e26cc5f",
+    "crates/fmri-reg/tests/parallel.rs": "d47f467d914686c076e65497903436b77e1138312088e0b847c83b897ca23b4b",
+    "crates/fmri-reg/tests/reml.rs": "43fb7e547dcce56f146017cc4cb9135d4f9f57b108ac32155efe000485745125",
+    "crates/fmri-reg/tests/selected_arp_estimation.rs": "eef9b59790b49a5127c63787fffc9a49b93a998ae1606eceb0e41634d8dcda34",
+    "crates/fmri-reg/tests/selected_estimation.rs": "92cefb2731624dbeebb151f4e27468e39d6ff810d94520cb890a4669fc149458",
+    "crates/fmri-reg/tests/selected_gls.rs": "999bc864e6c04d8a36893cfcfa9cab3e1468c8a9abfc713fab2dba2e6f99d68e",
+    "crates/fmri-reg/tests/speed_contracts.rs": "4e45197c0528599e8c0e6d33d31d77f6c2e9fe6542e0fa3b609ebf234143007f",
+    "crates/fmrimod/examples/real_multirun.rs": "b76051b5501b45cce932b55eb07f63ce7614eeb41676468a025251509ffcf876",
+    "crates/fmrimod/src/session.rs": "3c95f26926382580f46ac9c4507083d5681e61aef4dce0e07bd2bfc417229fd3",
+    "crates/fmrimod/tests/analysis.rs": "187365e5a394d1d1bf76b8a1042b27ee146e4a44d65b8dd3ce8fef43a5c6fd94",
+    "crates/fmrimod/tests/session.rs": "6d56c63c6a2ef901cd5880a04f568ccd789e41defa5ea0804258f49545c8aa47",
+    "docs/RELEASE_PARITY_CONTRACT.md": "c7bdea912a06f1889976eb1690baa64f669900a5fa7f194cbaef8825651eaae3",
+    "evidence/afni-reml/afni_baseline.py": "6a3c0670f24c501e80454fe98cec80bde665ec3c084c23e9aa3e2555fd2c8d61",
+    "evidence/afni-reml/benchmark.py": "1a13d2bb1c5c19418a928fd8954348a58ea45dbaba433c732cf401b96fd43e08",
+    "evidence/afni-reml/calibration.py": "1fb9e2237bee8d9acbfe1bf1bad5a02b366b6e72dd2bf9e7f6e62e434e92d3fd",
+    "evidence/afni-reml/compare_paths.py": "ea4321ab04213025277a8de3cf76cf6c2233d5e1e062bffa806dfac7c822e737",
+    "evidence/afni-reml/qualification/0-0.json": "0df98011d7334457ba033f9ecc7c1cd9e81db094be5fc8e8e379da64ae58e36d",
+    "evidence/afni-reml/qualification/0-1.json": "fc9ea79b278e630ff70578359420752d52888a298e9b76e4fb4c6c8ed59318d0",
+    "evidence/afni-reml/qualification/0-2.json": "f0fe0ead3a8a7da3d32e289b1553403435f285a847f4de372083d351c378cbbd",
+    "evidence/afni-reml/qualification/0-3.json": "3b5d1ae0f0d94259f3a6165a16a06eed3ebbfafb922b689dd0bcadecaa27b481",
+    "evidence/afni-reml/qualification/0-4.json": "75b5f2e5f3c1c5c944c6162a34c0cca5ff384a948300025be9f0c56fd431c8da",
+    "evidence/afni-reml/qualification/0-5.json": "f44dd414f7ac855e5b29cd54e7210ecd8482d058f866aeb92fd3a0a2e7d29567",
+    "evidence/afni-reml/qualification/0-6.json": "d33926ec47633e62800fdab8af294322389b4ce34b1775cb118897a6e37f3b18",
+    "evidence/afni-reml/qualification/0-7.json": "ed1ef8ed0eac57e79faa65ecee842c55fd07c05d3859b3c945f3bb227029448e",
+    "evidence/afni-reml/qualification/1-2.json": "da3705d66930564812cb327a5dcff7280162c0830f311f4ef25a6960177fe6fe",
+    "evidence/afni-reml/qualification/1-3.json": "c36ba9bcdff1997cc7ff8c0d8c597405c22dabf5e04a764871af4dffdd9087b8",
+    "evidence/afni-reml/qualification/1-5.json": "3249d8e4c8623a0463060c285780940fc0fc965d3e0460272a0740d820ab55d3",
+    "evidence/afni-reml/qualification/1-6.json": "2679c2c2ca6035cfb58408e964ce0034b944b73e6893ce41d41a2b5acacab481",
+    "evidence/afni-reml/qualification/README.md": "80eea32117543a3b00c8819756ed3094bf82a9dbe8468d04583390e5e9375e18",
+    "evidence/afni-reml/qualification/check.py": "49881ecc1b600e84364c60709fcb88871f7cff3c6e56deb7247d1bce1d82d445",
+    "evidence/afni-reml/qualification/cosine.R": "0328192f30b4ef8bde8410385a8b7ca7527eadf3bce4867d8b182746a75bc5f0",
+    "evidence/afni-reml/qualification/peer.py": "c1abf01459e54392e5d84dcd7563e07e1354957f24f441f6b367896cc72c8f71",
+    "evidence/afni-reml/real_replay.py": "b0a653054eda448f82366b425651366647ef0ef14b2e2d3b48fda150161ad156",
+    "evidence/afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+    "evidence/afni-reml/strata.py": "f188d20cb2acd29b9dabe5e28a8151c4743ef7c723f3ef628d563c4ce52a5ac7",
+    "evidence/glm-efficiency/PROTOCOL.md": "2b2510679b796344d484d1c874ab5e371f6f6919e93b2fb90e24324c0e5228cf",
+    "evidence/glm-efficiency/README.md": "aa4b9d456fd8b63a7a5df2df954b98711c4c839cbee9d47c048683ef1e0c4462",
+    "evidence/glm-efficiency/REPRODUCE.md": "dc2e67abd1bcb86cffb427fc45d58732ba37635eade97dd80fcea5ce3d3727d7",
+    "evidence/glm-efficiency/bench.sh": "d5c9ff47265db92d033466a43470bfba9c1dd2afbc711aa8440f65341b2ee961",
+    "evidence/glm-efficiency/check_r.py": "ac99219c4b49293d63da615f530e4b1d0b850b7e5020f429849410699b134fc4",
+    "evidence/glm-efficiency/checks.json": "741df446254ccd5d0d4700293c72a24a2493cbe76851ae2798fa953a0c7f8f13",
+    "evidence/glm-efficiency/collect.py": "c96ebbbb78bc15cbc5c59474a9b5b454749acc0cdbbc63535ff267945770a649",
+    "evidence/glm-efficiency/measure_io.py": "7c6965b166ab448d8880b681432b7a4c50b76537996d8cc41fa272c8cc310245",
+    "evidence/glm-efficiency/paired.py": "78a8b27db0b913bcc149f37c02bd2fd3106fa6cb9d8f4960602e3acd9339245f",
+    "evidence/glm-efficiency/receipts/after-afni.json": "b99348f28767d0ce97df5a59e9f57773222c818013edff6afd2b686a04acf4d1",
+    "evidence/glm-efficiency/receipts/algebra.json": "d729e6ba43e8621b89e40c0e258e68f41fd5650158f86b02cddfcad0c818033f",
+    "evidence/glm-efficiency/receipts/bart.json": "462a60b4d9945ffdadafae36ea4d66a1ba62e2704bae96270c011d9417164805",
+    "evidence/glm-efficiency/receipts/before-afni.json": "d14d73fd664488c42fb6197502e00d808c3ac43efff6068e3af6019bdc35a1c3",
+    "evidence/glm-efficiency/receipts/consumer.json": "14b7d71ecaf845ce56b8433805d3ff3a3a02386939960aa23b6e998abea3de99",
+    "evidence/glm-efficiency/receipts/cosine.json": "12759ac96c423173664b131d3e0dc0967aa76a90c31194a01f40c69504ae4986",
+    "evidence/glm-efficiency/receipts/dense.json": "487ffa2a21d0abd9e4c9c3775a677176faa2475056ae1a4c2cc444969c5fc33e",
+    "evidence/glm-efficiency/receipts/development.json": "0fdab08afc374ae977c4278184a0db60d3ad898abf49ba0d9b64023605ba782f",
+    "evidence/glm-efficiency/receipts/io.json": "9f02b2dc31814eb4cb057aec017deb7a1cd15d8448dae7c31e8ca1e5fdec5b95",
+    "evidence/glm-efficiency/receipts/micro.json": "0c9c9d51a7d8cbb9b1aa57847e71bb8410d638d11430a55b79c9a2f87c98a967",
+    "evidence/glm-efficiency/receipts/multirun.json": "8b2216a911b1a8a63a6d4a8e2b3860861dbcdb8659bb54fc226244d5d618dde4",
+    "evidence/glm-efficiency/receipts/paired.json": "fa56ec2c90f102b74238064c352b9d1ea82f4776c9198743d722db1c7578c429",
+    "evidence/glm-efficiency/receipts/paths.json": "a716b3d2d376e8c6e47181a2d64f6c5b9c0658be8958f332d9851e81d8ae3747",
+    "evidence/glm-efficiency/receipts/peer.json": "7ae83495def3f8f1bbb124f815962904d215e176a70e4a58f8948e099d0d3222",
+    "evidence/glm-efficiency/receipts/preliminary-setup.json": "f0507ba1f16f964386b4661a223d352d750d10cd27761255ec9531fff3357eb8",
+    "evidence/glm-efficiency/receipts/projection.json": "8e6d5db991a7f49cccb4d2c3980180b24fe0b8300f04924cfc35c40023cc34f4",
+    "evidence/glm-efficiency/receipts/r-fixtures.json": "6c108ec334f5c95daa288a2865e1c9ffc8d12a6cc2d767f2cb53dd2e4aa6315c",
+    "evidence/glm-efficiency/receipts/session.json": "65a6105f7e4c58900f49674d167753461ec08fb61acd7b3e0c343f8ff4e08358",
+    "evidence/glm-efficiency/receipts/smoke.json": "a99cc46f7fdfff52dc938c4082e1e3ceb97cbd1756b94b7552a4d1eda5e31c5c",
+    "evidence/glm-efficiency/selected_setup.rs": "8603ba9acdc771b7cc5b85d6ceecfda1ef3378a775698ef0c69390aaade024bd",
+    "evidence/glm-efficiency/transpose.rs": "afd0acf8c78d4e3906a0cc668cd9e756758e4e897aea14792865961e4a8e4f15",
+    "evidence/glm-efficiency/verify.py": "e3ddf34cd862a36a21acbd8a24278ee8d6aaa4d02c261ebef73c7bee26be1f40",
+    "evidence/real-multirun/README.md": "b54db23aa54251420631282d4f76cf3eceee65f6ed5bdf0a2933e06f07df311f",
+    "evidence/real-multirun/check.py": "1ee381b4a9905aec5b50efdd756f8cb9e4146f04b0d4a4599c3903a73a78b8de",
+    "evidence/real-multirun/receipt.json": "dbd7f819b91fd127f06a061a9e0f92456e19f562c7bd03c7f11853d05430416f",
+    "evidence/real-multirun/source-files.json": "006703a9a06588a079287e0177833c8476eb67ece8b09aa677d40eec1b76301d",
+    "scripts/check_repository.py": "ef38866c32bcbda9bb19b1b47aa9ccc7300319fc4a5e7e4ef34f85394e2fba88",
+    "scripts/generate_arp_contract.R": "41701138c2aef4adc09905e88071a6942cb3468f0d57b18d710c756b55febe44",
+    "scripts/generate_rank_ar.R": "7261165d37502d741f487fa2ce4f6e211009df86fe99d85a665a096de10462ef",
+    "scripts/generate_selected_arp_estimation.R": "cb248f4ddbe7acb9075128b72bb2a1404a4abd21f1bb8786d6a9347c12f71f84",
+    "scripts/generate_selected_estimation.R": "6be221c9bc968e5a8528a6ee6025737e2c5831c8d93deaf9abedcb41bf5500b6",
+    "scripts/generate_selected_gls.R": "6f4e8f55ad13f2197e16edbc3332d270c18708e047b1038734906357b1f30ceb",
+    "scripts/verify_git_consumer.py": "9d903f81883444233bee4c06d057a2f3a016f36127bd68961d72bcfc0394864c"
+  }
+}

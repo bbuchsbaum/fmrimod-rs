@@ -18,7 +18,7 @@
         568,
         567
       ],
-      "verify_seconds": 1.6794378329068422
+      "verify_seconds": 2.288814166095108
     },
     "restart": {
       "max_abs_errors": {
@@ -36,20 +36,20 @@
         568,
         567
       ],
-      "verify_seconds": 1.2958942078985274
+      "verify_seconds": 1.6481847499962896
     }
   },
   "max_abs_effect_difference_between_gap_policies": 0.2240120956506786,
   "rust": {
     "preserve": {
       "reserved_numeric_bytes": 206372208,
-      "seconds": 1.973699833,
+      "seconds": 2.660683292,
       "source_reads": 3,
       "workers": 3
     },
     "restart": {
       "reserved_numeric_bytes": 206372208,
-      "seconds": 1.8427886249999998,
+      "seconds": 2.207450791,
       "source_reads": 3,
       "workers": 3
     }

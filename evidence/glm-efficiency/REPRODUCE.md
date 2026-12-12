@@ -2,13 +2,16 @@
 
 Use the repository root with the evidence files in this directory. The runner
 extracts the [baseline](https://github.com/bbuchsbaum/fmrimod-rs/commit/fc0473c5fc5d584a59c9e01ce024b252b2ac4414)
-and [candidate](https://github.com/bbuchsbaum/fmrimod-rs/commit/068f03739c234aa3bb3288a76372383c1b61bb10)
+and [candidate](https://github.com/bbuchsbaum/fmrimod-rs/commit/a3907b607ae596e22201e2212e3c2be129d5e88f)
 by commit. Both must exist locally. Use a new, absolute scratch path D.
 Allow about 10 GB of scratch plus space for a full workspace build. The
 timing scripts use Apple Accelerate and macOS `/usr/bin/time -l`. Run with
 Python assertions enabled. Use Python 3.12.11 with NumPy 2.5.5, SciPy
 1.18.1, NiBabel 5.5.0 and Nilearn 0.12.1, R 4.5.1 and Rust 1.91.1.
 Use the lockfile and leave other builds idle during timed measurements.
+The final run reused the verified, unchanged baseline executables from the
+first pass and rebuilt the corrected candidate in a new target directory.
+The steps below build both from source.
 
 ## Matched builds and timing
 
@@ -50,13 +53,18 @@ done
 "$PYTHON" "$E/measure_io.py" build "$Q"
 bash "$E/bench.sh" whole "$Q"
 "$PYTHON" "$E/measure_io.py" measure "$Q" > "$Q/io.json"
+"$PYTHON" "$E/paired.py" "$Q/after-afni" "$Q/before/bin/afni_reml" \
+  "$Q/after/bin/afni_reml" --pairs 9 --after-first > "$Q/repeats.json"
 ```
 
 The whole-brain step compares each Rust version to AFNI, then both Rust
 versions against exactly the same staged case. It verifies ordered reader
 output and times repeated edits. The I/O probe builds extra example
 binaries with timers around the reader, conversion and serialization.
-Those measurements have their own runs. Each command creates new outputs
+Those measurements have their own runs. The last command adds nine pairs,
+starting with the candidate. This continues the original alternating order
+through twelve pairs, six starting with each version. The primary results
+still use the original three. Each command creates new outputs
 and expects absent destination files or directories where it writes them.
 
 ## Independent R and multirun checks
@@ -68,7 +76,7 @@ source path and Git HEAD. Substitute the verified archive path and ID
 without changing the statistical calculation.
 
 ```sh
-export REV=068f03739c234aa3bb3288a76372383c1b61bb10
+export REV=a3907b607ae596e22201e2212e3c2be129d5e88f
 export RUN="$D" R_LIBS="$D/rlib"
 mkdir -p "$D/oracles/evidence" "$D/oracles/crates/fmri-reg/tests/fixtures" \
   "$D/oracles/crates/fmri-noise/tests/fixtures" "$D/oracles/scripts" \
@@ -122,8 +130,39 @@ dense covariance scripts have no dependency on Rust fitted values.
 [The check record](checks.json) lists commands, results and counts. The
 two large cosine screens are enabled in release tests. Use a clean archive
 of REV, with the stored fixtures, for the workspace and numerical tests.
-The external consumer check fetches the published commit.
+For the local workspace suite set `CARGO_PROFILE_DEV_DEBUG=0` and
+`CARGO_INCREMENTAL=0`. The external consumer check fetches the published commit.
 
 ```sh
 python3 scripts/verify_git_consumer.py --rev "$REV" --output "$D/git-consumer"
+```
+
+## Separate compatibility check
+
+The optional compatibility record in [checks.json](checks.json) used a
+disposable copy of the candidate with the changes to `crates/` from
+[24b2b9a](https://github.com/bbuchsbaum/fmrimod-rs/commit/24b2b9a0b985af75cfd5cf0e4d4c34d201bfc569)
+applied on top. This checks the calibration and ordinary inference changes
+available at that commit. All 115 library and integration tests passed,
+and the two example programs compiled. No combined version was used for
+the timings or the reference comparisons. Repeating this extra check
+requires that second commit locally and the locked Cargo dependencies
+in the local cache.
+
+```sh
+base=fc0473c5fc5d584a59c9e01ce024b252b2ac4414
+extra=24b2b9a0b985af75cfd5cf0e4d4c34d201bfc569
+mkdir "$D/compatibility"
+git archive "$REV" Cargo.toml Cargo.lock crates | tar xf - -C "$D/compatibility"
+git diff --binary "$base" "$extra" -- crates > "$D/calibration-compat.diff"
+(
+  cd "$D/compatibility"
+  git apply --check "$D/calibration-compat.diff"
+  git apply "$D/calibration-compat.diff"
+  export CARGO_TARGET_DIR="$PWD/target" CARGO_BUILD_JOBS=2
+  cargo test --release --offline --locked --all-features -p fmri-noise -p fmri-reg \
+    --lib --tests -- --test-threads=1
+  cargo check --locked --offline --release -p fmri-reg --all-features \
+    --example calibrated --example ordinary
+)
 ```

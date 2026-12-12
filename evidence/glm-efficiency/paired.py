@@ -49,9 +49,10 @@ def compare(args):
     report = dict(case_sha256=digest(root / 'case.json'),
                   data_sha256=digest(root / case['y_f32le']),
                   before_sha256=digest(args.before), after_sha256=digest(args.after), pairs=[])
-    for rep in range(3):
+    for rep in range(args.pairs):
         pair, values = {}, {}
-        for key in (['before', 'after'] if rep % 2 == 0 else ['after', 'before']):
+        after_first = args.after_first ^ (rep % 2 == 1)
+        for key in (['after', 'before'] if after_first else ['before', 'after']):
             pair[key], values[key] = run(getattr(args, key), root)
         for field in ['df', 'full_df', 'evaluations', 'preparations', 'cached_factors']:
             assert pair['before'][field] == pair['after'][field], field
@@ -71,4 +72,9 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ('case', 'before', 'after'):
         cli.add_argument(name, type=Path)
-    compare(cli.parse_args())
+    cli.add_argument('--pairs', type=int, default=3, help='Number of alternating pairs')
+    cli.add_argument('--after-first', action='store_true', help='Start with the candidate')
+    args = cli.parse_args()
+    if args.pairs < 1:
+        cli.error('--pairs must be positive')
+    compare(args)

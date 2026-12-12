@@ -1,7 +1,7 @@
 {
-  "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+  "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
   "repository": "https://github.com/bbuchsbaum/fmrimod-rs.git",
-  "started": "2026-12-12T15:57:21.630255+00:00",
+  "started": "2026-12-12T16:36:05.127001+00:00",
   "commands": [
     {
       "label": "facade-metadata",
@@ -12,9 +12,9 @@
         "1"
       ],
       "exit_code": 0,
-      "seconds": 2.3514717910438776,
+      "seconds": 3.010084707988426,
       "log": "facade-metadata.log",
-      "sha256": "45ef3243cbb5de654afc541b822b48854200d75c35c8e186845bc330e39ced4b"
+      "sha256": "2b8ee8068737bd5be6e5d55e58ba8e85c22ed59fb6ad2a321944b25bcae8e93b"
     },
     {
       "label": "facade-facade",
@@ -26,9 +26,9 @@
         "facade"
       ],
       "exit_code": 0,
-      "seconds": 75.1354241669178,
+      "seconds": 48.327109166188166,
       "log": "facade-facade.log",
-      "sha256": "e95f001968dfdca8e7d67546f54b027e8992faac1d95a5b16f386ce7a3d3d51f"
+      "sha256": "a272bafda74430d93cbae9e3b4c34fed0b5f820d3ba59b89937d1ff7625ae36c"
     },
     {
       "label": "components-metadata",
@@ -39,9 +39,9 @@
         "1"
       ],
       "exit_code": 0,
-      "seconds": 0.28635658393613994,
+      "seconds": 0.2763125409837812,
       "log": "components-metadata.log",
-      "sha256": "9959d20a729ed3c428c91ca97397573a1909d6cae9d449090054cd9947bb62ef"
+      "sha256": "8265f160418e36e877678e8317c6cce4a7ca5b7b65bdd3f62e65ae2602acab49"
     },
     {
       "label": "components-components",
@@ -53,9 +53,9 @@
         "components"
       ],
       "exit_code": 0,
-      "seconds": 95.89783008303493,
+      "seconds": 109.1124471668154,
       "log": "components-components.log",
-      "sha256": "c64509beb1deb10070b17ac5bbf8bd2101ead9a62025d133f2ae8468795bc715"
+      "sha256": "ff300db7f93c9772b251cf2dffda8e779daf23d9b7238428e02a8078350feaf8"
     },
     {
       "label": "components-group_pipeline",
@@ -67,9 +67,9 @@
         "group_pipeline"
       ],
       "exit_code": 0,
-      "seconds": 2.060955291846767,
+      "seconds": 1.3220482908654958,
       "log": "components-group_pipeline.log",
-      "sha256": "d2f0cb37b734a45600cf270564da9ccc3e2f507056f726254c2e18cb2875e909"
+      "sha256": "311223c262727aa0d604835447750c941ea21357a9a208bbddf1caf6d5b8a0c8"
     },
     {
       "label": "components-repeated_group",
@@ -81,9 +81,9 @@
         "repeated_group"
       ],
       "exit_code": 0,
-      "seconds": 1.428603374864906,
+      "seconds": 1.04146062489599,
       "log": "components-repeated_group.log",
-      "sha256": "c4392b9ea7bd152e6bf80a30046e803c39730c923ab030592db32caedb13e442"
+      "sha256": "7d3740a67395f53eeb340dd0b4904a7bee65b0699360cb65ad5b4e8663d323ef"
     },
     {
       "label": "components-complete_first_level",
@@ -95,9 +95,9 @@
         "complete_first_level"
       ],
       "exit_code": 0,
-      "seconds": 3.0727455420419574,
+      "seconds": 5.5364447080064565,
       "log": "components-complete_first_level.log",
-      "sha256": "2584da761e78ecf4f748202138909bb5fd58a2d3527caff0fa85ea58854c145d"
+      "sha256": "5fc7204e962428f7ca5bc4e7fc6850c17852ac43e086e17654565e30a72d573c"
     },
     {
       "label": "components-guide_workflow",
@@ -109,9 +109,9 @@
         "guide_workflow"
       ],
       "exit_code": 0,
-      "seconds": 2.370044833049178,
+      "seconds": 2.50231129094027,
       "log": "components-guide_workflow.log",
-      "sha256": "47439c39a5d8a0ae23e594e2812cc5c2f81cc489ac01b1bcd83c83c492db2409"
+      "sha256": "ed096ef9b6c490e553aa43caddf1ff8e012af6ecb717e2742ac793781e2affce"
     }
   ],
   "harness_source_sha256": {
@@ -124,29 +124,29 @@
   },
   "facade": {
     "git_packages": {
-      "fmri-data": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-group": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-hrf": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-noise": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-reg": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-splines": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmrimod": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10"
+      "fmri-data": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-group": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-hrf": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-noise": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-reg": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-splines": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmrimod": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f"
     },
     "manifests_contain_no_path_dependencies": true
   },
   "components": {
     "git_packages": {
-      "fmri-data": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-design": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-group": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-hrf": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-noise": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-reg": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmri-splines": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10",
-      "fmrimod": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=068f03739c234aa3bb3288a76372383c1b61bb10#068f03739c234aa3bb3288a76372383c1b61bb10"
+      "fmri-data": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-design": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-group": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-hrf": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-noise": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-reg": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmri-splines": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f",
+      "fmrimod": "git+https://github.com/bbuchsbaum/fmrimod-rs.git?rev=a3907b607ae596e22201e2212e3c2be129d5e88f#a3907b607ae596e22201e2212e3c2be129d5e88f"
     },
     "manifests_contain_no_path_dependencies": true
   },
   "failure": null,
-  "finished": "2026-12-12T16:00:24.270557+00:00"
+  "finished": "2026-12-12T16:38:56.291757+00:00"
 }

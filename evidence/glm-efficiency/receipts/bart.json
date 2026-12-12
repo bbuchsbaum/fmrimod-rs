@@ -12,18 +12,18 @@
   "staged_nifti_sha256": "73c90a5816b8442f7dfde1d84e07ecea1fca0dc9a5cca5568e5cb29f1b05b5d2",
   "upstream_receipt_sha256": "dbd7f819b91fd127f06a061a9e0f92456e19f562c7bd03c7f11853d05430416f",
   "afni_sha256": "19ad5c08f1159b008f26629fe1905124e42b1d06158b740856ce2b7004b68cb2",
-  "rust_sha256": "5399dffb4aac960e2f8fccfd903713a94077376bc3db7a0b9eff3bd60318a10c",
+  "rust_sha256": "aced94670b1d370e2d03e3ce3c0f92236ab8dcdd7ba684690a434da92b7153d8",
   "hashes": {
     "3dDeconvolve.err": "abab42d58fd98da096ca63f2666367535f85b4de7d87946c47c4ff2370e4e352",
-    "Decon.REML_cmd": "11a569b6273b27ac3656305723038f228ba50a808baa6b5637f3ab4563ddc183",
-    "afni.log": "31f2bcef37f451c28057032feac77bd23d308e0ab012dc21335996568cd38b32",
-    "beta.nii": "5e0215acbeedaf9aba32022bd232a021b992ec3e2d3ceb3417fa4d597c64136c",
+    "Decon.REML_cmd": "9eb55d416093f9d6a5949c7ef346deee3ea2a58639a3eb4cdb6cec0b34dbb6c8",
+    "afni.log": "1810fdd3651f2b39313745cb2104e5644a991c269005292f92c8ae0dd3bca14d",
+    "beta.nii": "afa3498fe8b2191c81190d937dadf406d0991de4e4630a4ae7917385cbed9e8d",
     "cash.1D": "edf6daba8cf12cfb3d5c64b266994746589b08ca77f968a924c9723b538b6716",
     "censor.1D": "7851800bae4c149d41786721b411b15985cc055cd53c826a34e7e81a580ee008",
     "concat.1D": "41a52a999934b2a521cc2647a27defea338590b605ce06650d44a7b9fcde6dc4",
     "control.1D": "bf3899d632c7da4a88e71c16bda58f4aaa1050d848c6ef22181c63d5617082a3",
-    "design.log": "01040552b4eb0461753b48951b07b8648a1d6973fbde2c1f164e316035ba3ad4",
-    "design.xmat.1D": "8028dba97ef19e1c713e09dda46dc37c39d9a65ad7e33df48995b60597ccabb2",
+    "design.log": "187c203fd981ca87830445e015c138d3fd2aaa4a6727fc893c1af7dde19f79d2",
+    "design.xmat.1D": "b0d4ccf7a92580a13c5a2a7ec70ce5fb60d2cf664f80b2d348bbe974dda49838",
     "explode.1D": "ecc09bf98e277f6a4d733c5a20c40270369c825cd49a6d8949c4de953e49fbe6",
     "mask.nii": "833375cf8592e0746fa746f821be8f0a78a1f49846c8880cc71007c10444bfdc",
     "nuisance.1D": "bd3b843c918eb17702ae39bff599c8b75787488a8a2e5a9ba30b0f1ba48f344a",
@@ -31,8 +31,8 @@
     "rust.json": "c9aa979828cef82f72166dd3775bb24034acb634d375d3d326fa4a43ab46d93f",
     "rust.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "selected.f32le": "5fb2a41dbb2deec3e45c64489c7041ae62067dd5c3cfe45410b0f9f03e977258",
-    "stats.nii": "272ccf27fbb8bf4030538218eb49b2b29cba527918b3f050ee55532962883672",
-    "variance.nii": "fb4bcc4977d461879e65c134fed9e93cab15510640fa4b26f33ef60c82920954"
+    "stats.nii": "3b6a902beed7ba123c96eb0f5a9f595b22163b03753c2280a33e043d87878a01",
+    "variance.nii": "7f55cef3ba3ac9c87030c0ef74cd0a95734270807a2f321a9de6909d65d3d09c"
   },
   "tolerance": {
     "rtol": 0.0002,
@@ -51,9 +51,9 @@
     "cached_factors": 109,
     "df": 568,
     "evaluations": 304295,
-    "fit_seconds": 0.135156375,
+    "fit_seconds": 0.291427542,
     "full_df": 4,
-    "preparation_seconds": 0.028683041,
+    "preparation_seconds": 0.039843375,
     "preparations": 0
   },
   "commands": [

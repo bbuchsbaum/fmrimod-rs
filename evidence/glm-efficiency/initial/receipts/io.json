@@ -1,0 +1,107 @@
+{
+  "pairs": [
+    {
+      "resident": {
+        "wall": 0.9755974169820547,
+        "stdout_bytes": 54125032,
+        "binary_sha256": "67e4a2c02b1942c14a2fa8ca98bb498f5b350f4d7e6314a5f28609f5ab00dbea",
+        "read_seconds": 0.006046708,
+        "source_bytes": 57600000,
+        "decode_seconds": 0.007992791,
+        "resident_f64_bytes": 115200000,
+        "sink_seconds": 0.187743292,
+        "cached_bytes": 13115816,
+        "cached_factors": 109,
+        "df": 256,
+        "evaluations": 2137648,
+        "fit_seconds": 0.403890541,
+        "full_df": 2,
+        "preparation_seconds": 0.017748791,
+        "preparations": 0
+      },
+      "stream": {
+        "wall": 0.9339383339975029,
+        "stdout_bytes": 54124854,
+        "binary_sha256": "af40e537781b6ede94313e87a52371a0d4e2d567599537e470ab8a957db45663",
+        "max_reader_peak_bytes": 2523136,
+        "read_calls": 49,
+        "read_seconds": 0.08416729399999999,
+        "source_bytes": 120000000,
+        "features": 50000,
+        "reader_cache_fit_sink_seconds": 0.504941417,
+        "rebuilds": 0,
+        "setup_seconds": 0.000656083,
+        "sink_seconds_overlapping": 0.26482033099999996
+      }
+    },
+    {
+      "stream": {
+        "wall": 0.5020186670590192,
+        "stdout_bytes": 54124854,
+        "binary_sha256": "af40e537781b6ede94313e87a52371a0d4e2d567599537e470ab8a957db45663",
+        "max_reader_peak_bytes": 2523136,
+        "read_calls": 49,
+        "read_seconds": 0.07680620900000001,
+        "source_bytes": 120000000,
+        "features": 50000,
+        "reader_cache_fit_sink_seconds": 0.47758775,
+        "rebuilds": 0,
+        "setup_seconds": 0.000579208,
+        "sink_seconds_overlapping": 0.23539828699999998
+      },
+      "resident": {
+        "wall": 0.6531669578980654,
+        "stdout_bytes": 54125031,
+        "binary_sha256": "67e4a2c02b1942c14a2fa8ca98bb498f5b350f4d7e6314a5f28609f5ab00dbea",
+        "read_seconds": 0.006276084,
+        "source_bytes": 57600000,
+        "decode_seconds": 0.008656291,
+        "resident_f64_bytes": 115200000,
+        "sink_seconds": 0.19637325,
+        "cached_bytes": 13115816,
+        "cached_factors": 109,
+        "df": 256,
+        "evaluations": 2137648,
+        "fit_seconds": 0.398259208,
+        "full_df": 2,
+        "preparation_seconds": 0.01790075,
+        "preparations": 0
+      }
+    },
+    {
+      "resident": {
+        "wall": 0.6730145828332752,
+        "stdout_bytes": 54125032,
+        "binary_sha256": "67e4a2c02b1942c14a2fa8ca98bb498f5b350f4d7e6314a5f28609f5ab00dbea",
+        "read_seconds": 0.006204,
+        "source_bytes": 57600000,
+        "decode_seconds": 0.008794166,
+        "resident_f64_bytes": 115200000,
+        "sink_seconds": 0.197518291,
+        "cached_bytes": 13115816,
+        "cached_factors": 109,
+        "df": 256,
+        "evaluations": 2137648,
+        "fit_seconds": 0.412979958,
+        "full_df": 2,
+        "preparation_seconds": 0.017695792,
+        "preparations": 0
+      },
+      "stream": {
+        "wall": 0.49747004196979105,
+        "stdout_bytes": 54124854,
+        "binary_sha256": "af40e537781b6ede94313e87a52371a0d4e2d567599537e470ab8a957db45663",
+        "max_reader_peak_bytes": 2523136,
+        "read_calls": 49,
+        "read_seconds": 0.073320623,
+        "source_bytes": 120000000,
+        "features": 50000,
+        "reader_cache_fit_sink_seconds": 0.472133167,
+        "rebuilds": 0,
+        "setup_seconds": 0.000593125,
+        "sink_seconds_overlapping": 0.23081195599999996
+      }
+    }
+  ],
+  "identical_records_per_pair": 50000
+}

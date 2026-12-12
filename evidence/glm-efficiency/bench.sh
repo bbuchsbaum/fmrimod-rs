@@ -4,7 +4,7 @@ set -euo pipefail
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 base=fc0473c5fc5d584a59c9e01ce024b252b2ac4414
-candidate=068f03739c234aa3bb3288a76372383c1b61bb10
+candidate=a3907b607ae596e22201e2212e3c2be129d5e88f
 mode=${1:?choose build, measure, references or whole}
 out=${2:?give an absolute scratch path}
 [[ "$out" = /* && "$out" != / ]]

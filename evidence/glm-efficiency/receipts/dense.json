@@ -1,6 +1,6 @@
 {
   "source_sha256": "49881ecc1b600e84364c60709fcb88871f7cff3c6e56deb7247d1bce1d82d445",
-  "rust_sha256": "5399dffb4aac960e2f8fccfd903713a94077376bc3db7a0b9eff3bd60318a10c",
+  "rust_sha256": "aced94670b1d370e2d03e3ce3c0f92236ab8dcdd7ba684690a434da92b7153d8",
   "first_targets": 16,
   "max_abs_errors": {
     "0-0": {

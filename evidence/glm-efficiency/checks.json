@@ -1,5 +1,5 @@
 {
-  "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+  "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
   "commands": [
     {
       "name": "format",
@@ -17,8 +17,8 @@
       "name": "release-core",
       "command": "cargo test --locked --release -p fmri-noise -p fmri-reg --lib --tests -- --test-threads=1 --nocapture",
       "exit_code": 0,
-      "log_sha256": "61863e1e46c7df47d5a4e37d353255396549bded78ebbaf0baf3040d506e73c2",
-      "passed": 88,
+      "log_sha256": "035d4d8dd457a0cdeedd2b4751cbbabddd2417be03b273c90d3d1d113023ae34",
+      "passed": 90,
       "ignored": 0,
       "failed": 0
     },
@@ -26,8 +26,8 @@
       "name": "release-accelerate",
       "command": "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture",
       "exit_code": 0,
-      "log_sha256": "515da7d26e88dc62a2140edf871903e57230741f35e9579f225689f85698d717",
-      "passed": 104,
+      "log_sha256": "3202aa9ca45c739e403f3118a4ae01ebed7c604f2969a472b0b7c0646424b2fd",
+      "passed": 106,
       "ignored": 0,
       "failed": 0
     },
@@ -35,7 +35,7 @@
       "name": "release-session",
       "command": "cargo test --locked --release -p fmrimod --all-features --test analysis --test session",
       "exit_code": 0,
-      "log_sha256": "ae883d291aec64c6ce0b75b40c9aea25aa15151a94d27812cd7fc57a11ff7edd",
+      "log_sha256": "48717bec52b6f8be17e5fab3de69677b183f7d9f35bc992bcabbb623950b6686",
       "passed": 22,
       "ignored": 0,
       "failed": 0
@@ -44,20 +44,20 @@
       "name": "release-lint",
       "command": "cargo clippy --locked --release --all-features -p fmri-reg -p fmri-noise --all-targets -- -D warnings",
       "exit_code": 0,
-      "log_sha256": "a99daa4a6c2f002faebfa6ff85397013852c976aa56796234b3319e7af2bcc50"
+      "log_sha256": "403998d7813def59ff54ef8942a37a928b6a42f3aea6f4660bbd1cdb0d4ebac8"
     },
     {
       "name": "ci-lint",
       "command": "cargo clippy -p fmri-noise -p fmri-reg -p fmri-group --lib --all-features --locked -- -D warnings",
       "exit_code": 0,
-      "log_sha256": "4b759af76d1a316e6709297974cb41df8f91b9f0c936e593f17442aafdc2f0c7"
+      "log_sha256": "bc8d2b55222682a37b3744eedd99c83d9a1814da8e109767f32201fc71ab96cb"
     },
     {
       "name": "ci-default",
       "command": "cargo test --workspace --locked",
       "exit_code": 0,
-      "log_sha256": "032a2e09df03581d55f0ed13682bb7f26a942659dfc296f8a13da38f2f61bd22",
-      "passed": 1057,
+      "log_sha256": "cb01e6cf546d01d23e2f8a87cfbbbda9a862088441de60c1473b899293c12bfb",
+      "passed": 1059,
       "ignored": 19,
       "failed": 0,
       "warning_packages": [
@@ -70,8 +70,8 @@
       "name": "ci-all",
       "command": "cargo test --workspace --all-features --locked",
       "exit_code": 0,
-      "log_sha256": "cc6219edd1f81051199613d71f2d23e1fb7e2053fc299d02b568b50abaae9f12",
-      "passed": 1090,
+      "log_sha256": "fd43255d932dd40a758411bed7ff480a0c2fa49d8ef8fe97208f0531d7de7116",
+      "passed": 1092,
       "ignored": 23,
       "failed": 0,
       "warning_packages": [
@@ -84,8 +84,8 @@
       "name": "release-workspace",
       "command": "cargo test --workspace --all-features --locked --release",
       "exit_code": 0,
-      "log_sha256": "d20d7005ddfca2c7410c035b688c16dd4a1cc63d9c9452de2a5db2809bd069e0",
-      "passed": 1093,
+      "log_sha256": "7c1c6a46037d2a99454d00c9ebf7b8600dd4335955bd774a8b542711d5033ad1",
+      "passed": 1095,
       "ignored": 20,
       "failed": 0,
       "warning_packages": [
@@ -98,7 +98,7 @@
       "name": "R-generated fixtures",
       "command": "cargo test --locked --release -p fmri-noise -p fmri-reg --all-features --test arp --test selected_arp_estimation --test selected_estimation --test selected_gls -- --test-threads=1 --nocapture",
       "exit_code": 0,
-      "log_sha256": "d9336021b58550c6533f24516326b7032f39bafcfbb52764fc358a3ab5218c80",
+      "log_sha256": "e585daf112cfb8b6ac90de85e20d823a6e299446431deaf3a3e64c348ab8679d",
       "passed": 27,
       "ignored": 0,
       "failed": 0
@@ -107,14 +107,14 @@
       "name": "hosted toolchain local",
       "command": "cargo +1.100.1 fmt --all --check && cargo +1.100.1 clippy -p fmri-noise -p fmri-reg -p fmri-group --lib --all-features --locked -- -D warnings && cargo +1.100.1 test --locked -p fmri-noise -- --test-threads=1",
       "exit_code": 0,
-      "log_sha256": "4c23a502e28bfec52841f6af8d8df05459b91f4edf8489cfdafe031a2dda2c48",
-      "passed": 31,
+      "log_sha256": "a3bea3a1bc03c97aca4086f29059723960f7b9d329a5f3aa6dac132865aee94d",
+      "passed": 33,
       "ignored": 1,
       "failed": 0
     },
     {
       "name": "Git consumers",
-      "command": "python3 scripts/verify_git_consumer.py --rev 068f03739c234aa3bb3288a76372383c1b61bb10 --output \"$D/git-consumer\"",
+      "command": "python3 scripts/verify_git_consumer.py --rev a3907b607ae596e22201e2212e3c2be129d5e88f --output \"$D/git-consumer\"",
       "exit_code": 0,
       "log_sha256": "007e650554fa5ca6637bf7ffbdacd500d7d6f24aced93c768033971b0da13e64"
     },
@@ -122,13 +122,13 @@
       "name": "AFNI and dense",
       "command": "bash \"$E/bench.sh\" references \"$Q\"",
       "exit_code": 0,
-      "log_sha256": "0eeed21d2de2c0af7545baa9155c7d7be0a98544c0c7778a62381e5cb811d647"
+      "log_sha256": "284f5d2bf9d96d597a7207af34976fd80f2149b32a4a4974edcb1b3783f515e2"
     },
     {
       "name": "multirun GLS",
       "command": "python3 evidence/real-multirun/check.py verify \"$STAGED\" \"$Q/multirun\"",
       "exit_code": 0,
-      "log_sha256": "b75d0a7d7bb5744c65feacb19dc509734c24e19262faf0a86a12943938d5f0d5"
+      "log_sha256": "7260af057727879fc388f03d705bc852b799400fde2f2bae405724067a947adc"
     },
     {
       "name": "microbenchmarks",
@@ -140,31 +140,37 @@
       "name": "whole-brain",
       "command": "bash \"$E/bench.sh\" whole \"$Q\"",
       "exit_code": 0,
-      "log_sha256": "a1dd8b064861e04a069416abb19d378b33c516e4751f7df503fe52bf819e923d"
+      "log_sha256": "276d192dc65243079aaae3d85931233554348e0870e3cd62534f56e336fe2d43"
+    },
+    {
+      "name": "Resident follow-up",
+      "command": "python3 \"$E/paired.py\" \"$Q/after-afni\" \"$Q/before/bin/afni_reml\" \"$Q/after/bin/afni_reml\" --pairs 9 --after-first > \"$Q/repeats.json\"",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "I/O attribution",
       "command": "python3 \"$E/measure_io.py\" measure \"$Q\"",
       "exit_code": 0,
-      "log_sha256": "9f02b2dc31814eb4cb057aec017deb7a1cd15d8448dae7c31e8ca1e5fdec5b95"
+      "log_sha256": "a8a1db690fdb9f454438bc7010d0e2af24d00605e45398d3583feb2abf362d52"
     }
   ],
   "screen": {
     "Portable": {
       "self_fits": 490,
       "worst_error": 1.4444554456113428e-11,
-      "setup_ms": 281.729493
+      "setup_ms": 209.629585
     },
     "Accelerate": {
       "self_fits": 490,
       "worst_error": 1.4444561094472201e-11,
-      "setup_ms": 263.069199
+      "setup_ms": 235.663581
     }
   },
   "reconstruction": {
     "cases": 490,
     "fallbacks": 155,
-    "screen_ms": 186.110084
+    "screen_ms": 151.7745
   },
   "cache": {
     "budget_bytes": [
@@ -203,17 +209,29 @@
       "observed": 1585,
       "expected": 90,
       "log_sha256": "4a91c5c2a7380a6ad74d724a7f5c1a1060a09d6773b367e81d5df2abe354bf46"
+    },
+    {
+      "name": "Selected AR residual, exact 1024 by 512 Walsh basis",
+      "baseline": "068f037",
+      "observed": 0.0,
+      "expected": 1.0,
+      "log_sha256": "a1597e1d4dcc72558257a5fbd17642c89370c7c8de0af32ad7dcc9996baf5460"
     }
   ],
+  "workspace_settings": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_BUILD_JOBS": "4"
+  },
   "hosted": {
-    "commit": "068f03739c234aa3bb3288a76372383c1b61bb10",
+    "commit": "a3907b607ae596e22201e2212e3c2be129d5e88f",
     "event": "push",
-    "run": 48994419066,
+    "run": 48998279886,
     "conclusion": "success",
-    "url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/48994419066",
+    "url": "https://github.com/bbuchsbaum/fmrimod-rs/actions/runs/48998279886",
     "jobs": [
       {
-        "id": 150696142059,
+        "id": 150708599758,
         "platform": "test (ubuntu-latest)",
         "conclusion": "success",
         "steps": [
@@ -258,54 +276,7 @@
             "conclusion": "success"
           },
           {
-            "name": "Complete job",
-            "conclusion": "success"
-          }
-        ]
-      },
-      {
-        "id": 150696142264,
-        "platform": "test (macos-latest)",
-        "conclusion": "success",
-        "steps": [
-          {
-            "name": "Set up job",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run actions/checkout@v6",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run dtolnay/rust-toolchain@stable",
-            "conclusion": "success"
-          },
-          {
-            "name": "Linux plotting dependencies",
-            "conclusion": "skipped"
-          },
-          {
-            "name": "Run cargo test --workspace --locked",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run cargo test --workspace --all-features --locked",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run cargo fmt --all --check",
-            "conclusion": "success"
-          },
-          {
-            "name": "Repository structure and package inventory",
-            "conclusion": "success"
-          },
-          {
-            "name": "Numerical kernels lint",
-            "conclusion": "success"
-          },
-          {
-            "name": "External Git dependency consumers",
+            "name": "Post Run actions/checkout@v6",
             "conclusion": "success"
           },
           {
@@ -315,7 +286,7 @@
         ]
       },
       {
-        "id": 150696142304,
+        "id": 150708600020,
         "platform": "test (windows-latest)",
         "conclusion": "success",
         "steps": [
@@ -360,6 +331,65 @@
             "conclusion": "success"
           },
           {
+            "name": "Post Run actions/checkout@v6",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 150708600028,
+        "platform": "test (macos-latest)",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v6",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run dtolnay/rust-toolchain@stable",
+            "conclusion": "success"
+          },
+          {
+            "name": "Linux plotting dependencies",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run cargo test --workspace --locked",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo test --workspace --all-features --locked",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run cargo fmt --all --check",
+            "conclusion": "success"
+          },
+          {
+            "name": "Repository structure and package inventory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Numerical kernels lint",
+            "conclusion": "success"
+          },
+          {
+            "name": "External Git dependency consumers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v6",
+            "conclusion": "success"
+          },
+          {
             "name": "Complete job",
             "conclusion": "success"
           }
@@ -367,7 +397,23 @@
       }
     ]
   },
+  "compatibility": {
+    "scope": "Separate disposable copy only. The calibration and ordinary inference changes are not part of the timed candidate.",
+    "base": "fc0473c5fc5d584a59c9e01ce024b252b2ac4414",
+    "additional_commit": "24b2b9a0b985af75cfd5cf0e4d4c34d201bfc569",
+    "patch_sha256": "16266d75ab79052391d9b6205d3b0e5694bc97ecebd9221e4635764b61929e03",
+    "log_sha256": "5687ff5b22d74e2c9786054bf5c5702474b7edeca7bb4d08f093ae08790e599d",
+    "commands": [
+      "cargo test --release --offline --locked --all-features -p fmri-noise -p fmri-reg --lib --tests -- --test-threads=1",
+      "cargo check --locked --offline --release -p fmri-reg --all-features --example calibrated --example ordinary"
+    ],
+    "passed": 115,
+    "ignored": 0,
+    "failed": 0,
+    "exit_code": 0
+  },
   "excluded_attempts": [
+    "At 068f037 a post-qualification Walsh test showed that accumulating a projection directly into observations lost unit residuals in the selected AR estimator. Prediction now uses a separate bounded buffer before subtraction. Preserve the original receipts under initial/ and use this revision for all matched comparisons.",
     "An initial exact-alias projection bound rejected the estimable sum in the retained near-collinear R case. The spectral allowance now distinguishes discarded signal from roundoff. The fixture was left unchanged.",
     "A test mutated a read-only view during development. The test and local Clippy diagnostics were corrected before timing.",
     "The first paired script incorrectly required retained cache capacity to equal the baseline. Exact band storage legitimately reduces capacity. Equality remains mandatory for model keys and counts.",

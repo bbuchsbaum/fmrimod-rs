@@ -1,7 +1,7 @@
 {
   "epic": "bd-01M9NB01Q8RGF08950JA7F20V1",
   "baseline": "fc0473c5fc5d584a59c9e01ce024b252b2ac4414",
-  "candidate": "068f03739c234aa3bb3288a76372383c1b61bb10",
+  "candidate": "a3907b607ae596e22201e2212e3c2be129d5e88f",
   "platform": "Apple M3 Max, 14 cores (10 performance), 36 GiB RAM, macOS 27.2 arm64",
   "toolchain": {
     "rustc": "1.91.1 ed61e7d7e",
@@ -46,14 +46,19 @@
       "transpose": "c6d20eba0844a7fc2973475b5519e44d7eae27e949d8dc35ca524926221c1f88"
     },
     "after": {
-      "afni_reml": "5399dffb4aac960e2f8fccfd903713a94077376bc3db7a0b9eff3bd60318a10c",
-      "algebra_gls": "e7c382067020ac80c17973b7e085ba8956548f995e31075c985495b3918fa447",
-      "glm_probe": "612c5e7933d53e13472283e783a1d91b44935a560ca369bd56155a0c6da00604",
-      "repeat_contrasts": "ae79fff8aa67840fa0886bbcc788f86f0c1a4734e1b0f7dd81e3018a47961c72",
-      "selected_setup": "d2156d5caa01e9238edd730c64f6a26e09381deb210bf7ab1f559958a1d82f5a",
-      "stream_reml": "0859d2b2cc18135f8791da753f7c08397e6b5c71e4dd42529ee209dfbfa902f4",
-      "transpose": "8aa004633fb02e97e7d37430f3e9551f1c48a3d2a22089155ef4c0ae81625d4a"
+      "afni_reml": "aced94670b1d370e2d03e3ce3c0f92236ab8dcdd7ba684690a434da92b7153d8",
+      "algebra_gls": "77fb38621454fdae4e17b806142cb1a40e6ef60b00db4b18065c54e1a975c9df",
+      "glm_probe": "f9a2bc6f2690d0307e11b010b07aad61684495ddc744dfb25c48ecf28d55bdfe",
+      "repeat_contrasts": "7a3eb2bf154625c4eb1f2428f34638119898471cbe301a3b9fdfaa5305bc953d",
+      "selected_setup": "5355e021cf47b63dfa62235a68d1ccaec69aaf3a0ab5fcb54ddc6fe9b078056a",
+      "stream_reml": "6d40e6b13f58a79134691b549f167bfebe6247547586b276b997ba1e118df75e",
+      "transpose": "4cfc24c72e3a568377a7cc180642e77905e4b27f308a5cf5d01ec08b1f10c6a5"
     }
+  },
+  "initial_pass": {
+    "commit": "472f6f05d9f9db3483b04b2150d21181f6e7c121",
+    "source": "068f03739c234aa3bb3288a76372383c1b61bb10",
+    "reason": "Additional high-rank Walsh cancellation control failed in selected AR correction. See initial/ and checks.json."
   },
   "binding": "All rows use the candidate above, the hash map below and the reproduction steps in REPRODUCE.md. Hashes include oracle inputs, generators, verification scripts and receipts. Rebuilds can have distinct binary hashes.",
   "controls": [
@@ -80,7 +85,7 @@
         "receipts/preliminary-setup.json",
         "receipts/micro.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -105,7 +110,7 @@
         "receipts/paths.json",
         "receipts/r-fixtures.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -129,7 +134,7 @@
         "receipts/smoke.json",
         "receipts/after-afni.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -153,7 +158,7 @@
         "receipts/micro.json",
         "receipts/multirun.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -178,7 +183,7 @@
         "receipts/dense.json",
         "receipts/algebra.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -189,12 +194,13 @@
         "fmri_reg::selected_estimation::estimate_selected_ar1",
         "fmri_reg::selected_estimation::estimate_selected_ar_parameters",
         "fmrimod::session::SubjectSession::prepare",
-        "fmri_noise::selected_estimation::SelectedAr1Estimator::residualize_into"
+        "fmri_noise::selected_estimation::SelectedAr1Estimator::residualize_into",
+        "fmri_noise::selected_estimation::SelectedAr1Estimator::residual_workspace_values"
       ],
-      "scope": "Selected representative residuals and correction use one basis. Distinct noise rows and fitting rows, both pooling modes, both gap policies.",
+      "scope": "Selected representative residuals and correction use one basis. Distinct noise rows and fitting rows, both pooling modes, both gap policies. Separate predictions from observations to preserve cancelling residuals. Bound the prediction buffer to 64 rows and include it in the facade budget.",
       "classification": "equivalent peer",
-      "oracle": "Dense retained-row R projection, bias correction, fixed-order Yule-Walker and GLS. Separate instrumented counts.",
-      "tolerances": "Exact rank, residual df and pair counts. Per-field limits for corrected moments, phi, contrasts and fitted variance in selected_estimation.rs and selected_arp_estimation.rs. Setup comparisons use 2e-8 times max(1, abs(reference)).",
+      "oracle": "Dense retained-row R projection, bias correction, fixed-order Yule-Walker and GLS. Separate instrumented counts. Exactly representable 1024-row Walsh projection at rank 512.",
+      "tolerances": "Exact rank, residual df and pair counts. Per-field limits for corrected moments, phi, contrasts and fitted variance in selected_estimation.rs and selected_arp_estimation.rs. Setup comparisons use 2e-8 times max(1, abs(reference)). All 3072 Walsh residuals must match the analytic integer values exactly.",
       "command": [
         "cargo test --locked --release -p fmrimod --all-features --test analysis --test session",
         "cargo test --locked --release -p fmri-reg -p fmri-noise --all-features --lib --tests -- --test-threads=1 --nocapture"
@@ -205,7 +211,7 @@
         "receipts/session.json",
         "receipts/micro.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -234,7 +240,7 @@
         "receipts/paths.json",
         "receipts/io.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "RETAIN",
       "status": "PASS"
     },
@@ -262,9 +268,10 @@
         "receipts/paired.json",
         "receipts/io.json",
         "receipts/consumer.json",
-        "receipts/development.json"
+        "receipts/development.json",
+        "receipts/repeats.json"
       ],
-      "revision": "068f03739c234aa3bb3288a76372383c1b61bb10",
+      "revision": "a3907b607ae596e22201e2212e3c2be129d5e88f",
       "decision": "MATCHED SUBSET",
       "status": "PASS"
     }
@@ -295,7 +302,7 @@
     "crates/fmri-noise/src/finite.rs": "dd6f8813b259cd6273ce2698a467d71213abdd82cacf856aa9be78f9ed8c4035",
     "crates/fmri-noise/src/lib.rs": "753ebc25af21f39720f4222550095e15932511c549ea940c9422fc36da2c2f51",
     "crates/fmri-noise/src/selected.rs": "4cfb0be9a3289c9c8dab76689d7f64352f3e0b17e126f79ed1eb11ad5a179e26",
-    "crates/fmri-noise/src/selected_estimation.rs": "a93647f4698e9343c80aecb9a92bc953f8f39814da8ee4de552ab3ccc614a6d0",
+    "crates/fmri-noise/src/selected_estimation.rs": "e25395b24fbef36b48e2a0d1c0989a48e29d78d336cbc063b97c3ca781266ce9",
     "crates/fmri-noise/src/stationary_arma.rs": "d3df216ae6fd53c42c2cd6e62dce7a2149fcc533431a872926c9a3ec2d2f6692",
     "crates/fmri-noise/tests/ar_small_orders.rs": "d6e85f24dddbf0cadc5c0f9838391a5335341b9081cb15b4efa05efa958be1aa",
     "crates/fmri-noise/tests/arp.rs": "43f0be30503523f308ccb13b71cb17644d33712d57d3e0e3fb66f7a85fcfc7c4",
@@ -344,7 +351,7 @@
     "crates/fmri-reg/tests/selected_gls.rs": "999bc864e6c04d8a36893cfcfa9cab3e1468c8a9abfc713fab2dba2e6f99d68e",
     "crates/fmri-reg/tests/speed_contracts.rs": "4e45197c0528599e8c0e6d33d31d77f6c2e9fe6542e0fa3b609ebf234143007f",
     "crates/fmrimod/examples/real_multirun.rs": "b76051b5501b45cce932b55eb07f63ce7614eeb41676468a025251509ffcf876",
-    "crates/fmrimod/src/session.rs": "3c95f26926382580f46ac9c4507083d5681e61aef4dce0e07bd2bfc417229fd3",
+    "crates/fmrimod/src/session.rs": "2c031923f706f8691c1eddfa13869af7799e546b975ac3052a23c6d19215a531",
     "crates/fmrimod/tests/analysis.rs": "187365e5a394d1d1bf76b8a1042b27ee146e4a44d65b8dd3ce8fef43a5c6fd94",
     "crates/fmrimod/tests/session.rs": "6d56c63c6a2ef901cd5880a04f568ccd789e41defa5ea0804258f49545c8aa47",
     "docs/RELEASE_PARITY_CONTRACT.md": "c7bdea912a06f1889976eb1690baa64f669900a5fa7f194cbaef8825651eaae3",
@@ -372,36 +379,39 @@
     "evidence/afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
     "evidence/afni-reml/strata.py": "f188d20cb2acd29b9dabe5e28a8151c4743ef7c723f3ef628d563c4ce52a5ac7",
     "evidence/glm-efficiency/PROTOCOL.md": "2b2510679b796344d484d1c874ab5e371f6f6919e93b2fb90e24324c0e5228cf",
-    "evidence/glm-efficiency/README.md": "aa4b9d456fd8b63a7a5df2df954b98711c4c839cbee9d47c048683ef1e0c4462",
-    "evidence/glm-efficiency/REPRODUCE.md": "dc2e67abd1bcb86cffb427fc45d58732ba37635eade97dd80fcea5ce3d3727d7",
-    "evidence/glm-efficiency/bench.sh": "d5c9ff47265db92d033466a43470bfba9c1dd2afbc711aa8440f65341b2ee961",
+    "evidence/glm-efficiency/README.md": "d4722dfadab1e6fe7fd47ee399ae82c82b9b26a5686d93ff525039086b2f1f13",
+    "evidence/glm-efficiency/REPRODUCE.md": "d5108b134bc4cabd0b7014d0c9c459ea1b28042200e71e4fb56ebd361345a650",
+    "evidence/glm-efficiency/bench.sh": "1d6f6b0457d0d7d2c9e7f994764c515df5fcb522c67b08b5867eccddefba8b9a",
     "evidence/glm-efficiency/check_r.py": "ac99219c4b49293d63da615f530e4b1d0b850b7e5020f429849410699b134fc4",
-    "evidence/glm-efficiency/checks.json": "741df446254ccd5d0d4700293c72a24a2493cbe76851ae2798fa953a0c7f8f13",
+    "evidence/glm-efficiency/checks.json": "a9c9b0fd401eaaf70b46843c0645779cb884ac41d88e2521fc85d295c4407e88",
     "evidence/glm-efficiency/collect.py": "c96ebbbb78bc15cbc5c59474a9b5b454749acc0cdbbc63535ff267945770a649",
+    "evidence/glm-efficiency/initial/README.md": "80110cf0e87d248a1aa664c4761d09d3bccb289fdc9e98b7897a5f971f4c9e3b",
+    "evidence/glm-efficiency/initial/ledger.json": "bba64fceea71ff51ef94b4d1a9200feb1bf42c435498b55e7284dcacfd24a2c9",
     "evidence/glm-efficiency/measure_io.py": "7c6965b166ab448d8880b681432b7a4c50b76537996d8cc41fa272c8cc310245",
-    "evidence/glm-efficiency/paired.py": "78a8b27db0b913bcc149f37c02bd2fd3106fa6cb9d8f4960602e3acd9339245f",
-    "evidence/glm-efficiency/receipts/after-afni.json": "b99348f28767d0ce97df5a59e9f57773222c818013edff6afd2b686a04acf4d1",
+    "evidence/glm-efficiency/paired.py": "14f78e56d5c716aabaaa2c8d254a16b3f1e8f9682a40f24ec3a57943c26d95dd",
+    "evidence/glm-efficiency/receipts/after-afni.json": "c75173d4df4007dafe6b88fba0509fdcc5538282e6a95be396b99cdb57bcf7ca",
     "evidence/glm-efficiency/receipts/algebra.json": "d729e6ba43e8621b89e40c0e258e68f41fd5650158f86b02cddfcad0c818033f",
-    "evidence/glm-efficiency/receipts/bart.json": "462a60b4d9945ffdadafae36ea4d66a1ba62e2704bae96270c011d9417164805",
-    "evidence/glm-efficiency/receipts/before-afni.json": "d14d73fd664488c42fb6197502e00d808c3ac43efff6068e3af6019bdc35a1c3",
-    "evidence/glm-efficiency/receipts/consumer.json": "14b7d71ecaf845ce56b8433805d3ff3a3a02386939960aa23b6e998abea3de99",
+    "evidence/glm-efficiency/receipts/bart.json": "b443a87525dbdf41bfe60d1005100b8a979132d3e2811afc5b14ec54519eca51",
+    "evidence/glm-efficiency/receipts/before-afni.json": "8b986599ee346da3b4643c73ebe9c36c98b0a57d9211ad8812485a4cae07696b",
+    "evidence/glm-efficiency/receipts/consumer.json": "a85c9781a03951dfd062706d0285d74766c53cb23f6204877eda3fa43cd4af65",
     "evidence/glm-efficiency/receipts/cosine.json": "12759ac96c423173664b131d3e0dc0967aa76a90c31194a01f40c69504ae4986",
-    "evidence/glm-efficiency/receipts/dense.json": "487ffa2a21d0abd9e4c9c3775a677176faa2475056ae1a4c2cc444969c5fc33e",
+    "evidence/glm-efficiency/receipts/dense.json": "557e920f47bf0896069647c5a10e43cceaef6159063dc19a327e211052eff282",
     "evidence/glm-efficiency/receipts/development.json": "0fdab08afc374ae977c4278184a0db60d3ad898abf49ba0d9b64023605ba782f",
-    "evidence/glm-efficiency/receipts/io.json": "9f02b2dc31814eb4cb057aec017deb7a1cd15d8448dae7c31e8ca1e5fdec5b95",
-    "evidence/glm-efficiency/receipts/micro.json": "0c9c9d51a7d8cbb9b1aa57847e71bb8410d638d11430a55b79c9a2f87c98a967",
-    "evidence/glm-efficiency/receipts/multirun.json": "8b2216a911b1a8a63a6d4a8e2b3860861dbcdb8659bb54fc226244d5d618dde4",
-    "evidence/glm-efficiency/receipts/paired.json": "fa56ec2c90f102b74238064c352b9d1ea82f4776c9198743d722db1c7578c429",
-    "evidence/glm-efficiency/receipts/paths.json": "a716b3d2d376e8c6e47181a2d64f6c5b9c0658be8958f332d9851e81d8ae3747",
+    "evidence/glm-efficiency/receipts/io.json": "a8a1db690fdb9f454438bc7010d0e2af24d00605e45398d3583feb2abf362d52",
+    "evidence/glm-efficiency/receipts/micro.json": "922bc203aac5c4f0dbd25090da1bb11ef0d5b27c80e51a4959a02675c50d3c4c",
+    "evidence/glm-efficiency/receipts/multirun.json": "d8e5be550454c697b765a33273543ef230d700f789366b74a44954f0558dc12c",
+    "evidence/glm-efficiency/receipts/paired.json": "1dfdfb189c0c6cbb276d36e2bdc17f1c0cee2f8285cea85ac4c30962c73500f5",
+    "evidence/glm-efficiency/receipts/paths.json": "c5e92c6a85eb557c16cbcd7b22434644ba5250fbc363b055893a37b90e6fd03a",
     "evidence/glm-efficiency/receipts/peer.json": "7ae83495def3f8f1bbb124f815962904d215e176a70e4a58f8948e099d0d3222",
     "evidence/glm-efficiency/receipts/preliminary-setup.json": "f0507ba1f16f964386b4661a223d352d750d10cd27761255ec9531fff3357eb8",
-    "evidence/glm-efficiency/receipts/projection.json": "8e6d5db991a7f49cccb4d2c3980180b24fe0b8300f04924cfc35c40023cc34f4",
-    "evidence/glm-efficiency/receipts/r-fixtures.json": "6c108ec334f5c95daa288a2865e1c9ffc8d12a6cc2d767f2cb53dd2e4aa6315c",
-    "evidence/glm-efficiency/receipts/session.json": "65a6105f7e4c58900f49674d167753461ec08fb61acd7b3e0c343f8ff4e08358",
-    "evidence/glm-efficiency/receipts/smoke.json": "a99cc46f7fdfff52dc938c4082e1e3ceb97cbd1756b94b7552a4d1eda5e31c5c",
+    "evidence/glm-efficiency/receipts/projection.json": "937a6b5a7c46db1e4ce26a11de1f331c6b1c441a94ab80aa65e1be543e3ff14c",
+    "evidence/glm-efficiency/receipts/r-fixtures.json": "f577480fb899d7b94ed5e04e932ab7cf9356f1cebdab1ba399e4e83a169e3972",
+    "evidence/glm-efficiency/receipts/repeats.json": "ed1893f10ddc2e6951ea9cd42d8ff05470ae17ea183de08d673b5d665568d3cf",
+    "evidence/glm-efficiency/receipts/session.json": "7de02c81d9b2995498cea8379676b88e89101dad75f4ab38670b6b6eb2c618b4",
+    "evidence/glm-efficiency/receipts/smoke.json": "9f87f44ba706a57043a8a271a07d264f5869b2a3cf4d5398ca2cd9f735b54161",
     "evidence/glm-efficiency/selected_setup.rs": "8603ba9acdc771b7cc5b85d6ceecfda1ef3378a775698ef0c69390aaade024bd",
     "evidence/glm-efficiency/transpose.rs": "afd0acf8c78d4e3906a0cc668cd9e756758e4e897aea14792865961e4a8e4f15",
-    "evidence/glm-efficiency/verify.py": "e3ddf34cd862a36a21acbd8a24278ee8d6aaa4d02c261ebef73c7bee26be1f40",
+    "evidence/glm-efficiency/verify.py": "55fbb0a746b0923a5c2ddf39c45a1a439267ca126cbb10ad2c53c95c710742dc",
     "evidence/real-multirun/README.md": "b54db23aa54251420631282d4f76cf3eceee65f6ed5bdf0a2933e06f07df311f",
     "evidence/real-multirun/check.py": "1ee381b4a9905aec5b50efdd756f8cb9e4146f04b0d4a4599c3903a73a78b8de",
     "evidence/real-multirun/receipt.json": "dbd7f819b91fd127f06a061a9e0f92456e19f562c7bd03c7f11853d05430416f",

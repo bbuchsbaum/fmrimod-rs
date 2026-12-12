@@ -1,0 +1,243 @@
+{
+  "providers": {
+    "executables": {
+      "3dREMLfit": "19ad5c08f1159b008f26629fe1905124e42b1d06158b740856ce2b7004b68cb2",
+      "3dDeconvolve": "15b893363e53cf51f7b862f2edef6f43b2d9de3560a1a166e95cfdce1043f52f",
+      "3dinfo": "51ff2689fe8b5253a2c33fc183e38eb6762ae9fccd1bac8770093f565d4391a4",
+      "film_gls": "5e2eccca716b410ee4f7a4c1d3632dfcb02d2ec298ff6ee6c6e7f3b0daa56b80"
+    },
+    "spm": {
+      "spm_Ce.m": "dd18ec9ac0ba614c72d04c01534ff4e68b9dccada31b105bc9b4fce0c27e3321",
+      "spm_reml.m": "87be9d11b97be0bbfc6a71ecc922a8888e52e585147f2271f70e9b03ac625312",
+      "spm_est_non_sphericity.m": "62fdad62699e5685cd4076acfef01bf4db2ed0c226026c43db3390294a6cdebc",
+      "spm_spm.m": "a875f92603f4d72ec2593c7eae9cc08fc15333908e421496a87fd4e0641c9479",
+      "spm_sp.m": "1e24912d14ff9c6a2e92ca7a0d648cfb9ea1ffdf0d43111ee9f972e65d760f8e",
+      "spm_inv.m": "bfd705d891022036d35261ccaa085b6a6bacbbbb93dccca45693ef5ce8b92c90",
+      "spm_sqrtm.m": "150df5d946677624f3eea63e80b61522b66e9a06edc9f6f2656c0de20c79e588",
+      "spm_contrasts.m": "51912d5f02f0c9b417cfd2630f58068adf66ea6de9fc50c9f8b77a38a46cc8e3",
+      "spm_SpUtil.m": "429bc0e6a73ff161c1912c3adf85746e954e623efe9f840874a7bcca144dc010",
+      "spm_dx.m": "ab932993fbeed24c2ad8aea3bd445056ec3a98261b7a85ee85239646e567e94c",
+      "spm_defaults.m": "70ff16af28534b6e868578d2872cc64742f4910911eeef5f76d35335d71a7ba6",
+      "spm_Q.m": "6bbe8ac27df46e38031ee0391127451d3d6bff5ec2e53269866976fe34197e65"
+    },
+    "film": {
+      "film_gls.cc": "dccbe1825c09b880ca1fd080e243b75a0ca0af2c26ae0b30099c8a527e480b28",
+      "GlimGls.cc": "f62bc1fcccb1eb1c14e94b12d0d75de6bff5f3869a00a3bac319a4a4d6e0ad3c",
+      "AutoCorrEstimator.cc": "8cb16c8c5e39f02d0873fe9629646608f7d9d2738eeef45fb730180e814b9ab0",
+      "AutoCorrEstimator.h": "c5f74d67a527980ab76196188dfe81ed113e3c070d7543412c4f74707357d568"
+    }
+  },
+  "source": {
+    "native.py": "06d8141697dc744e14aafb442fa9f88e87ba2e00c68d086c99698c6654b5519c",
+    "spm_provider.m": "01f4ead8c50fd5d4d26bf0211298415128b1d637c30b910a15a8c1929371f768",
+    "simulation.py": "6fa3c51d840e5958575a523013de9965b48f64f7caa789c47a90b50ad2c1438f",
+    "check_native.py": "3f7bdd74a28d91825194ff532b74dfd672735f7188082aa2b279839536027f4f"
+  },
+  "checks": {
+    "block40": {
+      "input": "5d1993e4120f814d8292e12df1ad2586afbaa222427c1882ec2726825518bf8b",
+      "n": 128,
+      "p": 8,
+      "targets": 54,
+      "afni_design_error": 1.1970111479797652e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "AFNI_s": 0.5279872498940676,
+      "film_lags": 10,
+      "film_df": 120.0,
+      "FILM_s": 0.22836395795457065,
+      "AR-memory": {
+        "df": 119.99999999998124,
+        "selected": 1094
+      },
+      "SPM-AR_s": 0.3155711251311004,
+      "FAST-memory": {
+        "df": 119.99999999943915,
+        "selected": 1094
+      },
+      "SPM-FAST_s": 0.31613358412869275,
+      "afni_max_t": 1.976026893224514e-07,
+      "known_max_t": 6.176170685989746e-13,
+      "film_max_t": 2.679591606380427e-07,
+      "AR-full": {
+        "df": 119.99999999998124,
+        "selected": 1094
+      },
+      "AR_max_t": 2.1095144298044488e-07,
+      "AR_max_acf": 0.0,
+      "FAST-full": {
+        "df": 119.99999999943915,
+        "selected": 1094
+      },
+      "FAST_max_t": 1.4394152003660565e-07,
+      "FAST_max_acf": 0.0
+    },
+    "block28": {
+      "input": "134856d623092d03f09502c195ec0bd83c95078b26c585c6d07682dec91cd1a1",
+      "n": 168,
+      "p": 6,
+      "targets": 54,
+      "afni_design_error": 1.5679096243559343e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "AFNI_s": 0.5996519171167165,
+      "film_lags": 11,
+      "film_df": 162.0,
+      "FILM_s": 0.22541412501595914,
+      "AR-memory": {
+        "df": 161.99999999989572,
+        "selected": 1146
+      },
+      "SPM-AR_s": 0.3948695829603821,
+      "FAST-memory": {
+        "df": 161.99999999620687,
+        "selected": 1146
+      },
+      "SPM-FAST_s": 0.46576458285562694,
+      "afni_max_t": 2.495168485161514e-07,
+      "known_max_t": 2.19824158875781e-13,
+      "film_max_t": 1.5703354712043316e-05,
+      "AR-full": {
+        "df": 161.99999999989572,
+        "selected": 1146
+      },
+      "AR_max_t": 1.9773748327622798e-07,
+      "AR_max_acf": 0.0,
+      "FAST-full": {
+        "df": 161.99999999620687,
+        "selected": 1146
+      },
+      "FAST_max_t": 2.6351920467959644e-07,
+      "FAST_max_acf": 0.0
+    },
+    "event": {
+      "input": "6312969517ca9c2142170f913f64391be6a093542ccb90b71333d993059c7fab",
+      "n": 240,
+      "p": 6,
+      "targets": 54,
+      "afni_design_error": 1.1528776733271684e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "AFNI_s": 0.7066584581043571,
+      "film_lags": 14,
+      "film_df": 234.0,
+      "FILM_s": 0.27096558292396367,
+      "AR-memory": {
+        "df": 233.99999999997954,
+        "selected": 1212
+      },
+      "SPM-AR_s": 0.8410455000121146,
+      "FAST-memory": {
+        "df": 233.99999999615852,
+        "selected": 1212
+      },
+      "SPM-FAST_s": 0.9506918748375028,
+      "afni_max_t": 3.0196090960998845e-07,
+      "known_max_t": 6.534772722943671e-13,
+      "film_max_t": 9.265251338597125e-06,
+      "AR-full": {
+        "df": 233.99999999997954,
+        "selected": 1212
+      },
+      "AR_max_t": 1.818988710766689e-07,
+      "AR_max_acf": 0.0,
+      "FAST-full": {
+        "df": 233.99999999615852,
+        "selected": 1212
+      },
+      "FAST_max_t": 1.8433913950843817e-07,
+      "FAST_max_acf": 0.0
+    },
+    "slow": {
+      "input": "e8af089d42f14340c122ad02341ba3ff2f8a3b6001478188f24a96b5486ee549",
+      "n": 192,
+      "p": 13,
+      "targets": 54,
+      "afni_design_error": 1.4987399232779808e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "AFNI_s": 0.6909877499565482,
+      "film_lags": 12,
+      "film_df": 179.0,
+      "FILM_s": 0.3490446670912206,
+      "AR-memory": {
+        "df": 178.99999999953772,
+        "selected": 1211
+      },
+      "SPM-AR_s": 0.5040017908904701,
+      "FAST-memory": {
+        "df": 178.99999999736534,
+        "selected": 1211
+      },
+      "SPM-FAST_s": 0.5592186250723898,
+      "afni_max_t": 2.7213284914395786e-07,
+      "known_max_t": 6.725731083179198e-13,
+      "film_max_t": 6.237905972650282e-06,
+      "AR-full": {
+        "df": 178.99999999953772,
+        "selected": 1211
+      },
+      "AR_max_t": 3.3812788746701017e-07,
+      "AR_max_acf": 0.0,
+      "FAST-full": {
+        "df": 178.99999999736528,
+        "selected": 1211
+      },
+      "FAST_max_t": 2.9654254074529263e-07,
+      "FAST_max_acf": 0.0
+    },
+    "homogeneous": {
+      "input": "89ccfaaa082a558a855d23c5cf9b89ab663e98c2c5cde0a77a6da7c8d3230d4e",
+      "n": 128,
+      "p": 8,
+      "targets": 54,
+      "afni_design_error": 1.362087784784194e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "AFNI_s": 0.5327980830334127,
+      "film_lags": 10,
+      "film_df": 120.0,
+      "FILM_s": 0.19105891697108746,
+      "AR-memory": {
+        "df": 119.99999999996561,
+        "selected": 1119
+      },
+      "SPM-AR_s": 0.2665701669175178,
+      "FAST-memory": {
+        "df": 119.99999999886873,
+        "selected": 1119
+      },
+      "SPM-FAST_s": 0.32759629213251173,
+      "afni_max_t": 2.3340102250912764e-07,
+      "known_max_t": 3.816946758661288e-13,
+      "film_max_t": 3.548109335227423e-07,
+      "AR-full": {
+        "df": 119.99999999996561,
+        "selected": 1119
+      },
+      "AR_max_t": 2.11340675626559e-07,
+      "AR_max_acf": 0.0,
+      "FAST-full": {
+        "df": 119.99999999886873,
+        "selected": 1119
+      },
+      "FAST_max_t": 1.880839661794198e-07,
+      "FAST_max_acf": 0.0
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "batches": [
+    [
+      "calibration",
+      "block40",
+      2000
+    ],
+    [
+      "qualification",
+      "block40",
+      5000
+    ],
+    [
+      "calibration",
+      "block28",
+      2000
+    ],
+    [
+      "qualification",
+      "block28",
+      5000
+    ],
+    [
+      "transfer",
+      "event",
+      1000
+    ],
+    [
+      "transfer",
+      "slow",
+      1000
+    ],
+    [
+      "transfer",
+      "homogeneous",
+      1000
+    ]
+  ],
+  "chunk": 25,
+  "lags": 24,
+  "methods": [
+    "AFNI",
+    "FILM",
+    "SPM-AR",
+    "SPM-FAST"
+  ],
+  "programs": {
+    "executables": {
+      "3dDeconvolve": "15b893363e53cf51f7b862f2edef6f43b2d9de3560a1a166e95cfdce1043f52f",
+      "3dREMLfit": "19ad5c08f1159b008f26629fe1905124e42b1d06158b740856ce2b7004b68cb2",
+      "3dinfo": "51ff2689fe8b5253a2c33fc183e38eb6762ae9fccd1bac8770093f565d4391a4",
+      "film_gls": "5e2eccca716b410ee4f7a4c1d3632dfcb02d2ec298ff6ee6c6e7f3b0daa56b80"
+    },
+    "film": {
+      "AutoCorrEstimator.cc": "8cb16c8c5e39f02d0873fe9629646608f7d9d2738eeef45fb730180e814b9ab0",
+      "AutoCorrEstimator.h": "c5f74d67a527980ab76196188dfe81ed113e3c070d7543412c4f74707357d568",
+      "GlimGls.cc": "f62bc1fcccb1eb1c14e94b12d0d75de6bff5f3869a00a3bac319a4a4d6e0ad3c",
+      "film_gls.cc": "dccbe1825c09b880ca1fd080e243b75a0ca0af2c26ae0b30099c8a527e480b28"
+    },
+    "spm": {
+      "spm_Ce.m": "dd18ec9ac0ba614c72d04c01534ff4e68b9dccada31b105bc9b4fce0c27e3321",
+      "spm_Q.m": "6bbe8ac27df46e38031ee0391127451d3d6bff5ec2e53269866976fe34197e65",
+      "spm_SpUtil.m": "429bc0e6a73ff161c1912c3adf85746e954e623efe9f840874a7bcca144dc010",
+      "spm_contrasts.m": "51912d5f02f0c9b417cfd2630f58068adf66ea6de9fc50c9f8b77a38a46cc8e3",
+      "spm_defaults.m": "70ff16af28534b6e868578d2872cc64742f4910911eeef5f76d35335d71a7ba6",
+      "spm_dx.m": "ab932993fbeed24c2ad8aea3bd445056ec3a98261b7a85ee85239646e567e94c",
+      "spm_est_non_sphericity.m": "62fdad62699e5685cd4076acfef01bf4db2ed0c226026c43db3390294a6cdebc",
+      "spm_inv.m": "bfd705d891022036d35261ccaa085b6a6bacbbbb93dccca45693ef5ce8b92c90",
+      "spm_reml.m": "87be9d11b97be0bbfc6a71ecc922a8888e52e585147f2271f70e9b03ac625312",
+      "spm_sp.m": "1e24912d14ff9c6a2e92ca7a0d648cfb9ea1ffdf0d43111ee9f972e65d760f8e",
+      "spm_spm.m": "a875f92603f4d72ec2593c7eae9cc08fc15333908e421496a87fd4e0641c9479",
+      "spm_sqrtm.m": "150df5d946677624f3eea63e80b61522b66e9a06edc9f6f2656c0de20c79e588"
+    }
+  },
+  "source": {
+    "PROTOCOL.md": "ef5292d3c48845b6581d5228e97d314e856a37d0e5d53e3e3894af9655d620d1",
+    "native.py": "06d8141697dc744e14aafb442fa9f88e87ba2e00c68d086c99698c6654b5519c",
+    "native_batch.py": "da046cdac1048cc06aed74c0ff99e71ccdb1a9e3114318f9bc47e4e42a42806d",
+    "simulation.py": "6fa3c51d840e5958575a523013de9965b48f64f7caa789c47a90b50ad2c1438f",
+    "spm_provider.m": "01f4ead8c50fd5d4d26bf0211298415128b1d637c30b910a15a8c1929371f768"
+  }
+}

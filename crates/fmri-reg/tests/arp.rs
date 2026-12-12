@@ -259,3 +259,44 @@ fn aligned_gls_blocks_preserve_ids_and_reject_permuted_rows() {
     ))
     .is_err());
 }
+
+#[test]
+fn stationary_gls_keeps_orthogonal_contrasts_invariant_to_nuisance_signal() {
+    use fmri_reg::MatrixBackend;
+    for (n, p, rho) in [(128, 12, 0.2), (1200, 8, 0.8)] {
+        // The operation order matters to the original SVD failure.
+        let x = Array2::from_shape_fn((n, p), |(i, j)| {
+            ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / n as f64).cos()
+        });
+        let y = Array2::from_shape_fn((n, 2), |(i, j)| {
+            let z = if i % 2 == 0 { 0.25 } else { -0.25 };
+            z + 1000. * j as f64 * x[(i, p - 1)]
+        });
+        let mut c = ndarray::Array1::zeros(p);
+        c[p - 4] = 1.;
+        for backend in [
+            MatrixBackend::Portable,
+            #[cfg(all(feature = "accelerate", target_os = "macos"))]
+            MatrixBackend::Accelerate,
+        ] {
+            let plan =
+                ArPlan::new(vec![n / 2; 2], vec![vec![rho]; 2], ArStart::Stationary).unwrap();
+            let model = GlsModel::new(x.view(), plan, 1e-12)
+                .unwrap()
+                .with_backend(backend);
+            // Full rank implies GLS(X) = I regardless of the covariance.
+            let identity = model.fit(x.view()).unwrap();
+            for ((i, j), beta) in identity.coefficients().indexed_iter() {
+                assert!(
+                    (beta - f64::from(i == j)).abs() < 1e-11,
+                    "{backend:?} {n} ({i},{j}) = {beta}"
+                );
+            }
+            // Reversal symmetry makes the even cosine slope zero for this
+            // antisymmetric response, even after adding a fitted odd cosine.
+            let test = model.t_contrast(y.view(), c.view()).unwrap();
+            assert!(test.statistic.iter().all(|t| t.abs() < 1e-8));
+            assert!((test.standard_error[0] - test.standard_error[1]).abs() < 1e-10);
+        }
+    }
+}

@@ -7,6 +7,47 @@
 //! A parametric REML bootstrap is an approximate alternative with different
 //! assumptions. Neither method corrects for multiple comparisons.
 
+//!
+//! With independently trained GLS and a prepared voxelwise search, supply
+//! target first, then held-out controls. The contrast must be the same for all
+//! columns. The REML example uses the first registered single-row test.
+//!
+//! ```
+//! # use fmri_reg::{GlsModel, Result, reml::PreparedReml};
+//! # use fmri_noise::WhiteningPlan;
+//! # use ndarray::{ArrayView1, ArrayView2};
+//! # fn compare<P: WhiteningPlan>(gls: &GlsModel<P>, reml: &PreparedReml<'_>,
+//! #     contrast: ArrayView1<'_, f64>, panel: ArrayView2<'_, f64>) -> Result<()> {
+//! use fmri_reg::output::calibration::{matched_gls, matched_reml};
+//! let shared = matched_gls(gls, contrast, panel)?;
+//! let voxel = matched_reml(reml, 0, panel)?;
+//! for t in [shared, voxel] {
+//!     println!("{} [{}, {}] p={}", t.effect, t.lower_95, t.upper_95, t.p_value);
+//! }
+//! # Ok(()) }
+//! ```
+//!
+//! Without controls, a model-based sensitivity analysis can instead use
+//! independent Gaussian innovations. Reuse the preparation across target blocks.
+//!
+//! ```
+//! # use fmri_reg::Result;
+//! # use fmri_noise::ObservationSelection;
+//! # use ndarray::{ArrayView1, ArrayView2};
+//! # fn example(x: ArrayView2<'_, f64>, selection: ObservationSelection,
+//! #    contrast: ArrayView1<'_, f64>, iid: ArrayView2<'_, f64>,
+//! #    targets: ArrayView2<'_, f64>) -> Result<()> {
+//! use fmri_reg::output::calibration::{BootstrapDesign, persistent_search};
+//! let design = BootstrapDesign::new(x, selection, contrast, 1e-12)?;
+//! let search = persistent_search()?;
+//! let mut bootstrap = design.prepare(&search, 32 << 20, iid)?;
+//! for result in bootstrap.fit_block(targets)? {
+//!     let (noise, t) = result?;
+//!     println!("AR={} MA={} p={}", noise.ar(), noise.ma(), t.p_value);
+//! }
+//! # Ok(()) }
+//! ```
+
 use crate::reml::{PreparedReml, RemlDesign, RemlSearch, RemlVoxel};
 use crate::{FitError, GlsModel, Result};
 use fmri_noise::{Arma11, ObservationSelection, StationaryArma11, WhiteningPlan};
@@ -122,6 +163,24 @@ pub fn matched_reml(
     let fit = model.fit_block(target_and_controls)?;
     let (_, effect, se) = pivot(&fit.voxels[0], test_index)?;
     reference(&fit.voxels[1..], test_index)?.apply(effect, se)
+}
+
+/// Exhaustive stationary search used in the bootstrap coverage study.
+/// The AR spacing tightens above 0.7, up to 0.99. MA ranges from -0.8 to
+/// 0.8 in steps of 0.2. Restrict lag-one correlation to nonnegative values.
+/// This is an opt-in grid. Calibration still depends on design and noise.
+pub fn persistent_search() -> Result<RemlSearch> {
+    let mut grid = Vec::new();
+    for a in [
+        0, 100, 200, 300, 400, 500, 600, 700, 750, 800, 850, 900, 925, 950, 975, 990,
+    ] {
+        for b in (-800..=800).step_by(200) {
+            if a + b >= 0 {
+                grid.push(Arma11::new(a as f64 / 1000., b as f64 / 1000.)?);
+            }
+        }
+    }
+    RemlSearch::exhaustive(grid)
 }
 
 /// Bind a retained design, selection and single contrast for parametric

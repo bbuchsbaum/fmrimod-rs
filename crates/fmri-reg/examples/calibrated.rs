@@ -2,10 +2,12 @@
 //! Little-endian time by feature matrices on stdin, generated independently in Python.
 use fmri_noise::{
     selected_estimation::{SelectedAr1Estimator, SelectedArEstimator},
-    Arma11, GapPolicy, ObservationSelection, Pooling,
+    GapPolicy, ObservationSelection, Pooling,
 };
 use fmri_reg::{
-    output::calibration::{matched_gls, matched_reml, BootstrapDesign, CalibratedT},
+    output::calibration::{
+        matched_gls, matched_reml, persistent_search, BootstrapDesign, CalibratedT,
+    },
     reml::{RemlDesign, RemlSearch},
     GlsModel, LinearModel,
 };
@@ -50,7 +52,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut input = io::stdin().lock();
     let x = read(&mut input, n, 3)?;
     let y = read(&mut input, n, count)?;
-    let innovations = read(&mut input, n, 1999)?;
+    let draws = spec["bootstrap_only_draws"].as_u64();
+    let innovations = read(&mut input, n, draws.unwrap_or(1999) as usize)?;
     let c = array![[0., 0., 1.]];
     let ols = LinearModel::new(x.view(), 1e-12)?;
     let correction = SelectedAr1Estimator::new(
@@ -68,7 +71,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut shared = Vec::new();
     let mut voxel = Vec::new();
     let (mut gls_time, mut reml_time) = (0., 0.);
-    for j in 0..count {
+    let panels = if draws.is_some() { 0 } else { count };
+    for j in 0..panels {
         let training = read(&mut input, n, 64)?;
         let mut block = read(&mut input, n, 40)?;
         block.column_mut(0).assign(&y.column(j));
@@ -95,17 +99,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err("unexpected extra bytes".into());
     }
     let start = Instant::now();
-    let mut grid = Vec::new();
-    for a in [
-        0, 100, 200, 300, 400, 500, 600, 700, 750, 800, 850, 900, 925, 950, 975, 990,
-    ] {
-        for b in (-800..=800).step_by(200) {
-            if a + b >= 0 {
-                grid.push(Arma11::new(a as f64 / 1000., b as f64 / 1000.)?);
-            }
-        }
-    }
-    let search = RemlSearch::exhaustive(grid)?;
+    let search = persistent_search()?;
     let bound = BootstrapDesign::new(x.view(), selection, c.row(0), 1e-12)?;
     let mut bank = bound.prepare(&search, 32 << 20, innovations.view())?;
     let mut bootstrap = Vec::new();

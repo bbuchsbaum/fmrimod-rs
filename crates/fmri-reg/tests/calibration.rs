@@ -141,3 +141,38 @@ fn bootstrap_cache_is_local_and_invalid_features_are_isolated() {
     assert!(fresh.fit_block(targets.view()).unwrap()[0].is_err());
     assert_eq!(fresh.cached_pairs(), 0);
 }
+
+#[test]
+fn bootstrap_reselects_noise_like_dense_cholesky_qr() {
+    // evidence/afni-reml/calibrated/check.py::regression. 67 of 79
+    // synthetic reference columns select a different covariance.
+    use fmri_reg::output::calibration::persistent_search;
+    let rows: Vec<_> = (0..40)
+        .filter(|i| ![2, 10, 21, 25, 26].contains(i))
+        .collect();
+    let x = Array2::from_shape_fn((rows.len(), 3), |(i, j)| match j {
+        0 => f64::from(rows[i] < 20),
+        1 => f64::from(rows[i] >= 20),
+        _ => (rows[i] as f64 * 0.31).sin(),
+    });
+    let y = Array2::from_shape_fn((rows.len(), 1), |(i, _)| {
+        let t = rows[i] as f64;
+        (t * 0.83).sin() + (t * 0.41).cos() + 0.3 * x[(i, 2)]
+    });
+    let draws = Array2::from_shape_fn((rows.len(), 79), |(i, j)| {
+        let (a, b) = ((i + 1) as f64, (j + 1) as f64);
+        (0.233 * a * b).sin() + (0.717 * a + 0.113 * b * b).cos()
+    });
+    let selection = ObservationSelection::new(vec![20, 20], rows).unwrap();
+    let model =
+        BootstrapDesign::new(x.view(), selection, array![0., 0., 1.].view(), 1e-12).unwrap();
+    let search = persistent_search().unwrap();
+    let mut bank = model.prepare(&search, 1 << 20, draws.view()).unwrap();
+    let (pair, t) = bank.fit_block(y.view()).unwrap().pop().unwrap().unwrap();
+    close(pair.ar(), 0.8);
+    close(pair.ma(), 0.8);
+    close(t.effect, -0.03955611057034581);
+    close(t.model_se, 0.4791265324361937);
+    close(t.critical_95, 1.2994402616108105);
+    close(t.p_value, 0.9375);
+}

@@ -1,0 +1,1732 @@
+{
+  "script": "198fb92687b6b90ec637eec613dfe6df1e6fee1f2e4152a9f6fa3b97aefde60f",
+  "panels": [
+    {
+      "i": 5,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 0.999,
+          "coverage": 0.8348348348348348,
+          "se_ratio": 0.7431313697264049,
+          "width": 1.225875239659915
+        },
+        "single2": {
+          "delivery": 0.973,
+          "coverage": 0.8396711202466598,
+          "se_ratio": 0.8225386455548359,
+          "width": 1.3654690755759533
+        },
+        "single4": {
+          "delivery": 0.904,
+          "coverage": 0.8362831858407079,
+          "se_ratio": 0.8065446938518873,
+          "width": 1.3365105333915053
+        },
+        "single6": {
+          "delivery": 0.851,
+          "coverage": 0.8378378378378378,
+          "se_ratio": 0.8278454011315033,
+          "width": 1.374815720336563
+        },
+        "single_aic": {
+          "delivery": 0.999,
+          "coverage": 0.8348348348348348,
+          "se_ratio": 0.7416879997435764,
+          "width": 1.2246376859426076,
+          "selected": [
+            929,
+            56,
+            9,
+            5
+          ]
+        },
+        "single_bic": {
+          "delivery": 0.999,
+          "coverage": 0.8348348348348348,
+          "se_ratio": 0.7430207184487727,
+          "width": 1.2258543781352618,
+          "selected": [
+            992,
+            7,
+            0,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.843,
+          "se_ratio": 0.7428421621343797,
+          "width": 1.2071154455244795
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.854,
+          "se_ratio": 0.7586731057536236,
+          "width": 1.23126055690599
+        },
+        "shared4": {
+          "delivery": 0.997,
+          "coverage": 0.8545636910732196,
+          "se_ratio": 0.7695194246182641,
+          "width": 1.2557113049315929
+        },
+        "shared6": {
+          "delivery": 0.992,
+          "coverage": 0.8508064516129032,
+          "se_ratio": 0.7707454651181792,
+          "width": 1.2619173810019104
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.842,
+          "se_ratio": 0.7424647969106586,
+          "width": 1.2069846114798721,
+          "selected": [
+            945,
+            45,
+            10,
+            0
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.842,
+          "se_ratio": 0.7427184177354685,
+          "width": 1.20728666932444,
+          "selected": [
+            996,
+            4,
+            0,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.84,
+          "se_ratio": 0.7402078107553054,
+          "width": 1.2149872672325486
+        },
+        "partial2": {
+          "delivery": 0.996,
+          "coverage": 0.8443775100401606,
+          "se_ratio": 0.7878083065170649,
+          "width": 1.2942631988271553
+        },
+        "partial4": {
+          "delivery": 0.971,
+          "coverage": 0.850669412976313,
+          "se_ratio": 0.8090904222841226,
+          "width": 1.3411893699986706
+        },
+        "partial6": {
+          "delivery": 0.929,
+          "coverage": 0.8514531754574811,
+          "se_ratio": 0.8297703272372343,
+          "width": 1.3761719311718057
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.837,
+          "se_ratio": 0.7383838886357751,
+          "width": 1.2134329461602957,
+          "selected": [
+            923,
+            61,
+            11,
+            5
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.84,
+          "se_ratio": 0.7400733270558516,
+          "width": 1.214482888276155,
+          "selected": [
+            993,
+            7,
+            0,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.936,
+          "se_ratio": 0.7675887171809432,
+          "width": 8.759966559852261
+        }
+      }
+    },
+    {
+      "i": 3,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 1.1329888021950543,
+          "width": 1.50759736466929
+        },
+        "single2": {
+          "delivery": 0.926,
+          "coverage": 0.8639308855291576,
+          "se_ratio": 0.8658071741244489,
+          "width": 1.1168103832632879
+        },
+        "single4": {
+          "delivery": 0.696,
+          "coverage": 0.8721264367816092,
+          "se_ratio": 0.9075859384919995,
+          "width": 1.1766364595552783
+        },
+        "single6": {
+          "delivery": 0.612,
+          "coverage": 0.869281045751634,
+          "se_ratio": 0.9352353550485683,
+          "width": 1.2185979307847636
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.883,
+          "se_ratio": 0.9578372107789563,
+          "width": 1.2631856127162882,
+          "selected": [
+            211,
+            572,
+            202,
+            15
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.882,
+          "se_ratio": 0.9543789482344794,
+          "width": 1.2621888305256104,
+          "selected": [
+            247,
+            690,
+            62,
+            1
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.963,
+          "se_ratio": 1.1107984580949795,
+          "width": 1.453835123391264
+        },
+        "shared2": {
+          "delivery": 0.998,
+          "coverage": 0.8777555110220441,
+          "se_ratio": 0.8348394490182064,
+          "width": 1.0695985494532145
+        },
+        "shared4": {
+          "delivery": 0.885,
+          "coverage": 0.9096045197740112,
+          "se_ratio": 0.9366519099162245,
+          "width": 1.1921838463291228
+        },
+        "shared6": {
+          "delivery": 0.774,
+          "coverage": 0.9082687338501292,
+          "se_ratio": 0.9449730718515834,
+          "width": 1.1982565066283388
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.883,
+          "se_ratio": 0.8733672055382382,
+          "width": 1.1218282816519554,
+          "selected": [
+            51,
+            566,
+            355,
+            28
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.883,
+          "se_ratio": 0.8661396299244157,
+          "width": 1.112025078116688,
+          "selected": [
+            74,
+            795,
+            130,
+            1
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.952,
+          "se_ratio": 1.1234726646234354,
+          "width": 1.4830232447466556
+        },
+        "partial2": {
+          "delivery": 0.968,
+          "coverage": 0.8739669421487604,
+          "se_ratio": 0.863189680234659,
+          "width": 1.1044415241203769
+        },
+        "partial4": {
+          "delivery": 0.754,
+          "coverage": 0.889920424403183,
+          "se_ratio": 0.9274445559497948,
+          "width": 1.1982356130952505
+        },
+        "partial6": {
+          "delivery": 0.653,
+          "coverage": 0.8790199081163859,
+          "se_ratio": 0.9412512459013491,
+          "width": 1.2103740642959657
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.886,
+          "se_ratio": 0.9220507853175076,
+          "width": 1.2040491462210667,
+          "selected": [
+            142,
+            593,
+            239,
+            26
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.885,
+          "se_ratio": 0.9183604098632467,
+          "width": 1.198189282912762,
+          "selected": [
+            171,
+            753,
+            74,
+            2
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.962,
+          "se_ratio": 0.76814679743462,
+          "width": 6.3369981713148755
+        }
+      }
+    },
+    {
+      "i": 0,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 1.0074769412063584,
+          "width": 0.4498561992665512
+        },
+        "single2": {
+          "delivery": 1.0,
+          "coverage": 0.951,
+          "se_ratio": 0.9977707759692619,
+          "width": 0.44694401534595896
+        },
+        "single4": {
+          "delivery": 1.0,
+          "coverage": 0.944,
+          "se_ratio": 1.0002837190353975,
+          "width": 0.44828912177725505
+        },
+        "single6": {
+          "delivery": 1.0,
+          "coverage": 0.938,
+          "se_ratio": 0.9925312661710034,
+          "width": 0.44410216260799107
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.948,
+          "se_ratio": 1.0034088919755406,
+          "width": 0.44896951714666306,
+          "selected": [
+            790,
+            129,
+            55,
+            26
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.949,
+          "se_ratio": 1.0067509200967972,
+          "width": 0.44984134976193063,
+          "selected": [
+            976,
+            23,
+            1,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.954,
+          "se_ratio": 1.0070112640432474,
+          "width": 0.44876962623079353
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.954,
+          "se_ratio": 1.0071702587147666,
+          "width": 0.44901105766272253
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.946,
+          "se_ratio": 1.0056030979409907,
+          "width": 0.44888403900809604
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.946,
+          "se_ratio": 1.0055894472286424,
+          "width": 0.448302283433323
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.954,
+          "se_ratio": 1.005869718714028,
+          "width": 0.4483084868374236,
+          "selected": [
+            940,
+            53,
+            6,
+            1
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.954,
+          "se_ratio": 1.0069295224630408,
+          "width": 0.4487372620610486,
+          "selected": [
+            998,
+            2,
+            0,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.951,
+          "se_ratio": 1.0060280483162654,
+          "width": 0.44894211732164163
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 0.9984858884482005,
+          "width": 0.4466382934821591
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.947,
+          "se_ratio": 0.998401892312046,
+          "width": 0.4468221119763948
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.942,
+          "se_ratio": 0.991521638194562,
+          "width": 0.4429652038791346
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.949,
+          "se_ratio": 1.0017062551160798,
+          "width": 0.4475141755286861,
+          "selected": [
+            808,
+            116,
+            52,
+            24
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 1.0053230654975163,
+          "width": 0.4488557489879183,
+          "selected": [
+            975,
+            24,
+            1,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.959,
+          "se_ratio": 0.8222836727377165,
+          "width": 2.3895681917377765
+        }
+      }
+    },
+    {
+      "i": 1,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.974,
+          "se_ratio": 1.1501959627710554,
+          "width": 0.8576924501958159
+        },
+        "single2": {
+          "delivery": 1.0,
+          "coverage": 0.934,
+          "se_ratio": 0.9895343718072206,
+          "width": 0.7368886870167397
+        },
+        "single4": {
+          "delivery": 1.0,
+          "coverage": 0.946,
+          "se_ratio": 1.0186728980424766,
+          "width": 0.7596157370935626
+        },
+        "single6": {
+          "delivery": 1.0,
+          "coverage": 0.939,
+          "se_ratio": 1.0229224882561114,
+          "width": 0.7652508172677663
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.94,
+          "se_ratio": 1.03346484685628,
+          "width": 0.770421089977636,
+          "selected": [
+            396,
+            488,
+            88,
+            28
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.954,
+          "se_ratio": 1.0834967229838566,
+          "width": 0.8073761572112642,
+          "selected": [
+            727,
+            272,
+            1,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.968,
+          "se_ratio": 1.1294147185019938,
+          "width": 0.8425738584369427
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.945,
+          "se_ratio": 0.9768048488694281,
+          "width": 0.7275442942504066
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.947,
+          "se_ratio": 1.0054190067656021,
+          "width": 0.7479783409363828
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.946,
+          "se_ratio": 1.0069208599865627,
+          "width": 0.7492689471478529
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.954,
+          "se_ratio": 1.0303582996275535,
+          "width": 0.7678906169832408,
+          "selected": [
+            422,
+            549,
+            25,
+            4
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.959,
+          "se_ratio": 1.078385975579169,
+          "width": 0.8043942207211796,
+          "selected": [
+            740,
+            259,
+            1,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.974,
+          "se_ratio": 1.1401405040511206,
+          "width": 0.8502445042456144
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.937,
+          "se_ratio": 0.981917760533079,
+          "width": 0.7312439591596697
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.945,
+          "se_ratio": 1.008177695039177,
+          "width": 0.7512527433190831
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.942,
+          "se_ratio": 1.0085376471957201,
+          "width": 0.7529093092717446
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.943,
+          "se_ratio": 1.023688946438374,
+          "width": 0.762824704492499,
+          "selected": [
+            377,
+            502,
+            87,
+            34
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.952,
+          "se_ratio": 1.0741620677042032,
+          "width": 0.8001557919575055,
+          "selected": [
+            714,
+            283,
+            3,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.946,
+          "se_ratio": 0.8181945899427018,
+          "width": 3.926015821999002
+        }
+      }
+    },
+    {
+      "i": 2,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.893,
+          "se_ratio": 0.8855872991627327,
+          "width": 0.8052377270461483
+        },
+        "single2": {
+          "delivery": 1.0,
+          "coverage": 0.926,
+          "se_ratio": 0.9770480537394788,
+          "width": 0.8875653255875766
+        },
+        "single4": {
+          "delivery": 1.0,
+          "coverage": 0.917,
+          "se_ratio": 0.995889143022878,
+          "width": 0.9055768048683137
+        },
+        "single6": {
+          "delivery": 1.0,
+          "coverage": 0.907,
+          "se_ratio": 0.982743913117782,
+          "width": 0.8954347192088181
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.908,
+          "se_ratio": 0.9550249521425264,
+          "width": 0.8683578925199036,
+          "selected": [
+            570,
+            337,
+            66,
+            27
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.899,
+          "se_ratio": 0.9176456284075418,
+          "width": 0.8346345333100017,
+          "selected": [
+            850,
+            147,
+            3,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.902,
+          "se_ratio": 0.8635318023241013,
+          "width": 0.7848568081829983
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.933,
+          "se_ratio": 0.9621213954338788,
+          "width": 0.8734606375825104
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.941,
+          "se_ratio": 0.9817143947389715,
+          "width": 0.891812980950581
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.934,
+          "se_ratio": 0.9789861737434092,
+          "width": 0.8896124978339357
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.919,
+          "se_ratio": 0.9102291994314232,
+          "width": 0.8270658393597083,
+          "selected": [
+            602,
+            378,
+            19,
+            1
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.911,
+          "se_ratio": 0.8799562470421726,
+          "width": 0.8000029952332238,
+          "selected": [
+            881,
+            119,
+            0,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.899,
+          "se_ratio": 0.8746153307978772,
+          "width": 0.7952155678616765
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.932,
+          "se_ratio": 0.9677632328207757,
+          "width": 0.8789209512312146
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.927,
+          "se_ratio": 0.9854778178964833,
+          "width": 0.8954764989578003
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.918,
+          "se_ratio": 0.9744664957677112,
+          "width": 0.8864856143947026
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.915,
+          "se_ratio": 0.9399442902966025,
+          "width": 0.8540383160524265,
+          "selected": [
+            561,
+            339,
+            71,
+            29
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.908,
+          "se_ratio": 0.903749704530124,
+          "width": 0.8217158817304154,
+          "selected": [
+            847,
+            149,
+            4,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.936,
+          "se_ratio": 0.7827428606710574,
+          "width": 4.57964460335394
+        }
+      }
+    },
+    {
+      "i": 4,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 1.0206570115210052,
+          "width": 0.6565973344519657
+        },
+        "single2": {
+          "delivery": 1.0,
+          "coverage": 0.943,
+          "se_ratio": 1.0151573145704074,
+          "width": 0.6539518659865576
+        },
+        "single4": {
+          "delivery": 1.0,
+          "coverage": 0.933,
+          "se_ratio": 1.0123374010091934,
+          "width": 0.6532457217656592
+        },
+        "single6": {
+          "delivery": 1.0,
+          "coverage": 0.924,
+          "se_ratio": 1.0095377066726956,
+          "width": 0.6524935961230158
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.94,
+          "se_ratio": 1.0184507233917564,
+          "width": 0.6573724565801691,
+          "selected": [
+            796,
+            124,
+            58,
+            22
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.949,
+          "se_ratio": 1.0212209573213658,
+          "width": 0.6570850611264542,
+          "selected": [
+            977,
+            23,
+            0,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.952,
+          "se_ratio": 1.012211879170707,
+          "width": 0.6508395156601797
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 1.0099946162628162,
+          "width": 0.6501676895688794
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.943,
+          "se_ratio": 1.0054388887365688,
+          "width": 0.647769733891099
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.942,
+          "se_ratio": 1.0048079769635783,
+          "width": 0.6483039582996111
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.951,
+          "se_ratio": 1.0121993683557284,
+          "width": 0.6511648856472662,
+          "selected": [
+            950,
+            43,
+            5,
+            2
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.952,
+          "se_ratio": 1.0123026868628713,
+          "width": 0.6509364329893224,
+          "selected": [
+            996,
+            4,
+            0,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.948,
+          "se_ratio": 1.015356922796225,
+          "width": 0.6530940684808157
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.944,
+          "se_ratio": 1.0103514631560349,
+          "width": 0.6506947733037575
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.937,
+          "se_ratio": 1.0054095906240101,
+          "width": 0.6483368294380178
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.928,
+          "se_ratio": 1.0020810149280461,
+          "width": 0.6470620629609091
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.942,
+          "se_ratio": 1.0125250013052256,
+          "width": 0.6531882229725977,
+          "selected": [
+            801,
+            123,
+            56,
+            20
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.947,
+          "se_ratio": 1.0157997953431794,
+          "width": 0.6534970010329267,
+          "selected": [
+            979,
+            21,
+            0,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.95,
+          "se_ratio": 0.8484235435231888,
+          "width": 3.5116421923612893
+        }
+      }
+    },
+    {
+      "i": 8,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.915,
+          "se_ratio": 0.8601197242308615,
+          "width": 1.35568089741489
+        },
+        "single2": {
+          "delivery": 0.917,
+          "coverage": 0.9432933478735005,
+          "se_ratio": 1.056370729550686,
+          "width": 1.7289082780385725
+        },
+        "single4": {
+          "delivery": 0.694,
+          "coverage": 0.9409221902017291,
+          "se_ratio": 1.040108052494393,
+          "width": 1.7062400251322818
+        },
+        "single6": {
+          "delivery": 0.604,
+          "coverage": 0.9288079470198676,
+          "se_ratio": 0.9393518233949107,
+          "width": 1.7196308279132926
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.932,
+          "se_ratio": 0.972419273603672,
+          "width": 1.538938016221288,
+          "selected": [
+            236,
+            575,
+            166,
+            23
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.932,
+          "se_ratio": 0.9567391554224778,
+          "width": 1.5116642972197876,
+          "selected": [
+            288,
+            665,
+            46,
+            1
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.918,
+          "se_ratio": 0.8681811550585169,
+          "width": 1.3603577593577736
+        },
+        "shared2": {
+          "delivery": 0.995,
+          "coverage": 0.9547738693467337,
+          "se_ratio": 1.0605503831484266,
+          "width": 1.669801649808139
+        },
+        "shared4": {
+          "delivery": 0.876,
+          "coverage": 0.954337899543379,
+          "se_ratio": 1.0990812531725382,
+          "width": 1.8049729481499803
+        },
+        "shared6": {
+          "delivery": 0.76,
+          "coverage": 0.9526315789473684,
+          "se_ratio": 1.0836402952221513,
+          "width": 1.7087842839534997
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.946,
+          "se_ratio": 1.0153509550273732,
+          "width": 1.5896009874090034,
+          "selected": [
+            65,
+            567,
+            340,
+            28
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.948,
+          "se_ratio": 1.0047533372265927,
+          "width": 1.576524726197433,
+          "selected": [
+            94,
+            800,
+            105,
+            1
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.917,
+          "se_ratio": 0.8624993951273723,
+          "width": 1.3571881038646594
+        },
+        "partial2": {
+          "delivery": 0.959,
+          "coverage": 0.948905109489051,
+          "se_ratio": 1.0715907905142381,
+          "width": 1.7292078670756632
+        },
+        "partial4": {
+          "delivery": 0.746,
+          "coverage": 0.9477211796246648,
+          "se_ratio": 1.0587415028624358,
+          "width": 1.7341131625985247
+        },
+        "partial6": {
+          "delivery": 0.651,
+          "coverage": 0.9370199692780338,
+          "se_ratio": 1.0293967306814478,
+          "width": 1.6913322480334452
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.937,
+          "se_ratio": 0.9868819826553992,
+          "width": 1.5569990238831237,
+          "selected": [
+            176,
+            585,
+            208,
+            31
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.939,
+          "se_ratio": 0.9799135852412715,
+          "width": 1.546047545039111,
+          "selected": [
+            212,
+            723,
+            63,
+            2
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.953,
+          "se_ratio": 0.806087515150445,
+          "width": 8.281672614882078
+        }
+      }
+    },
+    {
+      "i": 9,
+      "case": "spatial",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.847,
+          "se_ratio": 0.7374864708899114,
+          "width": 0.8140044918827556
+        },
+        "single2": {
+          "delivery": 0.906,
+          "coverage": 0.9304635761589404,
+          "se_ratio": 0.9683259907475412,
+          "width": 1.182803523763084
+        },
+        "single4": {
+          "delivery": 0.655,
+          "coverage": 0.9083969465648855,
+          "se_ratio": 0.9271744526554215,
+          "width": 1.0547288261265304
+        },
+        "single6": {
+          "delivery": 0.559,
+          "coverage": 0.8872987477638641,
+          "se_ratio": 0.9160475258072227,
+          "width": 1.0333202823443766
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.895,
+          "se_ratio": 0.8784290038429554,
+          "width": 1.0242726008488985,
+          "selected": [
+            250,
+            581,
+            154,
+            15
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.895,
+          "se_ratio": 0.8819840743894468,
+          "width": 1.016615454825998,
+          "selected": [
+            291,
+            657,
+            52,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.844,
+          "se_ratio": 0.7397486144190234,
+          "width": 0.8158407458113712
+        },
+        "shared2": {
+          "delivery": 0.997,
+          "coverage": 0.9498495486459378,
+          "se_ratio": 0.9976225790595966,
+          "width": 1.1574943400678903
+        },
+        "shared4": {
+          "delivery": 0.863,
+          "coverage": 0.9223638470451911,
+          "se_ratio": 0.9792199270935495,
+          "width": 1.1070886821701753
+        },
+        "shared6": {
+          "delivery": 0.745,
+          "coverage": 0.9194630872483222,
+          "se_ratio": 0.9512467440876835,
+          "width": 1.0847798080408646
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.928,
+          "se_ratio": 0.9582587774630246,
+          "width": 1.090042145359282,
+          "selected": [
+            55,
+            606,
+            325,
+            14
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.932,
+          "se_ratio": 0.9559623688917684,
+          "width": 1.0935503744701225,
+          "selected": [
+            82,
+            826,
+            92,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.847,
+          "se_ratio": 0.7380745242577504,
+          "width": 0.8144019896423139
+        },
+        "partial2": {
+          "delivery": 0.958,
+          "coverage": 0.9363256784968684,
+          "se_ratio": 0.975775206668991,
+          "width": 1.1886646004105992
+        },
+        "partial4": {
+          "delivery": 0.716,
+          "coverage": 0.909217877094972,
+          "se_ratio": 0.9252546106573512,
+          "width": 1.0811430198144971
+        },
+        "partial6": {
+          "delivery": 0.606,
+          "coverage": 0.9026402640264026,
+          "se_ratio": 0.933857143841815,
+          "width": 1.0739981445905222
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.903,
+          "se_ratio": 0.9068172074698533,
+          "width": 1.0511250196997663,
+          "selected": [
+            179,
+            600,
+            201,
+            20
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.903,
+          "se_ratio": 0.9078358507089619,
+          "width": 1.0538060785371657,
+          "selected": [
+            208,
+            722,
+            70,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.96,
+          "se_ratio": 0.7894331570239814,
+          "width": 5.954520187041189
+        }
+      }
+    },
+    {
+      "i": 5,
+      "case": "minority",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 0.998,
+          "coverage": 0.845691382765531,
+          "se_ratio": 0.7868794204682336,
+          "width": 1.2669905330862068
+        },
+        "single2": {
+          "delivery": 0.963,
+          "coverage": 0.8411214953271028,
+          "se_ratio": 0.8397393222172772,
+          "width": 1.3606990284784055
+        },
+        "single4": {
+          "delivery": 0.897,
+          "coverage": 0.8383500557413601,
+          "se_ratio": 0.8646622565118469,
+          "width": 1.400587080532092
+        },
+        "single6": {
+          "delivery": 0.846,
+          "coverage": 0.8380614657210402,
+          "se_ratio": 0.877610218368189,
+          "width": 1.4394482849920833
+        },
+        "single_aic": {
+          "delivery": 0.998,
+          "coverage": 0.844689378757515,
+          "se_ratio": 0.7883773226355146,
+          "width": 1.266381808572335,
+          "selected": [
+            931,
+            51,
+            8,
+            8
+          ]
+        },
+        "single_bic": {
+          "delivery": 0.998,
+          "coverage": 0.845691382765531,
+          "se_ratio": 0.7884610412763908,
+          "width": 1.2677151432476355,
+          "selected": [
+            990,
+            8,
+            0,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.305,
+          "se_ratio": 0.21001460160942562,
+          "width": 0.37125678439157256
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.306,
+          "se_ratio": 0.2122195934024389,
+          "width": 0.3749646057728508
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.313,
+          "se_ratio": 0.2169077347968199,
+          "width": 0.38263559304611067
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.327,
+          "se_ratio": 0.2209432707900143,
+          "width": 0.38895968759773136
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.32,
+          "se_ratio": 0.22063418131570453,
+          "width": 0.3884290442814428,
+          "selected": [
+            273,
+            240,
+            257,
+            230
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.309,
+          "se_ratio": 0.2156517566530825,
+          "width": 0.3803316571258909,
+          "selected": [
+            529,
+            300,
+            137,
+            34
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.528,
+          "se_ratio": 0.38434992665933887,
+          "width": 0.6603805831630708
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.585,
+          "se_ratio": 0.4344750840069829,
+          "width": 0.7321769428014292
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.63,
+          "se_ratio": 0.47622253322755626,
+          "width": 0.7839686970744358
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.628,
+          "se_ratio": 0.4774729095951178,
+          "width": 0.7824096977381432
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.549,
+          "se_ratio": 0.40551462595348525,
+          "width": 0.6892462030449896,
+          "selected": [
+            689,
+            292,
+            13,
+            6
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.541,
+          "se_ratio": 0.3931860405855819,
+          "width": 0.6716533623597771,
+          "selected": [
+            898,
+            102,
+            0,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.952,
+          "se_ratio": 0.7737869411374524,
+          "width": 8.786961372540405
+        }
+      }
+    },
+    {
+      "i": 3,
+      "case": "minority",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.966,
+          "se_ratio": 1.191467013161591,
+          "width": 1.5196641229369794
+        },
+        "single2": {
+          "delivery": 0.899,
+          "coverage": 0.882091212458287,
+          "se_ratio": 0.9024559347777362,
+          "width": 1.1083440655148675
+        },
+        "single4": {
+          "delivery": 0.703,
+          "coverage": 0.8890469416785206,
+          "se_ratio": 0.9661479769291637,
+          "width": 1.203181825790722
+        },
+        "single6": {
+          "delivery": 0.608,
+          "coverage": 0.881578947368421,
+          "se_ratio": 0.9650149326043619,
+          "width": 1.2011201028373901
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.902,
+          "se_ratio": 1.0132990036710792,
+          "width": 1.2772505873374427,
+          "selected": [
+            216,
+            573,
+            188,
+            23
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.902,
+          "se_ratio": 1.015802454044046,
+          "width": 1.2788769401259843,
+          "selected": [
+            258,
+            689,
+            52,
+            1
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.544,
+          "se_ratio": 0.3833995654588774,
+          "width": 0.4742628387921507
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.55,
+          "se_ratio": 0.3860911649608171,
+          "width": 0.47765838298002494
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.555,
+          "se_ratio": 0.3919096985235169,
+          "width": 0.4848391320170406
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.561,
+          "se_ratio": 0.39607250655378273,
+          "width": 0.4900838618157963
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.557,
+          "se_ratio": 0.3918612154881281,
+          "width": 0.48492564204673133,
+          "selected": [
+            632,
+            271,
+            80,
+            17
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.55,
+          "se_ratio": 0.38643798462435186,
+          "width": 0.4780620254945164,
+          "selected": [
+            874,
+            115,
+            11,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.811,
+          "se_ratio": 0.6943919953438731,
+          "width": 0.8547772942822243
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.786,
+          "se_ratio": 0.6441951581102583,
+          "width": 0.7933614605928653
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.792,
+          "se_ratio": 0.6646015452838189,
+          "width": 0.821513827462046
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.785,
+          "se_ratio": 0.6610718546539736,
+          "width": 0.8197774155344391
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.774,
+          "se_ratio": 0.6364537513041316,
+          "width": 0.7834477528842936,
+          "selected": [
+            333,
+            557,
+            86,
+            24
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.778,
+          "se_ratio": 0.6421241332597694,
+          "width": 0.7901812544902623,
+          "selected": [
+            503,
+            489,
+            8,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.947,
+          "se_ratio": 0.8134795601736909,
+          "width": 6.467141018670228
+        }
+      }
+    },
+    {
+      "i": 0,
+      "case": "minority",
+      "n": 1000,
+      "results": {
+        "single1": {
+          "delivery": 1.0,
+          "coverage": 0.94,
+          "se_ratio": 0.9827300436462324,
+          "width": 0.4491467738722841
+        },
+        "single2": {
+          "delivery": 1.0,
+          "coverage": 0.938,
+          "se_ratio": 0.9795977155469461,
+          "width": 0.4474672765621111
+        },
+        "single4": {
+          "delivery": 1.0,
+          "coverage": 0.931,
+          "se_ratio": 0.9772013241435746,
+          "width": 0.44754082877966916
+        },
+        "single6": {
+          "delivery": 1.0,
+          "coverage": 0.929,
+          "se_ratio": 0.9728917562098983,
+          "width": 0.44506849738864585
+        },
+        "single_aic": {
+          "delivery": 1.0,
+          "coverage": 0.934,
+          "se_ratio": 0.9783772730656197,
+          "width": 0.4469227807750832,
+          "selected": [
+            767,
+            131,
+            69,
+            33
+          ]
+        },
+        "single_bic": {
+          "delivery": 1.0,
+          "coverage": 0.94,
+          "se_ratio": 0.9829671144719437,
+          "width": 0.4493385017535199,
+          "selected": [
+            978,
+            22,
+            0,
+            0
+          ]
+        },
+        "shared1": {
+          "delivery": 1.0,
+          "coverage": 0.997,
+          "se_ratio": 1.539888758466933,
+          "width": 0.7148463638363838
+        },
+        "shared2": {
+          "delivery": 1.0,
+          "coverage": 0.997,
+          "se_ratio": 1.5534993548241451,
+          "width": 0.7217048627304671
+        },
+        "shared4": {
+          "delivery": 1.0,
+          "coverage": 0.998,
+          "se_ratio": 1.5491290294365307,
+          "width": 0.720600435286666
+        },
+        "shared6": {
+          "delivery": 1.0,
+          "coverage": 0.998,
+          "se_ratio": 1.5403520484710782,
+          "width": 0.7166150904932419
+        },
+        "shared_aic": {
+          "delivery": 1.0,
+          "coverage": 0.997,
+          "se_ratio": 1.553998647603819,
+          "width": 0.7216135947217612,
+          "selected": [
+            836,
+            153,
+            10,
+            1
+          ]
+        },
+        "shared_bic": {
+          "delivery": 1.0,
+          "coverage": 0.997,
+          "se_ratio": 1.542700854151319,
+          "width": 0.7160156657049634,
+          "selected": [
+            981,
+            19,
+            0,
+            0
+          ]
+        },
+        "partial1": {
+          "delivery": 1.0,
+          "coverage": 0.961,
+          "se_ratio": 1.0710717984705602,
+          "width": 0.49045856947611804
+        },
+        "partial2": {
+          "delivery": 1.0,
+          "coverage": 0.966,
+          "se_ratio": 1.0948549414393132,
+          "width": 0.5012194518675308
+        },
+        "partial4": {
+          "delivery": 1.0,
+          "coverage": 0.963,
+          "se_ratio": 1.1016431497558896,
+          "width": 0.5052079116803944
+        },
+        "partial6": {
+          "delivery": 1.0,
+          "coverage": 0.96,
+          "se_ratio": 1.0960341807640355,
+          "width": 0.5019967935063142
+        },
+        "partial_aic": {
+          "delivery": 1.0,
+          "coverage": 0.964,
+          "se_ratio": 1.0799905865941486,
+          "width": 0.49420816025111397,
+          "selected": [
+            779,
+            130,
+            65,
+            26
+          ]
+        },
+        "partial_bic": {
+          "delivery": 1.0,
+          "coverage": 0.962,
+          "se_ratio": 1.0728642186459374,
+          "width": 0.49129974426758466,
+          "selected": [
+            979,
+            21,
+            0,
+            0
+          ]
+        },
+        "independent_run_t": {
+          "delivery": 1.0,
+          "coverage": 0.948,
+          "se_ratio": 0.758513744495185,
+          "width": 2.2890811858780946
+        }
+      }
+    }
+  ]
+}

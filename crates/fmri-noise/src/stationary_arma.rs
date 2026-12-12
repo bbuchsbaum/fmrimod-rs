@@ -111,6 +111,31 @@ impl StationaryArma11 {
         })
     }
 
+    /// Invert whitening on retained rows. Independent unit-variance innovations
+    /// give a unit marginal variance stationary series, including across gaps.
+    /// The first retained observation of each run starts independently.
+    pub fn color(&self, innovations: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
+        if innovations.nrows() != self.steps.len() || innovations.ncols() == 0 {
+            return Err(NoiseError::Invalid("ARMA innovation dimensions"));
+        }
+        let mut series = innovations.to_owned();
+        for (i, step) in self.steps.iter().enumerate() {
+            for j in 0..series.ncols() {
+                let mut value = innovations[(i, j)] / step.scale;
+                if i > 0 {
+                    value += step.previous_observed * series[(i - 1, j)]
+                        + step.previous_innovation
+                            * (innovations[(i - 1, j)] / self.steps[i - 1].scale);
+                }
+                if !value.is_finite() {
+                    return Err(NoiseError::Invalid("nonfinite ARMA simulation"));
+                }
+                series[(i, j)] = value;
+            }
+        }
+        Ok(series)
+    }
+
     /// Bytes reserved for the per-row scalar recurrence coefficients.
     pub fn coefficient_bytes(&self) -> usize {
         self.steps.capacity() * std::mem::size_of::<Step>()

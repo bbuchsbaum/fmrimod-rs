@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 
-from audit import reproduce,result,same
+from audit_tools import reproduce,result,same
 from check_design import scenarios,run
 from research import ROOT,Reused,read_design,digest
 from validate import draws
@@ -70,7 +70,7 @@ def check(example,folder):
         except ValueError:
             rejected+=1
     assert rejected==len(invalid)+3
-    return dict(script=digest(Path(__file__)),audit=digest(ROOT/'audit.py'),
+    return dict(script=digest(Path(__file__)),audit=digest(ROOT/'audit.py'),loader=digest(ROOT/'audit_tools.py'),
                 input=digest(example),cases=len(inputs),actual_refits=40000*len(inputs),
                 largest_shift_error=worst,rejected=rejected)
 

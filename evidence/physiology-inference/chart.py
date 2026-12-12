@@ -27,8 +27,8 @@ def render(data):
     for left,low,high,label in axes:
         text(left,110,label,15,gray,600)
     text(1200,110,'Decision',15,gray,600,'end')
-    labels={'known':'Known covariance','directional':'Directional ARMA',
-            'old_hull':'19-shape envelope','fixed':'Physical template'}
+    labels={'known':'Known shape','directional':'Directional ARMA',
+            'old_hull':'19-shape envelope','fixed':'Fixed template'}
     panels=[('white','slow40','Slow task with mixed drift'),('white','white','Slow task with white noise'),
             ('respiratory','breath25','Rapid task with respiratory noise')]
     for j,(task,truth,title) in enumerate(panels):
@@ -57,7 +57,7 @@ def render(data):
                 if col==2 and not m['coverage_pass']:
                     tone='#687886'
                 out.append(f'<circle cx="{at(value)}" cy="{row-4}" r="5.3" fill="{tone}"/>')
-                value_text=f'{value:.2f}' if col==1 else f'{value:.1f}'
+                value_text=f'{value:.2f}' if col==1 or (col==0 and value>99.94) else f'{value:.1f}'
                 text(start+247,row,value_text,16,tone,600,'end')
             label='Reference' if method=='known' else ('Pass' if ok else 'Miss')
             text(1199,row,label,15,gray if method=='known' else (teal if ok else orange),600,'end')

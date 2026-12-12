@@ -11,7 +11,7 @@
 <text x="1200" y="110" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Decision</text>
 <rect x="22" y="128" width="1186" height="31" rx="5" fill="#e9eff4"/>
 <text x="30" y="149" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Slow task with mixed drift</text>
-<text x="30" y="184" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known covariance</text>
+<text x="30" y="184" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known shape</text>
 <rect x="354.625" y="170" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="180" y2="180" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="379.18281249999995" cy="180" r="5.3" fill="#475b70"/>
@@ -51,7 +51,7 @@
 <text x="1101" y="252" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">71.1</text>
 <text x="1199" y="252" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
 <rect x="23" y="266" width="1184" height="31" rx="4" fill="#f3f7f7"/>
-<text x="30" y="286" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Physical template</text>
+<text x="30" y="286" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Fixed template</text>
 <rect x="354.625" y="272" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="282" y2="282" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="384.0653125" cy="282" r="5.3" fill="#a54617"/>
@@ -66,7 +66,7 @@
 <text x="1199" y="286" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
 <rect x="22" y="319" width="1186" height="31" rx="5" fill="#e9eff4"/>
 <text x="30" y="340" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Slow task with white noise</text>
-<text x="30" y="375" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known covariance</text>
+<text x="30" y="375" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known shape</text>
 <rect x="354.625" y="361" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="371" y2="371" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="378.1656250000001" cy="371" r="5.3" fill="#475b70"/>
@@ -96,7 +96,7 @@
 <rect x="354.625" y="429" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="439" y2="439" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="435.70937500000014" cy="439" r="5.3" fill="#a54617"/>
-<text x="497" y="443" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">100.0</text>
+<text x="497" y="443" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">99.98</text>
 <rect x="552.0" y="429" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="552.0" x2="738.0" y1="439" y2="439" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="722.3271092869836" cy="439" r="5.3" fill="#a54617"/>
@@ -106,7 +106,7 @@
 <text x="1101" y="443" fill="#687886" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">3.9</text>
 <text x="1199" y="443" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
 <rect x="23" y="457" width="1184" height="31" rx="4" fill="#f3f7f7"/>
-<text x="30" y="477" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Physical template</text>
+<text x="30" y="477" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Fixed template</text>
 <rect x="354.625" y="463" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="473" y2="473" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="385.54749999999996" cy="473" r="5.3" fill="#006c61"/>
@@ -121,7 +121,7 @@
 <text x="1199" y="477" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
 <rect x="22" y="510" width="1186" height="31" rx="5" fill="#e9eff4"/>
 <text x="30" y="531" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Rapid task with respiratory noise</text>
-<text x="30" y="566" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known covariance</text>
+<text x="30" y="566" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known shape</text>
 <rect x="354.625" y="552" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="562" y2="562" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="379.3571875" cy="562" r="5.3" fill="#475b70"/>
@@ -161,7 +161,7 @@
 <text x="1101" y="634" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">77.0</text>
 <text x="1199" y="634" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
 <rect x="23" y="648" width="1184" height="31" rx="4" fill="#f3f7f7"/>
-<text x="30" y="668" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Physical template</text>
+<text x="30" y="668" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Fixed template</text>
 <rect x="354.625" y="654" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
 <line x1="250.0" x2="436.0" y1="664" y2="664" stroke="#bfccd4" stroke-width="1"/>
 <circle cx="382.06" cy="664" r="5.3" fill="#006c61"/>

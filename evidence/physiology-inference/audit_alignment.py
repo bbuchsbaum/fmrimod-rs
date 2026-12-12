@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from audit import same,reproduce,result
+from audit_tools import same,reproduce,result
 from alignment import NAMES,MODELS,design,laws,design_info,ROOT,digest,packed,GRID
 from panel import M
 
@@ -99,7 +99,7 @@ def audit(file):
                         assert value['rejection']['count']<=narrow['power'][k]['rejection']['count']
         print(name,'replayed all cases and fitting peaks',flush=True)
     return dict(panel='alignment',input=digest(file),auditor=digest(Path(__file__)),
-                helpers=digest(ROOT/'audit.py'),max_unit_sd_difference=error,
+                helpers=digest(ROOT/'audit.py'),loader=digest(ROOT/'audit_tools.py'),max_unit_sd_difference=error,
                 max_peak_variance_difference=peak,counts=dict(counts))
 
 

@@ -1,0 +1,341 @@
+{
+  "workload": [
+    300,
+    288,
+    32,
+    50000
+  ],
+  "workers": 8,
+  "block": 1024,
+  "draws": 2048,
+  "seed": 3602124,
+  "grid": 106,
+  "cache_bytes": 33554432,
+  "mode": "A minus B",
+  "source": {
+    "input.nii": "557d1023a9865ec7575d7a9028c52216985c97b71a0bcfac9c16c23d614e0161",
+    "mask.nii": "bbc29387f4c5d9bd80451d03926093058b915ecfc4f2a1420654dd5e37419ce6",
+    "selected.f32le": "3b3a782425bab68b8cd19b9e3185bb55ba5a6aa329e73f068a80bc9e3dcbf881",
+    "censor.1D": "abfa335a095bc204de6b34f5053dd4f7e56461719e53193e07e649c009d760ef",
+    "case.json": "e04b5ddfe27a977b46309a81f207cc617636db752dfc0a7f58267b16bf0d1843",
+    "design.xmat.1D": "9ccd77604c81a4da372603288fb8a097906df90afab02c3105f0de0d4d9ded10",
+    "numeric_design": "6a3d2a55f9d18ebac30c1a9be6361cc3686da42d69952dfc7c62b523596fb83d",
+    "3dDeconvolve": "15b893363e53cf51f7b862f2edef6f43b2d9de3560a1a166e95cfdce1043f52f"
+  },
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hashes": {
+    "script": "f4234341ac868763536a24e4e19046b5b2882397bc5f30a01a5e2dfb995b9bad",
+    "runner": "3bb30dec63cb33bc1af19bcc35a7d86b1b7ec53977303f2cd39e50f397fc78ec",
+    "binary": "8fd1aa9a356cf90bee0f22ca372d87ebd7a8d1d7d459762400ac1d15466f39e8",
+    "generator": "1a13d2bb1c5c19418a928fd8954348a58ea45dbaba433c732cf401b96fd43e08",
+    "primary": "ed39f6a8c9b0194441b94e876a5dae4b34fb0e79bcc301e560af03c2cbad19e0"
+  },
+  "trials": [
+    {
+      "runs": [
+        {
+          "backend": "Accelerate",
+          "cached_bytes": 9416192,
+          "diagnostics": null,
+          "fitting": 1.596832917,
+          "residual_df": 256,
+          "setup": 0.012209208,
+          "total": 2.251366291,
+          "workers": 8,
+          "wall": 2.3486487499903888,
+          "rss_bytes": 148357120,
+          "load": [
+            44.703125,
+            136.322265625,
+            127.69873046875
+          ],
+          "process_seconds": [
+            2.29,
+            8.16,
+            0.32
+          ],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "input_sha256": "38dee30b4fb991d3031849e463d56a36c950d7f7a46dd8e6ac2daca73d7bff5e",
+          "output_sha256": "181f71990e7724af5263a05b2fb0d029524f2478c8d187567dd4dc9b3ca4a646",
+          "label": "conditional",
+          "columns": 50000
+        },
+        {
+          "backend": "Accelerate",
+          "cached_bytes": 9416192,
+          "diagnostics": {
+            "iterations": [
+              10,
+              45,
+              28
+            ],
+            "nesting_repairs": 0,
+            "projected_gradient": [
+              5.462965302349687e-09,
+              5.073235442853985e-09,
+              4.133518749505072e-09
+            ]
+          },
+          "fitting": 1.228777875,
+          "residual_df": 256,
+          "setup": 5.264111166,
+          "total": 7.061099833,
+          "workers": 8,
+          "wall": 7.137332791928202,
+          "rss_bytes": 202178560,
+          "load": [
+            41.923828125,
+            134.22509765625,
+            127.0087890625
+          ],
+          "process_seconds": [
+            7.12,
+            41.19,
+            1.14
+          ],
+          "table_sha256": "ab0e04045e6493054dfa034912813bdc53a4ff6e0f702552333fee6158a1276d",
+          "input_sha256": "9a1802c3e07836a844540dbcb8b6b3e09539f752bae264d1fea8079c8e217ea8",
+          "output_sha256": "d88a8463ec9c024424e89bcf3d2f0ba7eb222f8ba1f251c0f9162664e5c025cd",
+          "label": "calibrated",
+          "columns": 50000
+        }
+      ],
+      "matched_hash": "688af3277856c4e88e649100c5d56a316fb6d7e9f4533418ff7dc6ecf7d73c04",
+      "matched_columns": 50000,
+      "dense_subset": 200,
+      "dense_max_error": 2.531308496145357e-14
+    },
+    {
+      "runs": [
+        {
+          "backend": "Accelerate",
+          "cached_bytes": 9416192,
+          "diagnostics": {
+            "iterations": [
+              10,
+              45,
+              28
+            ],
+            "nesting_repairs": 0,
+            "projected_gradient": [
+              5.462965302349687e-09,
+              5.073235442853985e-09,
+              4.133518749505072e-09
+            ]
+          },
+          "fitting": 1.17619046,
+          "residual_df": 256,
+          "setup": 4.52073225,
+          "total": 6.235363833,
+          "workers": 8,
+          "wall": 6.295075667090714,
+          "rss_bytes": 190939136,
+          "load": [
+            41.609375,
+            132.62744140625,
+            126.48681640625
+          ],
+          "process_seconds": [
+            6.28,
+            38.91,
+            0.95
+          ],
+          "table_sha256": "ab0e04045e6493054dfa034912813bdc53a4ff6e0f702552333fee6158a1276d",
+          "input_sha256": "9a1802c3e07836a844540dbcb8b6b3e09539f752bae264d1fea8079c8e217ea8",
+          "output_sha256": "d88a8463ec9c024424e89bcf3d2f0ba7eb222f8ba1f251c0f9162664e5c025cd",
+          "label": "calibrated",
+          "columns": 50000
+        },
+        {
+          "backend": "Accelerate",
+          "cached_bytes": 9416192,
+          "diagnostics": null,
+          "fitting": 1.242033709,
+          "residual_df": 256,
+          "setup": 0.011691375,
+          "total": 1.80975275,
+          "workers": 8,
+          "wall": 1.835984166013077,
+          "rss_bytes": 149520384,
+          "load": [
+            37.52099609375,
+            128.76708984375,
+            125.189453125
+          ],
+          "process_seconds": [
+            1.82,
+            7.83,
+            0.29
+          ],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "input_sha256": "38dee30b4fb991d3031849e463d56a36c950d7f7a46dd8e6ac2daca73d7bff5e",
+          "output_sha256": "181f71990e7724af5263a05b2fb0d029524f2478c8d187567dd4dc9b3ca4a646",
+          "label": "conditional",
+          "columns": 50000
+        }
+      ],
+      "matched_hash": "688af3277856c4e88e649100c5d56a316fb6d7e9f4533418ff7dc6ecf7d73c04",
+      "matched_columns": 50000,
+      "dense_subset": 200,
+      "dense_max_error": 2.531308496145357e-14
+    },
+    {
+      "runs": [
+        {
+          "backend": "Accelerate",
+          "cached_bytes": 9416192,
+          "diagnostics": null,
+          "fitting": 1.105615,
+          "residual_df": 256,
+          "setup": 0.012369292,
+          "total": 1.6574165,
+          "workers": 8,
+          "wall": 1.6829252080060542,
+          "rss_bytes": 155516928,
+          "load": [
+            37.52099609375,
+            128.76708984375,
+            125.189453125
+          ],
+          "process_seconds": [
+            1.67,
+            7.69,
+            0.3
+          ],
+          "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "input_sha256": "38dee30b4fb991d3031849e463d56a36c950d7f7a46dd8e6ac2daca73d7bff5e",
+          "output_sha256": "181f71990e7724af5263a05b2fb0d029524f2478c8d187567dd4dc9b3ca4a646",
+          "label": "conditional",
+          "columns": 50000
+        },
+        {
+          "backend": "Accelerate",
+          "cached_bytes": 9416192,
+          "diagnostics": {
+            "iterations": [
+              10,
+              45,
+              28
+            ],
+            "nesting_repairs": 0,
+            "projected_gradient": [
+              5.462965302349687e-09,
+              5.073235442853985e-09,
+              4.133518749505072e-09
+            ]
+          },
+          "fitting": 1.394289457,
+          "residual_df": 256,
+          "setup": 4.495722417,
+          "total": 6.450655792,
+          "workers": 8,
+          "wall": 6.4974942919798195,
+          "rss_bytes": 195297280,
+          "load": [
+            37.52099609375,
+            128.76708984375,
+            125.189453125
+          ],
+          "process_seconds": [
+            6.48,
+            39.35,
+            1.01
+          ],
+          "table_sha256": "ab0e04045e6493054dfa034912813bdc53a4ff6e0f702552333fee6158a1276d",
+          "input_sha256": "9a1802c3e07836a844540dbcb8b6b3e09539f752bae264d1fea8079c8e217ea8",
+          "output_sha256": "d88a8463ec9c024424e89bcf3d2f0ba7eb222f8ba1f251c0f9162664e5c025cd",
+          "label": "calibrated",
+          "columns": 50000
+        }
+      ],
+      "matched_hash": "688af3277856c4e88e649100c5d56a316fb6d7e9f4533418ff7dc6ecf7d73c04",
+      "matched_columns": 50000,
+      "dense_subset": 200,
+      "dense_max_error": 2.531308496145357e-14
+    }
+  ],
+  "pilot": [
+    {
+      "backend": "Accelerate",
+      "cached_bytes": 9416192,
+      "diagnostics": null,
+      "fitting": 0.158868542,
+      "residual_df": 256,
+      "setup": 0.012175125,
+      "total": 0.226265375,
+      "workers": 8,
+      "wall": 0.34972404199652374,
+      "rss_bytes": 35405824,
+      "load": [
+        47.2890625,
+        138.37060546875,
+        128.36328125
+      ],
+      "process_seconds": [
+        0.33,
+        0.16,
+        0.01
+      ],
+      "table_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "input_sha256": "33c1ed8c4fa6c4400139385a91b3d875e8d42aa53ac3b14568370dbc2d871f66",
+      "output_sha256": "403631c6cff29a470461a4aa0a3ae957bdec03265ecabdeaa7d24c535c299d2a",
+      "label": "conditional",
+      "columns": 1024
+    },
+    {
+      "backend": "Accelerate",
+      "cached_bytes": 9416192,
+      "diagnostics": {
+        "iterations": [
+          10,
+          45,
+          28
+        ],
+        "nesting_repairs": 0,
+        "projected_gradient": [
+          5.462965302349687e-09,
+          5.073235442853985e-09,
+          4.133518749505072e-09
+        ]
+      },
+      "fitting": 0.128697042,
+      "residual_df": 256,
+      "setup": 4.891471375,
+      "total": 5.031651708,
+      "workers": 8,
+      "wall": 5.079627790953964,
+      "rss_bytes": 101941248,
+      "load": [
+        47.2890625,
+        138.37060546875,
+        128.36328125
+      ],
+      "process_seconds": [
+        5.07,
+        31.7,
+        0.72
+      ],
+      "table_sha256": "ab0e04045e6493054dfa034912813bdc53a4ff6e0f702552333fee6158a1276d",
+      "input_sha256": "31176d5c6c885f1aa40de87da74aea0856e8c2d7a12f401c9a7922b45c66de72",
+      "output_sha256": "270730f05439a3e9fd02075a0bf3e44f1bb97ec48aa528671bfc6cb70fa844a5",
+      "label": "calibrated",
+      "columns": 1024
+    }
+  ],
+  "medians": {
+    "conditional": {
+      "setup": 0.012209208,
+      "fitting": 1.242033709,
+      "total": 1.80975275,
+      "wall": 1.835984166013077,
+      "rss_bytes": 149520384
+    },
+    "calibrated": {
+      "setup": 4.52073225,
+      "fitting": 1.228777875,
+      "total": 6.450655792,
+      "wall": 6.4974942919798195,
+      "rss_bytes": 195297280
+    }
+  }
+}

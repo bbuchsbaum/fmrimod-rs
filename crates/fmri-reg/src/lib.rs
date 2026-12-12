@@ -6,6 +6,7 @@
 use nalgebra::{linalg::SVD, DMatrix, Dyn};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut1, ArrayViewMut2};
 mod backend;
+pub mod components;
 mod finite;
 pub mod output;
 #[cfg(feature = "dataset")]

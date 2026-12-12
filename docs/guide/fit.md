@@ -151,6 +151,17 @@ mixed time scales and 89.85% with a respiratory component. The selected
 model alone cannot establish that a particular scan meets the assumptions.
 Treat these intervals as model-based sensitivity analyses when uncertain.
 
+For a planned fixed contrast, [check power under several noise
+models](https://github.com/bbuchsbaum/fmrimod-rs/blob/c87295149c814ba1d983a85c9ba8c3b775318e22/evidence/physiology-inference/USE.md)
+before looking at the outcomes. A [follow-up study](https://github.com/bbuchsbaum/fmrimod-rs/blob/c87295149c814ba1d983a85c9ba8c3b775318e22/evidence/physiology-inference/README.md)
+tested a separate experimental interval with drift, breathing and
+pulse components. In simulations it covered about 95% in both examples
+above. With power near 80% for GLS using the true covariance shape,
+the new interval retained about 78% power on the rapid task and 63%
+on the slow task.
+The model assumptions matter. A peak in a pulse recording alone cannot
+establish the covariance of the fMRI signal.
+
 The earlier `BootstrapDesign` with `persistent_search()` also remains
 available for sensitivity analysis. It repeats covariance selection
 within each simulation. With 1,999 draws per selected covariance, a

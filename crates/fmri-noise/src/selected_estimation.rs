@@ -3,7 +3,7 @@ use crate::{
     ArStart, GapPolicy, NoiseError, ObservationSelection, Pooling, Result, SelectedArPlan,
 };
 use nalgebra::{DMatrix, DVector};
-use ndarray::{linalg::general_mat_mul, Array2, ArrayView2, ArrayViewMut2, ShapeBuilder};
+use ndarray::{linalg::general_mat_mul, Array2, ArrayView2, ArrayViewMut2, Axis, ShapeBuilder};
 
 type Pairs = Vec<(usize, usize)>;
 /// Estimation diagnostics. Covariances use residuals divided by residual_scale;
@@ -212,9 +212,20 @@ impl SelectedAr1Estimator {
     pub fn bias_matrix(&self) -> &Array2<f64> {
         &self.correction
     }
+    const PREDICTION_ROWS: usize = 64;
+
+    /// Upper bound in f64 elements for the coordinates and prediction buffer
+    /// used by [`Self::residualize_into`]. Excludes backend-private scratch.
+    /// Pass the number of design columns if the retained rank is unknown.
+    pub fn residual_workspace_values(rows: usize, rank: usize, features: usize) -> Option<usize> {
+        rank.min(rows)
+            .checked_add(rows.min(Self::PREDICTION_ROWS))?
+            .checked_mul(features)
+    }
+
     /// Replace representative data on the retained rows by its OLS residuals.
     /// Reuse exactly the basis used by the correction, including rank truncation.
-    /// Only the rank-by-feature coordinates need separate storage.
+    /// Form predictions separately in bounded tiles before subtracting.
     pub fn residualize_into(&self, mut data: ArrayViewMut2<'_, f64>) -> Result<()> {
         if data.nrows() != self.q.nrows()
             || data.ncols() == 0
@@ -227,7 +238,18 @@ impl SelectedAr1Estimator {
         let q = ArrayView2::from_shape(self.q.shape().f(), self.q.as_slice())
             .expect("dense column-major correction basis");
         let coordinates = q.t().dot(&data);
-        general_mat_mul(-1., &q, &coordinates, 1., &mut data);
+        // C -= Q * coordinates can lose C when large partial products
+        // cancel across inner blocks. Keep C intact until the sum is final.
+        let rows = data.nrows().min(Self::PREDICTION_ROWS);
+        let mut buffer = Array2::zeros((rows, data.ncols()));
+        for (basis, mut values) in q
+            .axis_chunks_iter(Axis(0), rows)
+            .zip(data.axis_chunks_iter_mut(Axis(0), rows))
+        {
+            let mut fitted = buffer.slice_mut(ndarray::s![..basis.nrows(), ..]);
+            general_mat_mul(1., &basis, &coordinates, 0., &mut fitted);
+            values -= &fitted;
+        }
         if !crate::finite::all_finite(data.view()) {
             return Err(NoiseError::Invalid("selected residual projection overflow"));
         }
@@ -476,5 +498,56 @@ mod strict_selected_ar_tests {
         assert_eq!(phi, vec![0., 0.]);
         assert_eq!(margin, 1.);
         assert_eq!(fraction, 1.);
+    }
+
+    #[test]
+    fn selected_projection_bounds_scratch_and_checks_overflow() {
+        let cost = SelectedAr1Estimator::residual_workspace_values;
+        assert_eq!(cost(17, 3, 4), Some(20 * 4));
+        assert_eq!(cost(1024, 8, 64), Some(72 * 64));
+        assert_eq!(cost(100, 8, usize::MAX), None);
+        assert_eq!(cost(usize::MAX, usize::MAX, 1), None);
+    }
+
+    #[test]
+    fn selected_projection_keeps_unit_residuals_when_large_terms_cancel() {
+        // Use an exactly orthonormal Walsh basis so the test isolates the
+        // residual kernel from SVD rounding. The span is all 512-periodic
+        // series. Equal spikes lie in it, opposite unit impulses do not.
+        let (n, rank) = (1024_usize, 512_usize);
+        let mut estimator = SelectedAr1Estimator::new(
+            Array2::ones((n, 1)).view(),
+            ObservationSelection::new(vec![n], (0..n).collect()).unwrap(),
+            GapPolicy::Preserve,
+            Pooling::Global,
+            1,
+            1e-12,
+        )
+        .unwrap();
+        estimator.q = DMatrix::from_fn(n, rank, |i, j| {
+            if (i & j).count_ones().is_multiple_of(2) {
+                1. / 32.
+            } else {
+                -1. / 32.
+            }
+        });
+        let mut y = Array2::from_shape_fn((n, 3), |(i, j)| {
+            let amplitude = (j + 1) as f64;
+            match i {
+                0 => amplitude,
+                512 => -amplitude,
+                256 | 768 => 2f64.powi(60),
+                _ => 0.,
+            }
+        });
+        estimator.residualize_into(y.view_mut()).unwrap();
+        for ((i, j), &v) in y.indexed_iter() {
+            let expected = match i {
+                0 => (j + 1) as f64,
+                512 => -((j + 1) as f64),
+                _ => 0.,
+            };
+            assert_eq!(v, expected, "row {i}, feature {j}");
+        }
     }
 }

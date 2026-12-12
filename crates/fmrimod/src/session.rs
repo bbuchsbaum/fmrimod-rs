@@ -17,8 +17,8 @@ use crate::{
     outputs::DesignColumns,
 };
 use fmri_noise::{
-    selected_estimation::SelectedArDiagnostics, ArDiagnostics, ArPlan, ArStart, GapPolicy,
-    ObservationSelection, Pooling, SelectedArPlan,
+    selected_estimation::{SelectedAr1Estimator, SelectedArDiagnostics},
+    ArDiagnostics, ArPlan, ArStart, GapPolicy, ObservationSelection, Pooling, SelectedArPlan,
 };
 use fmri_reg::selected_estimation::{estimate_selected_ar_parameters, SelectedArOptions};
 use fmri_reg::{
@@ -1170,8 +1170,9 @@ fn preparation_bytes(spec: &ModelSpec) -> Result<usize> {
                         mul(3, p2)?,
                         // Selected representatives become residuals in place.
                         mul(ne, k)?,
-                        mul(p, k)?, // coordinates on the retained basis
-                        ne,         // centered residual scratch
+                        SelectedAr1Estimator::residual_workspace_values(ne, p, k)
+                            .ok_or(SessionError::Overflow)?,
+                        ne, // centered residual scratch
                         mul(6, mul(ne, rank)?)?,
                         mul(4, mul(rank, rank)?)?,
                         mul(8, mul(dim, dim)?)?,

@@ -1,0 +1,750 @@
+{
+  "rest": [
+    "sub-10668",
+    "sub-10347",
+    "sub-10339",
+    "sub-60055",
+    "sub-10940",
+    "sub-70015",
+    "sub-50080",
+    "sub-10530",
+    "sub-11090",
+    "sub-50050",
+    "sub-10977",
+    "sub-50032",
+    "sub-10570",
+    "sub-50008",
+    "sub-70046",
+    "sub-70048",
+    "sub-50056",
+    "sub-10455",
+    "sub-60005",
+    "sub-10227",
+    "sub-11061",
+    "sub-10934",
+    "sub-50060",
+    "sub-11106"
+  ],
+  "records": {
+    "sub-10668": {
+      "subject": "sub-10668",
+      "seed": 0,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10668/func/sub-10668_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "c5287373240c618583065327dd1e139d2d17a89110a6451f7113949acf35c5b7",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10668/func/sub-10668_task-rest_bold.json": "dca9c2dced13053f339882f00abcfef0208f29204857bc2ab13b8d8d7db15178",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10668/func/sub-10668_task-rest_bold_confounds.tsv": "ef7450c58cee420ed18522a11633bc22c4378a245d4040aee2c663eb7371a7f8",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10668/func/sub-10668_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "10a26f37451da95d2cfe59cf6b26e03aa962bac86e4592239414d7921f36362d"
+      },
+      "staged_sha256": {
+        "locations": "ab83c7be987d8413ad81ca5da74ab85adc1f7e90ec9aae02b4a7338aab50aa2f",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "4e3a54ba2f3452d1e3aa9d6fbcfa1becbc8f0b8ed553824564b86eb91499bcc8",
+        "fd0": "b35253bc5a566b0203f2f7ec7778c2bbdd1250ed51eeb51a08584c1c7792982b",
+        "compcor": "50d8ab53c7f8e8fb11bf945e0fdb48d34f8aa193797fd1cbba03bcda22c8051f",
+        "y0": "537cc35955d83b67d9a1f64a5ac10b310f878bb39eccc4186fb9636f82c8413f"
+      }
+    },
+    "sub-10347": {
+      "subject": "sub-10347",
+      "seed": 1,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10347/func/sub-10347_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "91ff1c74e3d09b497f19270390780df01a997e81a0bcc6df2a585942fc0d87dc",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10347/func/sub-10347_task-rest_bold.json": "b7405b7ed3fc8e755d16547f15d694bf211a8485abbefc68041f20918ba69b8c",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10347/func/sub-10347_task-rest_bold_confounds.tsv": "28cead53112863a1c9b599d326f86b2f78c02cc57030cbec79c2d38046f5df56",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10347/func/sub-10347_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "0f9b76a30ae9d8d5e0c7fc9dc6e4d6087107f33c7dcbeecdd7a458f3ef8092ba"
+      },
+      "staged_sha256": {
+        "locations": "391592b39150298a5438874a66b1ce2ac721eb9dbc20878b589d372467c930fd",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "9dbaab3b4e44b94560c496017ac3691e520becb5646d50ba179184174b2e12f0",
+        "fd0": "882cde81ef693b58f889d27300ef4e4dff5cbd47d653873fac52fccf3a019d9b",
+        "compcor": "3dfa7bcf09ea24e6bb9e0e1c6a69be3553464e166918a6e391b8206067025c59",
+        "y0": "110aea870d16c93cee5dc55b4fd13f0923ded151b271e915a886ca59ebd08121"
+      }
+    },
+    "sub-10339": {
+      "subject": "sub-10339",
+      "seed": 2,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10339/func/sub-10339_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "8f400a2582f00d43708f27c37353e09725678dd07378bee59a855b80d86f7b2c",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10339/func/sub-10339_task-rest_bold.json": "e04fe1f3aaf185ffeb95d7b753c676289eb4ac4663fa0c3fcfc67f1182fa4fef",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10339/func/sub-10339_task-rest_bold_confounds.tsv": "214666a593626134548bd14ecd62f8f87a85ccb59eaa52cb290447fa56204b51",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10339/func/sub-10339_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "76cbe3c59ee0683f45986268882cb7c5864c35f07d437542856537b185afd7b0"
+      },
+      "staged_sha256": {
+        "locations": "19571b237d5a8a4fe7987482f842db0f2343ef6a7c5e8a42afabab1b55297421",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "debf8462e02aa64090ffe179608f15a2e11b4aba5e26c6a6d7956fd6289adb19",
+        "fd0": "06e0f99528edde9dfd63fdd708e0d37b8ac413c42af432738bea136a4bf1772f",
+        "compcor": "07b9a37a9868800e5fa742c09a1e2bef4b1b241f46db601aaaff2259b2173246",
+        "y0": "10e0ce97feb9f98cf633e791a54415f75427e068d4c2e456ae56ecc112e548a4"
+      }
+    },
+    "sub-60055": {
+      "subject": "sub-60055",
+      "seed": 3,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-60055/func/sub-60055_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "f933b0deb3f26a650d071a96cf7a203dba08a66ea783ff37c54a680e6795c7e2",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-60055/func/sub-60055_task-rest_bold.json": "7f06bde5fa5e5437483590e2ea0e4f226121513ce4fa0f358c5a1778d2a3a45d",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-60055/func/sub-60055_task-rest_bold_confounds.tsv": "8e640186d4eaed3b926a10c1a6250b1899c234b72bdee3e6a7f013cacab63a43",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-60055/func/sub-60055_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "1d3cfe32b4d8c05ec4036d6e80dd5fb67d4bdf2b511138202fb344090e0c720d"
+      },
+      "staged_sha256": {
+        "locations": "c404102bcf92dceea1ed00bbde8e233be532361912b72ae43b60d3f85c392c79",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "6d4d76aca6dc32ad2adc8d92a400a5ec302789de45d7aaa664924071853986b5",
+        "fd0": "628b973194c936f2d62653c423f1ffa438c8ca039f60efb968e7671843beb35e",
+        "compcor": "e8be53bc8168bc9d313f644eb228c79f1e4ae2bdfc6c8f1fd56ff1b6bfc9f613",
+        "y0": "4d8d2fae7a1e338f4403ecdbeb8ae0a0be8ee788b748b582d19927de95925724"
+      }
+    },
+    "sub-10940": {
+      "subject": "sub-10940",
+      "seed": 4,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10940/func/sub-10940_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "9014705950a067daf5dcd0c791a298c2f3f916ac2e7ad8421a11343bc135c9fa",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10940/func/sub-10940_task-rest_bold.json": "252a88f928595d2638bb2f54854822ccfc6d9d68ff8d96e6002258b180e6fd8a",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10940/func/sub-10940_task-rest_bold_confounds.tsv": "18c68fc1b204d2f598eb42caedfcc7390928079e7191a68d2fd34c5c42c6ecbe",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10940/func/sub-10940_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "7f7f1cf4dc9b62eefdc228a2e37442fdc72cde6835ba4a2cf3a901642e3946b3"
+      },
+      "staged_sha256": {
+        "locations": "34d9da0faf3e86c12ab68914b088f19418eab661df03a35b1bfdb7036e79f862",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "05629ca75bb12ae3eff62aa2f80c5399831dfada1a0d6da499b72fa2607ea257",
+        "fd0": "ff313e37468520aa5081bcf1b6d9ef3cd9fc16de2bd2dab0d83ff2ef7c431693",
+        "compcor": "1fd0287e769d13c22b3d0e70809d6aac13148679346a59af0b0da0009d637e81",
+        "y0": "a6b336a1e433b209793056b51b6f36fca58fa07aa09f6e687f8c4c729bbfda8a"
+      }
+    },
+    "sub-70015": {
+      "subject": "sub-70015",
+      "seed": 5,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70015/func/sub-70015_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "3265f9d4680c4d9653f4b3300117f6d1dccb7d543557dc3cf2e9c4ea358cc409",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-70015/func/sub-70015_task-rest_bold.json": "ea30bc8eb767c1d980326a26f0b18d7ace119254e76eb7ed6759da7d78887ab3",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70015/func/sub-70015_task-rest_bold_confounds.tsv": "b13bdd8a718f501d72a19795a6d3280f13f69e94d9e304e8982981911d4a7a78",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70015/func/sub-70015_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "8ac5ac345d46c748c7d1b0516d333ef55fa2ec61511b47d7a1131dc0c8b435a3"
+      },
+      "staged_sha256": {
+        "locations": "b8d5f4c2d621784566fe0f146050cf3cc6cfc0576ab92383ec7b589a9085b8bc",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "7780eea22ff4750600acebce3aaa608a3a0e8553dc23cded0582d76ce8f86af2",
+        "fd0": "9c4c84a725db3a3b2d760fa06b25b76a75786ae49350794cebdd244cb28a955e",
+        "compcor": "351793a1b6dbf2d68bad8564b0a42b964087a8b78dbc352913af653b95dec653",
+        "y0": "40da8749e308b5c9b12b263c865d7888673d38186deeef0400022e094debc539"
+      }
+    },
+    "sub-50080": {
+      "subject": "sub-50080",
+      "seed": 6,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50080/func/sub-50080_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "9442dc67eea2c30cd57fed8bb4afd15708cc7040311b09f5b4ede0732fd41a9c",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-50080/func/sub-50080_task-rest_bold.json": "36f970e4a325c023d047f27669da11c76bae2ab753a35e71ec6a237e4e1e7947",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50080/func/sub-50080_task-rest_bold_confounds.tsv": "608fde01937c91784f6953f9181c45d93b49a22d22c1d0f8ce236267dd920b87",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50080/func/sub-50080_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "467b5e4e0ff0d7bdf8fa46e0182a54c31fd334b2d8394dcf867ca6e2621e5771"
+      },
+      "staged_sha256": {
+        "locations": "a39cdb6307f12835975ced26b17b998f1ca45fee3c73de201e41d9c0d3874ae0",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "bc05a34c9aa0bb63b0c1f2fe53b5c5a2f344c9967ac134f80ece82a514990a44",
+        "fd0": "1be328176002cec6f89900ee58d30fd24ad02aa625ba5988be757445d1410817",
+        "compcor": "b8da7c856b8e153e3f339928896313a6ae674377b4e017e5ff99ec56794d21bf",
+        "y0": "d3a2fca972dcbceae8b2b79391a3c48a5566c0e3dffb812328cbac4a71cae492"
+      }
+    },
+    "sub-10530": {
+      "subject": "sub-10530",
+      "seed": 7,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10530/func/sub-10530_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "a02fcfd73aed80ffae2527aff0c3cf1af800d226c478f91d59281399cb3452b6",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10530/func/sub-10530_task-rest_bold.json": "bcb794d9afc0bf5f067b6f3159effa948503b013a6c33f91f3a2d22c16cc6175",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10530/func/sub-10530_task-rest_bold_confounds.tsv": "d5a04d0c70d3a9ca209f1fa3ee8d4dbfe7bdfe6e141f1674705268a95e74609b",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10530/func/sub-10530_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "6f39a8e1fcf1a17ea95e8629756ac901228d1ff8d6b05966224cbeab31d44232"
+      },
+      "staged_sha256": {
+        "locations": "4f2bb2d01c8c81c9bb03d57cd1aa4cfb8606bc39e04c7b2427442adda189ec61",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "76aa81ebfb1f354fa893e53a2c5165595f949d68e0a01105ed9e1e24c53ccbe5",
+        "fd0": "c8b483f2db395dab96d7a57f2e9baefe73f94d5f9012b0dcc086a847d3b40ee3",
+        "compcor": "8c842f99b6762a1df703bc3f593fbcdffda32a2a8f48d9e1406aa3bab9d7f0eb",
+        "y0": "ae4170fad4fd27711f9b8d0dedc5effefb1b8ebfc406f28f4cc851c3007cba6b"
+      }
+    },
+    "sub-11090": {
+      "subject": "sub-11090",
+      "seed": 8,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11090/func/sub-11090_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "f8c86cc4074efcbba46c60f4580172180e9d8310e325db0a48d02b390cab260e",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-11090/func/sub-11090_task-rest_bold.json": "0ac502c291a42e1d94bcfe4e9741bb176363e9245406b173d6992cca7980ef57",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11090/func/sub-11090_task-rest_bold_confounds.tsv": "e92f3b6b7c4dc072ceb1efd05a826a96adabab8d324b74b658d1e3893e78645f",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11090/func/sub-11090_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "76631be6787402506d97801edbda7a983328228856f45879780757da1552913e"
+      },
+      "staged_sha256": {
+        "locations": "ba9bd22e839fb57dd24a59e040b541582c8ebad3842e088415d26d61d38b135f",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "34746bf2e69ecf09f96e9c68ad3fc0394c28b546e73a037d9cb99d7639bde325",
+        "fd0": "7e6ce1ff85881c1bac38bd6ba03aa405d167bbdfa7e4e030becdf9e670041c7f",
+        "compcor": "ddf04d3515efac395905188d50e10ddab44e95b8fce3b63213b225291eebbe79",
+        "y0": "3a26c37d7afbb01f1df82ed92c8aaa5f01633e7fdeb5618c6e9bca269fbdc736"
+      }
+    },
+    "sub-50050": {
+      "subject": "sub-50050",
+      "seed": 9,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50050/func/sub-50050_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "983c5cd9c60121387351ec0be471967b64b1b8220df663452fcb79aca4718d62",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-50050/func/sub-50050_task-rest_bold.json": "346590c5ef5d7274adc668e9bdac76df7b634c7e742dff3edd550f913019aca2",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50050/func/sub-50050_task-rest_bold_confounds.tsv": "0f0555ff43a9b8e06c5d986086cf5c03a788031db3b2ece6feb6c689923fd7c8",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50050/func/sub-50050_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "21cb4880d2d2cc02038a36b63143e1d76f89c6dadd847770ab34ed5ab2c9fb94"
+      },
+      "staged_sha256": {
+        "locations": "ef985ced0165c9a5a811ea4878a09130c44f85b482c034c7abf605f884f2457f",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "862e398f4548f2bb15d28ed85716d3681362ccb555991de021cae447aec9f672",
+        "fd0": "cd8bc0977b8f4bb5ec1a5cd9f4b2fef05910196e4d13fdaebca69c3aec667418",
+        "compcor": "c74d2ab4249810bdb41021fbecb3148fb808b31fffd177223cca538a4ad35ed8",
+        "y0": "166b256b752e2acaf29bcbd22b803870ed3282b81b024c757db43f545c1230fe"
+      }
+    },
+    "sub-10977": {
+      "subject": "sub-10977",
+      "seed": 10,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10977/func/sub-10977_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "7b2fdc55ebcb40e03af9887ca9f9e105bb7a5dc48f485d7a0333e676e936b91d",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10977/func/sub-10977_task-rest_bold.json": "7487b72db8682904fff29c2930bc0f1b8eb658cdad4e04a90e0914f7717a121e",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10977/func/sub-10977_task-rest_bold_confounds.tsv": "c075054ebebcae4e99a81e5eeb34409f55ec8db9036c6c3117034592ce6fb9fe",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10977/func/sub-10977_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "3423858c404f43d8762a310a957ecc716b03625e4ce7bebd754381c02421f897"
+      },
+      "staged_sha256": {
+        "locations": "bd2e0b206183369ed3d9e7f664b989b90e9742a5975ef16ba20965b0ac250654",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "8679f6054bb855928f099dca791f71d79e94e64a60b7c86fe569820d75a82aac",
+        "fd0": "0ec8f6776ca4cca696aacc989141ebdf2100043dd0e063ce44b4a0593f7ebc4a",
+        "compcor": "93c9a97705ed145ade3d1764d811f7d0d907d2e133e0797e04c000df331eca81",
+        "y0": "7b98c8ae6aa3a7ae1aec4d8029e4a8be2a46c59edd0daa96c17cfc40fb67a1fa"
+      }
+    },
+    "sub-50032": {
+      "subject": "sub-50032",
+      "seed": 11,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50032/func/sub-50032_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "92bf5779fd262707991026ca474d8211a8348140c1ced6a80cc86c3c4290df91",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-50032/func/sub-50032_task-rest_bold.json": "098ee4ba7dd4503d62d797ef5233745fbb7a5c3d8843253ddb71dcb0cb07c717",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50032/func/sub-50032_task-rest_bold_confounds.tsv": "561522200ddaa4fabb2dc5406476352019b656f550cda8ec6da816532b40f7ef",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50032/func/sub-50032_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "5799a5feb3f4fb64de12bf8dfcc8ff0a860f3d50635aea5c1582186191f0b02d"
+      },
+      "staged_sha256": {
+        "locations": "3996f08817147f7bc11a4969ff59b4fee082d6a5f6fc79fe50a74bee4e5e0453",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "08f2c15deada998b9eac6a6942d4b2f7274f36f2d3bef3ff49df49b524ab999c",
+        "fd0": "7765f7de4bfdfb0442de7c98a5ee705c2c10e02975be59aba775f86643675237",
+        "compcor": "223701373009bbb556f1280e70345af27e26374889cbfd3315488b54bd502c3f",
+        "y0": "138e10066342a610a915edafbc16211f9b06e758260ae352cf6ac54f0cf2e6a2"
+      }
+    },
+    "sub-10570": {
+      "subject": "sub-10570",
+      "seed": 12,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10570/func/sub-10570_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "0991665db14ee8a4f1dda8b3fec10b06c742562df4875ed1743feca0fab6e62a",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10570/func/sub-10570_task-rest_bold.json": "43cb04c9af9efb784e4fa4947a0b36f682ab47ef15f2db07ea3196c09a410ac6",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10570/func/sub-10570_task-rest_bold_confounds.tsv": "e64b13b0cbbe003feef95ac298527b5765b20d468bcf6abcd68a15c69b6543bd",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10570/func/sub-10570_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "eb252fc58de65586aeb65cd03ab2730120b6de601d657ba396d4dc7364ddfff8"
+      },
+      "staged_sha256": {
+        "locations": "d300ae32728897366082ba3a39792ebd151f414ae4acce9498229e45f210a0f6",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "d3a3a2d32e690bbc0960091f7675471cf4813fac1e1ad53323d55a26bbb03fe4",
+        "fd0": "5c662e94aa5cb08671cdf6852da88d2c79f7db33f551b63719a9b1c51748f1a7",
+        "compcor": "3c2850c7aa941cb86bc5155494e8c8c4aac4e5a0353081adc9dcbe5b9dfd105c",
+        "y0": "30446e2b2899bfa972f8d5512bb15da2193f1f62e356fc19c20be418a57de031"
+      }
+    },
+    "sub-50008": {
+      "subject": "sub-50008",
+      "seed": 13,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50008/func/sub-50008_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "3e3fcc17b76b7bde33ff64928f723f8a13fbb0e62e84dedb1c5a07ad711cc457",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-50008/func/sub-50008_task-rest_bold.json": "e71abd495acca23a59d5844a9ce1b3e1960a50c2b5993149d78ab580ece8ca9c",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50008/func/sub-50008_task-rest_bold_confounds.tsv": "4376e1422c807496cdfcc3b1e2713eca58bc76eb8d4f9a5085ab210b9dbb1679",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50008/func/sub-50008_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "e2cda1bb5e3bfbb2e4dc4b39a537b390c43575bda4c806798c670282c555ef16"
+      },
+      "staged_sha256": {
+        "locations": "335710ffa279a196e9c6e53f4aa56000dc9eab4cdcb88d0d157a242298451325",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "3ed7cbbbb1a3f55c8e78d29c2cd085556f27732e58b2e83dcae67dcb71abf571",
+        "fd0": "61edd38547fb73ef51688e133d6e289d39646219ed5c4f2e9236e5d0a267c447",
+        "compcor": "f1fe05064b5553884289495869984f7bad9c3ff95b5dc18718fe1c7d7e811cd6",
+        "y0": "dfb493a1071052ab6479456639429f1c9bab5974eb7bc08add402bdbb2c12f4a"
+      }
+    },
+    "sub-70046": {
+      "subject": "sub-70046",
+      "seed": 14,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70046/func/sub-70046_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "0b42bfa5744f0f0de587fde570aed357c7544022fbb5d1f724af46c1ae3c0d39",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-70046/func/sub-70046_task-rest_bold.json": "9045f8277ae6ef80717363d7eb31bc96eca75449c9871e9f712b3ba4e5a62205",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70046/func/sub-70046_task-rest_bold_confounds.tsv": "d562d66d9f160f6aa5ac1c73b8d3ff938dee5a8154691e1c18b91ac0a6bbf160",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70046/func/sub-70046_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "1257fa08696d57ce2b10cb058b58ee05291046c2d28f97aed674372a88933e94"
+      },
+      "staged_sha256": {
+        "locations": "56a18ca81e96e4e084b23ec761d6245adf093d2bb3db1827def61b1b15ab6e68",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "252a3cae895d653bcd56aa822192ef600197e67b4e1661e80873cf1ba9b5c8ad",
+        "fd0": "e50098e73bfa459a31d3feda5842c9bbef8c3b27224e6d66fa8e22c909ee3954",
+        "compcor": "a5704b61acf30b3529dfd6177e26aafcfff7ae2f19e48df597a044ab598f964a",
+        "y0": "ab99577c8d5ff25077777e50c4ea8f93b1cf7eb1148968eec0faedef0d4da609"
+      }
+    },
+    "sub-70048": {
+      "subject": "sub-70048",
+      "seed": 15,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70048/func/sub-70048_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "68d4db95e76ab2fc801ece28e7dbadd1c7b8b9e393a6a48db2044cb7980917c2",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-70048/func/sub-70048_task-rest_bold.json": "fec8dbaa9a772729d6bd6a9037e8eaa590e28afad7c0b3bfd9a9615aa1ffd1c3",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70048/func/sub-70048_task-rest_bold_confounds.tsv": "549aa09c6d3d497ff088e1af83b63cbb7b9963e206b720391868df02820fedf4",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-70048/func/sub-70048_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "03571e0ac4d2cdb69c87b3e4791c9949e6584b3bd1a4397c3a3a9b5f7fdf8a6f"
+      },
+      "staged_sha256": {
+        "locations": "80b91c44b90ec17ead8abb79e024a52c513fc037cfe33194f421cceeca79a4be",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "ae5fb5b0b0380f920af13b2fd00b534536fd7e58e3f0d60f6f7bbad956f30ee9",
+        "fd0": "d3e9f73d21db385fac53d621c46a0b4af412690472dcc18cf74172a4deed51a5",
+        "compcor": "16f1385a39a2da46511fb8fbf4658a704ef92111ff494dffa9734fdb3397a269",
+        "y0": "62925dd29a923833f34799274c5b3c15e1a718551bb1f60ab5bd674a213f3978"
+      }
+    },
+    "sub-50056": {
+      "subject": "sub-50056",
+      "seed": 16,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50056/func/sub-50056_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "a534fdfa2ae476d11852c30267286048f06e2035b8719c174ebde52f0c1afeca",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-50056/func/sub-50056_task-rest_bold.json": "7130918fd11c5e1100a27a406da79a1ec29e1c4ffd651b667935c7da9d5a18df",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50056/func/sub-50056_task-rest_bold_confounds.tsv": "a9409a2080f66fb275161c1806b0cb8390b006fbfedae736157e395e512a73b4",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50056/func/sub-50056_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "da611e76fc3a7f7f3b5bb99e6adc3419a2d5305116895f4dcff51d544bd6a4fb"
+      },
+      "staged_sha256": {
+        "locations": "47be1a503658b7d0e9ba37cf89707ecb456713962ff7525f0a19d9a61713376a",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "518f3cbeed864c342bd224d240608a92e89d90656c5a93acd62032bf6feaf36d",
+        "fd0": "bd85c37e0b70471a77e024e4f0a59876b34f6583f8cf02c2a59d4d523bcb4f8a",
+        "compcor": "783abd659e8b0a63eb5b0771b5c0091919bfa47cdd0db04e661e34dcc3a7385a",
+        "y0": "87dfd7781a178119ac3074c71537d3adf7e82b8e8f8d4664d92afede46c3af61"
+      }
+    },
+    "sub-10455": {
+      "subject": "sub-10455",
+      "seed": 17,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10455/func/sub-10455_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "4e365b25467246a2d76d35db9db8e6929a7be948bbed9c0f83666f09f76d2771",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10455/func/sub-10455_task-rest_bold.json": "f33998a14a8890a65896347ae85a95fd12fff0ef88822148b345923d9ef73f61",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10455/func/sub-10455_task-rest_bold_confounds.tsv": "ace5cba3f4e023de6eac6c57119c2311c24a08dd185032b0db0b6bd3d3c33538",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10455/func/sub-10455_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "261ee8b6dab7f5c68609c499b7e7bd7e672a0f79c08fa8b0e2b4d62c8eaed035"
+      },
+      "staged_sha256": {
+        "locations": "0cd00c2d615cb1abdb1065996fe78caf5867c44fb2a6623ebc179b4876f3610d",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "ce7f06ba53d885a2da4757b768b3968c37e9a82d9cbc00415769d30c77d49776",
+        "fd0": "0c2d2ad317b3c79c83256e50209598c7566ba9496cef9cea17571c5ede56378c",
+        "compcor": "a2820a1ba886fc9094d227d74ecee408a9f9e0f87146d54d77b06ffc582479d6",
+        "y0": "26a9a360edb5c8a57c32503e65bd42b2330eb84adf9800909cea5af126634e3a"
+      }
+    },
+    "sub-60005": {
+      "subject": "sub-60005",
+      "seed": 18,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-60005/func/sub-60005_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "cc93aebbdd2b2c40948977aae8162dcc31a0c3fe168ce124382b32e62d9fa913",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-60005/func/sub-60005_task-rest_bold.json": "ed65d0e75c1b1f1d8aed4b1c665131e42b064d99a768bf46aeeb3dc9885074df",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-60005/func/sub-60005_task-rest_bold_confounds.tsv": "41cbf7f8974ab1bb7ed2c52f457314283933699a728ba70e06fb4ebaa15702c6",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-60005/func/sub-60005_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "e66fad107f92bb147d98397a70bc76e7b2cb67dfc6db908aaeacc52af7870495"
+      },
+      "staged_sha256": {
+        "locations": "9fe81c9a79c332980faea7e16da0773a1dc799eb25a05a2e7ed9c0899f2a36d5",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "0dc50f4b270880094f87983e848ba4db6f23340fb85b728fefba8ea730d5f10b",
+        "fd0": "08472ad6678826edf18ee4790fcb70ca282e2fef0b3dca93f8b417702472d4aa",
+        "compcor": "aed748e9232122f86211b3c3fe8bb30cf6fd3f0c768f29ef7260284005dedfe6",
+        "y0": "b59f7486e2a1e023b4030d2b10c0a230b8fd74732dac6182f6042b588c4e6cb7"
+      }
+    },
+    "sub-10227": {
+      "subject": "sub-10227",
+      "seed": 19,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10227/func/sub-10227_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "941454f508f2537aa31e786ea45b8ccefe3750d7c474b999524315eb397125df",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10227/func/sub-10227_task-rest_bold.json": "2a34936934677e0f8f8a08165e6c5323830994b52456bff13a13b453a620a9f5",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10227/func/sub-10227_task-rest_bold_confounds.tsv": "b0dc34a4f881ecdb0b51279cc8a59febf2b456cc249b59177a860d327c8e6cb3",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10227/func/sub-10227_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "cc1a13663dd409bd5074167392bff1ba8bebfe6a9e6b7072f491b8b2ba97c743"
+      },
+      "staged_sha256": {
+        "locations": "70030bad0e20e21bf9896746b87e72b1cadf093b169b73ae11a1e044a99c2d1b",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "0484ba58cf90742cf97e2afaff5152d28a094fb205a7ee74763c1c371d728e76",
+        "fd0": "86b8cd5b571c77e6b1165ea8dd14b0eb8dfdd05cc6fde5774ab4f25e191dbfb0",
+        "compcor": "5024862aaecebe51fc923c2b32430c145e8478f365bcdedd17010ab1bae9e2d3",
+        "y0": "3f5ea482a2cff1dce04bd85c40aa4546a5204b10862b36ca77cf8a6395b6366f"
+      }
+    },
+    "sub-11061": {
+      "subject": "sub-11061",
+      "seed": 20,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11061/func/sub-11061_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "82918df2b91ae9816b023356a19426fc54fc93662c41d1a98dd8d08f9aa472d9",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-11061/func/sub-11061_task-rest_bold.json": "7ea923fb4bdfcec7f7c57f34bc616306b1be3cbff7570f07e4d4bb6b383e3812",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11061/func/sub-11061_task-rest_bold_confounds.tsv": "8d2bfb2b66a8e3ae5fa85f481507641c5e5ee12bf76d100f6f094fa41dccd4ff",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11061/func/sub-11061_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "81a03927aef8b8ae46f27e6f984934d7fae73df905e8c497eea9ba46db56768c"
+      },
+      "staged_sha256": {
+        "locations": "d83458d9da596909f7ab81cedd5b054f09f53d7dededcb362cf63a3dea373412",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "3e3ed5d1b4a1fac59f1d6802290fba4c9cecc27438c5f623fe62eb5c52b78e5e",
+        "fd0": "8851bd0fc4aaacfc056fccd847f1a52e2400b01814815cf7fa0117285c9d8c18",
+        "compcor": "989f8c416edace7f41bf68757716076d68354769ac94fe12a473fb1f603abe9c",
+        "y0": "8b9bef669b170b732a9ca17c72c64c7a6f46f8924d1abd46c54c2837d1822997"
+      }
+    },
+    "sub-10934": {
+      "subject": "sub-10934",
+      "seed": 21,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10934/func/sub-10934_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "d1a865f49c9842d084aab56d1cbce0cb2a7cacb157f847d753e23c43742dec1f",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-10934/func/sub-10934_task-rest_bold.json": "ad2a53ed1c4bd0b7ee8bab4a03797f2c5db3726547ea318b60fe01f60aca562d",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10934/func/sub-10934_task-rest_bold_confounds.tsv": "b4ac2664d649528a27c2a9b57904298b6929ce657d210dfbda8ec782d099ab2a",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-10934/func/sub-10934_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "566b985c3bf2259354b8f40b2fdca56971906d547d68b9ec8e87642b6f9bb5fe"
+      },
+      "staged_sha256": {
+        "locations": "cf1d68c640babd3de789231f65f896d9d8c5afbd440d08a0fe4db3dc8a9b2d01",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "e44bdbb410b9a55c897b876e31ebd7d4d42d7f2c90269d82cace61eaf54534d9",
+        "fd0": "91d56acabb7b21fd4ed1f20c2b7e2eef007bc1ad3aff3a69d7d97417ed524d4b",
+        "compcor": "8c34560401bb3e01238d0e48bfecf3919e4f78b28671871b0032b1e77fc1d9b8",
+        "y0": "347c286a54a791bfad2c09efaf539bcb40ca809f6f57b9097cf4fcd49e82c290"
+      }
+    },
+    "sub-50060": {
+      "subject": "sub-50060",
+      "seed": 22,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50060/func/sub-50060_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "46972d8bb6f571909fdd5f1ada9ad45ceee70041194f7a1d89e04917f80a3b14",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-50060/func/sub-50060_task-rest_bold.json": "62ad40a57e6c780f380782219b0bb6c43093cb21055516b1eb9fd0af7baafb4e",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50060/func/sub-50060_task-rest_bold_confounds.tsv": "55cd3c25afa50283563e4445f8bbb67d2429414cdf48febbe05eb366f558ae84",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-50060/func/sub-50060_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "cdadcd890c189fcfc7d72880b7a8155ac0a46e0aa78900d9f36ad8a425007bb4"
+      },
+      "staged_sha256": {
+        "locations": "d6e4c573eb9d570117916b3d03503c08d382adfdd913fe0f5704b3b39d40b834",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "44785aaab7bbeff008924b138ca84e431f700e5ee52f0b39de817eb111838d9f",
+        "fd0": "64a9020f7b0debfdaf17e5a332b1153ef82e4485fbe787ae8328d27d0adcd678",
+        "compcor": "428827a84e2e1e346bc52d7ac1ac63a3d75d337feab6b3843de3487295c27415",
+        "y0": "904ef159d03817a20a02756c93fbadc0c595224d18ae9f5474f7e5f35e1a4e88"
+      }
+    },
+    "sub-11106": {
+      "subject": "sub-11106",
+      "seed": 23,
+      "runs": [
+        {
+          "run": 0,
+          "scans": 152,
+          "tr": 2
+        }
+      ],
+      "sources": {
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11106/func/sub-11106_task-rest_bold_space-MNI152NLin2009cAsym_brainmask.nii.gz": "17b77f36d7c9ab9525dc9e31eaf0026e08ec98cec024e0c5a84bbcc49bc2c061",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/sub-11106/func/sub-11106_task-rest_bold.json": "acc861520a7cf4205aa39baa7e29dd3a48fa2aca14dc2776860fca55bd84597b",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11106/func/sub-11106_task-rest_bold_confounds.tsv": "808a73829e14f9ac02a9d7f4fc6fe2d4f1a153dc0e78e507bc5e424f9243fc82",
+        "https://s3.amazonaws.com/openneuro/ds000030/ds000030_R1.0.5/uncompressed/derivatives/fmriprep/sub-11106/func/sub-11106_task-rest_bold_space-MNI152NLin2009cAsym_preproc.nii.gz": "505d887f8e0450d4c62d1ca045dcf37ffddf576e1e96f2722e9750f7e5103c2b"
+      },
+      "staged_sha256": {
+        "locations": "fda41cdc5cd888699a9ee577ff2e527ce2f54df05c14b2b55c4fb7c3c2955649",
+        "affine": "164d0192e5e8cae1075f82eb19d44db25d622ca3c55a002965b69120472da6fc",
+        "motion0": "445fe7b420f198d599cdad50de20701e97ce41d3e0fc74a32f9f5e165c5e1d9d",
+        "fd0": "aa4614f73c69bfcce839ab637b2db3ef71d4d8b685708cd4859faf3d48b9541d",
+        "compcor": "c3d685734038e942593fe10b27ee84a288afae74d3319d7581a3a4126e7cf986",
+        "y0": "7b7fd25078f05a8e4e2a611e5f00dc399f368929a90692b3fdaef44ec1a9fa95"
+      }
+    },
+    "sub-01": {
+      "subject": "sub-01",
+      "seed": 24,
+      "runs": [
+        {
+          "run": 1,
+          "scans": 300,
+          "tr": 2.0
+        },
+        {
+          "run": 2,
+          "scans": 300,
+          "tr": 2.0
+        }
+      ],
+      "sources": {
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": "fa6c54e011360b54e1c9220a0ef33c84164e742456c18711b05e1d3a8bd78ade",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": "47609fcf32834811278fc3f1bf91039f4a997e74739d52ca38c3bb8938be8858",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/task-balloonanalogrisktask_bold.json": "ed4db48953f7d3ceaf80c56b5dc0060c658f391860408e7b189620d3602afbca",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv": "91737d4c094e1a66935d4c65314964ada0dd8b994fd109ac44af28bbc26dad1f",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-01/func/sub-01_task-balloonanalogrisktask_run-01_events.tsv": "d5b98488bd2d7c9ee3a1ca5b7b570f6c4bfa0065351c1d018fc5f9afac1186a4",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": "4792c255cce58d2eda2b062f7261f790ee3b7eb77e60225033d42b8b318c9a92",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv": "5826e6c311e6bbf53072246c38a1daac5f610d3561fb6718dba7ea6b8f4a5924",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-01/func/sub-01_task-balloonanalogrisktask_run-02_events.tsv": "8487a2b89d0501d2c9873b64378332da3ead68ea3fcf3702d33ffcadc9f792af",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-01/func/sub-01_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": "eb861de8164330362697015b88fd7287f8923e75f94b10df5107c1010af6c3b6"
+      },
+      "staged_sha256": {
+        "locations": "068341a7227b8ea0c2705fd7603f161c30b235552405a800c473a0f39165c05f",
+        "affine": "0629a44a99d099e5e72fc0ca99bdda2414f785ec4379324c909401da78e3d17c",
+        "motion1": "80b4781084bd03608040dc26716e94eecbe1979f1d567e1a43f480087b25dfc3",
+        "fd1": "afb07b2ed0e3672897f4df1eac88bd346e7fa1930e7710d624702025f55f21ea",
+        "events1": "2b6ea4aaefadf2824b6a5c531ac8f9bf8f9396b74a9d0df2aa0faa4a663755ae",
+        "y1": "527c0c32401f3213d005be9beeba1b92dd7792c589a7231f38b4b40c3d8bc26d",
+        "motion2": "458cfa94a0fbdda0c385fe196770787426e6501fac77f085bf3f51c9af28128d",
+        "fd2": "b9fedbfa83b7a4751d7860f51723970d38e8aab954854dd8ee42c907864cc49a",
+        "events2": "4e743e2efc97e44371c7fcdaf3dc96705fbcc4a652a82383ebdaf00032805e97",
+        "y2": "d56cd561224f6efbed218a2bba52d8532827e7707fa816739eca59cb97b0fdda"
+      }
+    },
+    "sub-02": {
+      "subject": "sub-02",
+      "seed": 25,
+      "runs": [
+        {
+          "run": 1,
+          "scans": 300,
+          "tr": 2.0
+        },
+        {
+          "run": 2,
+          "scans": 300,
+          "tr": 2.0
+        }
+      ],
+      "sources": {
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": "ceda13f94582dc63475e27215498f6b9f730c1f38ed436027247122df580e9e0",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": "b9aff3b5be42c26e6876c923b8c470f1ac4feda08fc74a86ec513f9d02a29623",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/task-balloonanalogrisktask_bold.json": "ed4db48953f7d3ceaf80c56b5dc0060c658f391860408e7b189620d3602afbca",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv": "bf87c2848b1290bc9eb3f421987fee1ba68ddb232ea7f0991db1f1213e0a7e8f",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-02/func/sub-02_task-balloonanalogrisktask_run-01_events.tsv": "71ce381eaee7f1b89b95c5e1625bfd00abbdb2aee15d3734505d26b4141a9768",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": "b5a20a287363fd92137d7548fe1e9a0d4bc06b53f3f98eae4aff7d36f18b232e",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv": "80acd615d7105ea6bae5b893c329088204b94d358866a5731edcef1b67ba3c19",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-02/func/sub-02_task-balloonanalogrisktask_run-02_events.tsv": "b01d9d14dcaca4bc5d12aba2040bbc950452c0d3b1ad9468db89bc1b948d0f61",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-02/func/sub-02_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": "e074a75eef3a570c849071de9ad126f9cde7913a9e2fd6275ae534f88310c763"
+      },
+      "staged_sha256": {
+        "locations": "bbe849f556cb817923dd0734ded45cba530c1b871dc9edbb91828b2968dcf6de",
+        "affine": "0629a44a99d099e5e72fc0ca99bdda2414f785ec4379324c909401da78e3d17c",
+        "motion1": "5aca37784487c56b23d33c717b751b87608587a479d55f8e43b2c7fa49c38a4d",
+        "fd1": "ead675566a83f7b70a32201fad9203f712928de5afa0d175617ad21f67ebd859",
+        "events1": "a7f8a69db842a5fab947a903552b1edb0965e9b6b4a4578fa5a2d1a773208b24",
+        "y1": "90f9a32ef13ff524a688769de722b7385ca6430710c22264786ff1e115d448e8",
+        "motion2": "a59c97d5d365e45cf4ea5f01555e8719d62dfa697ed89111c36e620d6da8c162",
+        "fd2": "c994a309266950f81b7e49490729b984c075d52b715492e12587595a9c92aa8a",
+        "events2": "8f6a55d677277d4b83c665d8f058e137a7b4271347f1109b5c52de6b50e17f53",
+        "y2": "cbd04d3f21cb8f56022521ff003f23febe7455cdeb090113499800dc9d40b4f6"
+      }
+    },
+    "sub-03": {
+      "subject": "sub-03",
+      "seed": 26,
+      "runs": [
+        {
+          "run": 1,
+          "scans": 300,
+          "tr": 2.0
+        },
+        {
+          "run": 2,
+          "scans": 300,
+          "tr": 2.0
+        }
+      ],
+      "sources": {
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": "23b2753999750983f2a86a17bd6c17cb568f61bd9bc894f723cdff446820fabe",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz": "9d9fe6ef297b086255a309ad2ba0df0233f8b471ca78b286a072588a895fc1ee",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/task-balloonanalogrisktask_bold.json": "ed4db48953f7d3ceaf80c56b5dc0060c658f391860408e7b189620d3602afbca",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-1_desc-confounds_timeseries.tsv": "7180be472f3e6c69ce89d1905fd69ef155707c953ce0a0e644cd3bd69a4872f2",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-03/func/sub-03_task-balloonanalogrisktask_run-01_events.tsv": "6a7aa7662595e11fa87dfa2d36fec59aa37add71a9543ff5397ab36279806912",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-1_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": "1c4189229e56b8103eabfbc7212fd646cf4b1ff22a6dc7379690cef3373c9d6d",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-2_desc-confounds_timeseries.tsv": "ef98fd6d14e193fe437be27d6eda62df4df903999a95cec3fb81ea9a822511b2",
+        "https://raw.githubusercontent.com/OpenNeuroDatasets/ds000001/f8e27ac909e50b5b5e311f6be271f0b1757ebb7b/sub-03/func/sub-03_task-balloonanalogrisktask_run-02_events.tsv": "5910cddfb61d863f970cb34109f44f13b198a9cf8124088ecb7bc75d5ac0fb57",
+        "https://openneuro-derivatives.s3.us-west-2.amazonaws.com/fmriprep/ds000001-fmriprep/sub-03/func/sub-03_task-balloonanalogrisktask_run-2_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz": "6c339ce60b52d74c97fba3f25da2d28273f34471fa93c8425bd6f80ec51ff0c6"
+      },
+      "staged_sha256": {
+        "locations": "2783f3e83fa9e5c05bfc726631d57207d50faea703c941a59c64001b79dbeb30",
+        "affine": "0629a44a99d099e5e72fc0ca99bdda2414f785ec4379324c909401da78e3d17c",
+        "motion1": "91341a16cf763bc3fc194088dcc900c545ccd303905a286f4ad3a92d35d632c1",
+        "fd1": "b97d8c29d498e882036c3eea51002d8062ce52506e62bc7905e0ff6f21db8222",
+        "events1": "5122aa0df04fc8b330deac02f29b31b378bd568b5d878c69c1450824753dcb19",
+        "y1": "38262e4269ac5bd0b5ee4c413c36099d3898d68a1b7f4525cd93cf9528e560d2",
+        "motion2": "ecfb3fa5fb7d9a3addfb7531718fb7b25beab73504234267629959ff775425b7",
+        "fd2": "d0e18ca266466a3a9330719034acdb10e76e9c0afd72e95b4f39323f51a6899d",
+        "events2": "45750fef56428d6ebf12164ed87121b74fb88137bdceece0ecef900323d92058",
+        "y2": "f427e2c5c2273499fddbf1c2f6c69efe81242eea86a3fa7d60107fb0fd9a184a"
+      }
+    }
+  },
+  "nibabel": "5.5.0",
+  "numpy": "2.5.5",
+  "script": "896025266cf011fa954c181c66bf173be9a875830d54c23870d1ff6b36535ae7"
+}

@@ -4,6 +4,7 @@
 //! scale, allowing callers to process feature blocks without retaining betas.
 
 pub mod calibration;
+pub mod ordinary;
 
 use crate::{finite, FitError, GlsModel, LinearModel, Result};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut2};

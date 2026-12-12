@@ -1,0 +1,9 @@
+{
+  "script": "ed1580fb9fbbcb33bb5983c0ab3f7a22357ff877c819aa11b76fdebfa17836eb",
+  "audit": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "input": "abe457909cb9784121117ea29cda1fd18f5ab2b52d251f583c40437d07f39daf",
+  "cases": 3,
+  "actual_refits": 120000,
+  "largest_shift_error": 2.842170943040401e-14,
+  "rejected": 15
+}

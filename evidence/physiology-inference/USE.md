@@ -113,7 +113,40 @@ and calibration settings, multipliers, software versions, relevant
 source hashes and design fingerprint. The SHA-256 check guards against
 accidental changes. Only load trusted files.
 
-## 4. Apply the same rule to each voxel block
+## 4. Check the cost on this design
+
+Use [check_design.py](check_design.py) with the design and saved bank
+to evaluate prespecified synthetic scenarios before observing any target
+series. [scenarios.json](scenarios.json) illustrates the input. Each
+named case is a list of independent stationary Gaussian components
+specified as `[variance fraction, decay time in seconds, frequency in Hz]`.
+Fractions must sum to one. Use zero frequency for an exponential and
+both zero time and zero frequency for white noise. A nonzero frequency
+gives an exponentially damped cosine. A scenario can deliberately lie
+outside the bank. It will still be evaluated.
+
+```sh
+python "$Q/check_design.py" "$EXAMPLE/design.npz" "$EXAMPLE/bank.json" \
+  "$Q/scenarios.json" "$EXAMPLE/example.json" --seed 4610083 --effect .5
+```
+
+The optional extra coefficient `--effect` is in units of marginal
+noise SD, held fixed across scenarios. It does not change the standard
+2.8 GLS SD criterion. The program generates 40,000 independent datasets
+per case and pairs each interval with known-shape GLS. It keeps one
+full simulation matrix in memory. Apply this to the actual original
+run lengths, contrast and censor pattern. Prespecify scenarios that
+include plausible departures. Check every row, including controls.
+An independent second bank quantifies sensitivity to calibration.
+
+In the [recorded example](results/example.json) the white-noise case
+passes both objectives. With 40% long drift the interval covers 95.1%
+but detects only 64.3% at the standardized effect. A pulse at 1.091 Hz
+reduces coverage to 91.8%. Interpret these as warnings for this design,
+with one specific bank. They do not select a different model or certify
+scanner performance.
+
+## 5. Apply the same rule to each voxel block
 
 Add `y`, a two-dimensional array of retained observations by targets.
 Keep the other five arrays identical. This example simulates independent

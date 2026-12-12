@@ -1,0 +1,821 @@
+{
+  "scope": "Conditional on this saved bank and the listed Gaussian cases. No empirical scanner qualification.",
+  "family": "fixed",
+  "design": {
+    "n": 158,
+    "columns": 3,
+    "df": 155,
+    "tr": 2.0,
+    "x": "8e1ed4079a8eaa1ac56ee80cd018ed421ef8442e594247da5e8a8a6e83a87a8c",
+    "contrast": "04ae04134c8318578c932394683055fea108f3f586ff5b055613752c5f03e6f5",
+    "retained": "a16afffd1d390fb181107e0e397c6318e020391879a0ee395a6dd3e660303468",
+    "runs": [
+      90,
+      90
+    ]
+  },
+  "bank_sha256": "393931bdc3e96d5e60cc7b29d2ea1e329f92d5b757473f3b7224b4cdb79486c8",
+  "input_sha256": "f8423b7c0ba86f605bd65b18e5e1c694f4e5788ffda445edc68956761386eb9f",
+  "seed": 4610083,
+  "draws_per_case": 40000,
+  "sources": {
+    "check_design.py": "147c93e815b91061ef4411fbbff16ba05c3f142cb5772819ea703bd2dfddc864",
+    "validate.py": "178304fa296a4ad8b1d5f92d8ab744231c26f049dd31c96d482d104371d4d5ae",
+    "panel.py": "b5d6b246b00d2670c8e4c5fc35c8f01f4949b01069e2983d555696f3edc30a36",
+    "VALIDATION.md": "bd3a3d54f4ac43a9db01447022e59ab4c7df65a5afced95f4a6c96f454ce84d9",
+    "../ordinary-inference/confirm.py": "e16585ac936fa9854b3a5d664d94a27c00e0c4f15d0c0330c7460287d46b7973"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sources": {
+      "../afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+      "../ordinary-inference/broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+      "../ordinary-inference/diagnose.py": "45b26da347137b15cbff0a46b59835b9f71f6b6c56fc1fc8d8e172adf8e6979a",
+      "bands.py": "cb45bfecb899c7b1b7b256ddb205e852996bcd5bd3a32edf8110f18918b90d12",
+      "coexist.py": "52eade1ec005c82d169346bf420e1769d8e282628be4390685a2dde46f639347",
+      "interval.py": "1f0a95d3f84871728ad9aec446e6fad6d202f4d1bcd8988d7f75d03171f925e8",
+      "optimizer.py": "9a74118753573686c03140c71679c732762db3fa1c953574e7521c5714d374fd",
+      "physical.py": "ee9a88570e9943ccfb7626e20f67d3195172653a04da66d75e7233af80d660e3",
+      "protection.py": "120a28f355c1e376a9fd3b7de4d0cddee444ba5494847631cc35dbd4a410ced1",
+      "receipts.py": "feb25d2e8e4d6cca9f258d2e18cd9cfabb93f006948c81721bb9359cf4cbfc25",
+      "research.py": "4fae23e6141577abb02706cc707b5186c3fa4a853a5add7eb562a3c98f54fd51"
+    }
+  },
+  "results": {
+    "white": {
+      "seed": [
+        4610083,
+        4620090,
+        0
+      ],
+      "truth": [
+        "sum",
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "absolute_effect": 0.5,
+      "unit": 0.1136538893439472,
+      "input_sha256": "854b0eb8b8d3387610f4ac865fc5932e3c9672cb4cd7c148a900ba56dbe661b6",
+      "covariance_sha256": "07e3b7a7b50654b0b880d921112dd978871a5b0f87ef69118f076c763beb4338",
+      "methods": {
+        "known": {
+          "attempts": 40000,
+          "success": 40000,
+          "failure": {
+            "count": 0,
+            "n": 40000,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              9.602724839934337e-05
+            ]
+          },
+          "joint": 0.94905,
+          "coverage_pass": true,
+          "se_pass": true,
+          "precision_pass": true,
+          "passes": true,
+          "coverage": {
+            "count": 37962,
+            "n": 40000,
+            "rate": 0.94905,
+            "wilson": [
+              0.9468516132367549,
+              0.9511621446914574
+            ]
+          },
+          "conditional_misses": 2038,
+          "bias": -0.0006545470648786076,
+          "sd": 0.11360257930260255,
+          "mean_se": 0.1134899014029698,
+          "se_ratio": 0.9990081396010155,
+          "mean_width": 0.44837298147228083,
+          "median_width": 0.448077616112701,
+          "relative_width": {
+            "value": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "paired": 40000,
+          "power": {
+            "1": {
+              "rejection": {
+                "count": 6578,
+                "n": 40000,
+                "rate": 0.16445,
+                "wilson": [
+                  0.1608496226929988,
+                  0.16811482119340204
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "2.8": {
+              "rejection": {
+                "count": 31706,
+                "n": 40000,
+                "rate": 0.79265,
+                "wilson": [
+                  0.7886490595947322,
+                  0.7965947356567795
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "4": {
+              "rejection": {
+                "count": 39080,
+                "n": 40000,
+                "rate": 0.977,
+                "wilson": [
+                  0.9754845261974501,
+                  0.9784238638075768
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "absolute": {
+              "rejection": {
+                "count": 39668,
+                "n": 40000,
+                "rate": 0.9917,
+                "wilson": [
+                  0.9907624799415046,
+                  0.9925430868624195
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "candidate": {
+          "attempts": 40000,
+          "success": 40000,
+          "failure": {
+            "count": 0,
+            "n": 40000,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              9.602724839934337e-05
+            ]
+          },
+          "joint": 0.95355,
+          "coverage_pass": true,
+          "se_pass": true,
+          "precision_pass": true,
+          "passes": true,
+          "coverage": {
+            "count": 38142,
+            "n": 40000,
+            "rate": 0.95355,
+            "wilson": [
+              0.9514436395469136,
+              0.9555692541360633
+            ]
+          },
+          "conditional_misses": 1858,
+          "bias": -0.0006669607403906626,
+          "sd": 0.11376006559160973,
+          "mean_se": 0.11397654493723994,
+          "se_ratio": 1.0019029467371032,
+          "mean_width": 0.47860267541632057,
+          "median_width": 0.4490770653688737,
+          "relative_width": {
+            "value": 1.067420864309837,
+            "interval": [
+              1.065492943391063,
+              1.0693487852286112
+            ]
+          },
+          "paired": 40000,
+          "power": {
+            "1": {
+              "rejection": {
+                "count": 5935,
+                "n": 40000,
+                "rate": 0.148375,
+                "wilson": [
+                  0.14492521427279995,
+                  0.15189231688963692
+                ]
+              },
+              "loss": {
+                "value": 0.016075,
+                "interval": [
+                  0.013965925924725432,
+                  0.018184074075274566
+                ]
+              }
+            },
+            "2.8": {
+              "rejection": {
+                "count": 29712,
+                "n": 40000,
+                "rate": 0.7428,
+                "wilson": [
+                  0.738493417988933,
+                  0.7470599511792443
+                ]
+              },
+              "loss": {
+                "value": 0.04985,
+                "interval": [
+                  0.04705976901379248,
+                  0.052640230986207515
+                ]
+              }
+            },
+            "4": {
+              "rejection": {
+                "count": 38267,
+                "n": 40000,
+                "rate": 0.956675,
+                "wilson": [
+                  0.9546356380098969,
+                  0.9586266555027777
+                ]
+              },
+              "loss": {
+                "value": 0.020325,
+                "interval": [
+                  0.01873535707074939,
+                  0.02191464292925061
+                ]
+              }
+            },
+            "absolute": {
+              "rejection": {
+                "count": 39182,
+                "n": 40000,
+                "rate": 0.97955,
+                "wilson": [
+                  0.97811624736058,
+                  0.9808916529054803
+                ]
+              },
+              "loss": {
+                "value": 0.01215,
+                "interval": [
+                  0.01096983392312374,
+                  0.013330166076876258
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "mixed_drift": {
+      "seed": [
+        4610083,
+        4620090,
+        1
+      ],
+      "truth": [
+        "sum",
+        [
+          0.6,
+          3,
+          0
+        ],
+        [
+          0.4,
+          50,
+          0
+        ]
+      ],
+      "absolute_effect": 0.5,
+      "unit": 0.29317945813153595,
+      "input_sha256": "408329441d0e1d2a77f6dca0c29da64ab74bfae0085d5c7bb28a7d8440db8c15",
+      "covariance_sha256": "e4e52aa0371084b22eb2f82b094504ac9a3f40a5e9a44db553efd007373d9a86",
+      "methods": {
+        "known": {
+          "attempts": 40000,
+          "success": 40000,
+          "failure": {
+            "count": 0,
+            "n": 40000,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              9.602724839934337e-05
+            ]
+          },
+          "joint": 0.9497,
+          "coverage_pass": true,
+          "se_pass": true,
+          "precision_pass": true,
+          "passes": true,
+          "coverage": {
+            "count": 37988,
+            "n": 40000,
+            "rate": 0.9497,
+            "wilson": [
+              0.9475146032460324,
+              0.9517990298467571
+            ]
+          },
+          "conditional_misses": 2012,
+          "bias": -0.0002963128138939007,
+          "sd": 0.293652062560933,
+          "mean_se": 0.29272671662927424,
+          "se_ratio": 0.9968488355791243,
+          "mean_width": 1.1564971778909714,
+          "median_width": 1.155742244588307,
+          "relative_width": {
+            "value": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "paired": 40000,
+          "power": {
+            "1": {
+              "rejection": {
+                "count": 6817,
+                "n": 40000,
+                "rate": 0.170425,
+                "wilson": [
+                  0.16677190061037728,
+                  0.17414139575040516
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "2.8": {
+              "rejection": {
+                "count": 31726,
+                "n": 40000,
+                "rate": 0.79315,
+                "wilson": [
+                  0.7891525526541566,
+                  0.7970911465701068
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "4": {
+              "rejection": {
+                "count": 39146,
+                "n": 40000,
+                "rate": 0.97865,
+                "wilson": [
+                  0.9771868128592851,
+                  0.9800212602558223
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "absolute": {
+              "rejection": {
+                "count": 15733,
+                "n": 40000,
+                "rate": 0.393325,
+                "wilson": [
+                  0.38854836898320166,
+                  0.39812211843024425
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "candidate": {
+          "attempts": 40000,
+          "success": 40000,
+          "failure": {
+            "count": 0,
+            "n": 40000,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              9.602724839934337e-05
+            ]
+          },
+          "joint": 0.950975,
+          "coverage_pass": true,
+          "se_pass": true,
+          "precision_pass": false,
+          "passes": false,
+          "coverage": {
+            "count": 38039,
+            "n": 40000,
+            "rate": 0.950975,
+            "wilson": [
+              0.9488153731287772,
+              0.9530480150945291
+            ]
+          },
+          "conditional_misses": 1961,
+          "bias": -0.00023948259660348654,
+          "sd": 0.295729704252756,
+          "mean_se": 0.2938972416155647,
+          "se_ratio": 0.9938035895250308,
+          "mean_width": 1.3789272034914213,
+          "median_width": 1.4105938893756378,
+          "relative_width": {
+            "value": 1.1923307984253633,
+            "interval": [
+              1.1893549913510442,
+              1.1953066054996824
+            ]
+          },
+          "paired": 40000,
+          "power": {
+            "1": {
+              "rejection": {
+                "count": 5201,
+                "n": 40000,
+                "rate": 0.130025,
+                "wilson": [
+                  0.12676451183566734,
+                  0.13335654352678578
+                ]
+              },
+              "loss": {
+                "value": 0.0404,
+                "interval": [
+                  0.03711054834254719,
+                  0.043689451657452805
+                ]
+              }
+            },
+            "2.8": {
+              "rejection": {
+                "count": 25735,
+                "n": 40000,
+                "rate": 0.643375,
+                "wilson": [
+                  0.6386672968544286,
+                  0.648055167332093
+                ]
+              },
+              "loss": {
+                "value": 0.149775,
+                "interval": [
+                  0.1456702107424052,
+                  0.1538797892575948
+                ]
+              }
+            },
+            "4": {
+              "rejection": {
+                "count": 36786,
+                "n": 40000,
+                "rate": 0.91965,
+                "wilson": [
+                  0.916945598254816,
+                  0.9222738060756024
+                ]
+              },
+              "loss": {
+                "value": 0.059,
+                "interval": [
+                  0.05655847655869138,
+                  0.06144152344130861
+                ]
+              }
+            },
+            "absolute": {
+              "rejection": {
+                "count": 11576,
+                "n": 40000,
+                "rate": 0.2894,
+                "wilson": [
+                  0.28497633022633756,
+                  0.2938641164506883
+                ]
+              },
+              "loss": {
+                "value": 0.103925,
+                "interval": [
+                  0.09973302271535757,
+                  0.10811697728464244
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "pulse_offset": {
+      "seed": [
+        4610083,
+        4620090,
+        2
+      ],
+      "truth": [
+        "sum",
+        [
+          0.35,
+          0,
+          0
+        ],
+        [
+          0.35,
+          5,
+          0
+        ],
+        [
+          0.3,
+          18,
+          1.091
+        ]
+      ],
+      "absolute_effect": 0.5,
+      "unit": 0.15894063910556988,
+      "input_sha256": "913d965b59895ad3b0f526528d88b0ba3e5713be48bd5ac273bdc7fa3c9787a3",
+      "covariance_sha256": "85003b704c43c8b40ea8bb456b56968735ac07e36e02b936d936308622bfdf80",
+      "methods": {
+        "known": {
+          "attempts": 40000,
+          "success": 40000,
+          "failure": {
+            "count": 0,
+            "n": 40000,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              9.602724839934337e-05
+            ]
+          },
+          "joint": 0.94845,
+          "coverage_pass": true,
+          "se_pass": true,
+          "precision_pass": true,
+          "passes": true,
+          "coverage": {
+            "count": 37938,
+            "n": 40000,
+            "rate": 0.94845,
+            "wilson": [
+              0.9462397088436624,
+              0.9505741643172482
+            ]
+          },
+          "conditional_misses": 2062,
+          "bias": -0.0009620330094431385,
+          "sd": 0.15994008061105,
+          "mean_se": 0.1587294622835018,
+          "se_ratio": 0.9924308008166368,
+          "mean_width": 0.6271042742282554,
+          "median_width": 0.626759628879499,
+          "relative_width": {
+            "value": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "paired": 40000,
+          "power": {
+            "1": {
+              "rejection": {
+                "count": 6715,
+                "n": 40000,
+                "rate": 0.167875,
+                "wilson": [
+                  0.16424419594571027,
+                  0.171569590154039
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "2.8": {
+              "rejection": {
+                "count": 31637,
+                "n": 40000,
+                "rate": 0.790925,
+                "wilson": [
+                  0.7869120789330036,
+                  0.7948820476125152
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "4": {
+              "rejection": {
+                "count": 39072,
+                "n": 40000,
+                "rate": 0.9768,
+                "wilson": [
+                  0.9752783270864532,
+                  0.9782301013294731
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "absolute": {
+              "rejection": {
+                "count": 35037,
+                "n": 40000,
+                "rate": 0.875925,
+                "wilson": [
+                  0.8726581762132298,
+                  0.879119625700061
+                ]
+              },
+              "loss": {
+                "value": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "candidate": {
+          "attempts": 40000,
+          "success": 40000,
+          "failure": {
+            "count": 0,
+            "n": 40000,
+            "rate": 0.0,
+            "wilson": [
+              0.0,
+              9.602724839934337e-05
+            ]
+          },
+          "joint": 0.917925,
+          "coverage_pass": false,
+          "se_pass": false,
+          "precision_pass": true,
+          "passes": false,
+          "coverage": {
+            "count": 36717,
+            "n": 40000,
+            "rate": 0.917925,
+            "wilson": [
+              0.9151948532934179,
+              0.9205748823310075
+            ]
+          },
+          "conditional_misses": 3283,
+          "bias": -0.001038233705970262,
+          "sd": 0.16096463408358377,
+          "mean_se": 0.15012803797623125,
+          "se_ratio": 0.9326771612345267,
+          "mean_width": 0.6367329194385501,
+          "median_width": 0.5764057473161766,
+          "relative_width": {
+            "value": 1.0153541374313613,
+            "interval": [
+              1.0121588134950734,
+              1.0185494613676491
+            ]
+          },
+          "paired": 40000,
+          "power": {
+            "1": {
+              "rejection": {
+                "count": 8138,
+                "n": 40000,
+                "rate": 0.20345,
+                "wilson": [
+                  0.19953350487598842,
+                  0.20742344888503722
+                ]
+              },
+              "loss": {
+                "value": -0.035575,
+                "interval": [
+                  -0.038767276443408834,
+                  -0.03238272355659117
+                ]
+              }
+            },
+            "2.8": {
+              "rejection": {
+                "count": 30297,
+                "n": 40000,
+                "rate": 0.757425,
+                "wilson": [
+                  0.7531998129565457,
+                  0.7616007474146159
+                ]
+              },
+              "loss": {
+                "value": 0.0335,
+                "interval": [
+                  0.029871006426039726,
+                  0.037128993573960274
+                ]
+              }
+            },
+            "4": {
+              "rejection": {
+                "count": 37827,
+                "n": 40000,
+                "rate": 0.945675,
+                "wilson": [
+                  0.9434106910277262,
+                  0.9478537150844131
+                ]
+              },
+              "loss": {
+                "value": 0.031125,
+                "interval": [
+                  0.02899802336884536,
+                  0.033251976631154645
+                ]
+              }
+            },
+            "absolute": {
+              "rejection": {
+                "count": 33416,
+                "n": 40000,
+                "rate": 0.8354,
+                "wilson": [
+                  0.8317338633467097,
+                  0.839001721575064
+                ]
+              },
+              "loss": {
+                "value": 0.040525,
+                "interval": [
+                  0.037306159354340604,
+                  0.04374384064565939
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -56,8 +56,9 @@ its receipt. Callers must handle the error rather than treating that old model
 as the failed requested design. Generation, rank, df, noise coefficients and
 estimation diagnostics accompany results.
 
-`EstimateAr` is currently restricted to tolerance exactly `1e-12`, matching the
-existing correction estimator's rank threshold. `noise_valid` affects noise
+`EstimateAr` uses the requested rank tolerance. OLS residualization and
+bias correction share the same retained basis. The final GLS fit applies
+the tolerance to the whitened design. `noise_valid` affects noise
 estimation and filtering resets; it does **not** censor regression observations.
 Selected-observation GLS remains available through the existing regression APIs,
 but the new session policy does not yet wrap that specialized path. Custom

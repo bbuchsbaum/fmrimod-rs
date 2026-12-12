@@ -153,12 +153,10 @@ fn fixed_ar_settings_and_estimated_tolerance_participate_in_cache_identity() {
         startup: ArStart::ZeroHistory,
         feature_indices: vec![0],
     };
-    estimate.tolerance = 1e-8;
+    estimate.tolerance = 0.;
     assert!(matches!(
         session.prepare(&estimate, usize::MAX),
-        Err(SessionError::Invalid(
-            "estimated AR requires tolerance exactly 1e-12"
-        ))
+        Err(SessionError::Invalid("invalid rank tolerance"))
     ));
 }
 
@@ -308,6 +306,26 @@ fn estimated_ar_design_change_matches_fresh_session() {
         backend: MatrixBackend::Portable,
     };
     let mut reused = make();
+    // A small independent component switches rank at the requested tolerance.
+    let mut near = make_spec(&reused, 0.);
+    near.columns = DesignColumns::new(vec![
+        DesignColumn::new("i", "1", "c").unwrap(),
+        DesignColumn::new("a", "1", "l").unwrap(),
+        DesignColumn::new("b", "1", "l").unwrap(),
+    ])
+    .unwrap();
+    near.design = ndarray::Array2::from_shape_fn((128, 3), |(i, j)| match j {
+        0 => 1.,
+        1 => near.design[(i, 1)] + 1e-8 * (i as f64).cos(),
+        _ => near.design[(i, 1)] - 1e-8 * (i as f64).cos(),
+    });
+    for (tol, df) in [(1e-6, 126), (1e-12, 125)] {
+        near.tolerance = tol;
+        let result = reused.prepare(&near, usize::MAX).unwrap();
+        assert!(matches!(result, PrepareStatus::Prepared(_)));
+        assert_eq!(result.receipt().residual_df, df);
+        assert_eq!(result.receipt().rank_tolerance, tol);
+    }
     let first = make_spec(&reused, 0.);
     let first_output = reused.prepare(&first, usize::MAX).unwrap();
     let first_coefficients = first_output.receipt().noise_coefficients.clone().unwrap();

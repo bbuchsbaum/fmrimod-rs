@@ -3,7 +3,7 @@
 //! SVD is used once at preparation to determine numerical rank. Block fitting
 //! uses matrix products and retains only coefficients and residual variances.
 //! Singular designs are allowed; contrasts must lie in the estimable row space.
-use nalgebra::DMatrix;
+use nalgebra::{linalg::SVD, DMatrix, Dyn};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut1, ArrayViewMut2};
 mod backend;
 mod finite;
@@ -115,43 +115,48 @@ pub struct FContrastMap {
     pub denominator_df: usize,
 }
 
+fn factor_design(
+    design: ArrayView2<'_, f64>,
+    tolerance: f64,
+) -> Result<(SVD<f64, Dyn, Dyn>, usize)> {
+    let (n, p) = design.dim();
+    if n == 0
+        || p == 0
+        || !tolerance.is_finite()
+        || tolerance <= 0.0
+        || tolerance >= 1.0
+        || design.iter().any(|x| !x.is_finite())
+    {
+        return Err(FitError::Invalid(
+            "empty/nonfinite design or invalid rank tolerance",
+        ));
+    }
+    let svd = DMatrix::from_fn(n, p, |i, j| design[(i, j)]).svd(true, true);
+    let cutoff = svd.singular_values[0] * tolerance;
+    let rank = svd
+        .singular_values
+        .iter()
+        .take_while(|s| **s > cutoff)
+        .count();
+    if rank == 0 || rank >= n {
+        return Err(FitError::Invalid(
+            "no residual degrees of freedom or zero rank",
+        ));
+    }
+    Ok((svd, rank))
+}
+
 impl LinearModel {
     /// Prepare a design; 1e-12 is a useful relative tolerance for well-scaled f64 designs.
     pub fn new(design: ArrayView2<'_, f64>, relative_tolerance: f64) -> Result<Self> {
         let (n, p) = design.dim();
-        if n == 0
-            || p == 0
-            || !relative_tolerance.is_finite()
-            || relative_tolerance <= 0.0
-            || relative_tolerance >= 1.0
-            || design.iter().any(|x| !x.is_finite())
-        {
-            return Err(FitError::Invalid(
-                "empty/nonfinite design or invalid rank tolerance",
-            ));
-        }
-        let matrix = DMatrix::from_fn(n, p, |i, j| design[(i, j)]);
-        let svd = matrix.svd(true, true);
+        let (svd, rank) = factor_design(design, relative_tolerance)?;
         let u = svd.u.ok_or(FitError::Invalid("SVD did not produce U"))?;
         let vt = svd.v_t.ok_or(FitError::Invalid("SVD did not produce V"))?;
-        let cutoff = svd.singular_values[0] * relative_tolerance;
-        let retained: Vec<usize> = svd
-            .singular_values
-            .iter()
-            .enumerate()
-            .filter(|(_, s)| **s > cutoff)
-            .map(|(i, _)| i)
-            .collect();
-        let rank = retained.len();
-        if rank == 0 || rank >= n {
-            return Err(FitError::Invalid(
-                "no residual degrees of freedom or zero rank",
-            ));
-        }
         let mut inverse = Array2::zeros((p, n));
         let mut covariance = Array2::zeros((p, p));
         let mut row_space = Array2::zeros((p, p));
-        for k in retained {
+        for k in 0..rank {
             let s = svd.singular_values[k];
             for i in 0..p {
                 for j in 0..n {
@@ -573,6 +578,32 @@ impl<P: fmri_noise::WhiteningPlan> GlsModel<P> {
 #[cfg(feature = "dataset")]
 pub mod dataset;
 
+fn prepare_ar_correction(
+    design: ArrayView2<'_, f64>,
+    noise_data: ArrayView2<'_, f64>,
+    run_lengths: Vec<usize>,
+    valid: Option<&[bool]>,
+    max_lag: usize,
+    pooling: fmri_noise::Pooling,
+    tolerance: f64,
+) -> Result<(fmri_noise::Ar1Estimator, Array2<f64>)> {
+    if noise_data.nrows() != design.nrows() || noise_data.ncols() == 0 {
+        return Err(FitError::Invalid("data dimensions"));
+    }
+    if !finite::all_finite(noise_data) {
+        return Err(FitError::Invalid("nonfinite data"));
+    }
+    let (svd, rank) = factor_design(design, tolerance)?;
+    let u = svd.u.ok_or(FitError::Invalid("SVD did not produce U"))?;
+    let q = Array2::from_shape_fn((design.nrows(), rank), |(i, j)| u[(i, j)]);
+    // Project directly onto the retained left singular vectors to avoid
+    // subtracting fitted values reconstructed from ill-conditioned coefficients.
+    let residuals = &noise_data - &q.dot(&q.t().dot(&noise_data));
+    let correction =
+        fmri_noise::Ar1Estimator::from_orthonormal_basis(q, run_lengths, valid, max_lag, pooling)?;
+    Ok((correction, residuals))
+}
+
 /// Explicit choices for design-corrected, run-aware AR(1) noise estimation.
 pub struct Ar1Options {
     pub run_lengths: Vec<usize>,
@@ -592,15 +623,14 @@ impl GlsModel {
         options: Ar1Options,
         tolerance: f64,
     ) -> Result<Self> {
-        let initial = LinearModel::new(design, tolerance)?;
-        let fit = initial.fit(noise_data)?;
-        let residuals = &noise_data - &design.dot(fit.coefficients());
-        let estimator = fmri_noise::Ar1Estimator::new(
+        let (estimator, residuals) = prepare_ar_correction(
             design,
+            noise_data,
             options.run_lengths,
             options.noise_valid.as_deref(),
             options.correction_max_lag,
             options.pooling,
+            tolerance,
         )?;
         let plan = estimator.fit(residuals.view())?;
         Self::new(design, plan, tolerance)
@@ -637,18 +667,23 @@ impl GlsModel<fmri_noise::ArPlan> {
         options: ArOptions,
         tolerance: f64,
     ) -> Result<Self> {
-        let initial = LinearModel::new(design, tolerance)?;
-        let fit = initial.fit(noise_data)?;
-        let residuals = &noise_data - &design.dot(fit.coefficients());
-        let estimator = fmri_noise::ArEstimator::new(
+        if options.order == 0 || options.correction_max_lag < options.order {
+            return Err(fmri_noise::NoiseError::Invalid(
+                "positive AR order and correction budget >= order required",
+            )
+            .into());
+        }
+        let (correction, residuals) = prepare_ar_correction(
             design,
+            noise_data,
             options.run_lengths,
             options.noise_valid.as_deref(),
-            options.order,
             options.correction_max_lag,
             options.pooling,
-            options.startup,
+            tolerance,
         )?;
+        let estimator =
+            fmri_noise::ArEstimator::from_correction(correction, options.order, options.startup)?;
         Self::new(design, estimator.fit(residuals.view())?, tolerance)
     }
 }

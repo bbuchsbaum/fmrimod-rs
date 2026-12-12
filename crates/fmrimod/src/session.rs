@@ -26,8 +26,6 @@ use fmri_reg::{
     ArOptions, FitError, GlsModel, LinearModel, MatrixBackend,
 };
 
-const ESTIMATED_AR_TOLERANCE: f64 = 1e-12;
-
 pub type Result<T> = std::result::Result<T, SessionError>;
 
 #[derive(Debug)]
@@ -1323,11 +1321,6 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedMode
             startup,
             feature_indices,
         } => {
-            if spec.tolerance.to_bits() != ESTIMATED_AR_TOLERANCE.to_bits() {
-                return Err(SessionError::Invalid(
-                    "estimated AR requires tolerance exactly 1e-12",
-                ));
-            }
             if feature_indices.is_empty()
                 || feature_indices.iter().any(|&i| i >= subject.data.ncols())
             {
@@ -1355,7 +1348,7 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedMode
                     spec.design.view(),
                     noise_data.view(),
                     options,
-                    ESTIMATED_AR_TOLERANCE,
+                    spec.tolerance,
                 )?
                 .with_backend(spec.backend),
             ))

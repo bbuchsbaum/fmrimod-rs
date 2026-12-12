@@ -1,5 +1,5 @@
 use fmri_noise::{ArPlan, ArStart, Pooling};
-use fmri_reg::{ArOptions, GlsModel};
+use fmri_reg::{Ar1Options, ArOptions, GlsModel, LinearModel};
 use ndarray::Array2;
 use serde_json::Value;
 fn fixture() -> Value {
@@ -62,6 +62,110 @@ fn conditional_feasible_gls_matches_current_r_full_fit() {
         let fit = model.fit(noise.view()).unwrap();
         close(fit.coefficients(), &matrix(&c["beta"]), 2e-8);
         close(fit.residual_variance(), &vector(&c["variance"]), 2e-8);
+    }
+}
+
+#[test]
+fn full_grid_ar_uses_the_rank_tolerance_of_the_ols_projection() {
+    let (n, tolerance) = (160, 1e-6);
+    let u = |i: usize| if (i / 4).is_multiple_of(2) { 1.0 } else { -1.0 };
+    let w = |i: usize| if (i / 8).is_multiple_of(2) { 1.0 } else { -1.0 };
+    let x = Array2::from_shape_fn((n, 3), |(i, j)| match j {
+        0 => 1.0,
+        1 => u(i) + 1e-8 * w(i),
+        _ => u(i) - 1e-8 * w(i),
+    });
+    let y = Array2::from_shape_fn((n, 8), |(i, j)| {
+        let (t, f) = (i as f64, j as f64);
+        0.7 * w(i) + (0.31 * t + 0.1 * f).sin() + 0.4 * (0.931 * t + 0.7 * f).cos()
+    });
+    assert_eq!(LinearModel::new(x.view(), tolerance).unwrap().rank(), 2);
+    assert_eq!(LinearModel::new(x.view(), 1e-12).unwrap().rank(), 3);
+
+    let reference: Value = serde_json::from_str(include_str!("fixtures/rank_ar.json")).unwrap();
+    for case in reference["cases"].as_array().unwrap() {
+        let rank = case["rank"].as_u64().unwrap() as usize;
+        let order = case["order"].as_u64().unwrap() as usize;
+        let tolerance = if rank == 2 { 1e-6 } else { 1e-12 };
+        let expected = vector(&case["phi"]);
+        let check = |phi: &[f64], t: fmri_reg::TContrast| {
+            assert_eq!(t.df, case["df"].as_u64().unwrap() as usize);
+            for (name, values, oracle) in [
+                ("phi", phi, expected.clone()),
+                (
+                    "effect",
+                    t.effect.as_slice().unwrap(),
+                    vector(&case["effect"]),
+                ),
+                (
+                    "se",
+                    t.standard_error.as_slice().unwrap(),
+                    vector(&case["se"]),
+                ),
+                ("t", t.statistic.as_slice().unwrap(), vector(&case["t"])),
+                ("p", t.p_value.as_slice().unwrap(), vector(&case["p"])),
+            ] {
+                let error = values
+                    .iter()
+                    .zip(&oracle)
+                    .map(|(a, b)| (a - b).abs())
+                    .fold(0., f64::max);
+                eprintln!("rank={rank} order={order} {name} max_abs={error:e}");
+                // At rank three the 1e8 condition number costs ~2e-8
+                // in effect units. Dividing by SE (~0.01) amplifies it in t.
+                let limit = match (rank, name) {
+                    (2, "phi" | "se") => 1e-10,
+                    (2, "effect") | (3, "phi" | "se") => 1e-8,
+                    (2, _) | (3, "effect") => 1e-7,
+                    _ => 1e-5,
+                };
+                assert_eq!(values.len(), oracle.len());
+                assert!(
+                    values
+                        .iter()
+                        .zip(&oracle)
+                        .all(|(a, b)| (a - b).abs() < limit),
+                    "{name} error {error}"
+                );
+            }
+        };
+        let contrast = ndarray::array![0., 1., 1.];
+        if order == 1 {
+            let model = GlsModel::estimate_ar1(
+                x.view(),
+                y.view(),
+                Ar1Options {
+                    run_lengths: vec![n],
+                    noise_valid: None,
+                    correction_max_lag: 10,
+                    pooling: Pooling::Run,
+                },
+                tolerance,
+            )
+            .unwrap();
+            check(
+                model.noise_plan().coefficients(),
+                model.t_contrast(y.view(), contrast.view()).unwrap(),
+            );
+        }
+        let model = GlsModel::estimate_ar(
+            x.view(),
+            y.view(),
+            ArOptions {
+                run_lengths: vec![n],
+                noise_valid: None,
+                order,
+                correction_max_lag: 10,
+                pooling: Pooling::Run,
+                startup: ArStart::Stationary,
+            },
+            tolerance,
+        )
+        .unwrap();
+        check(
+            &model.noise_plan().coefficients()[0],
+            model.t_contrast(y.view(), contrast.view()).unwrap(),
+        );
     }
 }
 #[test]

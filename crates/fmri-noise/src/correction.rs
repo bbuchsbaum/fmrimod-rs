@@ -28,17 +28,8 @@ impl Ar1Estimator {
     ) -> Result<Self> {
         let n = design.nrows();
         let p = design.ncols();
-        let plan = Ar1Plan::new(
-            lengths.clone(),
-            vec![0.0; lengths.len()],
-            FirstSample::Stationary,
-        )?;
-        if n != plan.observations()
-            || p == 0
-            || max_lag == 0
-            || design.iter().any(|x| !x.is_finite())
-            || valid.is_some_and(|v| v.len() != n)
-        {
+        Self::validate_inputs(n, &lengths, valid, max_lag)?;
+        if p == 0 || design.iter().any(|x| !x.is_finite()) {
             return Err(NoiseError::Invalid(
                 "correction design, runs, mask or lag budget",
             ));
@@ -50,13 +41,69 @@ impl Ar1Estimator {
             .iter()
             .filter(|s| **s > max * 1e-12)
             .count();
+        let u = svd.u.ok_or(NoiseError::Invalid("design SVD failed"))?;
+        let q = Array2::from_shape_fn((n, rank), |(i, j)| u[(i, j)]);
+        Self::prepare(q, lengths, valid, max_lag, pooling)
+    }
+
+    /// Prepare correction for residuals formed with this orthonormal basis.
+    /// Reuse the exact retained OLS column space when the design rank is truncated.
+    pub fn from_orthonormal_basis(
+        q: Array2<f64>,
+        lengths: Vec<usize>,
+        valid: Option<&[bool]>,
+        max_lag: usize,
+        pooling: Pooling,
+    ) -> Result<Self> {
+        Self::validate_inputs(q.nrows(), &lengths, valid, max_lag)?;
+        if q.ncols() == 0 || q.ncols() >= q.nrows() {
+            return Err(NoiseError::Invalid("invalid correction basis rank"));
+        }
+        let gram = q.t().dot(&q);
+        if gram
+            .indexed_iter()
+            .any(|((i, j), &v)| !v.is_finite() || (v - f64::from(i == j)).abs() > 1e-10)
+        {
+            return Err(NoiseError::Invalid("correction basis must be orthonormal"));
+        }
+        Self::prepare(q, lengths, valid, max_lag, pooling)
+    }
+
+    fn validate_inputs(
+        n: usize,
+        lengths: &[usize],
+        valid: Option<&[bool]>,
+        max_lag: usize,
+    ) -> Result<()> {
+        let total = lengths
+            .iter()
+            .try_fold(0usize, |n, &len| n.checked_add(len));
+        if lengths.contains(&0)
+            || n == 0
+            || total != Some(n)
+            || max_lag == 0
+            || valid.is_some_and(|v| v.len() != n)
+        {
+            return Err(NoiseError::Invalid(
+                "correction design, runs, mask or lag budget",
+            ));
+        }
+        Ok(())
+    }
+
+    fn prepare(
+        q: Array2<f64>,
+        lengths: Vec<usize>,
+        valid: Option<&[bool]>,
+        max_lag: usize,
+        pooling: Pooling,
+    ) -> Result<Self> {
+        let (n, rank) = q.dim();
         if n.saturating_sub(rank) < 3 {
             return Err(NoiseError::Invalid(
                 "insufficient residual degrees of freedom for AR correction",
             ));
         }
-        let u = svd.u.ok_or(NoiseError::Invalid("design SVD failed"))?;
-        let q = Array2::from_shape_fn((n, rank), |(i, j)| u[(i, j)]);
         let valid = valid.map_or_else(|| vec![true; n], |v| v.to_vec());
         let mut indices = Vec::new();
         let mut matrices = Vec::new();
@@ -290,6 +337,18 @@ impl ArEstimator {
             ));
         }
         let correction = Ar1Estimator::new(design, lengths, valid, max_lag, pooling)?;
+        Self::from_correction(correction, order, startup)
+    }
+
+    /// Choose the AR order and whitening startup for an already prepared correction.
+    pub fn from_correction(
+        correction: Ar1Estimator,
+        order: usize,
+        startup: crate::ArStart,
+    ) -> Result<Self> {
+        if order == 0 {
+            return Err(NoiseError::Invalid("positive AR order required"));
+        }
         if correction.inverses.iter().any(|a| a.nrows() <= order) {
             return Err(NoiseError::Invalid(
                 "requested AR order exceeds supported correction lags",
@@ -325,6 +384,16 @@ impl ArEstimator {
 #[cfg(test)]
 mod arp_reference {
     use super::*;
+
+    #[test]
+    fn supplied_basis_must_be_orthonormal() {
+        let q = ndarray::array![[1., 1.], [0., 0.], [0., 0.], [0., 0.], [0., 0.]];
+        assert!(matches!(
+            Ar1Estimator::from_orthonormal_basis(q, vec![5], None, 1, Pooling::Run),
+            Err(NoiseError::Invalid("correction basis must be orthonormal"))
+        ));
+    }
+
     #[test]
     fn correction_stage_matches_r_with_consecutive_censor_rows() {
         let f: serde_json::Value =

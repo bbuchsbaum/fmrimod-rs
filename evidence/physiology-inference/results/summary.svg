@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="798" viewBox="0 0 1230 798" role="img" aria-labelledby="title desc">
+<title id="title">Coverage, interval width and power on paired data</title>
+<desc id="desc">On the slow task the physical model meets both goals for white noise and misses the power goal for slow drift. On the rapid task it meets both goals with the original breathing mixture. Values use the first independent calibration bank.</desc>
+<rect x="0" y="0" width="1230" height="798" rx="14" fill="#ffffff"/>
+<text x="30" y="39" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="26" text-anchor="start">What does protection cost?</text>
+<text x="30" y="67" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Each group uses the same 40,000 datasets for all methods. The shaded regions mark the coverage and width targets.</text>
+<text x="30" y="110" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="start">Method</text>
+<text x="250" y="110" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="start">Coverage (%)</text>
+<text x="552" y="110" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="start">Mean width / known</text>
+<text x="854" y="110" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="start">Rejection with signal (%)</text>
+<text x="1200" y="110" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Decision</text>
+<rect x="22" y="128" width="1186" height="31" rx="5" fill="#e9eff4"/>
+<text x="30" y="149" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Slow task with mixed drift</text>
+<text x="30" y="184" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known covariance</text>
+<rect x="354.625" y="170" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="180" y2="180" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="379.18281249999995" cy="180" r="5.3" fill="#475b70"/>
+<text x="497" y="184" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.1</text>
+<rect x="552.0" y="170" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="180" y2="180" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="571.578947368421" cy="180" r="5.3" fill="#475b70"/>
+<text x="799" y="184" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.00</text>
+<line x1="854.0" x2="1040.0" y1="180" y2="180" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1018.3258333333333" cy="180" r="5.3" fill="#475b70"/>
+<text x="1101" y="184" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">79.5</text>
+<text x="1199" y="184" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Reference</text>
+<text x="30" y="218" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Directional ARMA</text>
+<rect x="354.625" y="204" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="214" y2="214" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="269.55906249999987" cy="214" r="5.3" fill="#a54617"/>
+<text x="497" y="218" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">85.7</text>
+<rect x="552.0" y="204" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="214" y2="214" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="563.3413183519629" cy="214" r="5.3" fill="#a54617"/>
+<text x="799" y="218" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">0.92</text>
+<line x1="854.0" x2="1040.0" y1="214" y2="214" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1016.9928333333334" cy="214" r="5.3" fill="#687886"/>
+<text x="1101" y="218" fill="#687886" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">78.9</text>
+<text x="1199" y="218" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
+<text x="30" y="252" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">19-shape envelope</text>
+<rect x="354.625" y="238" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="248" y2="248" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="387.6690625" cy="248" r="5.3" fill="#006c61"/>
+<text x="497" y="252" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.8</text>
+<rect x="552.0" y="238" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="248" y2="248" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="588.8984955889972" cy="248" r="5.3" fill="#006c61"/>
+<text x="799" y="252" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.18</text>
+<line x1="854.0" x2="1040.0" y1="248" y2="248" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1001.0226666666667" cy="248" r="5.3" fill="#006c61"/>
+<text x="1101" y="252" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">71.1</text>
+<text x="1199" y="252" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
+<rect x="23" y="266" width="1184" height="31" rx="4" fill="#f3f7f7"/>
+<text x="30" y="286" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Physical template</text>
+<rect x="354.625" y="272" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="282" y2="282" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="384.0653125" cy="282" r="5.3" fill="#a54617"/>
+<text x="497" y="286" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.5</text>
+<rect x="552.0" y="272" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="282" y2="282" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="592.9540581290103" cy="282" r="5.3" fill="#a54617"/>
+<text x="799" y="286" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.22</text>
+<line x1="854.0" x2="1040.0" y1="282" y2="282" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="983.8331666666667" cy="282" r="5.3" fill="#a54617"/>
+<text x="1101" y="286" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">62.8</text>
+<text x="1199" y="286" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
+<rect x="22" y="319" width="1186" height="31" rx="5" fill="#e9eff4"/>
+<text x="30" y="340" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Slow task with white noise</text>
+<text x="30" y="375" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known covariance</text>
+<rect x="354.625" y="361" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="371" y2="371" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="378.1656250000001" cy="371" r="5.3" fill="#475b70"/>
+<text x="497" y="375" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.0</text>
+<rect x="552.0" y="361" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="371" y2="371" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="571.578947368421" cy="371" r="5.3" fill="#475b70"/>
+<text x="799" y="375" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.00</text>
+<line x1="854.0" x2="1040.0" y1="371" y2="371" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1018.5738333333334" cy="371" r="5.3" fill="#475b70"/>
+<text x="1101" y="375" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">79.6</text>
+<text x="1199" y="375" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Reference</text>
+<text x="30" y="409" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Directional ARMA</text>
+<rect x="354.625" y="395" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="405" y2="405" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="381.91468749999996" cy="405" r="5.3" fill="#a54617"/>
+<text x="497" y="409" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.3</text>
+<rect x="552.0" y="395" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="405" y2="405" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="596.0434185854594" cy="405" r="5.3" fill="#a54617"/>
+<text x="799" y="409" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.25</text>
+<line x1="854.0" x2="1040.0" y1="405" y2="405" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="985.3986666666667" cy="405" r="5.3" fill="#a54617"/>
+<text x="1101" y="409" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">63.6</text>
+<text x="1199" y="409" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
+<text x="30" y="443" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">19-shape envelope</text>
+<rect x="354.625" y="429" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="439" y2="439" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="435.70937500000014" cy="439" r="5.3" fill="#a54617"/>
+<text x="497" y="443" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">100.0</text>
+<rect x="552.0" y="429" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="439" y2="439" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="722.3271092869836" cy="439" r="5.3" fill="#a54617"/>
+<text x="799" y="443" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">2.54</text>
+<line x1="854.0" x2="1040.0" y1="439" y2="439" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="862.153" cy="439" r="5.3" fill="#687886"/>
+<text x="1101" y="443" fill="#687886" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">3.9</text>
+<text x="1199" y="443" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
+<rect x="23" y="457" width="1184" height="31" rx="4" fill="#f3f7f7"/>
+<text x="30" y="477" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Physical template</text>
+<rect x="354.625" y="463" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="473" y2="473" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="385.54749999999996" cy="473" r="5.3" fill="#006c61"/>
+<text x="497" y="477" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.7</text>
+<rect x="552.0" y="463" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="473" y2="473" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="579.8250885927561" cy="473" r="5.3" fill="#006c61"/>
+<text x="799" y="477" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.08</text>
+<line x1="854.0" x2="1040.0" y1="473" y2="473" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1006.024" cy="473" r="5.3" fill="#006c61"/>
+<text x="1101" y="477" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">73.6</text>
+<text x="1199" y="477" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
+<rect x="22" y="510" width="1186" height="31" rx="5" fill="#e9eff4"/>
+<text x="30" y="531" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Rapid task with respiratory noise</text>
+<text x="30" y="566" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Known covariance</text>
+<rect x="354.625" y="552" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="562" y2="562" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="379.3571875" cy="562" r="5.3" fill="#475b70"/>
+<text x="497" y="566" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.1</text>
+<rect x="552.0" y="552" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="562" y2="562" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="571.578947368421" cy="562" r="5.3" fill="#475b70"/>
+<text x="799" y="566" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.00</text>
+<line x1="854.0" x2="1040.0" y1="562" y2="562" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1018.0881666666667" cy="562" r="5.3" fill="#475b70"/>
+<text x="1101" y="566" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">79.4</text>
+<text x="1199" y="566" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Reference</text>
+<text x="30" y="600" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Directional ARMA</text>
+<rect x="354.625" y="586" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="596" y2="596" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="322.16218749999996" cy="596" r="5.3" fill="#a54617"/>
+<text x="497" y="600" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">90.2</text>
+<rect x="552.0" y="586" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="596" y2="596" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="561.3804611174558" cy="596" r="5.3" fill="#a54617"/>
+<text x="799" y="600" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">0.90</text>
+<line x1="854.0" x2="1040.0" y1="596" y2="596" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1025.8898333333334" cy="596" r="5.3" fill="#687886"/>
+<text x="1101" y="600" fill="#687886" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">83.2</text>
+<text x="1199" y="600" fill="#a54617" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Miss</text>
+<text x="30" y="634" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">19-shape envelope</text>
+<rect x="354.625" y="620" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="630" y2="630" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="385.315" cy="630" r="5.3" fill="#006c61"/>
+<text x="497" y="634" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.6</text>
+<rect x="552.0" y="620" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="630" y2="630" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="575.2869785231219" cy="630" r="5.3" fill="#006c61"/>
+<text x="799" y="634" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.04</text>
+<line x1="854.0" x2="1040.0" y1="630" y2="630" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1013.0713333333333" cy="630" r="5.3" fill="#006c61"/>
+<text x="1101" y="634" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">77.0</text>
+<text x="1199" y="634" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
+<rect x="23" y="648" width="1184" height="31" rx="4" fill="#f3f7f7"/>
+<text x="30" y="668" fill="#14283e" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="start">Physical template</text>
+<rect x="354.625" y="654" width="46.5" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="250.0" x2="436.0" y1="664" y2="664" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="382.06" cy="664" r="5.3" fill="#006c61"/>
+<text x="497" y="668" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">95.4</text>
+<rect x="552.0" y="654" width="44.0526315789474" height="19" rx="2" fill="#d4ebe8"/>
+<line x1="552.0" x2="738.0" y1="664" y2="664" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="572.9082046503993" cy="664" r="5.3" fill="#006c61"/>
+<text x="799" y="668" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">1.01</text>
+<line x1="854.0" x2="1040.0" y1="664" y2="664" stroke="#bfccd4" stroke-width="1"/>
+<circle cx="1016.471" cy="664" r="5.3" fill="#006c61"/>
+<text x="1101" y="668" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16" text-anchor="end">78.6</text>
+<text x="1199" y="668" fill="#006c61" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15" text-anchor="end">Pass</text>
+<text x="250.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">84</text>
+<text x="319.75" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">90</text>
+<text x="377.875" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">95</text>
+<text x="436.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">100</text>
+<text x="552.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">0.8</text>
+<text x="596.0526315789474" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">1.25</text>
+<text x="669.4736842105262" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">2</text>
+<text x="738.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">2.7</text>
+<text x="854.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">0</text>
+<text x="916.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">30</text>
+<text x="978.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">60</text>
+<text x="1040.0" y="693" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="12" text-anchor="middle">90</text>
+<line x1="24" x2="1206" y1="705" y2="705" stroke="#d6dfe5" stroke-width="1"/>
+<text x="30" y="730" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">A pass requires the uncertainty limits for coverage, delivery, width and paired power loss to meet the prespecified thresholds.</text>
+<text x="30" y="754" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">Rejection is measured after an effect of 2.8 known GLS standard deviations. A liberal test inflates this rate.</text>
+<text x="30" y="778" fill="#475b70" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">The template uses calibration bank 0. The second bank gives the same three decisions. The complete results include both banks.</text>
+</svg>

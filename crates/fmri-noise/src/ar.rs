@@ -160,73 +160,8 @@ impl ArPlan {
                             .and(values.row(segment + k))
                             .for_each(|output, &value| *output += weight * value);
                     }
-                } else if phi.len() <= 4 {
-                    // Keep the original per-feature `0.0 + phi[0] * y[t - 1]
-                    // + ...` evaluation order, but visit each output feature only
-                    // once. Zip handles arbitrary row strides, including negative
-                    // strides, without a contiguity assumption.
-                    match phi.len().min(offset) {
-                        0 => Zip::from(out.row_mut(t))
-                            .and(values.row(t))
-                            .for_each(|output, &current| *output = current),
-                        1 => Zip::from(out.row_mut(t))
-                            .and(values.row(t))
-                            .and(values.row(t - 1))
-                            .for_each(|output, &current, &lag_1| {
-                                let mut sum = 0.0;
-                                sum += phi[0] * lag_1;
-                                *output = current - sum;
-                            }),
-                        2 => Zip::from(out.row_mut(t))
-                            .and(values.row(t))
-                            .and(values.row(t - 1))
-                            .and(values.row(t - 2))
-                            .for_each(|output, &current, &lag_1, &lag_2| {
-                                let mut sum = 0.0;
-                                sum += phi[0] * lag_1;
-                                sum += phi[1] * lag_2;
-                                *output = current - sum;
-                            }),
-                        3 => Zip::from(out.row_mut(t))
-                            .and(values.row(t))
-                            .and(values.row(t - 1))
-                            .and(values.row(t - 2))
-                            .and(values.row(t - 3))
-                            .for_each(|output, &current, &lag_1, &lag_2, &lag_3| {
-                                let mut sum = 0.0;
-                                sum += phi[0] * lag_1;
-                                sum += phi[1] * lag_2;
-                                sum += phi[2] * lag_3;
-                                *output = current - sum;
-                            }),
-                        4 => Zip::from(out.row_mut(t))
-                            .and(values.row(t))
-                            .and(values.row(t - 1))
-                            .and(values.row(t - 2))
-                            .and(values.row(t - 3))
-                            .and(values.row(t - 4))
-                            .for_each(|output, &current, &lag_1, &lag_2, &lag_3, &lag_4| {
-                                let mut sum = 0.0;
-                                sum += phi[0] * lag_1;
-                                sum += phi[1] * lag_2;
-                                sum += phi[2] * lag_3;
-                                sum += phi[3] * lag_4;
-                                *output = current - sum;
-                            }),
-                        _ => unreachable!("small-order AR path has at most four lags"),
-                    }
                 } else {
-                    // Keep the lag sum separate from the final subtraction: this
-                    // preserves the original floating-point evaluation order.
-                    out.row_mut(t).fill(0.0);
-                    for (k, &coefficient) in phi.iter().take(offset).enumerate() {
-                        Zip::from(out.row_mut(t))
-                            .and(values.row(t - k - 1))
-                            .for_each(|sum, &value| *sum += coefficient * value);
-                    }
-                    Zip::from(out.row_mut(t))
-                        .and(values.row(t))
-                        .for_each(|sum, &current| *sum = current - *sum);
+                    apply_lags(values, &mut out, t, phi, offset);
                 }
             }
             start += len;
@@ -235,6 +170,85 @@ impl ArPlan {
             return Err(NoiseError::Invalid("AR whitening overflow"));
         }
         Ok(())
+    }
+}
+
+// Shared steady-state and zero-history kernel. The caller guarantees
+// that the last min(offset, phi.len()) observations are in the same segment.
+pub(crate) fn apply_lags(
+    values: ArrayView2<'_, f64>,
+    out: &mut ArrayViewMut2<'_, f64>,
+    t: usize,
+    phi: &[f64],
+    offset: usize,
+) {
+    if phi.len() <= 4 {
+        // Keep the original per-feature `0.0 + phi[0] * y[t - 1]
+        // + ...` evaluation order, but visit each output feature only
+        // once. Zip handles arbitrary row strides, including negative
+        // strides, without a contiguity assumption.
+        match phi.len().min(offset) {
+            0 => Zip::from(out.row_mut(t))
+                .and(values.row(t))
+                .for_each(|output, &current| *output = current),
+            1 => Zip::from(out.row_mut(t))
+                .and(values.row(t))
+                .and(values.row(t - 1))
+                .for_each(|output, &current, &lag_1| {
+                    let mut sum = 0.0;
+                    sum += phi[0] * lag_1;
+                    *output = current - sum;
+                }),
+            2 => Zip::from(out.row_mut(t))
+                .and(values.row(t))
+                .and(values.row(t - 1))
+                .and(values.row(t - 2))
+                .for_each(|output, &current, &lag_1, &lag_2| {
+                    let mut sum = 0.0;
+                    sum += phi[0] * lag_1;
+                    sum += phi[1] * lag_2;
+                    *output = current - sum;
+                }),
+            3 => Zip::from(out.row_mut(t))
+                .and(values.row(t))
+                .and(values.row(t - 1))
+                .and(values.row(t - 2))
+                .and(values.row(t - 3))
+                .for_each(|output, &current, &lag_1, &lag_2, &lag_3| {
+                    let mut sum = 0.0;
+                    sum += phi[0] * lag_1;
+                    sum += phi[1] * lag_2;
+                    sum += phi[2] * lag_3;
+                    *output = current - sum;
+                }),
+            4 => Zip::from(out.row_mut(t))
+                .and(values.row(t))
+                .and(values.row(t - 1))
+                .and(values.row(t - 2))
+                .and(values.row(t - 3))
+                .and(values.row(t - 4))
+                .for_each(|output, &current, &lag_1, &lag_2, &lag_3, &lag_4| {
+                    let mut sum = 0.0;
+                    sum += phi[0] * lag_1;
+                    sum += phi[1] * lag_2;
+                    sum += phi[2] * lag_3;
+                    sum += phi[3] * lag_4;
+                    *output = current - sum;
+                }),
+            _ => unreachable!("small-order AR path has at most four lags"),
+        }
+    } else {
+        // Keep the lag sum separate from the final subtraction: this
+        // preserves the original floating-point evaluation order.
+        out.row_mut(t).fill(0.0);
+        for (k, &coefficient) in phi.iter().take(offset).enumerate() {
+            Zip::from(out.row_mut(t))
+                .and(values.row(t - k - 1))
+                .for_each(|sum, &value| *sum += coefficient * value);
+        }
+        Zip::from(out.row_mut(t))
+            .and(values.row(t))
+            .for_each(|sum, &current| *sum = current - *sum);
     }
 }
 

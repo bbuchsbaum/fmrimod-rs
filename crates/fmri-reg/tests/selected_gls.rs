@@ -350,3 +350,88 @@ fn excluding_a_run_uses_retained_rank_and_rejects_its_contrast() {
     ));
     assert!(fit.t_contrast(array![0., 1., 0.].view()).is_ok());
 }
+
+#[test]
+fn intermittent_gaps_and_short_mixed_runs_match_dense_innovation_covariance() {
+    use nalgebra::DMatrix;
+    let lengths = vec![35, 7, 13, 6, 21];
+    let rows: Vec<_> = (0..82)
+        .filter(|i| !matches!(i,0|1|10|11|13|18|27|35..=42|46|58|61..=62|70|71))
+        .collect();
+    let selection = ObservationSelection::new(lengths.clone(), rows.clone()).unwrap();
+    let phi = vec![
+        vec![0.4, -0.15, 0.08, -0.04],
+        vec![0.6],
+        vec![-0.55],
+        vec![],
+        vec![0.36, -0.12, 0.06, 0.03, -0.01],
+    ];
+    let n = rows.len();
+    let source = Array2::from_shape_fn((n, 11), |(i, j)| ((i * 7 + j * 3) as f64 * 0.13).sin());
+    let input = source.slice(s![..;-1,..;-2]);
+    for start in [ArStart::Stationary, ArStart::ZeroHistory] {
+        for policy in [GapPolicy::Preserve, GapPolicy::Restart] {
+            let mut invalid = phi.clone();
+            invalid[1][0] = 1.;
+            assert!(SelectedArPlan::new(selection.clone(), invalid, start, policy).is_err());
+            let plan = SelectedArPlan::new(selection.clone(), phi.clone(), start, policy).unwrap();
+            // Independently map unit innovations into observed data. At these
+            // coefficients the impulse response after 256 lags is negligible.
+            let mut covariance = DMatrix::<f64>::zeros(n, n);
+            let mut base = 0;
+            for (&len, coefficients) in lengths.iter().zip(&phi) {
+                let mut impulse = vec![0.; len + 256];
+                impulse[0] = 1.;
+                for t in 1..impulse.len() {
+                    impulse[t] = coefficients
+                        .iter()
+                        .take(t)
+                        .enumerate()
+                        .map(|(k, a)| a * impulse[t - k - 1])
+                        .sum();
+                }
+                assert!(impulse[256..].iter().all(|h| h.abs() < 1e-25));
+                let mut origin = base;
+                let mut previous = None;
+                for (i, &t) in rows
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, t)| (base..base + len).contains(t))
+                {
+                    if policy == GapPolicy::Restart && previous != Some(t) {
+                        origin = t;
+                    }
+                    previous = Some(t + 1);
+                    for (j, &s) in rows[..=i].iter().enumerate().filter(|(_, s)| **s >= origin) {
+                        let horizon = if start == ArStart::Stationary {
+                            256
+                        } else {
+                            s - origin
+                        };
+                        let value = (0..=horizon).map(|k| impulse[k] * impulse[t - s + k]).sum();
+                        covariance[(i, j)] = value;
+                        covariance[(j, i)] = value;
+                    }
+                }
+                base += len;
+            }
+            let y = DMatrix::from_fn(n, input.ncols(), |i, j| input[(i, j)]);
+            let oracle = covariance
+                .cholesky()
+                .unwrap()
+                .l()
+                .solve_lower_triangular(&y)
+                .unwrap();
+            let mut output = Array2::from_elem(source.dim(), f64::NAN);
+            plan.apply_into(input, output.slice_mut(s![..;-1,..;-2]))
+                .unwrap();
+            for ((i, j), &value) in output.slice(s![..;-1,..;-2]).indexed_iter() {
+                assert!(
+                    (value - oracle[(i, j)]).abs() < 2e-12,
+                    "{start:?} {policy:?} {i} {j}"
+                );
+            }
+            assert!(output.slice(s![..,1..;2]).iter().all(|x| x.is_nan()));
+        }
+    }
+}

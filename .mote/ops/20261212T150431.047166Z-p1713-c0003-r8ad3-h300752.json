@@ -1,0 +1,1 @@
+{"actor":"codex-infer1212","entity":"bd-01M9NCH3PT1RQ32V0JFWMZDQN9","kind":"note","note_kind":"progress","op":"20261212T150431.047166Z-p1713-c0003-r8ad3-h300752","text":"Use the isolated qualification branch at fc0473c, avoiding the efficiency worktree. Test matched controls and reselected bootstrap separately.","ts":"2026-12-12T15:04:31.047166Z","v":1}

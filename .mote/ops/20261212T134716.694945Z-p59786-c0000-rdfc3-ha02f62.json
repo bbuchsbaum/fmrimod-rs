@@ -1,0 +1,1 @@
+{"actor":"codex-glm1212","entity":"bd-01M8PC7NKA1CW2QYS516FJWVED","kind":"reserve_open","mode":"exclusive","op":"20261212T134716.694945Z-p59786-c0000-rdfc3-ha02f62","paths":["evidence/afni-reml/STRATA.md","evidence/afni-reml/strata.py","crates/fmri-reg/examples/afni_reml.rs"],"reservation_id":"rv-01M9N842AP5WS72KVJSJ1VGT57","ts":"2026-12-12T13:47:16.694945Z","ttl_s":3600,"v":2}

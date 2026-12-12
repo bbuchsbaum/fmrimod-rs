@@ -36,5 +36,29 @@ Unsupported lag pairs, nonstationary estimates, invalid ranks and insufficient
 budgets produce errors. Inspect those causes when adapting the example. The
 requested AR model does not silently become an IID fit.
 
+## When to use a nominal 95% interval
+
+The [stratified coverage study](https://github.com/bbuchsbaum/fmrimod-rs/blob/18eef8dd8e57f9c014e321a88134df4c45dc6ae5/evidence/afni-reml/qualification/README.md)
+tested one sinusoidal slope under a Gaussian null, with two 90-scan runs,
+run intercepts and 158 retained observations. Each noise regime had 5,000
+independent targets. Known covariance passed in all six regimes.
+
+* With selected-row shared AR(1), use the nominal interval only for the
+  tested white noise and AR(.4) cases with 64 independent representatives
+  matched to the target noise. A mixed pool failed in all six regimes.
+* With exact stationary voxelwise REML at Grid 3 and bounds .8, white noise,
+  ARMA(.45,.25) and AR(.4) passed. At ARMA(.80,.60), coverage was 91.54%.
+  At AR(.95), it was 62.74%. Wider bounds on fresh targets still fell
+  short of the coverage requirement in both regimes.
+* For other settings report the interval as conditional on the fitted noise
+  model. The example above estimates noise from its own four features.
+  It does not reproduce the independent representative experiment.
+
+For nearly collinear designs use the prepared estimands or direct contrast
+methods. They compute uncertainty from the design pseudoinverse. Forming
+a quadratic product from rounded coefficient covariances can lose precision.
+For maps, `Summary::t_map_sample` and `Fit::f_contrast_map` mark a zero
+residual scale with an absent statistic while retaining other voxels.
+
 Next, [request the outputs the group model needs](outputs.md). See the
 [session API](api/fmrimod/session/index.html) for reuse and detachment.

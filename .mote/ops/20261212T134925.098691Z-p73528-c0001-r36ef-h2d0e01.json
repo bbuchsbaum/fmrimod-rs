@@ -1,0 +1,1 @@
+{"actor":"codex-glm1212","entity":"bd-01M8PC6ZPBFRE4TGN14R76E9M8","kind":"note","note_kind":"note","op":"20261212T134925.098691Z-p73528-c0001-r36ef-h2d0e01","text":"Both backends pass analytic t, F, GLS, alias, map and original overflow contracts. See crates/fmri-reg/tests/output.rs.","ts":"2026-12-12T13:49:25.098691Z","v":1}

@@ -5,8 +5,14 @@ import sys
 
 import numpy as np
 
-# Resolve our local staging module before importing the prior experiments.
-import stage
+# Spawned processes inherit the older study's import path. Load this
+# study's pinned staging module by its path before reading any data.
+from importlib.util import module_from_spec, spec_from_file_location
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+spec=spec_from_file_location('paired_stage',here/'stage.py')
+stage=module_from_spec(spec)
+spec.loader.exec_module(stage)
 from interval import geometry, supported
 from physical import ROOT, Library, LAWS, digest
 from assignment import invert

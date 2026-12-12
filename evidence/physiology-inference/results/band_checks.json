@@ -1,0 +1,22 @@
+{
+  "hermite_error": 4.440892098500626e-16,
+  "alias_checks": 32,
+  "sources": {
+    "bands.py": "cb45bfecb899c7b1b7b256ddb205e852996bcd5bd3a32edf8110f18918b90d12",
+    "band_check.py": "f8df57746a6c6eb176d06204552a15dc83d702af399ccf940cceac4e077a4cac",
+    "checks.py": "bb0cd559338ee240fedc31779a119e24368c707dcc8813615e760fd108a770e7",
+    "BANDS.md": "508a0d865aecf3e550f85da326a196b5356ca33a5ca8ad223c062b7834669f6e"
+  },
+  "respiratory": {
+    "latent": 17932.76804733814,
+    "absolute_error": 1.0913936421275139e-11,
+    "max_observed_ratio": 0.6170704778644398,
+    "covariance_error": 5.717648576819556e-15
+  },
+  "heart": {
+    "latent": 26997.889169548627,
+    "absolute_error": 0.0,
+    "max_observed_ratio": 0.5823743046609332,
+    "covariance_error": 1.887379141862766e-14
+  }
+}

@@ -76,6 +76,58 @@ fn shared_ar(
     Ok(())
 }
 
+// A new independent 64-column panel for each target. Cache only quantities
+// determined by the design and lag policy, never the estimated coefficients.
+fn redraw(
+    x: &Array2<f64>,
+    y: &Array2<f64>,
+    selection: ObservationSelection,
+    contrast: &Array2<f64>,
+    path: &str,
+) -> Result<(), Box<dyn Error>> {
+    use fmri_noise::{
+        selected_estimation::{SelectedAr1Estimator, SelectedArEstimator},
+        GapPolicy, Pooling,
+    };
+    use fmri_reg::{GlsModel, LinearModel};
+    use std::io::Read;
+    let ols = LinearModel::new(x.view(), 1e-12)?;
+    let correction = SelectedAr1Estimator::new(
+        x.view(),
+        selection,
+        GapPolicy::Preserve,
+        Pooling::Global,
+        12,
+        1e-12,
+    )
+    .and_then(|c| SelectedArEstimator::new(c, 1));
+    let mut input = fs::File::open(path)?;
+    let mut bytes = vec![0; 4 * x.nrows() * 64];
+    if input.metadata()?.len() != (bytes.len() * y.ncols()) as u64 {
+        return Err("representative panel file length".into());
+    }
+    let mut panel = Array2::zeros((x.nrows(), 64));
+    let mut voxels = Vec::with_capacity(y.ncols());
+    for j in 0..y.ncols() {
+        input.read_exact(&mut bytes)?;
+        for (value, b) in panel.iter_mut().zip(bytes.chunks_exact(4)) {
+            *value = f32::from_le_bytes(b.try_into()?) as f64;
+        }
+        let fit = || -> Result<Value, Box<dyn Error>> {
+            let estimator = correction.as_ref().map_err(|e| e.to_string())?;
+            let residual = &panel - &x.dot(ols.fit(panel.view())?.coefficients());
+            let (plan, diag) = estimator.fit(residual.view())?;
+            let model = GlsModel::new(x.view(), plan, 1e-12)?;
+            let test = model.t_contrast(y.slice(s![.., j..j + 1]), contrast.row(0))?;
+            Ok(json!({"a":diag.coefficients[0][0],"b":0.,
+                "tests":[{"effect":[test.effect[0]],"se":[test.standard_error[0]]}]}))
+        };
+        voxels.push(fit().unwrap_or_else(|e| json!({"status":e.to_string()})));
+    }
+    println!("{}", json!({"voxels":voxels}));
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let path = std::env::args()
         .nth(1)
@@ -110,6 +162,17 @@ fn main() -> Result<(), Box<dyn Error>> {
     let views: Vec<_> = contrasts.iter().map(|m| m.view()).collect();
     let selection = ObservationSelection::new(indices(&f["run_lengths"]), indices(&f["rows"]))?;
     let mode = f["mode"].as_str().ok_or("missing comparison mode")?;
+    if mode == "redraw" {
+        return redraw(
+            &x,
+            &y,
+            selection,
+            contrasts.first().ok_or("missing contrast")?,
+            f["panels"]
+                .as_str()
+                .ok_or("missing representative panels")?,
+        );
+    }
     if mode == "shared_ar" {
         let targets = f["target_features"]
             .as_u64()
@@ -136,6 +199,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         "ols" => RemlSearch::exhaustive([Arma11::new(0., 0.)?])?,
         "fixed" => RemlSearch::exhaustive([Arma11::new(0.75, 0.25)?])?.with_afni_cutoff(0.0001)?,
         "adaptive" => RemlSearch::refined(grid, 0.8, 0.8, false)?.with_afni_cutoff(0.0001)?,
+        "expanded" => RemlSearch::refined(grid, 0.96, 0.96, false)?,
         "exact" => RemlSearch::refined(grid, 0.8, 0.8, false)?,
         _ => return Err("unknown comparison mode".into()),
     };

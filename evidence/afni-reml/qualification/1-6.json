@@ -1,0 +1,94 @@
+{
+  "pair": [
+    0.4,
+    0.0
+  ],
+  "phase": 1,
+  "panel": 6,
+  "rows": 36,
+  "known": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": 0,
+    "reasons": {},
+    "covered": 4734,
+    "wilson": [
+      0.9402291004335007,
+      0.9526848811083962
+    ],
+    "failure_upper": 0.0007677019450571244,
+    "coverage": 0.9468,
+    "joint": 0.9468,
+    "null_rejection": 0.053200000000000025,
+    "bias": -0.0031922522393012906,
+    "empirical_sd": 0.9011963754398123,
+    "mean_se": 0.8916763536080896,
+    "passes": true
+  },
+  "targets_sha256": "5b60d0c6585ad8385931ecbe18ab1d16ece79bd37c45ee0f3758807919cf4c9e",
+  "exact": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": 0,
+    "reasons": {},
+    "covered": 4657,
+    "wilson": [
+      0.92405730403111,
+      0.9380803227306949
+    ],
+    "failure_upper": 0.0007677019450571244,
+    "coverage": 0.9314,
+    "joint": 0.9314,
+    "null_rejection": 0.0686,
+    "bias": -0.0001795565827765568,
+    "empirical_sd": 0.9170733303801919,
+    "mean_se": 0.9270523569614012,
+    "passes": false,
+    "process_seconds": 0.06710945814847946,
+    "mean_ar": 0.36928,
+    "ar_upper": 0.1846,
+    "ar_zero": 0.2798,
+    "ma_boundary": 0.0296,
+    "either_boundary": 0.2142,
+    "prepare_fit_seconds": 0.042575541,
+    "cache_bytes": 196200
+  },
+  "expanded": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": 0,
+    "reasons": {},
+    "covered": 4674,
+    "wilson": [
+      0.9276176956598908,
+      0.9413147107286876
+    ],
+    "failure_upper": 0.0007677019450571244,
+    "coverage": 0.9348,
+    "joint": 0.9348,
+    "null_rejection": 0.06520000000000004,
+    "bias": 0.0023810273071310836,
+    "empirical_sd": 0.9248549921482692,
+    "mean_se": 0.9610397185620583,
+    "passes": false,
+    "process_seconds": 0.06895200000144541,
+    "mean_ar": 0.39177599999999996,
+    "ar_upper": 0.104,
+    "ar_zero": 0.2854,
+    "ma_boundary": 0.0176,
+    "either_boundary": 0.1216,
+    "prepare_fit_seconds": 0.044808457999999995,
+    "cache_bytes": 196200
+  },
+  "cost_ratio": 1.052446004150599,
+  "seed": 20261212,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rust_sha256": "12a6805abbd234de705f714ab35a30015e99867b6c415d18cc34dc0778c347df",
+  "hashes": {
+    "STRATA.md": "0a75096e4542d89fe3f70a6875ef0a4ee0f2f3dd287148b13f624bfe8ac0fe58",
+    "strata.py": "f188d20cb2acd29b9dabe5e28a8151c4743ef7c723f3ef628d563c4ce52a5ac7",
+    "reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+    "calibration.py": "1fb9e2237bee8d9acbfe1bf1bad5a02b366b6e72dd2bf9e7f6e62e434e92d3fd"
+  }
+}

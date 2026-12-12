@@ -1,5 +1,7 @@
 # First-level GLM contrasts and AR inference
 
+[Completed study and numerical checks, December 12, 2026](../evidence/afni-reml/qualification/README.md)
+
 Fix the two reproducible contrast failures first. The existing solver already fits ordinary designs accurately and quickly. A second, independent repair brings the full-grid AR estimator into agreement with the rank selected by OLS. The scientific decision is which noise models, designs and censoring patterns support a nominal 95% interval.
 
 | Deliverable | Mote issue | Start condition |

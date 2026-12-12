@@ -1,0 +1,133 @@
+{
+  "pair": [
+    0.4,
+    0.0
+  ],
+  "phase": 0,
+  "panel": 7,
+  "rows": 72,
+  "known": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": 0,
+    "reasons": {},
+    "covered": 4748,
+    "wilson": [
+      0.9431834964737694,
+      0.9553261859372354
+    ],
+    "failure_upper": 0.0007677019450571244,
+    "coverage": 0.9496,
+    "joint": 0.9496,
+    "null_rejection": 0.0504,
+    "bias": -0.0028488347797904494,
+    "empirical_sd": 0.20218960682589307,
+    "mean_se": 0.20140903722097975,
+    "passes": true
+  },
+  "targets_sha256": "cfa40cd05cdd16ab1ba18410349e9f01d601908c73c06242e1da1edae42356de",
+  "exact": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": 0,
+    "reasons": {},
+    "covered": 4748,
+    "wilson": [
+      0.9431834964737694,
+      0.9553261859372354
+    ],
+    "failure_upper": 0.0007677019450571244,
+    "coverage": 0.9496,
+    "joint": 0.9496,
+    "null_rejection": 0.0504,
+    "bias": -0.0027919428929535227,
+    "empirical_sd": 0.20219175862273042,
+    "mean_se": 0.21176470254282084,
+    "passes": true,
+    "process_seconds": 0.10077454196289182,
+    "mean_ar": 0.35818,
+    "ar_upper": 0.1556,
+    "ar_zero": 0.2024,
+    "ma_boundary": 0.0676,
+    "either_boundary": 0.2232,
+    "prepare_fit_seconds": 0.07599570800000001,
+    "cache_bytes": 384552
+  },
+  "pooled": {
+    "attempts": 5000,
+    "delivered": 0,
+    "failures": 5000,
+    "reasons": {
+      "invalid noise input: unsupported selected lag: reduce explicit lag budget or change selection": 5000
+    },
+    "covered": 0,
+    "wilson": [
+      null,
+      null
+    ],
+    "failure_upper": 1.0,
+    "coverage": null,
+    "joint": 0.0,
+    "null_rejection": null,
+    "bias": null,
+    "empirical_sd": null,
+    "mean_se": null,
+    "passes": false,
+    "process_seconds": 0.050745459040626884,
+    "representatives_sha256": "2b6be300aa4a828b0859257279a52f4e76d6a3c8dcc2e19aaee2c2a8a0707fa9"
+  },
+  "conditional": {
+    "attempts": 5000,
+    "delivered": 0,
+    "failures": 5000,
+    "reasons": {
+      "invalid noise input: unsupported selected lag: reduce explicit lag budget or change selection": 5000
+    },
+    "covered": 0,
+    "wilson": [
+      null,
+      null
+    ],
+    "failure_upper": 1.0,
+    "coverage": null,
+    "joint": 0.0,
+    "null_rejection": null,
+    "bias": null,
+    "empirical_sd": null,
+    "mean_se": null,
+    "passes": false
+  },
+  "matched": {
+    "attempts": 5000,
+    "delivered": 0,
+    "failures": 5000,
+    "reasons": {
+      "invalid noise input: unsupported selected lag: reduce explicit lag budget or change selection": 5000
+    },
+    "covered": 0,
+    "wilson": [
+      null,
+      null
+    ],
+    "failure_upper": 1.0,
+    "coverage": null,
+    "joint": 0.0,
+    "null_rejection": null,
+    "bias": null,
+    "empirical_sd": null,
+    "mean_se": null,
+    "passes": false,
+    "process_seconds": 0.05978650017641485,
+    "representatives_sha256": "c8004f3c85f523d829d5ccb98ae36076b8229ff62ed3a87dd6a018a3c37fc9c5"
+  },
+  "seed": 20261212,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rust_sha256": "12a6805abbd234de705f714ab35a30015e99867b6c415d18cc34dc0778c347df",
+  "hashes": {
+    "STRATA.md": "0a75096e4542d89fe3f70a6875ef0a4ee0f2f3dd287148b13f624bfe8ac0fe58",
+    "strata.py": "f188d20cb2acd29b9dabe5e28a8151c4743ef7c723f3ef628d563c4ce52a5ac7",
+    "reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+    "calibration.py": "1fb9e2237bee8d9acbfe1bf1bad5a02b366b6e72dd2bf9e7f6e62e434e92d3fd"
+  }
+}

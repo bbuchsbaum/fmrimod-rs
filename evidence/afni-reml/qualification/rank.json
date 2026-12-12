@@ -1,0 +1,136 @@
+{
+  "candidate": "4bc1b0b1e0d21efcafc6569c9efd05ee8e904a66",
+  "fixture_sha256": "2c259cddd5a205108224ee8e163640756bb3c17e864e7f586443c4105491fda2",
+  "provider": {
+    "commit": "ca27f2772bb4675573fae717a992c993c2f986c8",
+    "archive_sha256": "26e2e476ee489b8f50ace39abeadd7502e72f6b827a17ccc32618f3d2063edfa",
+    "version": "0.3.3",
+    "binary_sha256": "2f0ed88348aa2d174ac052467983c07394ba9dca2208e1c1384af1b8c79a2f36",
+    "generator_sha256": "7261165d37502d741f487fa2ce4f6e211009df86fe99d85a665a096de10462ef",
+    "R": "R version 4.5.1 (2025-06-13)"
+  },
+  "test_sha256": "0b32386ec02e5b91949dc9e9f21c6ebe354adabc69d6e9d93bbe502a5f50357e",
+  "blas": "Accelerate",
+  "lapack": "3.12.1",
+  "command": "cargo test --locked --release -p fmri-reg --features accelerate,dataset --test arp --test output --test contracts -- --nocapture --test-threads=1",
+  "order_one_sequence": [
+    "estimate_ar1",
+    "estimate_ar"
+  ],
+  "order_two_sequence": [
+    "estimate_ar"
+  ],
+  "max_abs": {
+    "rank2-order1": {
+      "phi": [
+        7.549516567451064e-15,
+        7.549516567451064e-15
+      ],
+      "effect": [
+        1.1449174941446927e-15,
+        1.1449174941446927e-15
+      ],
+      "se": [
+        9.71445146547012e-17,
+        9.71445146547012e-17
+      ],
+      "t": [
+        2.4202861936828413e-14,
+        2.4202861936828413e-14
+      ],
+      "p": [
+        9.50350909079134e-14,
+        9.50350909079134e-14
+      ]
+    },
+    "rank2-order2": {
+      "phi": [
+        6.328271240363392e-14
+      ],
+      "effect": [
+        1.547373340571312e-15
+      ],
+      "se": [
+        7.979727989493313e-16
+      ],
+      "t": [
+        3.699818229563334e-14
+      ],
+      "p": [
+        4.6629367034256575e-14
+      ]
+    },
+    "rank3-order1": {
+      "phi": [
+        1.6620038678638593e-13,
+        1.6620038678638593e-13
+      ],
+      "effect": [
+        2.493081250297402e-08,
+        2.493081250297402e-08
+      ],
+      "se": [
+        6.59776192013517e-11,
+        6.597218951687189e-11
+      ],
+      "t": [
+        9.031551064797583e-07,
+        9.031551014837547e-07
+      ],
+      "p": [
+        6.519447522945754e-07,
+        6.519447522945754e-07
+      ]
+    },
+    "rank3-order2": {
+      "phi": [
+        2.7695623572299155e-12
+      ],
+      "effect": [
+        2.806358809269785e-08
+      ],
+      "se": [
+        2.7369224941953263e-11
+      ],
+      "t": [
+        2.406917440800349e-06
+      ],
+      "p": [
+        1.851649328421523e-06
+      ]
+    }
+  },
+  "absolute_limits": {
+    "rank2": {
+      "phi": 1e-10,
+      "effect": 1e-08,
+      "se": 1e-10,
+      "t": 1e-07,
+      "p": 1e-07
+    },
+    "rank3": {
+      "phi": 1e-08,
+      "effect": 1e-07,
+      "se": 1e-08,
+      "t": 1e-05,
+      "p": 1e-05
+    }
+  },
+  "ar4": {
+    "source_sha256": "41701138c2aef4adc09905e88071a6942cb3468f0d57b18d710c756b55febe44",
+    "fixture_sha256": "7172e6ef880034c9fcfb3254b5da619f49582a34dd148e7677810e4d304f4676",
+    "corrected_pooling": [
+      "run",
+      "global"
+    ],
+    "quantities": [
+      "phi",
+      "Xw",
+      "Yw",
+      "beta",
+      "variance"
+    ],
+    "max_abs": 0,
+    "atol": 1e-12
+  }
+}

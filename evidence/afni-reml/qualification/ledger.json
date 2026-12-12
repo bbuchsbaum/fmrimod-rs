@@ -1,0 +1,99 @@
+{
+  "candidate": "4bc1b0b1e0d21efcafc6569c9efd05ee8e904a66",
+  "comparison": "c16c254873c9dbf702b1ce98122863329bc78c80",
+  "protocol_commit": "6e7fa07f23a7643a63f650aaba1f7528023b3c60",
+  "source_hashes": {
+    "Cargo.lock": "bbe832addc0e0253ba486dd6919a31653e94cf9601d01dd5551db9b70db9839b",
+    "crates/fmri-reg/src/lib.rs": "60cdb735f9906b66b3cf573f94702f3dfe4163c8eef5c20963138eaefd9cb9ae",
+    "crates/fmri-reg/src/output.rs": "58d9c33a85de910ae6a51060875957b0ef2d51bfe6fc533e2b329f341cf0dd0a",
+    "crates/fmri-reg/src/reml.rs": "7388541ad12525892f859058f2717032adda80096c33afdd3e810d2df2622fe3",
+    "crates/fmri-reg/tests/output.rs": "4fb64e3e57e5f22e317ca90e1b1502cd8fcc6ff23d36f9213a6b67de783ac766",
+    "crates/fmri-reg/tests/arp.rs": "0b32386ec02e5b91949dc9e9f21c6ebe354adabc69d6e9d93bbe502a5f50357e",
+    "crates/fmri-reg/examples/afni_reml.rs": "0427667b2d50494e414d781824cdb80cfa9f0e44516dbfed9d9268e575dc1d92",
+    "crates/fmri-reg/examples/stream_reml.rs": "4e66784ed89d4c5076feb2b1ca511b1a85ac6013bc34b784c7e077d60de1b984",
+    "crates/fmri-reg/examples/repeat_contrasts.rs": "90dac9e5ce79bd280f80203b04c742ff2baf625c97800493add5a6ce06a14925",
+    "crates/fmri-noise/src/correction.rs": "f7d61422b5f20421705369dde7adc4d1871c0be3142a9e43bb8b66d79c221be6",
+    "crates/fmrimod/src/session.rs": "b3555652c104d2dde7341d477d8ec9acf6554680dd335a5b41c332f27dc2fe1e",
+    "evidence/afni-reml/benchmark.py": "1a13d2bb1c5c19418a928fd8954348a58ea45dbaba433c732cf401b96fd43e08",
+    "evidence/afni-reml/compare_paths.py": "ea4321ab04213025277a8de3cf76cf6c2233d5e1e062bffa806dfac7c822e737",
+    "evidence/afni-reml/strata.py": "f188d20cb2acd29b9dabe5e28a8151c4743ef7c723f3ef628d563c4ce52a5ac7",
+    "evidence/afni-reml/STRATA.md": "0a75096e4542d89fe3f70a6875ef0a4ee0f2f3dd287148b13f624bfe8ac0fe58",
+    "evidence/afni-reml/qualification/peer.py": "c1abf01459e54392e5d84dcd7563e07e1354957f24f441f6b367896cc72c8f71",
+    "evidence/afni-reml/qualification/check.py": "49881ecc1b600e84364c60709fcb88871f7cff3c6e56deb7247d1bce1d82d445",
+    "evidence/afni-reml/qualification/cosine.R": "0328192f30b4ef8bde8410385a8b7ca7527eadf3bce4867d8b182746a75bc5f0"
+  },
+  "rustc": "1.91.1",
+  "architecture": "macOS arm64",
+  "python": "3.12.11",
+  "python_packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "nibabel": "5.5.0",
+    "nilearn": "0.12.1"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "VECLIB_MAXIMUM_THREADS": 1,
+    "coverage_workers": 1,
+    "whole_brain_workers": 8
+  },
+  "afni_archive_sha256": "2034403bfde711afba01fafd58a03bed60885db000b9a1a8b773124e586dc87a",
+  "commands": "REPRODUCE.md",
+  "checks": [
+    {
+      "issue": "bd-01M8PC6ZPBFRE4TGN14R76E9M8",
+      "api": "Fit and FitView t_contrast, f_contrast, f_contrast_map, prepared Summary::t_map_sample",
+      "oracle": "Walsh identity, R QR, Nilearn equivalent basis, dense Cholesky coloring",
+      "scope": "Portable and Accelerate OLS and stationary GLS",
+      "tolerance": "SE relative 1e-6, p absolute 1e-6, F relative 1e-11",
+      "receipt": [
+        "peer.json",
+        "cosine.json"
+      ]
+    },
+    {
+      "issue": "bd-01M8PC7D6Z2WWXP1K3AFWNSDR1",
+      "api": "GlsModel::estimate_ar1, estimate_ar and SubjectSession EstimateAr",
+      "oracle": "source-built fmriAR fixed order and independent R dense GLS",
+      "scope": "two rank thresholds and AR orders 1 and 2. Session cache and df tested separately",
+      "tolerance": "rank.json absolute_limits",
+      "receipt": "rank.json"
+    },
+    {
+      "issue": "bd-01M8PC7NKA1CW2QYS516FJWVED",
+      "api": "selected shared AR(1), RemlSearch::refined",
+      "oracle": "dense stationary GLS, independent Wilson intervals",
+      "scope": "STRATA.md",
+      "tolerance": "coverage interval within .93 to .97 and failure upper <= .01",
+      "receipt": [
+        "dense.json",
+        "0-0.json",
+        "0-1.json",
+        "0-2.json",
+        "0-3.json",
+        "0-4.json",
+        "0-5.json",
+        "0-6.json",
+        "0-7.json",
+        "1-2.json",
+        "1-3.json",
+        "1-5.json",
+        "1-6.json"
+      ]
+    },
+    {
+      "issue": "bd-01M61EFA1H1RW1P6GA0VS33VS0",
+      "api": "BoundReml::run_reader and PreparedReml::fit_block",
+      "oracle": "native AFNI 26.3.16 and paired exact voxel field equality",
+      "scope": "300x32x50000 and public two-run BART numerical replay",
+      "tolerance": "AFNI atol 3e-5, rtol 2e-4, wall-clock thresholds informational only",
+      "receipt": [
+        "base-afni.json",
+        "cand-afni.json",
+        "paths.json",
+        "smoke16.json",
+        "bart.json"
+      ]
+    }
+  ]
+}

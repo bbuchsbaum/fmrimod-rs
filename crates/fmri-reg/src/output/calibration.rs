@@ -212,12 +212,12 @@ impl BootstrapDesign {
     /// covariance gets the same draws, independent of all target observations.
     /// The factor budget excludes the innovation bank, simulated block and
     /// one sorted vector of statistics per distinct selected pair.
-    pub fn prepare<'a>(
+    pub fn prepare<'a, 'draws>(
         &'a self,
         search: &'a RemlSearch,
         factor_bytes: usize,
-        innovations: ArrayView2<'a, f64>,
-    ) -> Result<RemlBootstrap<'a>> {
+        innovations: ArrayView2<'draws, f64>,
+    ) -> Result<RemlBootstrap<'a, 'draws>> {
         if innovations.nrows() != self.selection.retained_indices().len()
             || innovations.ncols() < 19
             || innovations.iter().any(|x| !x.is_finite())
@@ -237,14 +237,14 @@ impl BootstrapDesign {
 /// the unknown overall scale. Translation by design columns leaves residual
 /// selection unchanged, so zero coefficients suffice under the Gaussian null.
 /// Calibration uses the fitted covariance and can still fail near boundaries.
-pub struct RemlBootstrap<'a> {
+pub struct RemlBootstrap<'a, 'draws> {
     model: PreparedReml<'a>,
     selection: &'a ObservationSelection,
-    innovations: ArrayView2<'a, f64>,
+    innovations: ArrayView2<'draws, f64>,
     cache: Vec<(Arma11, Reference)>,
 }
 
-impl RemlBootstrap<'_> {
+impl RemlBootstrap<'_, '_> {
     /// Number of distinct fitted pairs already simulated for this preparation.
     pub fn cached_pairs(&self) -> usize {
         self.cache.len()

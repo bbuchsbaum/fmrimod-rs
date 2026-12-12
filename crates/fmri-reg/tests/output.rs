@@ -633,3 +633,104 @@ fn analytic_map_statistics_keep_valid_voxels_beside_zero_scale() {
         Err(FitError::NotEstimable)
     ));
 }
+
+#[test]
+fn rank_cutoff_cannot_make_an_aliased_effect_estimable() {
+    use fmri_noise::{Arma11, ObservationSelection};
+    use fmri_reg::reml::{RemlDesign, RemlSearch, RemlVoxel};
+
+    let u = |i: usize| if i % 2 == 0 { 1. } else { -1. };
+    let y = Array2::from_shape_fn((128, 1), |(i, _)| 0.5 + 2. * u(i) + 0.25 * u(i / 2));
+    let selection = ObservationSelection::new(vec![64; 2], (0..128).collect()).unwrap();
+    let search = RemlSearch::exhaustive([Arma11::new(0., 0.).unwrap()]).unwrap();
+    for tol in [0.1, 1e-12] {
+        for order in [[0, 1, 2], [2, 0, 1], [1, 2, 0]] {
+            let x = Array2::from_shape_fn((128, 3), |(i, j)| if order[j] == 0 { 1. } else { u(i) });
+            let lm = LinearModel::new(x.view(), tol).unwrap();
+            let plan = Ar1Plan::new(vec![64; 2], vec![0.4; 2], FirstSample::Stationary).unwrap();
+            let gls = GlsModel::new(x.view(), plan, tol).unwrap();
+            assert_eq!((lm.rank(), gls.rank()), (2, 2));
+            for scale in [1., -1e-90, 1e90] {
+                let weights = |which: usize| {
+                    Array2::from_shape_fn((1, 3), |(_, j)| {
+                        if order[j] == which || (which == 3 && order[j] != 0) {
+                            scale
+                        } else {
+                            0.
+                        }
+                    })
+                };
+                for j in [1, 2] {
+                    let bad = weights(j);
+                    for fit in [lm.fit(y.view()).unwrap(), gls.fit(y.view()).unwrap()] {
+                        assert!(matches!(
+                            fit.t_contrast(bad.row(0)),
+                            Err(FitError::NotEstimable)
+                        ));
+                        assert!(matches!(
+                            fit.f_contrast(bad.view()),
+                            Err(FitError::NotEstimable)
+                        ));
+                        assert!(matches!(
+                            fit.f_contrast_map(bad.view()),
+                            Err(FitError::NotEstimable)
+                        ));
+                    }
+                    for mode in [Uncertainty::None, Uncertainty::Marginal, Uncertainty::Joint] {
+                        let request = spec(bad.clone(), mode);
+                        assert!(matches!(
+                            lm.prepare_outputs(&request),
+                            Err(FitError::NotEstimable)
+                        ));
+                        assert!(matches!(
+                            gls.prepare_outputs(&request),
+                            Err(FitError::NotEstimable)
+                        ));
+                    }
+                    assert!(matches!(
+                        RemlDesign::new(x.view(), selection.clone(), &[bad.view()], None, tol),
+                        Err(FitError::NotEstimable)
+                    ));
+                }
+                // An exact alias has no discarded signal that would justify
+                // accepting even a small, detectable unidentified component.
+                let almost = weights(3) + 1e-9 * weights(1);
+                assert!(matches!(
+                    lm.t_contrast(y.view(), almost.row(0)),
+                    Err(FitError::NotEstimable)
+                ));
+                assert!(matches!(
+                    RemlDesign::new(x.view(), selection.clone(), &[almost.view()], None, tol),
+                    Err(FitError::NotEstimable)
+                ));
+                let good = weights(3);
+                let request = spec(good.clone(), Uncertainty::Joint);
+                lm.prepare_outputs(&request).unwrap();
+                gls.prepare_outputs(&request).unwrap();
+                for fit in [lm.fit(y.view()).unwrap(), gls.fit(y.view()).unwrap()] {
+                    let t = fit.t_contrast(good.row(0)).unwrap();
+                    let f = fit.f_contrast(good.view()).unwrap().statistic[0];
+                    close(f, t.statistic[0].powi(2), 1e-11);
+                    close(
+                        f,
+                        fit.f_contrast_map(good.view()).unwrap().statistic[0].unwrap(),
+                        1e-11,
+                    );
+                }
+                let design =
+                    RemlDesign::new(x.view(), selection.clone(), &[good.view()], None, tol)
+                        .unwrap();
+                let fit = design.fit_block(y.view(), &search).unwrap();
+                let RemlVoxel::Fit { tests, .. } = &fit.voxels[0] else {
+                    panic!("unexpected REML status")
+                };
+                // Two orthogonal columns, RSS = 128/16 and df = 126.
+                close(tests[0].effects[0] / scale, 2., 1e-11);
+                close(tests[0].f, 64. * 126., 1e-11);
+                let t = lm.t_contrast(y.view(), good.row(0)).unwrap();
+                close(t.effect[0] / scale, 2., 1e-11);
+                close(t.statistic[0], tests[0].t[0], 1e-11);
+            }
+        }
+    }
+}

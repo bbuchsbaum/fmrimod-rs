@@ -38,7 +38,8 @@ pub struct LinearModel {
     covariance: Array2<f64>,
     row_space: Array2<f64>,
     rank: usize,
-    tolerance: f64,
+    estimability_tolerance: f64,
+    hypothesis_tolerance: f64,
     backend: MatrixBackend,
 }
 
@@ -150,8 +151,36 @@ fn factor_design(
     Ok((svd, rank))
 }
 
+// For exact aliases allow only projection roundoff. A genuinely nonzero
+// discarded direction can rotate the fitted subspace slightly after whitening.
+// Bound that extra allowance by both the relative spectral error of the
+// truncated design and sqrt(eps), where the lost squared length is one eps.
+// A loose user rank cutoff must never authorize a large unidentified component.
+fn estimability_tolerance(columns: usize, singular: &[f64], rank: usize) -> f64 {
+    let roundoff = 64. * f64::EPSILON * columns.max(8) as f64;
+    let discarded = singular.get(rank).copied().unwrap_or(0.) / singular[0];
+    roundoff.max(discarded.min(f64::EPSILON.sqrt()))
+}
+
+// Rows are scaled by their largest absolute weight before taking norms.
+fn check_row_space(tolerance: f64, error: f64, norm: f64) -> Result<()> {
+    if !error.is_finite() || !norm.is_finite() || norm == 0. {
+        return Err(FitError::Invalid("invalid contrast projection"));
+    }
+    if error > tolerance * norm {
+        return Err(FitError::NotEstimable);
+    }
+    Ok(())
+}
+
 impl LinearModel {
-    /// Prepare a design; 1e-12 is a useful relative tolerance for well-scaled f64 designs.
+    /// Prepare a design. A relative tolerance of 1e-12 suits well-scaled f64 designs.
+    /// The cutoff selects the design and joint hypothesis ranks. Each nonzero
+    /// contrast must independently lie in the retained row space, with relative
+    /// Euclidean projection error bounded by the larger of projection roundoff
+    /// (64 times machine epsilon times max(8, columns)) and the relative first
+    /// discarded singular value capped at the square root of machine epsilon.
+    /// This test is independent of the requested rank cutoff for a fixed rank.
     pub fn new(design: ArrayView2<'_, f64>, relative_tolerance: f64) -> Result<Self> {
         let (n, p) = design.dim();
         let (svd, rank) = factor_design(design, relative_tolerance)?;
@@ -186,7 +215,8 @@ impl LinearModel {
             covariance,
             row_space,
             rank,
-            tolerance: relative_tolerance.max(64.0 * f64::EPSILON),
+            estimability_tolerance: estimability_tolerance(p, svd.singular_values.as_slice(), rank),
+            hypothesis_tolerance: relative_tolerance.max(64.0 * f64::EPSILON),
             backend: MatrixBackend::default(),
         })
     }
@@ -326,10 +356,11 @@ impl LinearModel {
         let normalized = &c / scale;
         let projection = self.row_space.dot(&normalized);
         let error = (&projection - &normalized).mapv(|x| x * x).sum().sqrt();
-        if error > self.tolerance * 8.0 * normalized.dot(&normalized).sqrt() {
-            return Err(FitError::NotEstimable);
-        }
-        Ok(())
+        check_row_space(
+            self.estimability_tolerance,
+            error,
+            normalized.dot(&normalized).sqrt(),
+        )
     }
     pub fn t_contrast(
         &self,
@@ -478,7 +509,7 @@ impl FitView<'_, '_> {
         let singular = svd.singular_values;
         if singular
             .iter()
-            .any(|s| !s.is_finite() || *s <= singular[0] * self.model.tolerance)
+            .any(|s| !s.is_finite() || *s <= singular[0] * self.model.hypothesis_tolerance)
         {
             return Err(dependent());
         }

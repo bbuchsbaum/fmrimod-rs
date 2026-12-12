@@ -233,6 +233,7 @@ struct Best {
 impl RemlDesign {
     /// The number of rows must match the selection. Baseline columns describe
     /// the nested null model for the optional full F statistic.
+    /// Rank selection and contrast estimability follow [`crate::LinearModel::new`].
     pub fn new(
         selected_design: ArrayView2<'_, f64>,
         selection: ObservationSelection,
@@ -245,6 +246,8 @@ impl RemlDesign {
             return Err(FitError::Invalid("REML design does not match selection"));
         }
         let (design, rank) = crate::factor_design(selected_design, relative_tolerance)?;
+        let estimability =
+            crate::estimability_tolerance(p, design.singular_values.as_slice(), rank);
         let u = design.u.unwrap().columns(0, rank).into_owned();
         let vt = design.v_t.unwrap().rows(0, rank).into_owned();
         let lift = DMatrix::from_fn(p, rank, |i, j| vt[(j, i)] / design.singular_values[j]);
@@ -257,15 +260,19 @@ impl RemlDesign {
                     ));
                 }
                 let c = DMatrix::from_fn(c.nrows(), p, |i, j| c[(i, j)]);
-                let error = &c - &c * vt.transpose() * &vt;
-                for (row, e) in c.row_iter().zip(error.row_iter()) {
-                    let norm = row.norm();
-                    if norm == 0. || !norm.is_finite() || !e.norm().is_finite() {
-                        return Err(FitError::Invalid("invalid REML contrast row norm"));
+                // Test unit-scaled rows without forming a p by p projector.
+                // Keep the original units when reporting effects and errors.
+                let mut scaled = c.transpose();
+                for mut row in scaled.column_iter_mut() {
+                    let scale = row.amax();
+                    if scale == 0. {
+                        return Err(FitError::Invalid("zero REML contrast row"));
                     }
-                    if e.norm() > 8. * relative_tolerance.max(64. * f64::EPSILON) * norm {
-                        return Err(FitError::NotEstimable);
-                    }
+                    row /= scale;
+                }
+                let error = &scaled - vt.transpose() * (&vt * &scaled);
+                for (row, e) in scaled.column_iter().zip(error.column_iter()) {
+                    crate::check_row_space(estimability, e.norm(), row.norm())?;
                 }
                 let mapped = c * &lift;
                 if mapped.iter().any(|x| !x.is_finite()) {

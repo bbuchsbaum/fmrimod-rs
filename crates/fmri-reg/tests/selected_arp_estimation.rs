@@ -3,7 +3,9 @@ use fmri_noise::{
     GapPolicy, ObservationSelection, Pooling, WhiteningPlan,
 };
 use fmri_reg::{
-    selected_estimation::{estimate_selected_ar, SelectedArOptions},
+    selected_estimation::{
+        estimate_selected_ar, estimate_selected_ar_parameters, SelectedArOptions,
+    },
     GlsModel, LinearModel,
 };
 use ndarray::{array, s, Array2};
@@ -130,7 +132,47 @@ fn independent_r_orders_two_to_four_and_diagnostics() {
         )
         .unwrap();
         let ys = selected.select(y.view()).unwrap();
+        let params = estimate_selected_ar_parameters(
+            xs.view(),
+            ys.clone(),
+            &SelectedArOptions {
+                selection: selected.clone(),
+                gaps,
+                pooling,
+                order,
+                max_lag: 5,
+                relative_tolerance: 1e-12,
+            },
+        )
+        .unwrap();
+        assert_eq!(params.coefficients, estimated.diagnostics.coefficients);
+        assert_eq!(params.design_rank, 3);
+        close(
+            params.pair_counts.iter().flatten().map(|&v| v as f64),
+            vector(&case["pair_counts"]),
+            1e-13,
+        );
+        close(
+            params
+                .corrected_acvf
+                .iter()
+                .flatten()
+                .map(|v| v * params.residual_scale.powi(2)),
+            vector(&case["gamma"]),
+            2e-10,
+        );
+        close(
+            params.yule_walker_condition.iter().copied(),
+            vector(&case["conditions"]),
+            2e-10,
+        );
+        close(
+            params.innovation_variance_fraction.iter().copied(),
+            vector(&case["innovation_fraction"]),
+            2e-10,
+        );
         let fit = estimated.model.fit(ys.view()).unwrap();
+        assert_eq!(fit.residual_df(), xs.nrows() - 3);
         close(
             fit.coefficients().iter().copied(),
             matrix(&case["beta"]).iter().copied(),

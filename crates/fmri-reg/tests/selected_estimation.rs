@@ -108,6 +108,16 @@ fn selected_correction_and_fgls_match_independent_dense_r() {
         );
         let ys = selected.select(y.view()).unwrap();
         let fitted = fit.model.fit(ys.view()).unwrap();
+        assert_eq!(fit.diagnostics.design_rank, 3);
+        assert_eq!(fit.diagnostics.pair_counts, d.pair_counts);
+        assert_eq!(fitted.residual_df(), ys.nrows() - 3);
+        let mut actual = ys.clone();
+        estimator.residualize_into(actual.view_mut()).unwrap();
+        close(
+            actual.iter().copied(),
+            matrix(&case["residual"]).iter().copied(),
+            2e-11,
+        );
         close(
             fitted.coefficients().iter().copied(),
             matrix(&case["beta"]).iter().copied(),
@@ -438,4 +448,45 @@ fn nonstationary_corrected_estimates_are_errors_not_clipped() {
             "nonstationary corrected selected AR1 estimate; no clipping or fallback"
         ))
     ));
+}
+
+#[test]
+fn selected_residuals_follow_the_retained_walsh_basis() {
+    let n = 128;
+    let sign = |i: usize| if i.is_multiple_of(2) { 1. } else { -1. };
+    let rows = ObservationSelection::new(vec![64; 2], (0..n).collect()).unwrap();
+    let x = Array2::from_shape_fn((n, 3), |(i, j)| match j {
+        0 => 1.,
+        1 => sign(i) + 1e-8 * sign(i / 2),
+        _ => sign(i) - 1e-8 * sign(i / 2),
+    });
+    for (tolerance, rank) in [(1e-6, 2), (1e-12, 3)] {
+        let estimator = SelectedAr1Estimator::new(
+            x.view(),
+            rows.clone(),
+            GapPolicy::Preserve,
+            Pooling::Global,
+            4,
+            tolerance,
+        )
+        .unwrap();
+        let mut y = Array2::from_shape_fn((n, 3), |(i, j)| {
+            1. + sign(i) + 0.3 * sign(i / 2) + (j + 1) as f64 * sign(i / 4)
+        });
+        estimator.residualize_into(y.view_mut()).unwrap();
+        for ((i, j), &v) in y.indexed_iter() {
+            let expected =
+                (j + 1) as f64 * sign(i / 4) + if rank == 2 { 0.3 * sign(i / 2) } else { 0. };
+            let max_error = if rank == 2 { 1e-12 } else { 1e-7 };
+            assert!(
+                (v - expected).abs() < max_error,
+                "rank {rank}, row {i}, feature {j}"
+            );
+        }
+        assert!(estimator
+            .residualize_into(Array2::zeros((n - 1, 1)).view_mut())
+            .is_err());
+        y[(3, 0)] = f64::INFINITY;
+        assert!(estimator.residualize_into(y.view_mut()).is_err());
+    }
 }

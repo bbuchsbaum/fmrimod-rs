@@ -761,3 +761,104 @@ fn selected_noise_estimation_uses_declared_subset_and_reports_conditional_fit() 
     }
     assert!(analysis.update(vec![request]).is_err());
 }
+
+#[test]
+fn selected_session_applies_estimates_to_fit_rows_for_every_policy() {
+    use fmrimod::{
+        noise::{GapPolicy, ObservationSelection, SelectedArPlan},
+        regression::{
+            selected_estimation::{estimate_selected_ar, SelectedArOptions},
+            GlsModel,
+        },
+        session::SelectedNoise,
+    };
+    let (_fixture, sources) = fixture();
+    let sources = &sources[..1];
+    let original = sources[0].load(usize::MAX).unwrap();
+    let runs = vec![32, 32];
+    let fit = ObservationSelection::new(
+        runs.clone(),
+        (0..64).filter(|&i| i != 3 && i != 50).collect(),
+    )
+    .unwrap();
+    let subset = ObservationSelection::new(
+        runs,
+        fit.retained_indices()
+            .iter()
+            .copied()
+            .filter(|&i| i != 17 && i != 34)
+            .collect(),
+    )
+    .unwrap();
+    let features: Vec<_> = (0..64).rev().collect();
+    let sample = original.data().select(ndarray::Axis(1), &features);
+    for (order, pooling) in [(1, Pooling::Global), (3, Pooling::Run)] {
+        for gaps in [GapPolicy::Preserve, GapPolicy::Restart] {
+            for noise_rows in [None, Some(fit.clone()), Some(subset.clone())] {
+                let mut request = requests(sources, 1., false).pop().unwrap();
+                let noise = noise_rows.as_ref().unwrap_or(&fit);
+                let oracle = estimate_selected_ar(
+                    request.model.design.view(),
+                    sample.view(),
+                    SelectedArOptions {
+                        selection: noise.clone(),
+                        gaps,
+                        pooling,
+                        order,
+                        max_lag: 4,
+                        relative_tolerance: 1e-12,
+                    },
+                )
+                .unwrap();
+                let plan = SelectedArPlan::new(
+                    fit.clone(),
+                    oracle.diagnostics.coefficients.clone(),
+                    ArStart::Stationary,
+                    gaps,
+                )
+                .unwrap();
+                let design = fit.select(request.model.design.view()).unwrap();
+                let model = GlsModel::new(design.view(), plan, 1e-12).unwrap();
+                request.model.noise = NoisePolicy::Selected {
+                    selection: fit.clone(),
+                    noise: SelectedNoise::EstimateAr {
+                        noise_rows,
+                        order,
+                        correction_max_lag: 4,
+                        pooling,
+                        gaps,
+                        feature_indices: features.clone(),
+                    },
+                };
+                let mut analysis =
+                    CohortAnalysis::new(subjects(sources, vec![request]), policy()).unwrap();
+                let y = fit.select(original.data()).unwrap();
+                let receipt = analysis
+                    .run(|_, output, compiled| {
+                        let r = output.receipt();
+                        assert_eq!(r.residual_df, fit.retained_indices().len() - 2);
+                        assert_eq!(r.original_observations.as_ref(), original.observation_ids());
+                        let d = r.selected_noise_diagnostics.as_ref().unwrap();
+                        assert_eq!(d.design_rank, 2);
+                        assert_eq!(d.pair_counts, oracle.diagnostics.pair_counts);
+                        assert_eq!(d.coefficients, oracle.diagnostics.coefficients);
+                        let prep = model.prepare_outputs(compiled.output()).unwrap();
+                        let mut workspace = prep.workspace(y.ncols()).unwrap();
+                        let expected = prep.run_into(y.view(), &mut workspace).unwrap().to_owned();
+                        for (range, block) in output.blocks() {
+                            for (j, v) in range.clone().enumerate() {
+                                assert!(
+                                    (block.estimates()[(0, j)] - expected.estimates()[(0, v)])
+                                        .abs()
+                                        < 1e-10
+                                );
+                            }
+                        }
+                        Ok(())
+                    })
+                    .unwrap();
+                assert_eq!(receipt.model_preparations, 1);
+            }
+        }
+    }
+}

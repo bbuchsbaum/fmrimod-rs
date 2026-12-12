@@ -20,7 +20,7 @@ use fmri_noise::{
     selected_estimation::SelectedArDiagnostics, ArDiagnostics, ArPlan, ArStart, GapPolicy,
     ObservationSelection, Pooling, SelectedArPlan,
 };
-use fmri_reg::selected_estimation::{estimate_selected_ar, SelectedArOptions};
+use fmri_reg::selected_estimation::{estimate_selected_ar_parameters, SelectedArOptions};
 use fmri_reg::{
     output::{EstimandSet, OutputSpec, RetainedFit, Summary, SummaryView, Uncertainty},
     ArOptions, FitError, GlsModel, LinearModel, MatrixBackend,
@@ -1168,15 +1168,17 @@ fn preparation_bytes(spec: &ModelSpec) -> Result<usize> {
                     let parts = [
                         mul(8, np)?,
                         mul(3, p2)?,
-                        mul(n, k)?,
-                        mul(6, mul(ne, k)?)?,
-                        mul(p, k)?,
+                        // Selected representatives become residuals in place.
+                        mul(ne, k)?,
+                        mul(p, k)?, // coordinates on the retained basis
+                        ne,         // centered residual scratch
                         mul(6, mul(ne, rank)?)?,
                         mul(4, mul(rank, rank)?)?,
                         mul(8, mul(dim, dim)?)?,
                         mul(8, dim)?,
                         mul(4, mul(ne, lag)?)?,
-                        mul(ne, selected_step_values(*order)?)?,
+                        // Only the final fit-row plan is retained, already
+                        // counted by resident_model_bytes.
                         mul(nr, ar_temporary_values(*order)?)?,
                     ];
                     for part in parts {
@@ -1273,7 +1275,8 @@ fn resident_model_values(spec: &ModelSpec) -> Result<usize> {
                     let diagnostics = mul(
                         runs,
                         add(
-                            add(mul(2, add(*correction_max_lag, 1)?)?, mul(3, *order)?)?,
+                            // The retained whitening kernel now also owns its lag coefficients.
+                            add(mul(2, add(*correction_max_lag, 1)?)?, mul(4, *order)?)?,
                             4,
                         )?,
                     )?;
@@ -1374,12 +1377,26 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedMode
                     gaps,
                     feature_indices,
                 } => {
-                    let sample = subject.data.select(Axis(1), feature_indices);
-                    let estimated = estimate_selected_ar(
-                        spec.design.view(),
-                        sample.view(),
-                        SelectedArOptions {
-                            selection: noise_rows.as_ref().unwrap_or(selection).clone(),
+                    let rows = noise_rows.as_ref().unwrap_or(selection);
+                    let separate_design;
+                    let noise_design = if rows == selection {
+                        x.view()
+                    } else {
+                        separate_design = rows.select(spec.design.view())?;
+                        separate_design.view()
+                    };
+                    // validate_spec checked every original row and column. Gather
+                    // only that rectangle and project it in place.
+                    let indices = rows.retained_indices();
+                    let sample =
+                        Array2::from_shape_fn((indices.len(), feature_indices.len()), |(i, j)| {
+                            subject.data[(indices[i], feature_indices[j])]
+                        });
+                    let estimated = estimate_selected_ar_parameters(
+                        noise_design,
+                        sample,
+                        &SelectedArOptions {
+                            selection: rows.clone(),
                             gaps: *gaps,
                             pooling: *pooling,
                             order: *order,
@@ -1387,18 +1404,11 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedMode
                             relative_tolerance: spec.tolerance,
                         },
                     )?;
-                    if noise_rows.as_ref().is_none_or(|rows| rows == selection) {
-                        return Ok(PreparedModel::SelectedAr(
-                            estimated.model.with_backend(spec.backend),
-                            estimated.diagnostics.coefficients.clone(),
-                            Some(Arc::new(estimated.diagnostics)),
-                        ));
-                    }
                     (
-                        estimated.diagnostics.coefficients.clone(),
+                        estimated.coefficients.clone(),
                         ArStart::Stationary,
                         *gaps,
-                        Some(Arc::new(estimated.diagnostics)),
+                        Some(Arc::new(estimated)),
                     )
                 }
             };

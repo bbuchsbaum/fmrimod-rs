@@ -3,7 +3,7 @@ use crate::{
     ArStart, GapPolicy, NoiseError, ObservationSelection, Pooling, Result, SelectedArPlan,
 };
 use nalgebra::{DMatrix, DVector};
-use ndarray::{Array2, ArrayView2};
+use ndarray::{linalg::general_mat_mul, Array2, ArrayView2, ArrayViewMut2, ShapeBuilder};
 
 type Pairs = Vec<(usize, usize)>;
 /// Estimation diagnostics. Covariances use residuals divided by residual_scale;
@@ -212,6 +212,28 @@ impl SelectedAr1Estimator {
     pub fn bias_matrix(&self) -> &Array2<f64> {
         &self.correction
     }
+    /// Replace representative data on the retained rows by its OLS residuals.
+    /// Reuse exactly the basis used by the correction, including rank truncation.
+    /// Only the rank-by-feature coordinates need separate storage.
+    pub fn residualize_into(&self, mut data: ArrayViewMut2<'_, f64>) -> Result<()> {
+        if data.nrows() != self.q.nrows()
+            || data.ncols() == 0
+            || !crate::finite::all_finite(data.view())
+        {
+            return Err(NoiseError::Invalid(
+                "selected representative data dimensions or values",
+            ));
+        }
+        let q = ArrayView2::from_shape(self.q.shape().f(), self.q.as_slice())
+            .expect("dense column-major correction basis");
+        let coordinates = q.t().dot(&data);
+        general_mat_mul(-1., &q, &coordinates, 1., &mut data);
+        if !crate::finite::all_finite(data.view()) {
+            return Err(NoiseError::Invalid("selected residual projection overflow"));
+        }
+        Ok(())
+    }
+
     /// Residuals must be from OLS on this retained design. Orthogonality is checked;
     /// callers remain responsible for the original row identities and provenance.
     pub fn fit(
@@ -360,6 +382,19 @@ impl SelectedArEstimator {
         &self,
         residuals: ArrayView2<'_, f64>,
     ) -> Result<(SelectedArPlan, SelectedArDiagnostics)> {
+        let diagnostics = self.estimate(residuals)?;
+        let plan = SelectedArPlan::new(
+            self.correction.selection.clone(),
+            diagnostics.coefficients.clone(),
+            ArStart::Stationary,
+            self.correction.gaps,
+        )?;
+        Ok((plan, diagnostics))
+    }
+
+    /// Estimate stationary parameters from the selected OLS residuals without
+    /// constructing a whitening plan. The final fit may use other rows.
+    pub fn estimate(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedArDiagnostics> {
         let moments = self.correction.moments(residuals)?;
         let mut coefficients = Vec::new();
         let mut conditions = Vec::new();
@@ -379,27 +414,18 @@ impl SelectedArEstimator {
             margins = vec![margins[0]; runs];
             fractions = vec![fractions[0]; runs];
         }
-        let plan = SelectedArPlan::new(
-            self.correction.selection.clone(),
-            coefficients.clone(),
-            ArStart::Stationary,
-            self.correction.gaps,
-        )?;
-        Ok((
-            plan,
-            SelectedArDiagnostics {
-                coefficients,
-                corrected_acvf: moments.corrected_acvf,
-                pair_counts: moments.pair_counts,
-                residual_scale: moments.residual_scale,
-                correction_lags: moments.correction_lags,
-                correction_condition: moments.correction_condition,
-                design_rank: moments.design_rank,
-                yule_walker_condition: conditions,
-                stability_margin: margins,
-                innovation_variance_fraction: fractions,
-            },
-        ))
+        Ok(SelectedArDiagnostics {
+            coefficients,
+            corrected_acvf: moments.corrected_acvf,
+            pair_counts: moments.pair_counts,
+            residual_scale: moments.residual_scale,
+            correction_lags: moments.correction_lags,
+            correction_condition: moments.correction_condition,
+            design_rank: moments.design_rank,
+            yule_walker_condition: conditions,
+            stability_margin: margins,
+            innovation_variance_fraction: fractions,
+        })
     }
 }
 fn solve_selected_ar(gamma: &[f64], order: usize) -> Result<(Vec<f64>, f64, f64, f64)> {

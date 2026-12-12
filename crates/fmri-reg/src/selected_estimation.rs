@@ -1,10 +1,12 @@
 //! One-step stationary AR(1) feasible GLS on explicitly retained observations.
-use crate::{GlsModel, LinearModel, Result};
+use crate::{GlsModel, Result};
 use fmri_noise::{
-    selected_estimation::{SelectedAr1Diagnostics, SelectedAr1Estimator},
-    GapPolicy, ObservationSelection, Pooling, SelectedArPlan,
+    selected_estimation::{
+        SelectedAr1Diagnostics, SelectedAr1Estimator, SelectedArDiagnostics, SelectedArEstimator,
+    },
+    ArStart, GapPolicy, ObservationSelection, Pooling, SelectedArPlan,
 };
-use ndarray::ArrayView2;
+use ndarray::{Array2, ArrayView2};
 /// No automatic lag reduction or stationarity clipping. The correction truncates
 /// covariance after max_lag. Global pooling assumes a shared stationary ACVF;
 /// Run pooling solves coupled run-specific ACVFs and requires data in every run.
@@ -28,10 +30,7 @@ pub fn estimate_selected_ar1(
     options: SelectedAr1Options,
 ) -> Result<EstimatedSelectedAr1> {
     let x = options.selection.select(original_design)?;
-    let y = options.selection.select(original_noise_data)?;
-    let initial = LinearModel::new(x.view(), options.relative_tolerance)?;
-    let fit = initial.fit(y.view())?;
-    let residuals = &y - &x.dot(fit.coefficients());
+    let mut residuals = options.selection.select(original_noise_data)?;
     let estimator = SelectedAr1Estimator::new(
         x.view(),
         options.selection,
@@ -40,6 +39,7 @@ pub fn estimate_selected_ar1(
         options.max_lag,
         options.relative_tolerance,
     )?;
+    estimator.residualize_into(residuals.view_mut())?;
     let (noise, diagnostics) = estimator.fit(residuals.view())?;
     Ok(EstimatedSelectedAr1 {
         model: GlsModel::new(x.view(), noise, options.relative_tolerance)?,
@@ -58,7 +58,7 @@ pub struct SelectedArOptions {
 }
 pub struct EstimatedSelectedAr {
     pub model: GlsModel<SelectedArPlan>,
-    pub diagnostics: fmri_noise::selected_estimation::SelectedArDiagnostics,
+    pub diagnostics: SelectedArDiagnostics,
 }
 /// One-step stationary fixed AR(p) FGLS. Corrects the entire specified lag budget,
 /// then solves Yule-Walker without shrinking, clipping or reducing the AR order.
@@ -68,23 +68,37 @@ pub fn estimate_selected_ar(
     options: SelectedArOptions,
 ) -> Result<EstimatedSelectedAr> {
     let x = options.selection.select(original_design)?;
-    let y = options.selection.select(original_noise_data)?;
-    let initial = LinearModel::new(x.view(), options.relative_tolerance)?;
-    let fit = initial.fit(y.view())?;
-    let residuals = &y - &x.dot(fit.coefficients());
-    let correction = SelectedAr1Estimator::new(
-        x.view(),
+    let representatives = options.selection.select(original_noise_data)?;
+    let diagnostics = estimate_selected_ar_parameters(x.view(), representatives, &options)?;
+    let noise = SelectedArPlan::new(
         options.selection,
+        diagnostics.coefficients.clone(),
+        ArStart::Stationary,
+        options.gaps,
+    )?;
+    Ok(EstimatedSelectedAr {
+        model: GlsModel::new(x.view(), noise, options.relative_tolerance)?,
+        diagnostics,
+    })
+}
+
+/// Estimate noise parameters only. The design and representative data must
+/// already contain the retained rows in the order specified by the selection.
+/// Consumes the representative matrix to reuse its storage for residuals.
+/// Use this when fitting another selection on the same original runs.
+pub fn estimate_selected_ar_parameters(
+    selected_design: ArrayView2<'_, f64>,
+    mut representatives: Array2<f64>,
+    options: &SelectedArOptions,
+) -> Result<SelectedArDiagnostics> {
+    let correction = SelectedAr1Estimator::new(
+        selected_design,
+        options.selection.clone(),
         options.gaps,
         options.pooling,
         options.max_lag,
         options.relative_tolerance,
     )?;
-    let estimator =
-        fmri_noise::selected_estimation::SelectedArEstimator::new(correction, options.order)?;
-    let (noise, diagnostics) = estimator.fit(residuals.view())?;
-    Ok(EstimatedSelectedAr {
-        model: GlsModel::new(x.view(), noise, options.relative_tolerance)?,
-        diagnostics,
-    })
+    correction.residualize_into(representatives.view_mut())?;
+    Ok(SelectedArEstimator::new(correction, options.order)?.estimate(representatives.view())?)
 }

@@ -1,0 +1,13 @@
+{
+  "panel": "simulations",
+  "input": "7e397c97c5b3cb8cf99ec2b6ff3c9ceaeca0eed3d602930c97d5cc27b1364715",
+  "auditor": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "max_unit_sd_difference": 1.1934897514720433e-15,
+  "counts": {
+    "cells": 111,
+    "independent_datasets": 4440000,
+    "known_failed": 0,
+    "comparisons": 613,
+    "failed_fits": 0
+  }
+}

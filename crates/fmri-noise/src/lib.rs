@@ -2,6 +2,8 @@
 //! downstream regression; this transform does not divide by innovation SD.
 use ndarray::{Array2, ArrayView2, ArrayViewMut2, Zip};
 use thiserror::Error;
+#[doc(hidden)]
+pub mod factor;
 mod finite;
 
 #[derive(Debug, Error)]

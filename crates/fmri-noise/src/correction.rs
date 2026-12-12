@@ -34,7 +34,7 @@ impl Ar1Estimator {
                 "correction design, runs, mask or lag budget",
             ));
         }
-        let svd = DMatrix::from_fn(n, p, |i, j| design[(i, j)]).svd(true, false);
+        let svd = crate::factor::checked_svd(design).map_err(NoiseError::Invalid)?;
         let max = svd.singular_values[0];
         let rank = svd
             .singular_values
@@ -132,7 +132,7 @@ impl Ar1Estimator {
             }
             let a = bias_matrix(&q, &lengths, &idx, lag);
             let m = DMatrix::from_fn(lag + 1, lag + 1, |i, j| a[(i, j)]);
-            let svd = m.clone().svd(false, false);
+            let svd = crate::factor::checked_svd(a.view()).map_err(NoiseError::Invalid)?;
             let largest = svd.singular_values[0];
             let smallest = svd.singular_values[lag];
             if !largest.is_finite() || smallest <= largest * 1e-10 {

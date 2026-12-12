@@ -3,6 +3,7 @@ use crate::{FitError, MatrixBackend, Result};
 #[path = "reml_band.rs"]
 mod band;
 use band::{lag_one, BandedArma11};
+use fmri_noise::factor::checked_matrix_svd;
 use fmri_noise::{Arma11, ObservationSelection, StationaryArma11, WhiteningPlan};
 use nalgebra::DMatrix;
 use ndarray::{Array2, ArrayView2};
@@ -240,26 +241,10 @@ impl RemlDesign {
         relative_tolerance: f64,
     ) -> Result<Self> {
         let (n, p) = selected_design.dim();
-        if n != selection.retained_indices().len()
-            || p == 0
-            || !(0. ..1.).contains(&relative_tolerance)
-            || relative_tolerance == 0.
-            || selected_design.iter().any(|x| !x.is_finite())
-        {
-            return Err(FitError::Invalid("invalid REML design or rank tolerance"));
+        if n != selection.retained_indices().len() {
+            return Err(FitError::Invalid("REML design does not match selection"));
         }
-        let original = DMatrix::from_fn(n, p, |i, j| selected_design[(i, j)]);
-        let design = original.clone().svd(true, true);
-        let rank = design
-            .singular_values
-            .iter()
-            .take_while(|&&s| s > relative_tolerance * design.singular_values[0])
-            .count();
-        if rank == 0 || rank >= n {
-            return Err(FitError::Invalid(
-                "REML needs a nonzero rank and residual df",
-            ));
-        }
+        let (design, rank) = crate::factor_design(selected_design, relative_tolerance)?;
         let u = design.u.unwrap().columns(0, rank).into_owned();
         let vt = design.v_t.unwrap().rows(0, rank).into_owned();
         let lift = DMatrix::from_fn(p, rank, |i, j| vt[(j, i)] / design.singular_values[j]);
@@ -287,7 +272,9 @@ impl RemlDesign {
                     return Err(FitError::Invalid("REML contrast mapping overflow"));
                 }
                 let normalized = normalize_columns(&mapped.transpose())?;
-                let singular = normalized.svd(false, false).singular_values;
+                let singular = checked_matrix_svd(&normalized)
+                    .map_err(FitError::Invalid)?
+                    .singular_values;
                 let rank = singular
                     .iter()
                     .take_while(|&&v| v > relative_tolerance * singular[0])
@@ -305,8 +292,8 @@ impl RemlDesign {
             // Alpha in col(U'X_baseline) represents the nested null.
             let mut null = DMatrix::identity(rank, rank);
             if !columns.is_empty() {
-                let z = DMatrix::from_fn(n, columns.len(), |i, j| original[(i, columns[j])]);
-                let sub = (u.transpose() * z).svd(true, false);
+                let z = DMatrix::from_fn(n, columns.len(), |i, j| selected_design[(i, columns[j])]);
+                let sub = checked_matrix_svd(&(u.transpose() * z)).map_err(FitError::Invalid)?;
                 let reduced_rank = sub
                     .singular_values
                     .iter()
@@ -314,7 +301,10 @@ impl RemlDesign {
                     .count();
                 let q = sub.u.as_ref().unwrap().columns(0, reduced_rank);
                 null -= q * q.transpose();
-                let orthogonal = null.svd(true, false).u.unwrap();
+                let orthogonal = checked_matrix_svd(&null)
+                    .map_err(FitError::Invalid)?
+                    .u
+                    .unwrap();
                 null = orthogonal.columns(0, rank - reduced_rank).into_owned();
             }
             (null.ncols() != 0).then(|| ContrastSpec {
@@ -734,7 +724,7 @@ impl ContrastGeometry {
             .ok_or(FitError::Invalid("singular REML contrast geometry"))?;
         let norms: Vec<_> = mapped.column_iter().map(|x| x.norm()).collect();
         let normalized = normalize_columns(&mapped)?;
-        let svd = normalized.svd(true, false);
+        let svd = checked_matrix_svd(&normalized).map_err(FitError::Invalid)?;
         if svd.singular_values[c.rank - 1] <= 64. * f64::EPSILON * svd.singular_values[0] {
             return Err(FitError::Invalid(
                 "numerically singular REML contrast geometry",

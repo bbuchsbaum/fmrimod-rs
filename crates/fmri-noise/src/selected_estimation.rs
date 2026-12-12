@@ -59,7 +59,7 @@ impl SelectedAr1Estimator {
                 "selected correction design, tolerance or lag budget",
             ));
         }
-        let svd = DMatrix::from_fn(n, p, |i, j| selected_design[(i, j)]).svd(true, false);
+        let svd = crate::factor::checked_svd(selected_design).map_err(NoiseError::Invalid)?;
         let rank = svd
             .singular_values
             .iter()
@@ -180,7 +180,9 @@ impl SelectedAr1Estimator {
             }
         }
         let a = DMatrix::from_fn(dim, dim, |i, j| correction[(i, j)]);
-        let s = a.clone().svd(false, false).singular_values;
+        let s = crate::factor::checked_svd(correction.view())
+            .map_err(NoiseError::Invalid)?
+            .singular_values;
         let condition = s[0] / s[dim - 1];
         if !condition.is_finite() || condition > 1e6 {
             return Err(NoiseError::Invalid(
@@ -402,7 +404,9 @@ impl SelectedArEstimator {
 }
 fn solve_selected_ar(gamma: &[f64], order: usize) -> Result<(Vec<f64>, f64, f64, f64)> {
     let covariance = DMatrix::from_fn(order, order, |i, j| gamma[i.abs_diff(j)] / gamma[0]);
-    let singular = covariance.clone().svd(false, false).singular_values;
+    let singular = crate::factor::checked_matrix_svd(&covariance)
+        .map_err(NoiseError::Invalid)?
+        .singular_values;
     let condition = singular[0] / singular[order - 1];
     if !condition.is_finite() || condition > 1e6 {
         return Err(NoiseError::Invalid(

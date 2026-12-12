@@ -302,3 +302,32 @@ fn original_row_reader_checks_ids_and_budget_before_fitting() {
         close(objective, reference);
     }
 }
+
+#[test]
+fn stationary_cosine_design_is_identified_in_reml() {
+    use fmri_noise::{ArPlan, ArStart};
+    let (n, p) = (128, 12);
+    let x = Array2::from_shape_fn((n, p), |(i, j)| {
+        ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / n as f64).cos()
+    });
+    // This well-conditioned input can have a converged SVD with wrong vectors.
+    let w = ArPlan::new(vec![n / 2; 2], vec![vec![0.2]; 2], ArStart::Stationary)
+        .unwrap()
+        .apply(x.view())
+        .unwrap();
+    let selection = ObservationSelection::new(vec![n / 2; 2], (0..n).collect()).unwrap();
+    let search = RemlSearch::exhaustive([Arma11::new(0., 0.).unwrap()]).unwrap();
+    let design = RemlDesign::new(w.view(), selection, &[], None, 1e-12).unwrap();
+    assert_eq!(design.residual_df(), n - p);
+    let fit = design.fit_block(w.view(), &search).unwrap();
+    for (j, voxel) in fit.voxels.iter().enumerate() {
+        let (RemlVoxel::ExactFit { coefficients } | RemlVoxel::Fit { coefficients, .. }) = voxel
+        else {
+            panic!("invalid self-fit")
+        };
+        for (i, &beta) in coefficients.iter().enumerate() {
+            close(beta, f64::from(i == j));
+        }
+        assert!(matches!(voxel, RemlVoxel::ExactFit { .. }));
+    }
+}

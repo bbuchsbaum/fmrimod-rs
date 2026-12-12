@@ -29,7 +29,7 @@ fn solve_least_squares(design: &DMatrix<f64>, response: &DVector<f64>) -> Result
     // SVD gives a well-defined tall least-squares solve and a scale-relative
     // rank test. nalgebra's QR and column-pivoted QR only solve square systems.
     let (rows, cols) = design.shape();
-    let svd = design.clone().svd(true, true);
+    let svd = crate::factor::checked_matrix_svd(design).map_err(NoiseError::Invalid)?;
     let largest = svd.singular_values.iter().copied().fold(0.0_f64, f64::max);
     let tolerance = f64::EPSILON * rows.max(cols) as f64 * largest;
     if !largest.is_finite()

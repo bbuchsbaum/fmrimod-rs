@@ -3,7 +3,7 @@
 //! SVD is used once at preparation to determine numerical rank. Block fitting
 //! uses matrix products and retains only coefficients and residual variances.
 //! Singular designs are allowed; contrasts must lie in the estimable row space.
-use nalgebra::{linalg::SVD, DMatrix, Dyn};
+use nalgebra::{linalg::SVD, Dyn};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut1, ArrayViewMut2};
 mod backend;
 mod finite;
@@ -115,94 +115,8 @@ pub struct FContrastMap {
     pub denominator_df: usize,
 }
 
-// The default SVD can converge with inaccurate vectors, even on a
-// well-conditioned design. Check before discarding any singular values.
 fn checked_svd(matrix: ArrayView2<'_, f64>) -> Result<SVD<f64, Dyn, Dyn>> {
-    let (n, p) = matrix.dim();
-    let scale = matrix.iter().fold(0_f64, |m, x| m.max(x.abs()));
-    let limit = (64. * f64::EPSILON * n.max(p) as f64) * scale;
-    let reconstructs = |svd: &SVD<f64, Dyn, Dyn>| {
-        let (Some(u), Some(vt)) = (&svd.u, &svd.v_t) else {
-            return false;
-        };
-        // Check without allocating a second n by p buffer.
-        matrix.indexed_iter().all(|((i, j), &value)| {
-            let reconstructed = svd
-                .singular_values
-                .iter()
-                .enumerate()
-                .map(|(k, s)| u[(i, k)] * s * vt[(k, j)])
-                .sum::<f64>();
-            (value - reconstructed).abs() <= limit
-        })
-    };
-    let input = DMatrix::from_fn(n, p, |i, j| matrix[(i, j)]);
-    if let Some(svd) = SVD::try_new(input, true, true, 5. * f64::EPSILON, 1000) {
-        if reconstructs(&svd) {
-            return Ok(svd);
-        }
-    }
-    let svd = jacobi_svd(matrix, scale)?;
-    if !reconstructs(&svd) {
-        return Err(FitError::Invalid("SVD failed to reconstruct input"));
-    }
-    Ok(svd)
-}
-
-// One-sided cyclic Jacobi fallback. Orthogonalize the columns by right
-// rotations, accumulating V. Never form the full normal equations. Only
-// nonzero singular vectors are used downstream.
-fn jacobi_svd(matrix: ArrayView2<'_, f64>, scale: f64) -> Result<SVD<f64, Dyn, Dyn>> {
-    let wide = matrix.nrows() < matrix.ncols();
-    let a = if wide { matrix.reversed_axes() } else { matrix };
-    let (n, p) = a.dim();
-    let mut u = DMatrix::from_fn(n, p, |i, j| a[(i, j)] / scale);
-    let mut v = DMatrix::<f64>::identity(p, p);
-    for _ in 0..64 {
-        let mut converged = true;
-        for j in 1..p {
-            for i in 0..j {
-                let left = u.column(i);
-                let right = u.column(j);
-                let (aa, bb, ab) = (left.norm_squared(), right.norm_squared(), left.dot(&right));
-                if ab.abs() <= 8. * f64::EPSILON * aa.sqrt() * bb.sqrt() {
-                    continue;
-                }
-                converged = false;
-                let tau = (bb - aa) / (2. * ab);
-                let tangent = tau.signum() / (tau.abs() + tau.hypot(1.));
-                let cosine = 1. / tangent.hypot(1.);
-                let sine = cosine * tangent;
-                for m in [&mut u, &mut v] {
-                    for k in 0..m.nrows() {
-                        let (x, y) = (m[(k, i)], m[(k, j)]);
-                        m[(k, i)] = cosine * x - sine * y;
-                        m[(k, j)] = sine * x + cosine * y;
-                    }
-                }
-            }
-        }
-        if converged {
-            let singular_values = nalgebra::DVector::from_fn(p, |j, _| {
-                let len = u.column(j).norm();
-                if len > 0. {
-                    u.column_mut(j).unscale_mut(len);
-                }
-                len * scale
-            });
-            if wide {
-                std::mem::swap(&mut u, &mut v);
-            }
-            let mut result = SVD {
-                u: Some(u),
-                v_t: Some(v.transpose()),
-                singular_values,
-            };
-            result.sort_by_singular_values();
-            return Ok(result);
-        }
-    }
-    Err(FitError::Invalid("Jacobi SVD did not converge"))
+    fmri_noise::factor::checked_svd(matrix).map_err(FitError::Invalid)
 }
 
 fn factor_design(

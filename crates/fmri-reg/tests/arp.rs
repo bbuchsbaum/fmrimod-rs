@@ -300,3 +300,147 @@ fn stationary_gls_keeps_orthogonal_contrasts_invariant_to_nuisance_signal() {
         }
     }
 }
+
+#[test]
+#[cfg_attr(debug_assertions, ignore = "run full self-fit screen in release mode")]
+fn cosine_gls_self_fit_screen() {
+    use fmri_reg::MatrixBackend;
+    for backend in [
+        MatrixBackend::Portable,
+        #[cfg(all(feature = "accelerate", target_os = "macos"))]
+        MatrixBackend::Accelerate,
+    ] {
+        let (mut cases, mut worst) = (0, 0_f64);
+        let mut setup = std::time::Duration::ZERO;
+        for n in [
+            64, 100, 128, 160, 200, 240, 288, 300, 320, 400, 512, 600, 900, 1200,
+        ] {
+            for p in [4, 8, 12, 16, 24, 32, 40] {
+                let x = Array2::from_shape_fn((n, p), |(i, j)| {
+                    ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / n as f64).cos()
+                });
+                for rho in [0., 0.2, 0.4, 0.6, 0.8] {
+                    let start = std::time::Instant::now();
+                    let plan = ArPlan::new(vec![n / 2; 2], vec![vec![rho]; 2], ArStart::Stationary)
+                        .unwrap();
+                    let model = GlsModel::new(x.view(), plan, 1e-12)
+                        .unwrap()
+                        .with_backend(backend);
+                    setup += start.elapsed();
+                    assert_eq!(model.rank(), p);
+                    let fit = model.fit(x.view()).unwrap();
+                    for ((i, j), &beta) in fit.coefficients().indexed_iter() {
+                        let err = (beta - f64::from(i == j)).abs();
+                        assert!(
+                            err <= 2e-8,
+                            "{backend:?} n={n} p={p} phi={rho} ({i},{j}): {beta}"
+                        );
+                        worst = worst.max(err);
+                    }
+                    cases += 1;
+                }
+            }
+        }
+        assert_eq!(cases, 490);
+        eprintln!("{backend:?} {cases} self-fits, worst error {worst:e}, preparation {setup:?}");
+    }
+}
+
+#[test]
+fn stationary_and_uncensored_selected_gls_match_independent_qr() {
+    use fmri_noise::{GapPolicy, ObservationSelection, SelectedArPlan, WhiteningPlan};
+    use nalgebra::DMatrix;
+    for (n, p, rho) in [(128, 12, 0.2_f64), (1200, 8, 0.8), (300, 32, 0.4)] {
+        let x = Array2::from_shape_fn((n, p), |(i, j)| {
+            ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / n as f64).cos()
+        });
+        let y = Array2::from_shape_fn((n, 2), |(i, j)| {
+            0.25 * (if i % 2 == 0 { 1. } else { -1. }) + 1000. * j as f64 * x[(i, p - 1)]
+        });
+        // Direct two-run AR(1) recurrence and a Householder QR reference.
+        let whiten = |a: &Array2<f64>| {
+            DMatrix::from_fn(n, a.ncols(), |i, j| {
+                if i % (n / 2) == 0 {
+                    (1. - rho * rho).sqrt() * a[(i, j)]
+                } else {
+                    a[(i, j)] - rho * a[(i - 1, j)]
+                }
+            })
+        };
+        let (wx, wy) = (whiten(&x), whiten(&y));
+        let (q, r) = wx.clone().qr().unpack();
+        let beta = r.solve_upper_triangular(&(q.transpose() * &wy)).unwrap();
+        let residual = &wy - &wx * &beta;
+        let scale = r.try_inverse().unwrap().row(p - 4).norm();
+        let mut c = ndarray::Array1::zeros(p);
+        c[p - 4] = 1.;
+        let check = |fit: fmri_reg::Fit<'_>| {
+            assert_eq!(fit.residual_df(), n - p);
+            let test = fit.t_contrast(c.view()).unwrap();
+            for j in 0..2 {
+                let variance = residual.column(j).norm_squared() / (n - p) as f64;
+                assert!((fit.residual_variance()[j] - variance).abs() < 1e-10);
+                assert!((test.standard_error[j] - scale * variance.sqrt()).abs() < 1e-10);
+                assert!((test.effect[j] - beta[(p - 4, j)]).abs() < 1e-9);
+                for k in 0..p {
+                    assert!((fit.coefficients()[(k, j)] - beta[(k, j)]).abs() < 1e-9);
+                }
+                for i in 0..n {
+                    let fitted = (0..p)
+                        .map(|k| wx[(i, k)] * fit.coefficients()[(k, j)])
+                        .sum::<f64>();
+                    assert!((wy[(i, j)] - fitted - residual[(i, j)]).abs() < 2e-9);
+                }
+            }
+        };
+        let plan = ArPlan::new(vec![n / 2; 2], vec![vec![rho]; 2], ArStart::Stationary).unwrap();
+        let selection = ObservationSelection::new(vec![n / 2; 2], (0..n).collect()).unwrap();
+        let selected = SelectedArPlan::new(
+            selection,
+            vec![vec![rho]; 2],
+            ArStart::Stationary,
+            GapPolicy::Preserve,
+        )
+        .unwrap();
+        close(
+            &selected.apply(x.view()).unwrap(),
+            &plan.apply(x.view()).unwrap(),
+            1e-12,
+        );
+        check(
+            GlsModel::new(x.view(), plan, 1e-12)
+                .unwrap()
+                .fit(y.view())
+                .unwrap(),
+        );
+        check(
+            GlsModel::new(x.view(), selected, 1e-12)
+                .unwrap()
+                .fit(y.view())
+                .unwrap(),
+        );
+    }
+}
+
+#[test]
+fn rank_threshold_and_wide_aliases_preserve_the_retained_subspace() {
+    use ndarray::array;
+    let x = array![
+        [1., 0., 1., 0., 0.],
+        [0., 1., 0., 1., 0.],
+        [0., 0., 0., 0., 0.]
+    ];
+    let lm = LinearModel::new(x.view(), 1e-12).unwrap();
+    assert_eq!(lm.rank(), 2);
+    let fit = lm.fit(array![[4.], [2.], [1.]].view()).unwrap();
+    close(
+        fit.coefficients(),
+        &array![[2.], [1.], [2.], [1.], [0.]],
+        1e-12,
+    );
+    assert_eq!(fit.residual_df(), 1);
+    for (scale, rank) in [(0.99e-8, 1), (1.01e-8, 2)] {
+        let x = array![[1., 0.], [0., scale], [0., 0.]];
+        assert_eq!(LinearModel::new(x.view(), 1e-8).unwrap().rank(), rank);
+    }
+}

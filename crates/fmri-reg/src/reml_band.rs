@@ -28,7 +28,14 @@ pub(super) fn bandwidth(arma: Arma11, cutoff: f64) -> usize {
 }
 
 impl BandedArma11 {
-    pub(super) fn new(selection: &ObservationSelection, arma: Arma11, cutoff: f64) -> Result<Self> {
+    /// Row offsets include the diagonal, even for a zero-width band. Compute
+    /// them before allocating coefficients or doing any Cholesky work.
+    pub(super) fn within_budget(
+        selection: &ObservationSelection,
+        arma: Arma11,
+        cutoff: f64,
+        budget: usize,
+    ) -> Result<Option<Self>> {
         let a = arma.ar();
         let lam = lag_one(arma);
         let width = bandwidth(arma, cutoff);
@@ -37,19 +44,24 @@ impl BandedArma11 {
             *sum += len;
             Some(*sum)
         });
-        // The cap of 0.9 bounds the bandwidth for the admitted cutoff.
-        let mut correlation = Vec::with_capacity(width + 1);
-        correlation.push(1.);
-        let mut lagged = lam;
-        for _ in 1..=width {
-            correlation.push(lagged);
-            lagged *= a;
+        let row_count = times
+            .len()
+            .checked_add(1)
+            .ok_or(FitError::Invalid("band row count overflow"))?;
+        let Some(available) = row_count
+            .checked_mul(std::mem::size_of::<usize>())
+            .and_then(|bytes| budget.checked_sub(bytes))
+        else {
+            return Ok(None);
+        };
+        let max_entries = available / std::mem::size_of::<f64>();
+        if max_entries < times.len() {
+            return Ok(None);
         }
-        let mut rows = Vec::with_capacity(times.len() + 1);
-        let mut lower: Vec<f64> = Vec::new();
+        let mut rows = Vec::with_capacity(row_count);
+        rows.push(0usize);
         let mut start = 0;
         let mut run_end = 0;
-        let mut log_determinant = 0.;
         for (i, &time) in times.iter().enumerate() {
             while time >= run_end {
                 run_end = ends.next().expect("validated row within runs");
@@ -58,8 +70,27 @@ impl BandedArma11 {
             while time - times[start] > width {
                 start += 1;
             }
-            rows.push(lower.len());
-            let current = lower.len();
+            let end = rows[i]
+                .checked_add(i - start + 1)
+                .ok_or(FitError::Invalid("band coefficient count overflow"))?;
+            if end > max_entries {
+                return Ok(None);
+            }
+            rows.push(end);
+        }
+        // The cap of 0.9 bounds the bandwidth for the admitted cutoff.
+        let mut correlation = Vec::with_capacity(width + 1);
+        correlation.push(1.);
+        let mut lagged = lam;
+        for _ in 1..=width {
+            correlation.push(lagged);
+            lagged *= a;
+        }
+        let mut lower: Vec<f64> = Vec::with_capacity(rows[times.len()]);
+        let mut log_determinant = 0.;
+        for (i, &time) in times.iter().enumerate() {
+            let current = rows[i];
+            let start = i + 1 - (rows[i + 1] - current);
             for j in start..i {
                 let earlier = rows[j];
                 let earlier_diagonal = rows[j + 1] - 1;
@@ -79,12 +110,11 @@ impl BandedArma11 {
             lower.push(diagonal_squared.sqrt());
             log_determinant += diagonal_squared.ln();
         }
-        rows.push(lower.len());
-        Ok(Self {
+        Ok(Some(Self {
             rows,
             lower,
             log_determinant,
-        })
+        }))
     }
 
     pub(super) fn numeric_bytes(&self) -> usize {

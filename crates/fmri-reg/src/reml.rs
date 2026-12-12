@@ -111,7 +111,7 @@ impl RemlSearch {
 }
 
 /// Per-voxel test on a set of estimable linear functions.
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct RemlTest {
     pub effects: Vec<f64>,
     pub standard_errors: Vec<f64>,
@@ -121,7 +121,7 @@ pub struct RemlTest {
 }
 
 /// Outcome of a voxelwise fit. Masking is the responsibility of the caller.
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum RemlVoxel {
     Fit {
         noise: Arma11,
@@ -170,6 +170,20 @@ enum CovarianceFactor {
 }
 
 impl CovarianceFactor {
+    fn within_budget(
+        selection: &ObservationSelection,
+        arma: Arma11,
+        cutoff: Option<f64>,
+        budget: usize,
+    ) -> Result<Option<Self>> {
+        if let Some(c) = cutoff {
+            Ok(BandedArma11::within_budget(selection, arma, c, budget)?.map(Self::Banded))
+        } else {
+            let plan = StationaryArma11::new(selection, arma)?;
+            Ok((plan.coefficient_bytes() <= budget).then_some(Self::Exact(plan)))
+        }
+    }
+
     fn numeric_bytes(&self) -> usize {
         match self {
             Self::Exact(plan) => plan.coefficient_bytes(),
@@ -342,10 +356,14 @@ impl RemlDesign {
     }
 
     fn factor(&self, arma: Arma11, cutoff: Option<f64>) -> Result<Factor> {
-        let noise = match cutoff {
-            Some(c) => CovarianceFactor::Banded(BandedArma11::new(&self.selection, arma, c)?),
-            None => CovarianceFactor::Exact(StationaryArma11::new(&self.selection, arma)?),
-        };
+        let noise = CovarianceFactor::within_budget(&self.selection, arma, cutoff, usize::MAX)?
+            .ok_or(FitError::Invalid("REML factor size overflow"))?;
+        self.factor_transform(noise)
+    }
+
+    fn factor_transform(&self, noise: CovarianceFactor) -> Result<Factor> {
+        #[cfg(test)]
+        cache_screen::ATTEMPTS.set(cache_screen::ATTEMPTS.get() + 1);
         let whitened = noise.apply(self.basis.view())?;
         let (n, r) = whitened.dim();
         let a = DMatrix::from_fn(n, r, |i, j| whitened[(i, j)]);
@@ -409,21 +427,53 @@ impl RemlDesign {
         let mut factors = BTreeMap::new();
         let mut numeric_bytes = 0;
         let (n, r) = self.basis.dim();
-        let minimum_bytes = n
-            .saturating_mul(r)
-            .saturating_add(r.saturating_mul(r))
-            .saturating_mul(8);
+        let overflow = || FitError::Invalid("REML cache byte overflow");
+        let qr_bytes = n
+            .checked_add(r)
+            .and_then(|rows| rows.checked_mul(r))
+            .and_then(|values| values.checked_mul(std::mem::size_of::<f64>()))
+            .ok_or_else(overflow)?;
+        // All exact transforms have one fixed-size step per retained row.
+        // Learn its actual allocation once. Banded transforms can be smaller
+        // later in the grid, so only their diagonal and offsets are mandatory.
+        let mut minimum_bytes = qr_bytes;
+        if search.afni_cutoff.is_some() {
+            minimum_bytes = n
+                .checked_mul(std::mem::size_of::<usize>() + std::mem::size_of::<f64>())
+                .and_then(|v| v.checked_add(std::mem::size_of::<usize>()))
+                .and_then(|v| v.checked_add(qr_bytes))
+                .ok_or_else(overflow)?;
+        }
         for i in order {
-            if cache_bytes - numeric_bytes < minimum_bytes {
+            let remaining = cache_bytes - numeric_bytes;
+            if remaining < minimum_bytes {
                 break;
             }
-            let factor = self.factor(search.candidates[i], search.afni_cutoff)?;
-            let bytes = factor.noise.numeric_bytes()
-                + (factor.q.len() + factor.r.len()) * std::mem::size_of::<f64>();
-            if bytes <= cache_bytes - numeric_bytes {
-                numeric_bytes += bytes;
-                factors.insert(i, Arc::new(factor));
+            let Some(noise) = CovarianceFactor::within_budget(
+                &self.selection,
+                search.candidates[i],
+                search.afni_cutoff,
+                remaining - qr_bytes,
+            )?
+            else {
+                if search.afni_cutoff.is_none() {
+                    break;
+                }
+                continue;
+            };
+            let bytes = noise
+                .numeric_bytes()
+                .checked_add(qr_bytes)
+                .ok_or_else(overflow)?;
+            if bytes > remaining {
+                return Err(FitError::Invalid("REML transform exceeded its reservation"));
             }
+            if search.afni_cutoff.is_none() {
+                minimum_bytes = bytes;
+            }
+            let factor = self.factor_transform(noise)?;
+            numeric_bytes += bytes;
+            factors.insert(i, Arc::new(factor));
         }
         Ok(PreparedReml {
             design: self,
@@ -982,5 +1032,95 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
         workspace
             .as_ref()
             .ok_or(FitError::Invalid("REML workspace was not fitted"))
+    }
+}
+
+#[cfg(test)]
+mod cache_screen {
+    use super::*;
+
+    std::thread_local! {pub(super) static ATTEMPTS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };}
+
+    #[test]
+    #[cfg_attr(debug_assertions, ignore = "release cache boundary screen")]
+    fn refined_cache_prepares_only_reserved_factors() {
+        let x = Array2::from_shape_fn((300, 32), |(i, j)| {
+            ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / 300.).cos()
+        });
+        let selection = ObservationSelection::new(vec![150; 2], (0..300).collect()).unwrap();
+        let design = RemlDesign::new(x.view(), selection, &[], None, 1e-12).unwrap();
+        let grid = RemlSearch::refined(5, 0.8, 0.8, false).unwrap();
+        let mut counts = Vec::new();
+        for budget in [(8 << 20) - 8192, 8 << 20] {
+            ATTEMPTS.set(0);
+            let cache = design.prepare_search(&grid, budget).unwrap();
+            eprintln!(
+                "budget {budget}: {} calls, {} retained, {} bytes",
+                ATTEMPTS.get(),
+                cache.cached_factors(),
+                cache.cached_numeric_bytes()
+            );
+            assert_eq!(cache.cached_factors(), 90);
+            assert_eq!(cache.cached_numeric_bytes(), 8297280);
+            counts.push(ATTEMPTS.get());
+        }
+        assert_eq!(counts, [90, 90]);
+    }
+
+    #[test]
+    fn cache_boundaries_skip_wide_bands_and_preserve_all_results() {
+        let rows: Vec<_> = (0..84).filter(|i| i % 11 != 2).collect();
+        let n = rows.len();
+        let sel = ObservationSelection::new(vec![48, 36], rows).unwrap();
+        let x = Array2::from_shape_fn((n, 3), |(i, j)| (i as f64 * j as f64 * 0.05).cos());
+        let y = Array2::from_shape_fn((n, 5), |(i, j)| (i as f64 * (0.31 + j as f64 * 0.17)).sin());
+        let c = ndarray::array![[0., 1., 0.], [0., 0., 1.]];
+        let design = RemlDesign::new(x.view(), sel, &[c.view()], Some(&[0]), 1e-12).unwrap();
+        let candidates = [
+            Arma11::new(0., 0.).unwrap(),
+            Arma11::new(0.8, 0.2).unwrap(),
+            Arma11::new(0., 0.4).unwrap(),
+        ];
+        for cutoff in [None, Some(0.0001)] {
+            let mut search = RemlSearch::exhaustive(candidates).unwrap();
+            search.afni_cutoff = cutoff;
+            let reference = design.fit_block(y.view(), &search).unwrap();
+            let sizes = candidates.map(|candidate| {
+                let f = design.factor(candidate, cutoff).unwrap();
+                f.noise.numeric_bytes() + (f.q.len() + f.r.len()) * std::mem::size_of::<f64>()
+            });
+            let [white, wide, narrow] = sizes;
+            if cutoff.is_some() {
+                assert!(wide > narrow && narrow > white);
+            }
+            let two = if cutoff.is_some() {
+                vec![0, 2]
+            } else {
+                vec![0, 1]
+            };
+            for (budget, keys) in [
+                (0, vec![]),
+                (white - 1, vec![]),
+                (white, vec![0]),
+                (white + 1, vec![0]),
+                (white + narrow - 1, vec![0]),
+                (white + narrow, two),
+                (white + wide + narrow, vec![0, 1, 2]),
+            ] {
+                ATTEMPTS.set(0);
+                let cache = design.prepare_search(&search, budget).unwrap();
+                assert_eq!(ATTEMPTS.get(), keys.len());
+                assert_eq!(cache.factors.keys().copied().collect::<Vec<_>>(), keys);
+                assert_eq!(
+                    cache.cached_numeric_bytes(),
+                    keys.iter().map(|&i| sizes[i]).sum::<usize>()
+                );
+                assert!(cache.cached_numeric_bytes() <= budget);
+                let fit = cache.fit_block(y.view()).unwrap();
+                assert_eq!(fit.voxels, reference.voxels);
+                assert_eq!(fit.candidate_evaluations, reference.candidate_evaluations);
+                assert_eq!(fit.residual_df, reference.residual_df);
+            }
+        }
     }
 }

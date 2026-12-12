@@ -87,14 +87,74 @@ controls, coverage fell to 17.88% for shared AR and 63.16% for REML.
 Nearby voxels, model residuals or voxels selected by low observed
 statistics do not by themselves supply valid controls.
 
-**Without suitable controls**, keep shared AR inference conditional.
-For voxelwise REML, use `BootstrapDesign` and `persistent_search()` for
-a sensitivity analysis. Supply independent standard Gaussian draws
-in retained rows by simulation columns. The study used 1,999 draws per
-selected covariance and repeated the search within every simulation.
-Reuse the prepared bootstrap across target blocks with the same design.
-A fresh AR(.95) repeat covered only 92.82%, so a general nominal 95%
-claim remains unsupported. All these intervals are pointwise.
+## When matched controls are unavailable
+
+Keep shared AR(1) inference conditional on the fitted filter. Nearby
+voxels can have very different temporal noise. The two opt-in methods
+below give pointwise intervals for one prespecified effect. Neither
+changes the session defaults or controls errors across a map.
+
+**If the experiment randomized the task**, first consider
+[`RandomizedContrast`](https://github.com/bbuchsbaum/fmrimod-rs/blob/ed055f87509de56f37a1914ffe26908b0c18a5df/crates/fmri-reg/src/output/randomization.rs).
+It assumes that changing the assignment adds the same coefficient
+times the change in the task predictor to an otherwise fixed time
+series. Nuisance terms, preprocessing and censoring must be invariant
+to assignment under that model. It requires no temporal noise model.
+
+Put the observed predictor in column zero of `schedules`. Draw the
+other columns independently from the actual assignment mechanism,
+including repetitions, counterbalancing and convolution with the
+chosen response. A complete uniform enumeration also works. Keep the
+scan order intact. A fixed task or an unknown assignment mechanism
+cannot support this calculation.
+
+```rust,ignore
+use fmrimod::regression::output::randomization::RandomizedContrast;
+
+let test = RandomizedContrast::new(nuisance.view(), schedules.view(), 1e-12)?;
+for fit in test.fit_block(targets.view())? {
+    let result = fit?;
+    // None means every coefficient is accepted.
+    println!("{:?} p={}", result.interval_95, result.p_value);
+}
+```
+
+**For a fixed design**, the experimental
+[`DirectionalDesign`](https://github.com/bbuchsbaum/fmrimod-rs/blob/4d61f119811b63f3d570cb3deb3b4bd564bd59bf/crates/fmri-reg/src/output/ordinary.rs)
+accounts for voxelwise covariance selection by simulation. It assumes a
+correct mean and models independent runs with stationary Gaussian ARMA
+noise of common shape and scale. Use the same retained rows for the
+design, simulated draws and targets. Preserve original scan indices
+and run boundaries in `selection`.
+
+```rust,ignore
+use fmrimod::regression::output::ordinary::{arma_grid, DirectionalDesign};
+
+let design = DirectionalDesign::new(x.view(), selection, c.view(), 1e-12, arma_grid()?)?;
+// The study used 2,048 independent standard normal columns, independent of the data.
+let prepared = design.prepare(innovations.view(), 32 << 20, 4)?;
+println!("{:?}", prepared.diagnostics());
+for fit in prepared.fit_block(targets.view())? {
+    let result = fit?;
+    println!("{} {:?}", result.effect, result.interval_95());
+}
+```
+
+Reuse the preparation across voxel blocks with the same design, retained
+times, contrast and grid. Repeat with fresh draws to check stability.
+Use the endpoints directly. The separate `adjusted_se` targets average
+sampling variability. Applying a Student cutoff to it changes the test.
+
+In the [ordinary-data study](https://github.com/bbuchsbaum/fmrimod-rs/blob/e8a813a5f561c92fb7f13087f51f8ebfb5a3784c/evidence/ordinary-inference/README.md),
+calibration passed all 21 primary cases. Coverage fell to 85.54% with
+mixed time scales and 89.85% with a respiratory component. The selected
+model alone cannot establish that a particular scan meets the assumptions.
+Treat these intervals as model-based sensitivity analyses when uncertain.
+
+The earlier `BootstrapDesign` with `persistent_search()` also remains
+available for sensitivity analysis. It repeats covariance selection
+within each simulation. With 1,999 draws per selected covariance, a
+fresh AR(.95) repeat covered only 92.82%.
 
 Next, [request the outputs the group model needs](outputs.md). See the
 [session API](api/fmrimod/session/index.html) for reuse and detachment.

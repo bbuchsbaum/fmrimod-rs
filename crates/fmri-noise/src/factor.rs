@@ -26,24 +26,9 @@ fn decompose(matrix: ArrayView2<'_, f64>) -> Result<(Factors, bool), &'static st
     let (n, p) = matrix.dim();
     let scale = matrix.iter().fold(0_f64, |m, x| m.max(x.abs()));
     let limit = (64. * f64::EPSILON * n.max(p) as f64) * scale;
-    let reconstructs = |svd: &SVD<f64, Dyn, Dyn>| {
-        let (Some(u), Some(vt)) = (&svd.u, &svd.v_t) else {
-            return false;
-        };
-        // Check without allocating a second n by p buffer.
-        matrix.indexed_iter().all(|((i, j), &value)| {
-            let reconstructed = svd
-                .singular_values
-                .iter()
-                .enumerate()
-                .map(|(k, s)| u[(i, k)] * s * vt[(k, j)])
-                .sum::<f64>();
-            (value - reconstructed).abs() <= limit
-        })
-    };
     let input = DMatrix::from_fn(n, p, |i, j| matrix[(i, j)]);
     if let Some(svd) = SVD::try_new(input, true, true, 5. * f64::EPSILON, 1000) {
-        if reconstructs(&svd) {
+        if reconstructs(matrix, &svd, limit) {
             return Ok((svd, false));
         }
     }
@@ -51,10 +36,44 @@ fn decompose(matrix: ArrayView2<'_, f64>) -> Result<(Factors, bool), &'static st
         return Err("zero matrix SVD failed");
     }
     let svd = jacobi_svd(matrix, scale, 64)?;
-    if !reconstructs(&svd) {
+    if !reconstructs(matrix, &svd, limit) {
         return Err("SVD failed to reconstruct input");
     }
     Ok((svd, true))
+}
+
+fn reconstructs(matrix: ArrayView2<'_, f64>, svd: &Factors, limit: f64) -> bool {
+    let (Some(u), Some(vt)) = (&svd.u, &svd.v_t) else {
+        return false;
+    };
+    let (n, p) = matrix.dim();
+    // Walk contiguous columns of U in small tiles. Each entry still
+    // sums u[i,k] * s[k] * vt[k,j] in increasing k, even for a wide
+    // design. Avoid a second n by p allocation or any reassociation.
+    const TILE: usize = 64;
+    for j in 0..p {
+        for start in (0..n).step_by(TILE) {
+            let count = TILE.min(n - start);
+            let mut values = [0.; TILE];
+            for (k, &s) in svd.singular_values.iter().enumerate() {
+                let right = vt[(k, j)];
+                let column = u.column(k);
+                for (sum, &left) in values[..count]
+                    .iter_mut()
+                    .zip(&column.as_slice()[start..start + count])
+                {
+                    *sum += left * s * right;
+                }
+            }
+            for (i, &reconstructed) in values[..count].iter().enumerate() {
+                let error = (matrix[(start + i, j)] - reconstructed).abs();
+                if !error.is_finite() || error > limit {
+                    return false;
+                }
+            }
+        }
+    }
+    true
 }
 
 // One-sided cyclic Jacobi fallback. Orthogonalize the columns by right
@@ -121,6 +140,22 @@ fn jacobi_svd(
 mod tests {
     use super::*;
     use ndarray::{array, Array2};
+
+    #[test]
+    fn reconstruction_checks_the_last_partial_tile_and_wide_strided_input() {
+        let data = Array2::from_shape_fn((129, 4), |(i, j)| ((i * 5 + j * j) as f64).sin());
+        let reversed = data.slice(ndarray::s![..;-1, ..]);
+        for input in [reversed, reversed.t()] {
+            let svd = checked_svd(input).unwrap();
+            assert!(reconstructs(input, &svd, 1e-12));
+            let mut changed = input.to_owned();
+            let last = (input.nrows() - 1, input.ncols() - 1);
+            changed[last] += 1e-6;
+            assert!(!reconstructs(changed.view(), &svd, 1e-12));
+            changed[last] = f64::NAN;
+            assert!(!reconstructs(changed.view(), &svd, 1e-12));
+        }
+    }
 
     #[test]
     fn fallback_handles_wide_inputs_and_reports_failure() {

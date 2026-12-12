@@ -1,0 +1,190 @@
+# Reproduce the physiological covariance investigation
+
+Use the complete qualification tree from the revision containing the
+[report](README.md). The simulations reuse [the earlier designs](../ordinary-inference/designs.py)
+and the existing compiled directional estimator. Keep this directory
+in place relative to the other evidence and Rust sources.
+
+## Environment
+
+The recorded run used macOS arm64, Apple M3 Max, Python 3.12.11 with
+NumPy 2.5.5 and SciPy 1.18.1, nibabel 5.5.0, base R 4.5.1 and Rust
+1.91.1. Run the following from the repository root. Keep Python
+assertions enabled. Limit each BLAS process to one thread before
+importing NumPy. The last argument to the long simulation commands
+controls the number of separate processes.
+
+```sh
+set -eu
+Q=evidence/physiology-inference
+D="$(mktemp -d)"
+export D Q
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1
+uv venv --python 3.12.11 "$D/env"
+uv pip install --python "$D/env/bin/python" numpy==2.5.5 scipy==1.18.1 nibabel==5.5.0
+export PATH="$D/env/bin:$PATH"
+cargo build --locked --release -p fmri-reg --all-features --example ordinary
+```
+
+The expected example path is `target/release/examples/ordinary`.
+The original executable SHA-256 was
+`8fd1aa9a356cf90bee0f22ca372d87ebd7a8d1d7d459762400ac1d15466f39e8`.
+Machine code, rounding, timings and some input hashes depend on the
+build, BLAS, platform and libraries. Check these explicitly when a
+byte comparison differs. Each full study records sources, executable,
+versions and thread limits. Checkpoints reject incompatible inputs.
+Use separate new scratch directories when changing the protocol.
+
+## Checks and mathematical bounds
+
+```sh
+python "$Q/checks.py" "$D/checks.json"
+python "$Q/band_check.py" "$D/band_checks.json"
+python "$Q/coexist_study.py" check "$D/joint_checks.json"
+python "$Q/test_runner.py" "$D/runner.json"
+python "$Q/test_power.py" "$D/power_checks.json"
+python "$Q/bound.py" "$D/bound.json"
+python "$Q/sensitivity.py" "$D/sensitivity.json"
+python "$Q/path_bound.py" "$D/path_bound.json"
+python "$Q/refine.py" "$D/refine.json"
+python "$Q/timing.py" "$D/cost.json"
+```
+
+- [checks.py](checks.py) sends fresh calibration draws, coefficients
+  and observations to [dense.R](dense.R). The R program constructs the
+  covariances, GLS fits, restricted likelihoods, conditional risks and
+  roots independently. Absolute and relative tolerances are 2 × 10⁻¹³
+  for covariance, 2 × 10⁻⁹ for estimates, half-widths and diagnostic
+  SEs, 10⁻¹⁰ for initial risk and 3 × 10⁻⁸ for roots. R uses an
+  independent root search. The final risk must lie below the finite-bank
+  ceiling plus 10⁻¹¹. This exercise checks evaluation of a trained rule,
+  without attempting to replicate the Python training optimizer in R.
+- [band_check.py](band_check.py) and [coexist_study.py](coexist_study.py)
+  check the latent frequency and joint-amplitude arguments against
+  explicitly constructed covariances. [test_runner.py](test_runner.py)
+  covers all four CLI families, corrupted or changed inputs, persistent
+  missing slots, and prepared versus restored intervals.
+- [test_power.py](test_power.py) covers reparameterization, arbitrary
+  contrasts and the analytic Student special case. The four numerical
+  integrations follow [POWER.md](POWER.md), [VALIDATION.md](VALIDATION.md),
+  [FOCUS.md](FOCUS.md) and [PRECISION.md](PRECISION.md) respectively.
+  The calculations have different null constraints. Keep them separate.
+- [timing.py](timing.py) starts one child per design, preloads 50,000
+  targets and checks all paired outputs. Memory is whole-process peak
+  resident size, including inputs and both outputs. Serialization to
+  bytes is outside the timers. Reload includes decoding and rebuilding
+  matrices. No disk or image throughput is measured.
+
+## Simulations
+
+```sh
+python -u "$Q/validate.py" "$D/main" 4
+python -u "$Q/focus.py" "$D/focus" 2
+python -u "$Q/band_study.py" "$D/bands" 3
+python -u "$Q/coexist_study.py" "$D/joint" 3
+python -u "$Q/alignment.py" "$D/alignment" 3
+python "$Q/audit.py" "$D/main/simulations.json" "$D/audit_simulations.json"
+for name in focus bands joint
+do
+  python "$Q/audit.py" "$D/$name/$name.json" "$D/audit_$name.json"
+done
+python "$Q/audit_alignment.py" "$D/alignment/alignment.json" "$D/audit_alignment.json"
+```
+
+Both auditors can also run on the corresponding archived JSON directly.
+They regenerate Gaussian draws, compare full input and covariance
+hashes, independently fit known-shape contrasts to the innovations
+by SVD and count coverage and rejections. They reconstruct the Wilson
+and decision checks and check paired discordance counts. The alignment
+audit evaluates the projected variance on the original frequency
+search grids by dense matrix multiplication. The audits do not re-fit
+every competing method. Use the study commands for that.
+
+Each directory contains intermediate records to support resumption.
+The final JSON contains the source manifest and all records. Compare
+counts, thresholds, preparation settings and numerical discrepancies.
+Exclude elapsed-time fields from numerical comparisons. Calibration of
+continuous bands and simultaneous mixtures can take substantially
+longer than the primary study. Fewer processes reduce peak memory.
+
+## Public scans
+
+[OpenNeuro ds003592](https://openneuro.org/datasets/ds003592/versions/1.0.13)
+and the [data descriptor](https://doi.org/10.1038/s41597-022-01231-7)
+describe the public source. The [sample manifest](results/sample.json)
+records the public S3 keys, sidecars and available files. The
+[staging manifest](results/staged.json) records the image and sampled
+array hashes, program hashes, frequencies and retained counts.
+[PUBLIC.md](PUBLIC.md) specifies the acquisition, censoring,
+sampling and interpretation.
+
+The following stage is optional for simulation replay. It downloads
+the waveforms and large images. Allow several GB of working space.
+Use a machine compatible with the pinned AFNI programs. The original
+macOS arm64 distribution was the
+[provider archive](https://afni.nimh.nih.gov/pub/dist/tgz/macos_13_ARM.tgz).
+Its contents can change. Require the pinned archive below or an
+existing trusted installation with both matching executable hashes.
+The relevant programs are [3dvolreg](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dvolreg.html)
+and [3dAutomask](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dAutomask.html).
+The staging script checks their hashes before use.
+
+```sh
+curl --fail --location https://afni.nimh.nih.gov/pub/dist/tgz/macos_13_ARM.tgz -o "$D/afni.tgz"
+(
+  cd "$D"
+  printf '%s\n' '2034403bfde711afba01fafd58a03bed60885db000b9a1a8b773124e586dc87a  afni.tgz' | shasum -a 256 -c -
+  tar -xzf afni.tgz macos_13_ARM/3dvolreg macos_13_ARM/3dAutomask
+)
+python "$Q/fetch.py" "$D/public"
+python "$Q/stage.py" "$D/public" "$D/macos_13_ARM"
+python -u "$Q/transfer.py" "$D/public" "$D/transfer" 2
+python "$Q/audit_external.py" "$D/transfer/external.json" "$D/public" "$D/audit_external.json"
+```
+
+[fetch.py](fetch.py) uses the frozen availability sample on replay.
+[stage.py](stage.py) removes temporary image volumes after sampling.
+Keep the public arrays and traces outside the repository.
+[audit_external.py](audit_external.py) reads the sampled arrays and
+waveforms, checks hashes, recomputes peaks using tapered periodograms,
+rebuilds the motion mask and task inputs, compares direct assignment
+ranks to interval inversion at zero and recalculates all participant
+summaries and paired bootstrap limits using resampling weights.
+
+## Early exploratory work
+
+The early reports are retained for transparency. They do not enter
+the final test counts or determine coverage. These commands replay
+the archived settings, one result per file. The original screening
+timings need not repeat. Use [trial.py](trial.py), [screen.py](screen.py)
+and [variants.py](variants.py) for the changing support, objectives
+and background comparisons.
+
+```sh
+mkdir "$D/development"
+python - <<'PY'
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+root = Path(os.environ["Q"])
+out = Path(os.environ["D"]) / "development"
+for name, module, fields in [
+    ("screening", "trial", ["name", "mode", "m", "temp"]),
+    ("probing", "screen", ["name", "mode", "upper"]),
+    ("flex", "variants", ["name", "variant", "upper"]),
+]:
+    for i, row in enumerate(json.loads((root / "results" / (name + ".json")).read_text())):
+        subprocess.run([sys.executable, root / (module + ".py"),
+                        *(str(row[key]) for key in fields),
+                        out / f"{name}-{i}.json"], check=True)
+PY
+python "$Q/weighting.py" "$D/development"
+python "$Q/peaks.py" "$D/development"
+```
+
+The [focused weights](results/weighting.json) and
+[task-frequency comparison](results/peak_screen.json) informed the
+two later protocols. Those protocols use their own fresh draws.

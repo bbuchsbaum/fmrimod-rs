@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "beta_error": 6.518119377574294e-13,
+    "tilt_error": 7.66053886991358e-15,
+    "student_pdf_discrepancy": 1.0185349952340772e-08,
+    "identity_error": 4.6629367034256575e-15,
+    "omitted_mass": 1.807639525995544e-12,
+    "quadrature": [
+      [
+        24,
+        160,
+        16.0,
+        2.0
+      ],
+      [
+        32,
+        224,
+        16.0,
+        1.0
+      ],
+      [
+        48,
+        320,
+        16.0,
+        1.0
+      ]
+    ],
+    "control": [
+      0.5038226433298848,
+      0.5038226433296853,
+      0.5038226433297078
+    ],
+    "upper": {
+      "null_log_error": 1.8118839761882555e-13,
+      "alternative_log_error": 2.3092638912203256e-14
+    },
+    "lower": {
+      "null_log_error": 1.6697754290362354e-13,
+      "alternative_log_error": 2.3092638912203256e-14
+    }
+  },
+  "power_target": 0.6946468436064019,
+  "conditional_numerical_margin": 1e-08,
+  "effect": {
+    "seed": [
+      4620080,
+      0
+    ],
+    "draws": 33554432,
+    "mean": [
+      -0.00010631924633426054,
+      -0.001806930948879622
+    ],
+    "mean_square": [
+      0.0002711344075404992,
+      0.000292007488834725
+    ],
+    "second_moment_upper": [
+      0.000631180059606088,
+      0.0006520531409003139
+    ],
+    "margin": [
+      1.8436755465179757e-05,
+      1.8733457622586318e-05
+    ]
+  },
+  "lower": {
+    "seed": [
+      4620080,
+      1
+    ],
+    "draws": 4194304,
+    "mean": [
+      0.008809557601032192
+    ],
+    "mean_square": [
+      0.004075943869270097
+    ],
+    "second_moment_upper": [
+      0.005094306757719338
+    ],
+    "margin": [
+      0.00014675285635128193
+    ]
+  },
+  "bounds": [
+    {
+      "k": 3.82,
+      "l": 0.0,
+      "estimate": 0.6947163240833735,
+      "margin": 1.8436755465179757e-05,
+      "upper": 0.6947347708388387,
+      "excluded": false
+    },
+    {
+      "k": 3.86,
+      "l": 0.023,
+      "estimate": 0.6945283322056519,
+      "margin": 2.2108773318665803e-05,
+      "upper": 0.6945504509789706,
+      "excluded": true
+    }
+  ],
+  "sources": {
+    "refine.py": "7846ad22c5a412cc7c8df43ecc50db1d7d43e0f321f66160dae21ed31b4febaa",
+    "bound.py": "16bfb19053798cf0a8527a33940610427e8d9725646b38b8e2b6924681d37ff6",
+    "physical.py": "ee9a88570e9943ccfb7626e20f67d3195172653a04da66d75e7233af80d660e3",
+    "PRECISION.md": "fd05307fa76d2232416c0031dc51a39887aeced4c2cb0f97d2bd11e50f9754d9",
+    "POWER.md": "f48b5c4a1e55252557e481f62d61e5f07f97b160addd8601cf8d1796dabf52d8",
+    "FOCUS.md": "e6c7e6a6c9c9235f3cacdc0a6358fb14391dfd48463b4f1474c3032655cb14d9",
+    "../ordinary-inference/designs.py": "ced68cc2b99ee62c3c1054c953b56b396f5f7c36ffeb06a4c2eec957e70ec706",
+    "../ordinary-inference/broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+    "../afni-reml/calibrated/study.py": "a3f53f0ba8448013d71410bb340439bfa2b06cc4ba7824f46a3882b88e7025c8"
+  }
+}

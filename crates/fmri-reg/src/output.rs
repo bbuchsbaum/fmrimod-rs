@@ -5,6 +5,7 @@
 
 pub mod calibration;
 pub mod ordinary;
+pub mod randomization;
 
 use crate::{finite, FitError, GlsModel, LinearModel, Result};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut2};

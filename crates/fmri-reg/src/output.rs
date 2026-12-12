@@ -130,6 +130,15 @@ impl OutputContext {
     pub fn conditional_noise(&self) -> bool {
         self.conditional_noise
     }
+
+    fn variance_factor(&self, estimand: usize) -> Result<f64> {
+        let factor = match &self.geometry {
+            Geometry::None => return Err(FitError::Invalid("uncertainty was not requested")),
+            Geometry::Marginal(diagonal) => diagonal.get(estimand),
+            Geometry::Joint(matrix) => matrix.get((estimand, estimand)),
+        };
+        factor.copied().ok_or(FitError::Invalid("estimand index"))
+    }
 }
 
 /// A model-bound compact-output plan.
@@ -423,6 +432,15 @@ pub enum Summary {
     Marginal(OwnedMarginal),
     Joint(OwnedJoint),
 }
+
+/// One voxel of a scalar t contrast. `None` marks zero residual variance.
+#[derive(Clone, Copy, Debug)]
+pub struct TMapSample {
+    pub effect: f64,
+    pub variance: f64,
+    pub statistic: Option<f64>,
+}
+
 impl Summary {
     pub fn estimates(&self) -> &Array2<f64> {
         match self {
@@ -452,6 +470,40 @@ impl Summary {
             Self::Marginal(x) => &x.context,
             Self::Joint(x) => &x.context,
         }
+    }
+    /// Evaluate the scalar statistic from compact outputs of a fresh or retained fit.
+    pub fn t_map_sample(&self, estimand: usize, feature: usize) -> Result<TMapSample> {
+        if self.context().variance_factor(estimand)? <= 0.0 {
+            return Err(FitError::DegenerateVariance);
+        }
+        let effect = self
+            .estimates()
+            .get((estimand, feature))
+            .copied()
+            .ok_or(FitError::Invalid("feature index"))?;
+        let (variance, scale) = match self {
+            Self::Marginal(value) => (value.variance(estimand, feature)?, value.scales[feature]),
+            Self::Joint(value) => (value.variance(estimand, feature)?, value.scales[feature]),
+            Self::Estimates(_) => return Err(FitError::Invalid("uncertainty was not requested")),
+        };
+        if scale == 0.0 {
+            return Ok(TMapSample {
+                effect,
+                variance,
+                statistic: None,
+            });
+        }
+        let statistic = effect / variance.sqrt();
+        if !statistic.is_finite() {
+            return Err(FitError::Invalid(
+                "t statistic overflow or variance underflow",
+            ));
+        }
+        Ok(TMapSample {
+            effect,
+            variance,
+            statistic: Some(statistic),
+        })
     }
     pub fn as_view(&self) -> SummaryView<'_, '_> {
         match self {
@@ -569,6 +621,23 @@ fn scaled_geometry(
     Ok(value)
 }
 
+pub(super) fn variance_factor(core: &LinearModel, row: ArrayView1<'_, f64>) -> Result<f64> {
+    // Squared norm of L X^+, computed without an intermediate allocation.
+    let mut value = 0.0;
+    for inverse_column in core.inverse.columns() {
+        let h = row
+            .iter()
+            .zip(inverse_column)
+            .map(|(w, x)| w * x)
+            .sum::<f64>();
+        value += h * h;
+    }
+    if !value.is_finite() {
+        return Err(FitError::Invalid("estimand covariance overflow"));
+    }
+    Ok(value)
+}
+
 fn prepare<'m, M>(
     model: &'m M,
     core: &LinearModel,
@@ -591,24 +660,7 @@ fn prepare<'m, M>(
         // cancellation in L (X'X)^- L' and retains no q by n temporary.
         let mut diagonal = Array1::zeros(spec.estimands.weights.nrows());
         for (out, row) in spec.estimands.weights.rows().into_iter().enumerate() {
-            let mut value = 0.0;
-            for observation in 0..core.inverse.ncols() {
-                let mut h = 0.0;
-                for column in 0..row.len() {
-                    h += row[column] * core.inverse[(column, observation)];
-                }
-                if !h.is_finite() {
-                    return Err(FitError::Invalid("estimand covariance overflow"));
-                }
-                value += h * h;
-            }
-            if !value.is_finite() {
-                return Err(FitError::Invalid("estimand covariance overflow"));
-            }
-            if value < 0.0 {
-                return Err(FitError::Invalid("negative estimand variance geometry"));
-            }
-            diagonal[out] = value;
+            diagonal[out] = variance_factor(core, row)?;
         }
         geometry = Geometry::Marginal(diagonal);
     } else if spec.uncertainty == Uncertainty::Joint {

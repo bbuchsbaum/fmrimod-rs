@@ -107,6 +107,14 @@ pub struct FContrast {
     pub denominator_df: usize,
 }
 
+/// Joint F statistic per feature. `None` marks zero residual variance.
+#[derive(Debug)]
+pub struct FContrastMap {
+    pub statistic: Array1<Option<f64>>,
+    pub numerator_df: usize,
+    pub denominator_df: usize,
+}
+
 impl LinearModel {
     /// Prepare a design; 1e-12 is a useful relative tolerance for well-scaled f64 designs.
     pub fn new(design: ArrayView2<'_, f64>, relative_tolerance: f64) -> Result<Self> {
@@ -345,13 +353,16 @@ impl<'m> Fit<'m> {
     pub fn f_contrast(&self, c: ArrayView2<'_, f64>) -> Result<FContrast> {
         self.as_view().f_contrast(c)
     }
+    pub fn f_contrast_map(&self, c: ArrayView2<'_, f64>) -> Result<FContrastMap> {
+        self.as_view().f_contrast_map(c)
+    }
 }
 impl FitView<'_, '_> {
     /// Evaluate a contrast without refitting; inference uses the original design factorization.
     pub fn t_contrast(&self, c: ArrayView1<'_, f64>) -> Result<TContrast> {
         self.model.check_contrast(c)?;
         let fit = self;
-        let v = c.dot(&self.model.covariance.dot(&c));
+        let v = output::variance_factor(self.model, c)?;
         if !v.is_finite() || v <= 0.0 || fit.variance.iter().any(|s| *s <= 0.0) {
             return Err(FitError::DegenerateVariance);
         }
@@ -383,6 +394,33 @@ impl FitView<'_, '_> {
     }
     /// Joint test of independent estimable contrast rows. Redundant rows are rejected.
     pub fn f_contrast(&self, c: ArrayView2<'_, f64>) -> Result<FContrast> {
+        let (statistic, q) = self.f_statistics(c, false)?;
+        let dist = FisherSnedecor::new(q as f64, self.df as f64)
+            .map_err(|_| FitError::Invalid("F degrees of freedom"))?;
+        let p_value = statistic.mapv(|f| dist.sf(f));
+        Ok(FContrast {
+            statistic,
+            p_value,
+            numerator_df: q,
+            denominator_df: self.df,
+        })
+    }
+
+    /// Joint F contrast with feature-level validity and model-level estimability.
+    pub fn f_contrast_map(&self, c: ArrayView2<'_, f64>) -> Result<FContrastMap> {
+        let (statistic, q) = self.f_statistics(c, true)?;
+        Ok(FContrastMap {
+            statistic: statistic.mapv(|f| f.is_finite().then_some(f)),
+            numerator_df: q,
+            denominator_df: self.df,
+        })
+    }
+
+    fn f_statistics(
+        &self,
+        c: ArrayView2<'_, f64>,
+        allow_zero: bool,
+    ) -> Result<(Array1<f64>, usize)> {
         if c.nrows() == 0 {
             return Err(FitError::Invalid("empty F contrast"));
         }
@@ -390,50 +428,62 @@ impl FitView<'_, '_> {
             self.model.check_contrast(row)?;
         }
         let fit = self;
-        if fit.variance.iter().any(|s| *s <= 0.0) {
+        if !allow_zero && fit.variance.iter().any(|s| *s <= 0.0) {
             return Err(FitError::DegenerateVariance);
         }
         let q = c.nrows();
-        let cov = c.dot(&self.model.covariance).dot(&c.t());
-        let m = DMatrix::from_fn(q, q, |i, j| cov[(i, j)]);
-        let eig = m.symmetric_eigen();
-        let max = eig.eigenvalues.iter().copied().fold(0.0_f64, f64::max);
-        if !max.is_finite()
-            || eig
-                .eigenvalues
-                .iter()
-                .any(|s| !s.is_finite() || *s <= max * self.model.tolerance)
-        {
-            return Err(FitError::Invalid(
-                "F contrast rows are dependent or numerically singular",
-            ));
+        let dependent =
+            || FitError::Invalid("F contrast rows are dependent or numerically singular");
+        if q > self.model.rank {
+            return Err(dependent());
         }
-        let effects = c.dot(&fit.coefficients);
+        // Normalize the weights first to remove arbitrary units, then give
+        // each row of H = C X^+ unit norm, carrying both scales into C beta.
+        // SVD of H avoids squaring its condition number in H H'.
+        let mut weights = c.to_owned();
+        for mut row in weights.rows_mut() {
+            let scale = row.iter().fold(0_f64, |m, x| m.max(x.abs()));
+            row /= scale;
+        }
+        let h = weights.dot(&self.model.inverse);
+        let mut factor = DMatrix::from_fn(h.ncols(), q, |i, j| h[(j, i)]);
+        for (mut column, mut row) in factor.column_iter_mut().zip(weights.rows_mut()) {
+            let scale = column.norm();
+            if !scale.is_finite() || scale == 0. {
+                return Err(dependent());
+            }
+            column /= scale;
+            row /= scale;
+        }
+        let svd = factor.svd(false, true);
+        let singular = svd.singular_values;
+        if singular
+            .iter()
+            .any(|s| !s.is_finite() || *s <= singular[0] * self.model.tolerance)
+        {
+            return Err(dependent());
+        }
+        let rotation = svd.v_t.ok_or_else(dependent)?;
+        let effects = weights.dot(&fit.coefficients);
         let mut statistic = Array1::zeros(self.coefficients.ncols());
         for v in 0..self.coefficients.ncols() {
+            if allow_zero && fit.variance[v] == 0.0 {
+                statistic[v] = f64::NAN;
+                continue;
+            }
             let mut sum = 0.0;
             for k in 0..q {
-                let z: f64 = (0..q)
-                    .map(|i| eig.eigenvectors[(i, k)] * effects[(i, v)])
-                    .sum();
-                sum += z * z / eig.eigenvalues[k];
+                let z: f64 = (0..q).map(|i| rotation[(k, i)] * effects[(i, v)]).sum();
+                sum += (z / singular[k]).powi(2);
             }
             statistic[v] = sum / (q as f64 * fit.variance[v]);
+            if !statistic[v].is_finite() {
+                return Err(FitError::Invalid(
+                    "F statistic overflow; rescale weights or inputs",
+                ));
+            }
         }
-        let dist = FisherSnedecor::new(q as f64, fit.df as f64)
-            .map_err(|_| FitError::Invalid("F degrees of freedom"))?;
-        if statistic.iter().any(|f| !f.is_finite()) {
-            return Err(FitError::Invalid(
-                "F statistic overflow; rescale weights or inputs",
-            ));
-        }
-        let p_value = statistic.mapv(|f| dist.sf(f));
-        Ok(FContrast {
-            statistic,
-            p_value,
-            numerator_df: q,
-            denominator_df: fit.df,
-        })
+        Ok((statistic, q))
     }
 }
 

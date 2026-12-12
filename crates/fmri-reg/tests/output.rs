@@ -453,3 +453,183 @@ fn retained_fit_is_model_bound_and_matches_analytic_uncertainty() {
         assert!(plan.summarize_retained(&retained, 0..3).is_err());
     }
 }
+
+fn walsh(d: f64, effect: f64) -> (Array2<f64>, Array2<f64>) {
+    let sign = |i: usize, bit: usize| if i & bit == 0 { 1. } else { -1. };
+    let x = Array2::from_shape_fn((128, 3), |(i, j)| match j {
+        0 => 1.,
+        1 => sign(i, 1) + d * sign(i, 2),
+        _ => sign(i, 1) - d * sign(i, 2),
+    });
+    let y = Array2::from_shape_fn((128, 1), |(i, _)| {
+        0.5 + effect * sign(i, 1) + 0.25 * sign(i, 4)
+    });
+    (x, y)
+}
+
+#[test]
+fn direct_sum_matches_orthogonal_oracle_and_prepared_outputs() {
+    let c = array![[0., 1., 1.]];
+    let se = (0.064_f64 / 128.).sqrt();
+    for backend in backends() {
+        for power in [26, 28] {
+            let (x, y) = walsh(2f64.powi(-power), 0.043);
+            let model = LinearModel::new(x.view(), 1e-12)
+                .unwrap()
+                .with_backend(backend);
+            let mut ws = model.workspace(1).unwrap();
+            let view = model.fit_into(y.view(), &mut ws).unwrap();
+            let fit = model.fit(y.view()).unwrap();
+            close(view.residual_variance()[0], 0.064, 1e-8);
+            for t in [
+                view.t_contrast(c.row(0)).unwrap(),
+                fit.t_contrast(c.row(0)).unwrap(),
+            ] {
+                assert_eq!(t.df, 125);
+                close(t.effect[0], 0.043, 1e-8);
+                close(t.standard_error[0] / se, 1., 5e-7);
+                close(t.p_value[0], 0.05675221, 9e-7);
+                close(
+                    view.f_contrast(c.view()).unwrap().statistic[0],
+                    t.statistic[0].powi(2),
+                    1e-6,
+                );
+            }
+            for level in [Uncertainty::Marginal, Uncertainty::Joint] {
+                let plan = model.prepare_outputs(&spec(c.clone(), level)).unwrap();
+                let retained = view.retain_for_outputs().unwrap();
+                let map = plan
+                    .summarize_retained(&retained, 0..1)
+                    .unwrap()
+                    .t_map_sample(0, 0)
+                    .unwrap();
+                close(map.statistic.unwrap(), 0.043 / se, 1e-6);
+                let mut ws = plan.workspace(1).unwrap();
+                let summary = plan.run_into(y.view(), &mut ws).unwrap();
+                close(summary.estimates()[(0, 0)], 0.043, 1e-8);
+                let variance = match summary {
+                    SummaryView::Marginal(v) => v.variance(0, 0).unwrap(),
+                    SummaryView::Joint(v) => v.variance(0, 0).unwrap(),
+                    _ => unreachable!(),
+                };
+                close(variance.sqrt() / se, 1., 5e-7);
+            }
+        }
+    }
+}
+
+#[test]
+fn direct_joint_is_invariant_to_hypothesis_units_and_order() {
+    for backend in backends() {
+        let (x, y) = walsh(0.25, 2.);
+        let model = LinearModel::new(x.view(), 1e-12)
+            .unwrap()
+            .with_backend(backend);
+        let fit = model.fit(y.view()).unwrap();
+        for scale in [1., 1e-7, -1e7] {
+            let c = array![[1., 0., 0.], [0., scale, scale]];
+            for rows in [c.view(), c.slice(s![..;-1,..])] {
+                let f = fit.f_contrast(rows).unwrap();
+                close(
+                    fit.f_contrast_map(rows).unwrap().statistic[0].unwrap(),
+                    4250.,
+                    1e-11,
+                );
+                assert_eq!((f.numerator_df, f.denominator_df), (2, 125));
+                close(f.statistic[0], 4250., 1e-11);
+            }
+        }
+        assert!(matches!(
+            fit.f_contrast(array![[0., 1., 1.], [0., 2., 2.]].view()),
+            Err(FitError::Invalid(_))
+        ));
+        let (x, y) = walsh(0., 2.);
+        let singular = LinearModel::new(x.view(), 1e-12)
+            .unwrap()
+            .with_backend(backend);
+        let fit = singular.fit(y.view()).unwrap();
+        let bad = array![[0., 1., -1.]];
+        assert!(matches!(
+            fit.t_contrast(bad.row(0)),
+            Err(FitError::NotEstimable)
+        ));
+        assert!(matches!(
+            fit.f_contrast(bad.view()),
+            Err(FitError::NotEstimable)
+        ));
+    }
+}
+
+#[test]
+fn direct_gls_recovers_dense_colored_walsh_oracle() {
+    // Color both inputs by dense Cholesky. Exact whitening restores the Walsh problem.
+    let rho = 0.4_f64;
+    let l = nalgebra::DMatrix::from_fn(128, 128, |i, j| rho.powi(i.abs_diff(j) as i32))
+        .cholesky()
+        .unwrap()
+        .l();
+    let lower = Array2::from_shape_fn((128, 128), |(i, j)| l[(i, j)]);
+    let (x, y) = walsh(2f64.powi(-26), 0.043);
+    let (x, y) = (lower.dot(&x), lower.dot(&y));
+    for backend in backends() {
+        let noise = Ar1Plan::new(vec![128], vec![rho], FirstSample::Stationary).unwrap();
+        let model = GlsModel::new(x.view(), noise, 1e-12)
+            .unwrap()
+            .with_backend(backend);
+        let fit = model.fit(y.view()).unwrap();
+        let t = fit.t_contrast(array![0., 1., 1.].view()).unwrap();
+        close(t.standard_error[0] / (0.064_f64 / 128.).sqrt(), 1., 5e-7);
+        close(t.p_value[0], 0.05675221, 9e-7);
+        let f = fit
+            .f_contrast(array![[1., 0., 0.], [0., 1e-7, 1e-7]].view())
+            .unwrap();
+        close(f.statistic[0], (0.25 + 0.043_f64.powi(2)) * 1000., 1e-6);
+    }
+}
+#[test]
+fn analytic_map_statistics_keep_valid_voxels_beside_zero_scale() {
+    // Orthogonal intercept and slope, coefficients 2 and 3, RSS = 4, df = 2.
+    let design = array![[1., -1.], [1., -1.], [1., 1.], [1., 1.]];
+    let data = array![[0., 0.], [-2., 0.], [6., 0.], [4., 0.]];
+    let test = array![[1., 0.], [0., 1.]];
+    let model = LinearModel::new(design.view(), 1e-12).unwrap();
+    let fit = model.fit(data.view()).unwrap();
+    let f = fit.f_contrast_map(test.view()).unwrap();
+    assert_eq!((f.numerator_df, f.denominator_df), (2, 2));
+    close(f.statistic[0].unwrap(), 13., 1e-12);
+    assert_eq!(f.statistic[1], None);
+    assert!(matches!(
+        fit.f_contrast(test.view()),
+        Err(FitError::DegenerateVariance)
+    ));
+    assert!(matches!(
+        fit.t_contrast(test.row(0)),
+        Err(FitError::DegenerateVariance)
+    ));
+    assert!(fit
+        .f_contrast_map(array![[1., 0.], [2., 0.]].view())
+        .is_err());
+
+    let request = spec(test.clone(), Uncertainty::Marginal);
+    let plan = model.prepare_outputs(&request).unwrap();
+    let retained = fit.as_view().retain_for_outputs().unwrap();
+    let summary = plan.summarize_retained(&retained, 0..2).unwrap();
+    let finite = summary.t_map_sample(0, 0).unwrap();
+    close(finite.effect, 2., 1e-12);
+    close(finite.variance, 0.5, 1e-12);
+    close(finite.statistic.unwrap(), 2. * 2_f64.sqrt(), 1e-12);
+    let zero = summary.t_map_sample(0, 1).unwrap();
+    assert_eq!((zero.effect, zero.variance, zero.statistic), (0., 0., None));
+
+    let singular = array![[1., 1.], [1., 1.], [1., 1.], [1., 1.]];
+    let model = LinearModel::new(singular.view(), 1e-12).unwrap();
+    let fit = model.fit(data.view()).unwrap();
+    assert!(matches!(
+        fit.f_contrast_map(test.view()),
+        Err(FitError::NotEstimable)
+    ));
+    assert!(matches!(
+        model.prepare_outputs(&request),
+        Err(FitError::NotEstimable)
+    ));
+}

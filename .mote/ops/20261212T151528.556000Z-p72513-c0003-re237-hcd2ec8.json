@@ -1,0 +1,1 @@
+{"actor":"codex-glm-efficiency","entity":"bd-01M9NB2EXEC476EKVKWQF3S2T4","kind":"note","note_kind":"progress","op":"20261212T151528.556000Z-p72513-c0003-re237-hcd2ec8","text":"Support validated padded row and column views with portable fallback. Measure actual Q transposes separately.","ts":"2026-12-12T15:15:28.556000Z","v":1}

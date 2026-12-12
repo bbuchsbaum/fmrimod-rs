@@ -1,0 +1,59 @@
+{
+  "participants": 3,
+  "features": 7780,
+  "results": {
+    "preserve": {
+      "max_abs_errors": {
+        "design": 2.220446049250313e-16,
+        "effect": 9.034550885189674e-12,
+        "variance": 1.0913936421275139e-11,
+        "group_effect_se_tau": [
+          4.552358490172992e-12,
+          4.46931380793103e-12,
+          9.76797309704125e-10
+        ]
+      },
+      "residual_df": [
+        568,
+        568,
+        567
+      ],
+      "verify_seconds": 1.6794378329068422
+    },
+    "restart": {
+      "max_abs_errors": {
+        "design": 2.220446049250313e-16,
+        "effect": 8.633094239485217e-12,
+        "variance": 1.000444171950221e-11,
+        "group_effect_se_tau": [
+          4.5632386758143184e-12,
+          5.716316309190006e-12,
+          1.0695657692849636e-09
+        ]
+      },
+      "residual_df": [
+        568,
+        568,
+        567
+      ],
+      "verify_seconds": 1.2958942078985274
+    }
+  },
+  "max_abs_effect_difference_between_gap_policies": 0.2240120956506786,
+  "rust": {
+    "preserve": {
+      "reserved_numeric_bytes": 206372208,
+      "seconds": 1.973699833,
+      "source_reads": 3,
+      "workers": 3
+    },
+    "restart": {
+      "reserved_numeric_bytes": 206372208,
+      "seconds": 1.8427886249999998,
+      "source_reads": 3,
+      "workers": 3
+    }
+  },
+  "numpy": "2.5.5",
+  "nibabel": "5.5.0"
+}

@@ -1,0 +1,47 @@
+{
+  "arp": {
+    "fixture_sha256": "7172e6ef880034c9fcfb3254b5da619f49582a34dd148e7677810e4d304f4676",
+    "fresh_sha256": "b2a1dbebf1ff51c7053f0cf8bdd3e22e2bf5c8be84df85e1db7668c5effef350",
+    "generator_sha256": "41701138c2aef4adc09905e88071a6942cb3468f0d57b18d710c756b55febe44",
+    "cases": 16,
+    "known": 5,
+    "estimation_max_scaled": 0.0,
+    "max_scaled": 4.581948062525248e-14
+  },
+  "rank_ar": {
+    "fixture_sha256": "2c259cddd5a205108224ee8e163640756bb3c17e864e7f586443c4105491fda2",
+    "fresh_sha256": "bcc4a94a9c34f460f8750aae833455b64ad6f8bb3cf0a4648435f584856b0f42",
+    "generator_sha256": "7261165d37502d741f487fa2ce4f6e211009df86fe99d85a665a096de10462ef",
+    "cases": 4,
+    "provider": {
+      "commit": "ca27f2772bb4675573fae717a992c993c2f986c8",
+      "archive_sha256": "26e2e476ee489b8f50ace39abeadd7502e72f6b827a17ccc32618f3d2063edfa",
+      "version": "0.3.3",
+      "binary_sha256": "819d2ffde8a2932674ba389393a59c84babdad5e52c28b28837048ecbb570a01",
+      "generator_sha256": "7261165d37502d741f487fa2ce4f6e211009df86fe99d85a665a096de10462ef",
+      "R": "R version 4.5.1 (2025-06-13)"
+    },
+    "max_scaled": 0.0
+  },
+  "selected_gls": {
+    "fixture_sha256": "2ca9373be15867f562a38bc5dc0e22a84c345bea461841dd6bd7150c3fe8e90c",
+    "fresh_sha256": "577ae24a6ab4ad30dfd26f103943a4ff219cb995b0369642a4e9e00ea08eec32",
+    "generator_sha256": "6f4e8f55ad13f2197e16edbc3332d270c18708e047b1038734906357b1f30ceb",
+    "cases": 24,
+    "max_scaled": 1.2452718282055303e-14
+  },
+  "selected_estimation": {
+    "fixture_sha256": "6a81465e196e10b9e0685132a9c5870340f0506a0a2bda0c163c6aa9f6564cd9",
+    "fresh_sha256": "c107cb76b84427815b8652b17da52fa37797a9cb4ccce82f95d15c55685a1bbc",
+    "generator_sha256": "6be221c9bc968e5a8528a6ee6025737e2c5831c8d93deaf9abedcb41bf5500b6",
+    "cases": 4,
+    "max_scaled": 1.3877787807814457e-16
+  },
+  "selected_arp_estimation": {
+    "fixture_sha256": "8cffc418c169f373d6278f25be6993e9d415f638909a50b1ac2371dbecb554f9",
+    "fresh_sha256": "8cffc418c169f373d6278f25be6993e9d415f638909a50b1ac2371dbecb554f9",
+    "generator_sha256": "cb248f4ddbe7acb9075128b72bb2a1404a4abd21f1bb8786d6a9347c12f71f84",
+    "cases": 12,
+    "max_scaled": 0.0
+  }
+}

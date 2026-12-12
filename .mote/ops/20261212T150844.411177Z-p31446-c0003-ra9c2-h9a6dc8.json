@@ -1,0 +1,1 @@
+{"actor":"codex-glm-efficiency","entity":"bd-01M9NB2BV98DVS8363BK037203","kind":"note","note_kind":"progress","op":"20261212T150844.411177Z-p31446-c0003-ra9c2-h9a6dc8","text":"Use actual transform capacity before QR, stop once identical exact plans cannot fit. Baseline 1585 attempts for 90 retained.","ts":"2026-12-12T15:08:44.411177Z","v":1}

@@ -1,0 +1,1 @@
+{"actor":"codex-glm-efficiency","entity":"bd-01M9NB2ABXNCCRDAN77JVED9KE","kind":"reserve_open","mode":"exclusive","op":"20261212T150539.938593Z-p8950-c0000-r319a-h7de33d","paths":["crates/fmri-reg/src/lib.rs","crates/fmri-reg/src/reml.rs","crates/fmri-reg/tests/output.rs"],"reservation_id":"rv-01M9NCKKB2WM0AJXPFRTXR95G0","ts":"2026-12-12T15:05:39.938593Z","ttl_s":28800,"v":2}

@@ -1,0 +1,1 @@
+{"actor":"codex-glm-efficiency","entity":"bd-01M9NB2ABXNCCRDAN77JVED9KE","kind":"note","note_kind":"progress","op":"20261212T150540.966496Z-p8950-c0003-r31f4-h389a85","text":"Reproduced aliased t regression. Apply the shared check in lib and REML only, preserve the existing prepared-output policy.","ts":"2026-12-12T15:05:40.966496Z","v":1}

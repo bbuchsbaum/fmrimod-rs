@@ -1,0 +1,1053 @@
+{
+  "scope": "Single exploratory Accelerate processes in development order using the same 124-operation probe. Each subsequent trial includes previous changes. Intermediate source trees were in progress. Use micro.json for revision-bound comparisons and decisions.",
+  "snapshots": {
+    "frozen baseline": {
+      "output_sha256": "5646ce5b4667fd637e6c5a00723be5046335e958715f28d659d2a0e7c56659e2",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.679458,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.670292,
+            0.6826249999999999,
+            0.6762079999999999,
+            0.673542,
+            0.673792
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 1,
+          "first_ms": 1.6119590000000001,
+          "iterations": 4,
+          "requested_bytes": 2162688,
+          "warm_ms": [
+            1.64846875,
+            1.6190625,
+            1.5923960000000001,
+            1.57122925,
+            1.53872925
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 2,
+          "first_ms": 15.463458,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            6.4448954999999994,
+            5.953479000000001,
+            5.9925625,
+            5.9500415,
+            10.178479000000001
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 6.047375,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            6.086,
+            6.1006875,
+            6.076979,
+            6.1134580000000005,
+            6.111
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 3533,
+          "first_ms": 5.3586659999999995,
+          "iterations": 1,
+          "requested_bytes": 7183120,
+          "warm_ms": [
+            5.2874159999999994,
+            5.224333000000001,
+            5.269165999999999,
+            5.30875,
+            5.375291
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 13.40275,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.648875,
+            14.988666,
+            12.803040999999999,
+            12.813291,
+            12.73725
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 14383,
+          "first_ms": 237.96104200000002,
+          "iterations": 1,
+          "requested_bytes": 512579849,
+          "warm_ms": [
+            237.93200000000002,
+            222.098875,
+            312.773125,
+            245.62870900000001,
+            225.063791
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 5680,
+          "first_ms": 18.9575,
+          "iterations": 1,
+          "requested_bytes": 85371552,
+          "warm_ms": [
+            21.440958,
+            18.670334,
+            51.586375,
+            19.045125,
+            18.9865
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 5601,
+          "first_ms": 22.249083,
+          "iterations": 1,
+          "requested_bytes": 85292784,
+          "warm_ms": [
+            22.042541999999997,
+            22.037708,
+            22.179709,
+            21.941875,
+            22.062749999999998
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "reserve factors": {
+      "output_sha256": "1ed549b7caaa43e249d6ad7a3490af4c91c374726d9ed8eec2df113a5fb5e9d5",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.863875,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.856917,
+            0.856958,
+            0.85575,
+            0.85875,
+            0.8556250000000001
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 1,
+          "first_ms": 1.673916,
+          "iterations": 4,
+          "requested_bytes": 2162688,
+          "warm_ms": [
+            1.650802,
+            1.6463020000000002,
+            1.6525625,
+            1.63208325,
+            1.60484375
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 2,
+          "first_ms": 7.433417,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            7.897187499999999,
+            7.3007915,
+            6.6460625,
+            5.9950205,
+            6.365604
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 5.880958000000001,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            5.888,
+            6.633,
+            6.4930625,
+            5.9419375,
+            5.9611875
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 3550,
+          "first_ms": 5.9725,
+          "iterations": 1,
+          "requested_bytes": 7285648,
+          "warm_ms": [
+            5.953125,
+            6.0885,
+            5.965291000000001,
+            5.919792,
+            5.9179580000000005
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 14.397041,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            13.955041,
+            13.661875,
+            14.198459,
+            13.58925,
+            13.424334
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.765459,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            19.364,
+            13.939834,
+            15.537541000000001,
+            14.35025,
+            13.714791
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 5810,
+          "first_ms": 20.721959000000002,
+          "iterations": 1,
+          "requested_bytes": 85678952,
+          "warm_ms": [
+            23.324541,
+            27.917832999999998,
+            22.578459,
+            22.069458,
+            22.760792
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 5725,
+          "first_ms": 23.45275,
+          "iterations": 1,
+          "requested_bytes": 85575632,
+          "warm_ms": [
+            29.902874999999998,
+            25.916583,
+            25.313791,
+            25.299792,
+            25.287666
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "lag kernels": {
+      "output_sha256": "c9fac2a3e086d7f4651843935412b8d1afe3be240b1e60458437f5e769f41877",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.8237500000000001,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.7978339999999999,
+            0.7963749999999999,
+            0.794958,
+            0.799875,
+            0.794208
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 1,
+          "first_ms": 1.888459,
+          "iterations": 4,
+          "requested_bytes": 2162688,
+          "warm_ms": [
+            1.7801042500000002,
+            1.832,
+            1.543677,
+            1.5402707500000001,
+            1.537
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.6225,
+          "iterations": 2,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.6075205,
+            0.5945625,
+            0.607521,
+            0.5995415000000001,
+            2.0415625
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 2.531625,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            1.649917,
+            8.7879375,
+            4.06325,
+            1.9808335000000001,
+            1.6285
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 858,
+          "first_ms": 6.85525,
+          "iterations": 1,
+          "requested_bytes": 6992464,
+          "warm_ms": [
+            5.680791,
+            19.622666,
+            7.814625,
+            5.665792000000001,
+            25.37075
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 13.312291,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            85.60654099999999,
+            14.363582999999998,
+            26.669417,
+            42.112834,
+            23.09825
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.623292,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.572375000000001,
+            12.55625,
+            59.079166,
+            24.312041999999998,
+            33.644375
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 5810,
+          "first_ms": 57.017167,
+          "iterations": 1,
+          "requested_bytes": 85678952,
+          "warm_ms": [
+            39.648084,
+            23.018832999999997,
+            20.583458999999998,
+            64.638292,
+            23.96525
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 5725,
+          "first_ms": 59.219625,
+          "iterations": 1,
+          "requested_bytes": 85575632,
+          "warm_ms": [
+            270.53045799999995,
+            33.453790999999995,
+            79.740708,
+            24.230917,
+            36.746584
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "matrix layouts": {
+      "output_sha256": "29d717c318ce485d15cd80cfe14261073aa2ab2bc9616188400fb8485eafba65",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.8017500000000001,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.794334,
+            0.79325,
+            0.792417,
+            0.798875,
+            0.796334
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.690959,
+          "iterations": 4,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.64736475,
+            0.586271,
+            0.58594775,
+            0.5898647499999999,
+            0.5804895
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.605541,
+          "iterations": 2,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.5598540000000001,
+            0.5618955,
+            0.5657085000000001,
+            0.5609999999999999,
+            0.564604
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 1.620833,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            1.5829585,
+            1.533521,
+            1.556604,
+            1.5573125,
+            1.574458
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 858,
+          "first_ms": 5.846791,
+          "iterations": 1,
+          "requested_bytes": 6992464,
+          "warm_ms": [
+            5.7124999999999995,
+            5.659083,
+            5.618375,
+            5.614,
+            5.612
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 22.832541000000003,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            13.466458000000001,
+            14.174541000000001,
+            12.722875,
+            12.664167,
+            12.586917
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 13.601167,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.671875,
+            12.583499999999999,
+            12.64725,
+            12.559041,
+            12.548917
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 5729,
+          "first_ms": 14.750542,
+          "iterations": 1,
+          "requested_bytes": 59022184,
+          "warm_ms": [
+            14.829792,
+            15.695834,
+            15.561334,
+            16.037208,
+            15.182083
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 5644,
+          "first_ms": 18.832792,
+          "iterations": 1,
+          "requested_bytes": 58918864,
+          "warm_ms": [
+            18.312625,
+            18.047125,
+            18.680208,
+            18.980957999999998,
+            18.013542
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "shared estimation basis": {
+      "output_sha256": "e81e2275d7d02256559534fc1382431414edb7d6a8260cf680c26906db1bcdf5",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.8045,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.795959,
+            0.79425,
+            0.792959,
+            0.792459,
+            0.792084
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 0,
+          "first_ms": 1.278541,
+          "iterations": 4,
+          "requested_bytes": 0,
+          "warm_ms": [
+            1.1490105,
+            0.8509165,
+            0.7270625,
+            0.570802,
+            0.559104
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.6050829999999999,
+          "iterations": 2,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.5601665,
+            0.558375,
+            0.560875,
+            0.5691875000000001,
+            0.566604
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 1.59575,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            1.5559165,
+            1.562104,
+            1.5540625000000001,
+            1.5485625,
+            1.8915415
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 837,
+          "first_ms": 6.370500000000001,
+          "iterations": 1,
+          "requested_bytes": 6330736,
+          "warm_ms": [
+            48.28275,
+            6.626375,
+            4.793083,
+            4.76775,
+            9.892708
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 13.143,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.613208,
+            12.552624999999999,
+            12.573792000000001,
+            12.567084,
+            12.554166
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.787375,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.590917,
+            12.550541,
+            12.561625,
+            12.830708,
+            13.631458
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 5729,
+          "first_ms": 14.40225,
+          "iterations": 1,
+          "requested_bytes": 59022184,
+          "warm_ms": [
+            14.544583,
+            14.343875,
+            14.438375,
+            14.843084,
+            14.451792
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 5644,
+          "first_ms": 18.911708,
+          "iterations": 1,
+          "requested_bytes": 58918864,
+          "warm_ms": [
+            17.984417,
+            17.608209,
+            17.734917,
+            17.769292,
+            17.447582999999998
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "first buffer trial": {
+      "output_sha256": "e81e2275d7d02256559534fc1382431414edb7d6a8260cf680c26906db1bcdf5",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.8187920000000001,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.828,
+            1.063084,
+            0.8168340000000001,
+            1.060834,
+            0.820125
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.561583,
+          "iterations": 4,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.56353125,
+            0.55591675,
+            0.57048975,
+            0.56842725,
+            0.5657085000000001
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.6088330000000001,
+          "iterations": 2,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.5649795,
+            0.572125,
+            0.5579584999999999,
+            0.5586045000000001,
+            0.568521
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 1.632458,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            1.603354,
+            1.617375,
+            1.6483125,
+            1.641375,
+            1.6832915
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 837,
+          "first_ms": 4.888708,
+          "iterations": 1,
+          "requested_bytes": 6330736,
+          "warm_ms": [
+            4.945334,
+            4.964792,
+            4.872958000000001,
+            4.834833000000001,
+            5.87225
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.600708000000001,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.49825,
+            12.219875,
+            12.372625,
+            12.148667,
+            12.059166
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.484583,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.081625,
+            12.076,
+            12.7175,
+            12.474625,
+            12.328291
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 5383,
+          "first_ms": 11.410417,
+          "iterations": 1,
+          "requested_bytes": 6706120,
+          "warm_ms": [
+            11.487959,
+            11.789417,
+            11.775708,
+            11.450291,
+            11.362083
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 5377,
+          "first_ms": 16.622666000000002,
+          "iterations": 1,
+          "requested_bytes": 6681568,
+          "warm_ms": [
+            16.280875,
+            16.968541000000002,
+            16.517166,
+            16.267666,
+            16.508958
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "reuse projection buffers": {
+      "output_sha256": "6bb29140d66619f0d43363696210fd9b595ccca6a22a0769320aed1bc22077d2",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.816125,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.799375,
+            0.807166,
+            0.893875,
+            0.957666,
+            0.907333
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.6285000000000001,
+          "iterations": 4,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.63772925,
+            0.61683325,
+            0.6152915,
+            0.56253125,
+            0.56546875
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.587458,
+          "iterations": 2,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.5609999999999999,
+            0.557417,
+            0.5584375,
+            0.5560625,
+            0.5558955
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 1.573416,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            1.607271,
+            1.716021,
+            1.5815205,
+            1.642375,
+            1.779104
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 837,
+          "first_ms": 5.545375,
+          "iterations": 1,
+          "requested_bytes": 6330736,
+          "warm_ms": [
+            4.767167,
+            4.763958000000001,
+            4.777416,
+            4.910125000000001,
+            4.907375
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.829749999999999,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.231250000000001,
+            13.093584,
+            12.439042,
+            12.428041,
+            12.334167
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.46425,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            13.308959,
+            13.505125,
+            13.460583,
+            13.229125,
+            13.053042000000001
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 3563,
+          "first_ms": 11.08275,
+          "iterations": 1,
+          "requested_bytes": 4144072,
+          "warm_ms": [
+            11.940375,
+            12.545167,
+            11.152208,
+            12.278416,
+            11.212958
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 3557,
+          "first_ms": 16.618333999999997,
+          "iterations": 1,
+          "requested_bytes": 4119520,
+          "warm_ms": [
+            16.286625,
+            17.275624999999998,
+            16.7485,
+            15.963583,
+            16.241208999999998
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    },
+    "tile verification": {
+      "output_sha256": "6bb29140d66619f0d43363696210fd9b595ccca6a22a0769320aed1bc22077d2",
+      "observations": [
+        {
+          "calls": 18,
+          "first_ms": 0.529125,
+          "iterations": 1,
+          "requested_bytes": 336992,
+          "warm_ms": [
+            0.523291,
+            0.519917,
+            0.521709,
+            0.518875,
+            0.5183749999999999
+          ],
+          "operation": "ols/300/32/1024/prepare"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.461583,
+          "iterations": 4,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.42483325,
+            0.37735425,
+            0.377229,
+            0.3685,
+            0.36573950000000005
+          ],
+          "operation": "ols/300/32/1024/slice"
+        },
+        {
+          "calls": 0,
+          "first_ms": 0.6180829999999999,
+          "iterations": 2,
+          "requested_bytes": 0,
+          "warm_ms": [
+            0.5740205,
+            0.5781875000000001,
+            0.577583,
+            0.5721040000000001,
+            0.571979
+          ],
+          "operation": "selected-ar4/300/32/1024/restart/fit"
+        },
+        {
+          "calls": 2,
+          "first_ms": 1.587917,
+          "iterations": 2,
+          "requested_bytes": 64,
+          "warm_ms": [
+            1.5868955,
+            1.6252915000000001,
+            1.579604,
+            1.5692915,
+            1.5441669999999998
+          ],
+          "operation": "selected-ar4/300/32/1024/preserve/fit"
+        },
+        {
+          "calls": 837,
+          "first_ms": 4.2772499999999996,
+          "iterations": 1,
+          "requested_bytes": 6330736,
+          "warm_ms": [
+            4.306125,
+            4.285749999999999,
+            4.237625,
+            4.348709,
+            4.271458
+          ],
+          "operation": "estimate-ar4/300/32/1024"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.908959,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            13.731583,
+            12.113291,
+            13.128083,
+            13.301542,
+            12.910625
+          ],
+          "operation": "cache/8380416"
+        },
+        {
+          "calls": 928,
+          "first_ms": 12.74925,
+          "iterations": 1,
+          "requested_bytes": 29156649,
+          "warm_ms": [
+            12.154333,
+            12.129,
+            12.039207999999999,
+            12.124291000000001,
+            12.106709
+          ],
+          "operation": "cache/8388608"
+        },
+        {
+          "calls": 3563,
+          "first_ms": 10.860166,
+          "iterations": 1,
+          "requested_bytes": 4144072,
+          "warm_ms": [
+            10.793458000000001,
+            10.915958,
+            10.825041,
+            10.754083,
+            10.854084
+          ],
+          "operation": "reml/exact"
+        },
+        {
+          "calls": 3557,
+          "first_ms": 15.588167,
+          "iterations": 1,
+          "requested_bytes": 4119520,
+          "warm_ms": [
+            15.547165999999999,
+            15.685167,
+            16.198417,
+            15.713834,
+            15.597709
+          ],
+          "operation": "reml/banded"
+        }
+      ]
+    }
+  }
+}

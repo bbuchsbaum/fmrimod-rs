@@ -128,3 +128,53 @@ fn reused_gls_matches_independent_analytic_two_run_solution() {
         }
     }
 }
+
+#[test]
+fn padded_ols_windows_and_transposes_follow_the_walsh_solution() {
+    // Independent intercept and alternating-sign predictor. A third,
+    // orthogonal sign pattern supplies the exact RSS for each feature.
+    let n = 300;
+    let sign = |i: usize| if i.is_multiple_of(2) { 1. } else { -1. };
+    let x = Array2::from_shape_fn((n, 2), |(i, j)| if j == 0 { 1. } else { sign(i) });
+    let input = |i: usize, j: usize| {
+        0.25 + j as f64 / 32. + sign(i) * (1. + j as f64 / 128.) + sign(i / 2) * 0.125
+    };
+    let mut source = Array2::from_elem((n, 8192), f64::NAN);
+    for ((i, j), v) in source.slice_mut(s![.., 3..1027]).indexed_iter_mut() {
+        *v = input(i, j);
+    }
+    let colmajor = Array2::from_shape_fn((n + 7, 1024).f(), |(i, j)| input(i, j));
+    for backend in backends() {
+        let model = LinearModel::new(x.view(), 1e-12)
+            .unwrap()
+            .with_backend(backend);
+        let mut workspace = model.workspace(1024).unwrap();
+        let bytes = workspace.working_bytes();
+        for width in [128, 1024, 29, 1] {
+            let window = source.slice(s![.., 3..3 + width]);
+            let packed = window.to_owned();
+            for (data, reverse) in [
+                (window, false),
+                (packed.view(), false),
+                (colmajor.slice(s![..n, ..width]), false),
+                (window.slice(s![..,..;-1]), true),
+            ] {
+                let fit = model.fit_into(data, &mut workspace).unwrap();
+                let test = fit.t_contrast(array![0., 1.].view()).unwrap();
+                for j in 0..width {
+                    let k = if reverse { width - 1 - j } else { j };
+                    let variance = 0.125_f64.powi(2) * n as f64 / (n - 2) as f64;
+                    assert!((fit.coefficients()[(0, j)] - (0.25 + k as f64 / 32.)).abs() < 2e-12);
+                    assert!((fit.coefficients()[(1, j)] - (1. + k as f64 / 128.)).abs() < 2e-12);
+                    assert!((fit.residual_variance()[j] - variance).abs() < 2e-13);
+                    assert!((test.effect[j] - (1. + k as f64 / 128.)).abs() < 2e-12);
+                    assert!((test.standard_error[j] - (variance / n as f64).sqrt()).abs() < 2e-13);
+                }
+            }
+            assert_eq!(bytes, workspace.working_bytes());
+        }
+        assert!(model
+            .fit_into(source.slice(s![.., 2..130]), &mut workspace)
+            .is_err());
+    }
+}

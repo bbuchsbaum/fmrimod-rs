@@ -639,7 +639,7 @@ fn rank_cutoff_cannot_make_an_aliased_effect_estimable() {
     use fmri_noise::{Arma11, ObservationSelection};
     use fmri_reg::reml::{RemlDesign, RemlSearch, RemlVoxel};
 
-    let u = |i: usize| if i % 2 == 0 { 1. } else { -1. };
+    let u = |i: usize| if i.is_multiple_of(2) { 1. } else { -1. };
     let y = Array2::from_shape_fn((128, 1), |(i, _)| 0.5 + 2. * u(i) + 0.25 * u(i / 2));
     let selection = ObservationSelection::new(vec![64; 2], (0..128).collect()).unwrap();
     let search = RemlSearch::exhaustive([Arma11::new(0., 0.).unwrap()]).unwrap();

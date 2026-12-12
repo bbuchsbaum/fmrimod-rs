@@ -3,10 +3,19 @@ use ndarray::ArrayView2;
 /// Scan contiguous values in small vectorizable reductions. Chunk boundaries
 /// preserve early rejection without a data-dependent branch for every element.
 pub(crate) fn all_finite(values: ArrayView2<'_, f64>) -> bool {
-    match values.as_slice_memory_order() {
-        Some(values) => values
+    let scan = |slice: &[f64]| {
+        slice
             .chunks(256)
-            .all(|chunk| chunk.iter().fold(true, |finite, &v| finite & v.is_finite())),
+            .all(|chunk| chunk.iter().fold(true, |finite, &v| finite & v.is_finite()))
+    };
+    match values.as_slice_memory_order() {
+        Some(slice) => scan(slice),
+        // A column window of a resident run has contiguous rows separated
+        // by padding. Only inspect the requested features.
+        None if values.strides()[1] == 1 => values
+            .rows()
+            .into_iter()
+            .all(|row| scan(row.as_slice().expect("unit stride row"))),
         None => values.iter().all(|v| v.is_finite()),
     }
 }

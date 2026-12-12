@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="title desc">
+<title id="title">Pointwise 95% coverage on 21 independent simulation panels</title>
+<desc id="desc">Each panel has 20,000 targets. The calibrated method passed on every tested panel. Conditional fits passed on fourteen. Separate stress tests failed.</desc>
+<rect x="0" y="0" width="1080" height="1080" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="27" y="41" font-size="28" fill="#142d44" font-weight="700" text-anchor="start">How often did 95% intervals cover the true contrast?</text>
+<text x="28" y="70" font-size="16" fill="#142d44" font-weight="400" text-anchor="start">20,000 independent datasets per primary case. Each pair uses the same outcomes and selected GLS estimate.</text>
+<circle cx="34" cy="101" r="4.3" fill="#a74519"/>
+<text x="47" y="106" font-size="15" fill="#a74519" font-weight="700" text-anchor="start">Conditional</text>
+<circle cx="168" cy="101" r="4.3" fill="#00695f"/>
+<text x="181" y="106" font-size="15" fill="#00695f" font-weight="700" text-anchor="start">Calibrated</text>
+<text x="294" y="106" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Whiskers show 95% Wilson limits. The shaded band is the 93–97% coverage criterion.</text>
+<rect x="556" y="145" width="212" height="779" fill="#def2ed"/>
+<line x1="291" x2="291" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="291" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">88%</text>
+<line x1="344" x2="344" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="344" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">89%</text>
+<line x1="397" x2="397" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="397" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">90%</text>
+<line x1="450" x2="450" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="450" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">91%</text>
+<line x1="503" x2="503" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="503" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">92%</text>
+<line x1="556" x2="556" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="556" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">93%</text>
+<line x1="609" x2="609" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="609" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">94%</text>
+<line x1="662" x2="662" y1="145" y2="924" stroke="#598684" stroke-width="2"/>
+<text x="662" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">95%</text>
+<line x1="715" x2="715" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="715" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">96%</text>
+<line x1="768" x2="768" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="768" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">97%</text>
+<line x1="821" x2="821" y1="145" y2="924" stroke="#d3dce3" stroke-width="1"/>
+<text x="821" y="136" font-size="13" fill="#142d44" font-weight="600" text-anchor="middle">98%</text>
+<text x="27" y="136" font-size="14" fill="#142d44" font-weight="700" text-anchor="start">Design or generating noise</text>
+<text x="944" y="136" font-size="14" fill="#a74519" font-weight="700" text-anchor="end">Conditional</text>
+<text x="1050" y="136" font-size="14" fill="#00695f" font-weight="700" text-anchor="end">Calibrated</text>
+<line x1="26" x2="1054" y1="183" y2="183" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="170" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">White noise</text>
+<line x1="556.0754739624667" x2="592.6719993770168" y1="160" y2="160" stroke="#a74519" stroke-width="2"/>
+<circle cx="574.8150000000003" cy="160" r="4.3" fill="#a74519"/>
+<text x="944" y="170" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">93.36%</text>
+<line x1="661.0697179520577" x2="692.2184686510681" y1="170" y2="170" stroke="#00695f" stroke-width="2"/>
+<circle cx="677.1049999999998" cy="170" r="4.3" fill="#00695f"/>
+<text x="1050" y="170" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.28%</text>
+<line x1="26" x2="1054" y1="220" y2="220" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="207" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">ARMA(.45, .25)</text>
+<line x1="593.5498843284304" x2="628.3235434939093" y1="197" y2="197" stroke="#a74519" stroke-width="2"/>
+<circle cx="611.3850000000001" cy="197" r="4.3" fill="#a74519"/>
+<text x="944" y="207" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.05%</text>
+<line x1="620.745930141735" x2="654.1173197696319" y1="207" y2="207" stroke="#00695f" stroke-width="2"/>
+<circle cx="637.8850000000001" cy="207" r="4.3" fill="#00695f"/>
+<text x="1050" y="207" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.55%</text>
+<line x1="26" x2="1054" y1="257" y2="257" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="244" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">ARMA(.70, −.20)</text>
+<line x1="548.2078967640437" x2="585.1725281696224" y1="234" y2="234" stroke="#a74519" stroke-width="2"/>
+<circle cx="567.1300000000005" cy="234" r="4.3" fill="#a74519"/>
+<text x="944" y="244" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">93.21%</text>
+<line x1="626.4619126916739" x2="659.5291998583883" y1="244" y2="244" stroke="#00695f" stroke-width="2"/>
+<circle cx="643.4500000000003" cy="244" r="4.3" fill="#00695f"/>
+<text x="1050" y="244" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.65%</text>
+<line x1="26" x2="1054" y1="294" y2="294" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="281" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">ARMA(.80, .60)</text>
+<line x1="531.1245168209117" x2="568.8723201966679" y1="271" y2="271" stroke="#a74519" stroke-width="2"/>
+<circle cx="550.4350000000005" cy="271" r="4.3" fill="#a74519"/>
+<text x="944" y="281" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">92.90%</text>
+<line x1="648.2537825057378" x2="680.1291877155461" y1="281" y2="281" stroke="#00695f" stroke-width="2"/>
+<circle cx="664.6499999999999" cy="281" r="4.3" fill="#00695f"/>
+<text x="1050" y="281" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.05%</text>
+<line x1="26" x2="1054" y1="331" y2="331" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="318" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">AR(.40)</text>
+<line x1="605.5116261928622" x2="639.6773233486491" y1="308" y2="308" stroke="#a74519" stroke-width="2"/>
+<circle cx="623.0450000000001" cy="308" r="4.3" fill="#a74519"/>
+<text x="944" y="318" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.27%</text>
+<line x1="638.7164865490735" x2="671.1200459410509" y1="318" y2="318" stroke="#00695f" stroke-width="2"/>
+<circle cx="655.375" cy="318" r="4.3" fill="#00695f"/>
+<text x="1050" y="318" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.88%</text>
+<line x1="26" x2="1054" y1="368" y2="368" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="355" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">AR(.95)</text>
+<line x1="395.33845942872574" x2="438.6494707019415" y1="345" y2="345" stroke="#a74519" stroke-width="2"/>
+<circle cx="417.40500000000026" cy="345" r="4.3" fill="#a74519"/>
+<text x="944" y="355" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">90.39%</text>
+<line x1="647.981213267077" x2="679.8718587333162" y1="355" y2="355" stroke="#00695f" stroke-width="2"/>
+<circle cx="664.3850000000001" cy="355" r="4.3" fill="#00695f"/>
+<text x="1050" y="355" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.05%</text>
+<line x1="26" x2="1054" y1="405" y2="405" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="392" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Block, ARMA(.80, .60)</text>
+<line x1="589.2018393245268" x2="624.1932169635699" y1="382" y2="382" stroke="#a74519" stroke-width="2"/>
+<circle cx="607.1450000000002" cy="382" r="4.3" fill="#a74519"/>
+<text x="944" y="392" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">93.97%</text>
+<line x1="646.6184342211346" x2="678.5851466748088" y1="392" y2="392" stroke="#00695f" stroke-width="2"/>
+<circle cx="663.0600000000005" cy="392" r="4.3" fill="#00695f"/>
+<text x="1050" y="392" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.02%</text>
+<line x1="26" x2="1054" y1="442" y2="442" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="429" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Event, ARMA(.80, .60)</text>
+<line x1="625.3730188132186" x2="658.4985008532827" y1="419" y2="419" stroke="#a74519" stroke-width="2"/>
+<circle cx="642.3900000000006" cy="419" r="4.3" fill="#a74519"/>
+<text x="944" y="429" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.63%</text>
+<line x1="651.2523419956781" x2="682.9595086553975" y1="429" y2="429" stroke="#00695f" stroke-width="2"/>
+<circle cx="667.5649999999995" cy="429" r="4.3" fill="#00695f"/>
+<text x="1050" y="429" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.10%</text>
+<line x1="26" x2="1054" y1="479" y2="479" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="466" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">ARMA(.963, −.135)</text>
+<line x1="372.3966723557209" x2="416.5499089992725" y1="456" y2="456" stroke="#a74519" stroke-width="2"/>
+<circle cx="394.87999999999965" cy="456" r="4.3" fill="#a74519"/>
+<text x="944" y="466" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">89.96%</text>
+<line x1="631.0904339527642" x2="663.9089483524332" y1="466" y2="466" stroke="#00695f" stroke-width="2"/>
+<circle cx="647.9549999999999" cy="466" r="4.3" fill="#00695f"/>
+<text x="1050" y="466" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.73%</text>
+<line x1="26" x2="1054" y1="516" y2="516" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="503" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Near cancellation</text>
+<line x1="553.0909307726633" x2="589.8276621370285" y1="493" y2="493" stroke="#a74519" stroke-width="2"/>
+<circle cx="571.9000000000005" cy="493" r="4.3" fill="#a74519"/>
+<text x="944" y="503" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">93.30%</text>
+<line x1="665.7078493292547" x2="696.5886070290062" y1="503" y2="503" stroke="#00695f" stroke-width="2"/>
+<circle cx="681.6100000000002" cy="503" r="4.3" fill="#00695f"/>
+<text x="1050" y="503" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.37%</text>
+<line x1="26" x2="1054" y1="553" y2="553" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="540" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">AR(.99)</text>
+<line x1="442.34289723607594" x2="483.84732332949596" y1="530" y2="530" stroke="#a74519" stroke-width="2"/>
+<circle cx="463.51499999999976" cy="530" r="4.3" fill="#a74519"/>
+<text x="944" y="540" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">91.25%</text>
+<line x1="646.0733538190184" x2="678.0704306351431" y1="540" y2="540" stroke="#00695f" stroke-width="2"/>
+<circle cx="662.5299999999995" cy="540" r="4.3" fill="#00695f"/>
+<text x="1050" y="540" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.01%</text>
+<line x1="26" x2="1054" y1="590" y2="590" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="577" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Short block run</text>
+<line x1="524.0774010569935" x2="562.1420822174396" y1="567" y2="567" stroke="#a74519" stroke-width="2"/>
+<circle cx="543.5450000000001" cy="567" r="4.3" fill="#a74519"/>
+<text x="944" y="577" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">92.77%</text>
+<line x1="637.0820545910725" x2="669.57508857371" y1="577" y2="577" stroke="#00695f" stroke-width="2"/>
+<circle cx="653.785" cy="577" r="4.3" fill="#00695f"/>
+<text x="1050" y="577" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.84%</text>
+<line x1="26" x2="1054" y1="627" y2="627" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="614" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Rapid events, TR 0.5 s</text>
+<line x1="581.323212279444" x2="616.704795602835" y1="604" y2="604" stroke="#a74519" stroke-width="2"/>
+<circle cx="599.4600000000004" cy="604" r="4.3" fill="#a74519"/>
+<text x="944" y="614" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">93.82%</text>
+<line x1="643.0757277524433" x2="675.239176271925" y1="614" y2="614" stroke="#00695f" stroke-width="2"/>
+<circle cx="659.6149999999999" cy="614" r="4.3" fill="#00695f"/>
+<text x="1050" y="614" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.95%</text>
+<line x1="26" x2="1054" y1="664" y2="664" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="651" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Slow events, two runs</text>
+<line x1="622.9232411893911" x2="656.1791944890981" y1="641" y2="641" stroke="#a74519" stroke-width="2"/>
+<circle cx="640.0049999999997" cy="641" r="4.3" fill="#a74519"/>
+<text x="944" y="651" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.58%</text>
+<line x1="640.8959688067639" x2="673.1797494504835" y1="651" y2="651" stroke="#00695f" stroke-width="2"/>
+<circle cx="657.4950000000003" cy="651" r="4.3" fill="#00695f"/>
+<text x="1050" y="651" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.92%</text>
+<line x1="26" x2="1054" y1="701" y2="701" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="688" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Multiband, TR 0.8 s</text>
+<line x1="618.8409885572137" x2="652.3129738079215" y1="678" y2="678" stroke="#a74519" stroke-width="2"/>
+<circle cx="636.0300000000002" cy="678" r="4.3" fill="#a74519"/>
+<text x="944" y="688" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.51%</text>
+<line x1="656.4329777220713" x2="687.8469391259199" y1="688" y2="688" stroke="#00695f" stroke-width="2"/>
+<circle cx="672.5999999999995" cy="688" r="4.3" fill="#00695f"/>
+<text x="1050" y="688" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.20%</text>
+<line x1="26" x2="1054" y1="738" y2="738" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="725" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Mixed task, two runs</text>
+<line x1="591.6475066427527" x2="626.516633633356" y1="715" y2="715" stroke="#a74519" stroke-width="2"/>
+<circle cx="609.5300000000002" cy="715" r="4.3" fill="#a74519"/>
+<text x="944" y="725" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.01%</text>
+<line x1="634.9030492165921" x2="667.5149081810688" y1="725" y2="725" stroke="#00695f" stroke-width="2"/>
+<circle cx="651.6649999999996" cy="725" r="4.3" fill="#00695f"/>
+<text x="1050" y="725" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.80%</text>
+<line x1="26" x2="1054" y1="775" y2="775" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="762" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">20-minute block run</text>
+<line x1="644.9832462495611" x2="677.0409453210389" y1="752" y2="752" stroke="#a74519" stroke-width="2"/>
+<circle cx="661.4699999999998" cy="752" r="4.3" fill="#a74519"/>
+<text x="944" y="762" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.99%</text>
+<line x1="655.6148712006451" x2="687.0753509846744" y1="762" y2="762" stroke="#00695f" stroke-width="2"/>
+<circle cx="671.8050000000001" cy="762" r="4.3" fill="#00695f"/>
+<text x="1050" y="762" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.19%</text>
+<line x1="26" x2="1054" y1="812" y2="812" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="799" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">10-minute rapid events</text>
+<line x1="628.639893899582" x2="661.5904044176017" y1="789" y2="789" stroke="#a74519" stroke-width="2"/>
+<circle cx="645.5699999999999" cy="789" r="4.3" fill="#a74519"/>
+<text x="944" y="799" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.69%</text>
+<line x1="638.1716588576023" x2="670.6050771907417" y1="799" y2="799" stroke="#00695f" stroke-width="2"/>
+<circle cx="654.8449999999998" cy="799" r="4.3" fill="#00695f"/>
+<text x="1050" y="799" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.86%</text>
+<line x1="26" x2="1054" y1="849" y2="849" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="836" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">FIR contrast</text>
+<line x1="634.085991560401" x2="666.742271174588" y1="826" y2="826" stroke="#a74519" stroke-width="2"/>
+<circle cx="650.8699999999995" cy="826" r="4.3" fill="#a74519"/>
+<text x="944" y="836" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.79%</text>
+<line x1="649.3441044396973" x2="681.1584586651474" y1="836" y2="836" stroke="#00695f" stroke-width="2"/>
+<circle cx="665.7099999999996" cy="836" r="4.3" fill="#00695f"/>
+<text x="1050" y="836" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.07%</text>
+<line x1="26" x2="1054" y1="886" y2="886" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="873" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Four block runs</text>
+<line x1="656.9784055197435" x2="688.3613077700281" y1="863" y2="863" stroke="#a74519" stroke-width="2"/>
+<circle cx="673.1299999999997" cy="863" r="4.3" fill="#a74519"/>
+<text x="944" y="873" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">95.21%</text>
+<line x1="679.6309643526997" x2="709.6903012709645" y1="873" y2="873" stroke="#00695f" stroke-width="2"/>
+<circle cx="695.125" cy="873" r="4.3" fill="#00695f"/>
+<text x="1050" y="873" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">95.62%</text>
+<line x1="26" x2="1054" y1="923" y2="923" stroke="#e8edf0" stroke-width="1"/>
+<text x="27" y="910" font-size="15" fill="#142d44" font-weight="400" text-anchor="start">Eight slow-event runs</text>
+<line x1="645.2557665033228" x2="677.2983232881678" y1="900" y2="900" stroke="#a74519" stroke-width="2"/>
+<circle cx="661.7349999999994" cy="900" r="4.3" fill="#a74519"/>
+<text x="944" y="910" font-size="15" fill="#a74519" font-weight="600" text-anchor="end">94.99%</text>
+<line x1="643.8932093249689" x2="676.0113893620695" y1="910" y2="910" stroke="#00695f" stroke-width="2"/>
+<circle cx="660.41" cy="910" r="4.3" fill="#00695f"/>
+<text x="1050" y="910" font-size="15" fill="#00695f" font-weight="600" text-anchor="end">94.97%</text>
+<text x="28" y="967" font-size="21" fill="#142d44" font-weight="700" text-anchor="start">All 21 primary cases passed with calibration. The conditional interval passed 14.</text>
+<text x="28" y="1003" font-size="16" fill="#142d44" font-weight="400" text-anchor="start">The chart shows the first calibration run. Each case had to pass across three independent sets of simulated draws.</text>
+<text x="28" y="1033" font-size="16" fill="#142d44" font-weight="400" text-anchor="start">The rule also required reliable delivery and accurate mean SE. Separate stress tests found failures with mixed spectra.</text>
+</g></svg>

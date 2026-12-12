@@ -85,7 +85,7 @@ def adaptive_winners(x, y, lengths, rows, contrasts, cutoff):
     return results
 
 
-def run_suite(afni_bin, out, rust=None):
+def run_suite(afni_bin, out, rust=None, release="AFNI_26.3.12"):
     out.mkdir(parents=True, exist_ok=False)
     executables = ["3dDeconvolve", "3dREMLfit", "3dinfo"]
     refs = {}
@@ -94,6 +94,14 @@ def run_suite(afni_bin, out, rust=None):
         if not path.is_file():
             raise FileNotFoundError(path)
         refs[name] = {"sha256": digest(path)}
+    if release == "AFNI_26.3.16":
+        pins = {
+            "3dREMLfit": "19ad5c08f1159b008f26629fe1905124e42b1d06158b740856ce2b7004b68cb2",
+            "3dDeconvolve": "15b893363e53cf51f7b862f2edef6f43b2d9de3560a1a166e95cfdce1043f52f",
+            "3dinfo": "51ff2689fe8b5253a2c33fc183e38eb6762ae9fccd1bac8770093f565d4391a4",
+        }
+        if any(refs[name]["sha256"] != pins[name] for name in refs):
+            raise ValueError("AFNI 26.3.16 binary hash mismatch")
     env = dict(os.environ, AFNI_DONT_LOGFILE="YES", AFNI_COMPRESSOR="NONE",
                AFNI_NIFTI_TYPE_WARN="NO", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                VECLIB_MAXIMUM_THREADS="1")
@@ -139,7 +147,7 @@ def run_suite(afni_bin, out, rust=None):
         help_text = run(name, "-help")
         refs[name]["version"] = next(line.strip() for line in help_text.splitlines()
                                      if "Compile date" in line)
-        if "AFNI_26.3.12" not in refs[name]["version"]:
+        if release not in refs[name]["version"]:
             raise ValueError(f"{name} does not match the pinned AFNI release")
     run("3dDeconvolve", "-input", "input.nii", "-mask", "mask.nii",
         "-polort", "1", "-concat", "runs.1D", "-censor", "censor.1D",
@@ -233,8 +241,9 @@ def run_suite(afni_bin, out, rust=None):
                   numpy=np.__version__, nibabel=nib.__version__, executables=refs,
                   rust=rust_receipt,
                   source_review="58ecc512ae2d0fc11d70c9c4ed01b4bc38ff06cc",
-                  provider_release="AFNI_26.3.12",
-                  provider_release_commit="9be280d93e066b46c85d400c42195803fdf25bc5",
+                  provider_release=release,
+                  provider_release_commit=("9be280d93e066b46c85d400c42195803fdf25bc5"
+                                           if release == "AFNI_26.3.12" else None),
                   generator_sha256=digest(Path(__file__)),
                   reference_sha256=digest(Path(__file__).with_name("reference.py")),
                   runs=runs, output_labels=labels, tolerance=TOL, maximum_abs_errors=errors,
@@ -247,10 +256,11 @@ def run_suite(afni_bin, out, rust=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--afni-bin", type=Path, default=None)
+    parser.add_argument("--release", choices=("AFNI_26.3.12", "AFNI_26.3.16"), default="AFNI_26.3.12")
     parser.add_argument("--rust", type=Path, help="Release afni_reml example executable")
     parser.add_argument("output", type=Path, help="New directory for outputs and receipt")
     args = parser.parse_args()
     directory = args.afni_bin or (Path(exe).parent if (exe := shutil.which("3dREMLfit")) else None)
     if directory is None:
         parser.error("Specify --afni-bin or put AFNI on PATH")
-    run_suite(directory.resolve(), args.output.resolve(), args.rust.resolve() if args.rust else None)
+    run_suite(directory.resolve(), args.output.resolve(), args.rust.resolve() if args.rust else None, args.release)

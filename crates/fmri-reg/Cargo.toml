@@ -46,3 +46,7 @@ required-features = ["dataset"]
 [[example]]
 name = "selected_qualification"
 required-features = ["dataset"]
+
+[[example]]
+name = "stream_reml"
+required-features = ["dataset"]

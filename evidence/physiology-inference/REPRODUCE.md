@@ -48,6 +48,7 @@ python "$Q/bound.py" "$D/bound.json"
 python "$Q/sensitivity.py" "$D/sensitivity.json"
 python "$Q/path_bound.py" "$D/path_bound.json"
 python "$Q/refine.py" "$D/refine.json"
+python "$Q/check_refine.py" "$D/refine.json" "$D/refine_checks.json"
 python "$Q/timing.py" "$D/cost.json"
 ```
 
@@ -70,11 +71,27 @@ python "$Q/timing.py" "$D/cost.json"
   integrations follow [POWER.md](POWER.md), [VALIDATION.md](VALIDATION.md),
   [FOCUS.md](FOCUS.md) and [PRECISION.md](PRECISION.md) respectively.
   The calculations have different null constraints. Keep them separate.
+  [control.R](control.R) independently rebuilds the original design,
+  both covariance matrices and the control integral with symmetric
+  whitening, adaptive integration and a noncentral F density.
+  [check_refine.py](check_refine.py) checks agreement of the control
+  and reference power to 10⁻⁹ and recomputes each upper limit from
+  the recorded sample moments. This checks the integration and bounds,
+  without repeating the Monte Carlo sampling in R.
 - [timing.py](timing.py) starts one child per design, preloads 50,000
   targets and checks all paired outputs. Memory is whole-process peak
   resident size, including inputs and both outputs. Serialization to
   bytes is outside the timers. Reload includes decoding and rebuilding
   matrices. No disk or image throughput is measured.
+
+After following [the design example](USE.md) in the same shell, run
+the following to check all 120,000 example simulations with independent
+GLS and shifted refits. These are demonstration data, excluded from
+the five experimental panels.
+
+```sh
+python "$Q/test_design.py" "$EXAMPLE/example.json" "$EXAMPLE" "$D/example_checks.json"
+```
 
 ## Simulations
 

@@ -447,10 +447,20 @@ impl FitView<'_, '_> {
         }
         let h = weights.dot(&self.model.inverse);
         let mut factor = DMatrix::from_fn(h.ncols(), q, |i, j| h[(j, i)]);
-        for (mut column, mut row) in factor.column_iter_mut().zip(weights.rows_mut()) {
+        let max_variance = fit.variance.iter().copied().fold(0., f64::max);
+        for ((mut column, mut row), original) in factor
+            .column_iter_mut()
+            .zip(weights.rows_mut())
+            .zip(c.rows())
+        {
             let scale = column.norm();
             if !scale.is_finite() || scale == 0. {
                 return Err(dependent());
+            }
+            // Preserve the direct API's overflow error in the caller's units.
+            let units = original.iter().fold(0_f64, |m, x| m.max(x.abs()));
+            if !((units * scale).powi(2) * max_variance).is_finite() {
+                return Err(FitError::DegenerateVariance);
             }
             column /= scale;
             row /= scale;

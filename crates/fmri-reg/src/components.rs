@@ -3,7 +3,7 @@
 //! The lag dictionary uses the exponential time scales and polynomial orders of
 //! SPM FAST. This is a distinct estimator: an explicit white component, a
 //! rank-revealing compression of sampled lags, residual energy normalization,
-//! ridge regularization and an SPD-constrained Fisher scoring line search.
+//! ridge and log-determinant regularization, and a Fisher scoring line search.
 //! Signed coefficients are permitted. The exponential derivatives themselves
 //! need not be positive definite. Only a positive definite sum is whitened.
 //!
@@ -79,7 +79,9 @@ impl WhiteningPlan for CorrelationPlan {
 /// Controls for the normalized, penalized restricted likelihood.
 #[derive(Clone, Copy, Debug)]
 pub struct FastOptions {
-    /// Positive penalty on squared off-diagonal covariance, per matrix entry.
+    /// Positive weight for both squared off-diagonal covariance (halved)
+    /// and the sum of lambda - log(lambda) - 1 over covariance eigenvalues.
+    /// The second term penalizes singularity even in projected-out directions.
     pub ridge: f64,
     /// Relative tolerance for the predicted decrease in the objective per df.
     pub tolerance: f64,
@@ -202,6 +204,7 @@ fn dictionary(d: &TemporalDesign, scales: &[f64], tr: f64) -> Result<Vec<DMatrix
 struct State {
     covariance: DMatrix<f64>,
     projection: DMatrix<f64>,
+    precision: DMatrix<f64>,
     objective: f64,
 }
 
@@ -240,7 +243,8 @@ impl FastDesign {
     }
 
     // Twice negative restricted log likelihood (up to constants), plus
-    // ridge/2 * ||offdiag(C)||². The orthonormal Q keeps this objective
+    // ridge * (0.5 ||offdiag(C)||² + tr C - log|C| - n).
+    // The orthonormal Q keeps this objective
     // independent of the original parameterization of the design.
     fn evaluate(&self, a: &DVector<f64>, sample: &DMatrix<f64>, penalty: f64) -> Option<State> {
         if a[0] <= 0. || a.iter().any(|v| !v.is_finite()) {
@@ -257,16 +261,49 @@ impl FastDesign {
         let inv = chol.inverse();
         let iq = &inv * &self.q;
         let m = (self.q.transpose() * &iq).cholesky()?;
-        let projection = inv - &iq * m.solve(&iq.transpose());
+        let projection = &inv - &iq * m.solve(&iq.transpose());
         let objective = chol.ln_determinant()
             + m.ln_determinant()
             + projection.dot(sample)
-            + 0.5 * penalty * a.rows(1, a.len() - 1).norm_squared();
+            + 0.5 * penalty * a.rows(1, a.len() - 1).norm_squared()
+            + (penalty / n as f64) * (covariance.trace() - chol.ln_determinant() - n as f64);
         objective.is_finite().then_some(State {
             covariance,
             projection,
+            precision: inv,
             objective,
         })
+    }
+
+    // Pass contiguous column-major products to the same multiplication
+    // backend as prepared GLM, using (P K)' = K' P'.
+    fn square_product(p: &DMatrix<f64>, k: &DMatrix<f64>) -> DMatrix<f64> {
+        let n = p.nrows();
+        let mut out = DMatrix::zeros(n, n);
+        crate::MatrixBackend::default().multiply(
+            ArrayView2::from_shape((n, n), k.as_slice()).unwrap(),
+            ArrayView2::from_shape((n, n), p.as_slice()).unwrap(),
+            ndarray::ArrayViewMut2::from_shape((n, n), out.as_mut_slice()).unwrap(),
+        );
+        out
+    }
+
+    fn curvature(&self, p: &DMatrix<f64>) -> DMatrix<f64> {
+        let products: Vec<_> = self
+            .basis
+            .iter()
+            .map(|k| Self::square_product(p, k))
+            .collect();
+        let mut h = DMatrix::<f64>::zeros(self.rank(), self.rank());
+        for (i, m) in products.iter().enumerate() {
+            let t = m.transpose();
+            for j in 0..=i {
+                let value = t.dot(&products[j]);
+                h[(i, j)] = value;
+                h[(j, i)] = value;
+            }
+        }
+        h
     }
 
     /// Fit a single covariance from retained time by feature data. Each
@@ -302,20 +339,18 @@ impl FastDesign {
         let mut backtracks = 0;
         for _ in 0..options.max_iterations {
             let p = &state.projection;
-            let score = p - p * &sample * p;
+            let n = p.nrows();
+            let score =
+                p - p * &sample * p + options.ridge * (DMatrix::identity(n, n) - &state.precision);
             let gradient = DVector::from_fn(r, |i, _| {
                 score.dot(&self.basis[i]) + if i == 0 { 0. } else { penalty * a[i] }
             });
             // H_ij = tr(P K_i P K_j); P K_i is generally not symmetric.
-            let products: Vec<_> = self.basis.iter().map(|k| p * k).collect();
-            let mut fisher = DMatrix::<f64>::zeros(r, r);
-            for i in 0..r {
-                let t = products[i].transpose();
-                for j in 0..=i {
-                    let value = t.dot(&products[j]) + if i == j && i != 0 { penalty } else { 0. };
-                    fisher[(i, j)] = value;
-                    fisher[(j, i)] = value;
-                }
+            let mut fisher = self.curvature(p);
+            // Exact log-determinant penalty curvature sees the full space.
+            fisher += self.curvature(&state.precision) * options.ridge;
+            for i in 1..r {
+                fisher[(i, i)] += penalty;
             }
             let direction = fisher
                 .cholesky()

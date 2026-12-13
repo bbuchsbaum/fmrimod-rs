@@ -162,6 +162,44 @@ fn invalid_support_and_invalid_series_are_explicit_failures() {
 }
 
 #[test]
+fn variance_is_checked_at_the_scope_of_each_fit() {
+    use fmri_noise::{
+        selected_estimation::{SelectedAr1Estimator, SelectedArEstimator},
+        Pooling,
+    };
+    let n = 72;
+    let cosine =
+        |i: usize, j: usize| ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / n as f64).cos();
+    let x = Array2::from_shape_fn((n, 4), |(i, j)| cosine(i, j));
+    let y = Array2::from_shape_fn((n, 2), |(i, j)| cosine(i, [7, 4][j]));
+    let sel = ObservationSelection::new(vec![n], (0..n).collect()).unwrap();
+    let strict = SelectedAr1Estimator::new(
+        x.view(),
+        sel.clone(),
+        GapPolicy::Preserve,
+        Pooling::Global,
+        15,
+        1e-12,
+    )
+    .unwrap();
+    let odd = y.slice(ndarray::s![.., 0..1]);
+    let m = strict.moments(odd).unwrap();
+    // Direct QR projection of the lag indicators gives -0.4891889268.
+    assert!((m.corrected_acvf[0][0] * m.residual_scale.powi(2) + 0.489188926787467).abs() < 1e-10);
+    assert!(strict.fit(odd).is_err());
+    assert!(SelectedArEstimator::new(strict, 6)
+        .unwrap()
+        .fit(odd)
+        .is_err());
+    let d = TemporalDesign::new(x.view(), sel, 1e-12).unwrap();
+    let ar = SpatialAr::new(d, GapPolicy::Preserve, 6, 15).unwrap();
+    let field = ar.prepare(y.view()).unwrap();
+    assert!(field.estimate(&[(0, 1.)]).is_err());
+    assert!(field.estimate(&[(1, 1.)]).is_ok());
+    assert!(field.estimate(&[(0, 0.05), (1, 1.)]).is_ok());
+}
+
+#[test]
 fn pure_sine_exposes_regularization_instead_of_silent_order_reduction() {
     let n = 128;
     let (d, _) = simple(n);

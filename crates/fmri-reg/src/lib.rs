@@ -8,6 +8,7 @@ use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut1, ArrayViewMu
 mod backend;
 pub mod components;
 mod finite;
+pub mod local_spectrum;
 pub mod output;
 #[cfg(feature = "dataset")]
 pub mod output_dataset;

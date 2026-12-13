@@ -1,0 +1,129 @@
+{
+  "assessment": 256,
+  "batch": 10,
+  "count": 500,
+  "executable": "09a6263b2a976b0007ff8e19a521714974989f0d9b082080d4621d759f8e662e",
+  "files": {
+    "crates/fmrimod/Cargo.toml": "7b9ebf29fc0d6342cd0113e2a4aae7489c350190a157cf7ca7879e565b708374",
+    "crates/fmrimod/examples/pooling_check.rs": "b77dd11e2ef7db3034e3c59fbfdcaffef0dd02eaf96fc596e9e0a9faed634c4e",
+    "crates/fmrimod/src/lib.rs": "6f928b5e2981e12a4d245e1be09b4916fa59f0f52634167d14085186bcf9b38f",
+    "crates/fmrimod/src/pooling.rs": "1685e42814825273050d0fadc5731034c8353132c8ed0147d0178602632250c5",
+    "crates/fmrimod/tests/fixtures/pooling.json": "8bffd7816a1d7649b5de70413ca6b458a0d167660b6fb67426a994ddab53e421",
+    "crates/fmrimod/tests/pooling.rs": "226c19c58a6f56c335dc5515431d3890fa0434fbac96aa8a0184476ef4c42d9e",
+    "evidence/ar-comparison/SELECTION.md": "4bf704f2c06747930873c54cdcc68d8a67571c622c6fe9dd2c3e72a2cfbad9d3",
+    "evidence/ar-comparison/motor-pairs.json": "41c824610daba0fbe8c84a21ffea57dd9358a6d8fc08b8e59c4d9ea158d4a100",
+    "evidence/ar-comparison/motor_data.py": "62ccf5ee23677a0490956f69b66dd3d19a27c73d852958ae93589f1471c96055",
+    "evidence/ar-comparison/pooling.R": "2d96e1d85e7a60a7b39a12bda024812eea5badd3ee2d9316183d9779f648dcdb",
+    "evidence/ar-comparison/results/continuous-inputs.json": "70a1d7355cfa622c80c289a4fb8947212642dff5de1f84472275e902c1400385",
+    "evidence/ar-comparison/selection.py": "aa109b47894f240d18b2150e3eec566b96c496fe5a3f6c07c578e282fc0effed"
+  },
+  "first": 10000,
+  "methods": [
+    "AFNI",
+    "FILM",
+    "SPM-AR",
+    "SPM-FAST",
+    "REML",
+    "REML-wide",
+    "voxel-AR6",
+    "local-AR1",
+    "local-AR6",
+    "FAST-Rust",
+    "shared-shape",
+    "nonspatial",
+    "library",
+    "adaptive",
+    "Nilearn-AR1",
+    "Nilearn-AR6",
+    "smoothed-YW6"
+  ],
+  "panels": [
+    "block40",
+    "block28",
+    "event",
+    "slow",
+    "homogeneous",
+    "smooth",
+    "permuted"
+  ],
+  "seed": 5133012,
+  "verification": {
+    "block28": {
+      "common": [
+        256,
+        256
+      ],
+      "input": "8d74418789cb2f948803839ac7c62db3014a3a4caf863d982c7b64ec98eb9595",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 1.6653345369377348e-15,
+      "max_refit_error": 2.629896300732071e-12,
+      "method": "adaptive"
+    },
+    "block40": {
+      "common": [
+        254,
+        256
+      ],
+      "input": "c96e5884f52249dc1f11f1b40d440e07e517a877bd005a6f3b0d5fe9d1a6da50",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 1.0696998842263383e-13,
+      "max_refit_error": 1.3248513397456918e-11,
+      "method": "adaptive"
+    },
+    "event": {
+      "common": [
+        256,
+        256
+      ],
+      "input": "f0ca4fe25ffb0c6f4ae71ab4d52a5787336c7dd0aab566c63b3184817aa55983",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 2.4980018054066022e-15,
+      "max_refit_error": 3.5011993304578937e-12,
+      "method": "adaptive"
+    },
+    "homogeneous": {
+      "common": [
+        256,
+        253
+      ],
+      "input": "f15fb01f4a643eda41bc794a147b2219c759ac243227e884cf50b602bd840462",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 1.1818324097134791e-13,
+      "max_refit_error": 4.490852134608758e-12,
+      "method": "nonspatial"
+    },
+    "permuted": {
+      "common": [
+        256,
+        256
+      ],
+      "input": "76ddd0cb629adb91ccea03fdcc51153cfacab4d5345906e90a45cd6f91504d39",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 2.0872192862952943e-14,
+      "max_refit_error": 2.1369572777985013e-12,
+      "method": "nonspatial"
+    },
+    "slow": {
+      "common": [
+        256,
+        256
+      ],
+      "input": "84b97458b10022ddd655be90b5971c739f66c8745cdb16bf1e998f0c40535243",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 5.682211229318668e-10,
+      "max_refit_error": 6.5741856403178645e-12,
+      "method": "adaptive"
+    },
+    "smooth": {
+      "common": [
+        256,
+        256
+      ],
+      "input": "a7d260ecf8a94a0e40c3fbcf0432d76fee2e2fedbfbf77b8eba856106a2529b3",
+      "locations": "b80efaed4cc9018689d25cf13f254182f9719ab721b2a6314a0cebc3a6bf7501",
+      "max_loss_error": 3.490263633665336e-14,
+      "max_refit_error": 1.8531842727043113e-12,
+      "method": "local-AR6"
+    }
+  }
+}

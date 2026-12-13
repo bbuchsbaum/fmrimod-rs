@@ -23,3 +23,5 @@ pub mod analysis;
 pub mod group_requirements;
 
 pub mod reml;
+
+pub mod pooling;

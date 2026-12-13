@@ -7,6 +7,8 @@ run better in both resting cohorts. It met all 15 planned comparisons.
 **Keep its contrast intervals conditional.** It passed the pointwise
 coverage, delivery and power requirements in 44 of 54 conditions.
 
+[How the model works](../../docs/guide/adaptive-noise.md) ·
+[Error by noise type and reproducible R calculation](../../docs/guide/adaptive-noise.md#which-noise-patterns-mattered-most) ·
 [Primary findings](PRIMARY_RESULTS.md) · [Detailed tables](TABLES.md) ·
 [Methods and limitations](METHODS.md) · [Reproduce or audit](REPRODUCE.md)
 

@@ -41,6 +41,8 @@ requested AR model does not silently become an IID fit.
 An AR estimate for the whole run can miss persistent noise in a small
 region. Pooling nearby voxels can help when they have similar noise. At a tissue
 boundary, check whether the nearby time series have different patterns.
+[How adaptive noise estimation works](adaptive-noise.md) explains how
+the model shares information across voxels and when simpler fits win.
 
 The [spatial example](https://github.com/bbuchsbaum/fmrimod-rs/blob/961f97d9789eec43a702fcd61ba434dd13c26e71/crates/fmri-reg/examples/spatial_noise.rs)
 shows how to estimate the noise at a voxel while retaining its own

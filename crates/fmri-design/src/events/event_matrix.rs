@@ -202,6 +202,11 @@ impl EventSpec for EventMatrix {
         sampling_points: &crate::types::TimeArray,
     ) -> Result<Array, ValidationError> {
         let n_points = sampling_points.len();
+        if n_points == 0 || sampling_points.iter().any(|t| !t.is_finite()) {
+            return Err(ValidationError::InvalidParameter(
+                "expected nonempty finite sampling times".into(),
+            ));
+        }
         let n_columns = self.n_columns();
 
         // Initialize design matrix
@@ -216,19 +221,19 @@ impl EventSpec for EventMatrix {
                 let nearest_idx = sampling_points
                     .iter()
                     .enumerate()
-                    .min_by_key(|(_, &t)| ((t - onset).abs() * 1000.0) as i64)
+                    .min_by(|(_, a), (_, b)| (**a - onset).abs().total_cmp(&(**b - onset).abs()))
                     .map(|(i, _)| i)
                     .unwrap_or(0);
 
                 for j in 0..n_columns {
-                    design_matrix[[nearest_idx, j]] = values[j];
+                    design_matrix[[nearest_idx, j]] += values[j];
                 }
             } else {
                 // Extended event - fill duration
                 for (t_idx, &t) in sampling_points.iter().enumerate() {
                     if t >= *onset && t < onset + duration {
                         for j in 0..n_columns {
-                            design_matrix[[t_idx, j]] = values[j];
+                            design_matrix[[t_idx, j]] += values[j];
                         }
                     }
                 }

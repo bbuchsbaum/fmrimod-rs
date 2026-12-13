@@ -213,6 +213,11 @@ impl EventSpec for EventFactor {
         sampling_points: &crate::types::TimeArray,
     ) -> Result<Array, ValidationError> {
         let n_points = sampling_points.len();
+        if n_points == 0 || sampling_points.iter().any(|t| !t.is_finite()) {
+            return Err(ValidationError::InvalidParameter(
+                "expected nonempty finite sampling times".into(),
+            ));
+        }
         let n_levels = self.n_levels();
 
         // Initialize design matrix
@@ -230,10 +235,12 @@ impl EventSpec for EventFactor {
                     let nearest_idx = sampling_points
                         .iter()
                         .enumerate()
-                        .min_by_key(|(_, &t)| ((t - onset).abs() * 1000.0) as i64)
+                        .min_by(|(_, a), (_, b)| {
+                            (**a - onset).abs().total_cmp(&(**b - onset).abs())
+                        })
                         .map(|(i, _)| i)
                         .unwrap_or(0);
-                    design_matrix[[nearest_idx, level_idx]] = 1.0;
+                    design_matrix[[nearest_idx, level_idx]] += 1.0;
                 } else {
                     // Non-zero duration - create boxcar
                     for (t_idx, &t) in sampling_points.iter().enumerate() {
@@ -256,7 +263,7 @@ impl EventSpec for EventFactor {
 
                         // Check if the event [onset, onset+duration) overlaps with [sample_start, sample_end)
                         if sample_end > *onset && sample_start < onset + duration {
-                            design_matrix[[t_idx, level_idx]] = 1.0;
+                            design_matrix[[t_idx, level_idx]] += 1.0;
                         }
                     }
                 }

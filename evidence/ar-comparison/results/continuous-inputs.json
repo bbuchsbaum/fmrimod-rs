@@ -1,0 +1,59 @@
+{
+  "batch": 10,
+  "count": 1000,
+  "files": {
+    "CONTINUOUS.md": "9aa6873bd705e14daacddc329d56e0a9d4aecf464dc834082788e912fc064947",
+    "analyze.py": "cd0a5ce6cc2801bf235eaec5047a0c84e1e1b0934fb57b1203783bbbffcf13aa",
+    "continuous.R": "6707001305b91cfee399c0260c3116d6381303f0129f267294a9c724c8990c99",
+    "continuous.py": "603dd1a3034dcabbc490d5bc98ff17867557a38648014880f66af78e7cdbcbe7",
+    "continuous_data.py": "33740e5921e616c3105adea1394e4c00dcdabab39a0771a3dd5c4e98a6d42e92",
+    "results/candidate.json": "eed1acbc649b33a02dcb4cd526af162734e623b606d885e90ed84fca5b686a1b",
+    "results/supplement.json": "2e527984bcab8e99b6feb5965d0b2c71c5bf106d7ed4f1dd48f23be668e6ec27"
+  },
+  "generator": {
+    "design": "b835b1a3bebdc7d8963e17abe3ffeeee533ed069b230b5164901737270a98f0d",
+    "max_acf": 7.771561172376096e-16,
+    "max_series": 6.661338147750939e-15,
+    "reference": [
+      "6bfaa4219980f62229d3eeb4fd7ae8225f07970ce3eb5190ea02abb9b21f1b5a",
+      "03ad49ad37a4b3abde37f248db67d9f36b93d453fc40806284cd81547d90ad4c",
+      "55cfed7c608dc9af0860cd8db342b10c75d4df6b697a7e09a58cc2a09a1ec345",
+      "960b5cbfebc072955d25a01bcfeede156cf86f93bed66b8050f9dd4713b479d2",
+      "0c48f2a728ddeda2443fc7d2105a454d9d4dde98b9ca4eb72b158e3cc8ae89f4"
+    ]
+  },
+  "methods": [
+    "AFNI",
+    "FILM",
+    "SPM-AR",
+    "SPM-FAST",
+    "REML",
+    "REML-wide",
+    "voxel-AR6",
+    "local-AR1",
+    "local-AR6",
+    "FAST-Rust",
+    "shared-shape",
+    "nonspatial",
+    "library",
+    "adaptive",
+    "Nilearn-AR1",
+    "Nilearn-AR6",
+    "smoothed-YW6"
+  ],
+  "output": "6e042d537443d8eda611f13dafc7247624ed75ff50138297ce13854e2c0a079d",
+  "seed": 5131520,
+  "shape": [
+    2,
+    17,
+    54,
+    27
+  ],
+  "verification": [
+    "cbb65164b4b884ea82414326ed16792a012fa9532366bdfef5bc9bba20e11d8f",
+    "e876f03243f62a7312fdd4d23b856cb8897c1ba16e726fd2d0ca55a9d5cc48b2",
+    "1219b1261c203dd3a68c4a82d9200f5077b776bdc4bd218dd4466d850753f880",
+    "7ac35e7f0f9c06f8c47dfecda218536842efcaf7bf430e8a484b69557cdf6f1d",
+    "19c84c756978f01ebc9bcf6daeabc7b9a05a3c91b576a4c2146d2662746d6501"
+  ]
+}

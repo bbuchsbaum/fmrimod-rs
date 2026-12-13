@@ -229,3 +229,34 @@ fn file_batches_release_data_reuse_models_and_reduce_workers_to_budget() {
     );
     run_file_cohort(&mut sessions, &changed, &requests, options, |_, _| Ok(())).unwrap();
 }
+
+#[test]
+fn subject_load_requires_verified_gzip_trailer_without_optional_digest() {
+    let _guard = TEST_LOCK.lock().unwrap();
+    let (dir, sources) = fixture();
+    let bytes = fs::read(dir.0.join("s0.nii")).unwrap();
+    let path = dir.0.join("s0.nii.gz");
+    // One stored DEFLATE block. CRC32 computed independently with Python
+    // zlib.crc32 over the uncompressed s0.nii fixture above.
+    let len = u16::try_from(bytes.len()).unwrap();
+    let mut gzip = vec![31, 139, 8, 0, 0, 0, 0, 0, 0, 255, 1];
+    gzip.extend(len.to_le_bytes());
+    gzip.extend((!len).to_le_bytes());
+    gzip.extend(bytes);
+    gzip.extend(0x8cb9151au32.to_le_bytes());
+    gzip.extend(u32::from(len).to_le_bytes());
+    fs::write(&path, &gzip).unwrap();
+    let subject = NiftiSubject::new(
+        NiftiSource::new(&path, None, Some("grid".into())).unwrap(),
+        sources[0].observation_ids().to_vec(),
+        "s0",
+        "v1",
+    )
+    .unwrap();
+    assert_eq!(subject.load(10000).unwrap().data()[(7, 1)], 15.);
+    gzip[15 + 352 + 3] ^= 1;
+    fs::write(&path, &gzip).unwrap();
+    assert!(subject.load(10000).is_err());
+    fs::write(&path, &gzip[..gzip.len() - 8]).unwrap();
+    assert!(subject.load(10000).is_err());
+}

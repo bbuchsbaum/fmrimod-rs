@@ -1,0 +1,94 @@
+{
+  "cases": {
+    "block28": {
+      "calibration": {
+        "sha256": "98883cc1ee87adc5a03c62333fbdae20e95a9079cf2fc2d5e58e684518a18fa4",
+        "shape": [
+          106,
+          10
+        ]
+      },
+      "earlier": {
+        "sha256": "710c0b9ddb2106334d0823b70cf7d11ca1efdcd6c0606c6229eaa6ea807015a3",
+        "shape": [
+          54,
+          8
+        ]
+      },
+      "estimators": {
+        "sha256": "eddb6318a37dced726685a5c48dbc5c0723515a9ab69fc54d1e0920ab6af0e2e",
+        "shape": [
+          1,
+          10,
+          54,
+          170
+        ]
+      },
+      "input": "539ca4c9128f0ca025e0d7b39e8012799885b5665c5cc4e75cd5ceafb1ffecbb"
+    },
+    "block40": {
+      "calibration": {
+        "sha256": "f3ea17d89aae4056feaced4e41e2d51d5d39882112dc017c934d0f06231265b2",
+        "shape": [
+          106,
+          10
+        ]
+      },
+      "earlier": {
+        "sha256": "278191e7eef781338a0d1633c12b1e724a3b1d55d5e733d4deb8340992a02a65",
+        "shape": [
+          54,
+          8
+        ]
+      },
+      "estimators": {
+        "sha256": "03c098e2cb66bda2927875fbeb70eb1b1489cee1b836ebe7aadc8b6f084b2cf6",
+        "shape": [
+          1,
+          10,
+          54,
+          130
+        ]
+      },
+      "input": "f70adbef9bd561f7bead23d65102edaa9a3c767934d53528b8b7f1930aadf732"
+    },
+    "event": {
+      "estimators": {
+        "sha256": "4a64aee55c2ff62ded930893406414da876c20bbf1dc997cbf3d70b2ef4e34dc",
+        "shape": [
+          1,
+          10,
+          54,
+          242
+        ]
+      },
+      "input": "bc9ac9229047a36079e00282cd5aaa4b669579b336c2c872ff1b7dff18e1bab5"
+    },
+    "homogeneous": {
+      "estimators": {
+        "sha256": "8daa764a369e3e1ff01e960b2d76172342ea73b98eaddeb57fbdeee4b9ef5df9",
+        "shape": [
+          1,
+          10,
+          54,
+          130
+        ]
+      },
+      "input": "f565bb7cfa4bd1c9cb28495dec59d7fd9749e2ad66b22747859cbe95fea01423"
+    },
+    "slow": {
+      "estimators": {
+        "sha256": "4e4d0a7550743f26426e66958e264ff4a5d0961675195be174f8d6fc66c4fb16",
+        "shape": [
+          1,
+          10,
+          54,
+          194
+        ]
+      },
+      "input": "e24f78b11e439383616a5ffed127ca4bc1454c1c3e18ea3533da2388729258ec"
+    }
+  },
+  "lock": "eed1acbc649b33a02dcb4cd526af162734e623b606d885e90ed84fca5b686a1b",
+  "script": "33188484f49a960f4810eae7cf57ca61d81c65ba34a2c0838f9025ce1d84311e"
+}

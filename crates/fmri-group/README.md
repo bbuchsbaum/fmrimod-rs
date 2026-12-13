@@ -8,6 +8,11 @@ Uses `fmri-data` for identities/readers and `fmri-reg` for numerical regression.
 The independent-subject scalar bundle and repeated covariance model have separate
 contracts; arbitrary repeated-measures permutations are not implied.
 
+For Freedman–Lane slope tests, include an explicit constant column with
+zero contrast weight when the intercept is a nuisance term. The calculation
+then removes the response offset before projection to preserve permutation
+ties. Tests of the intercept retain the original measurement origin.
+
 Start with [group analysis](../../docs/GROUP_ANALYSIS.md),
 [repeated models](../../docs/REPEATED_GROUP.md), and
 [qualification limits](../../docs/COMPLETION_REPORT.md).

@@ -201,45 +201,16 @@ impl EventSpec for EventMatrix {
         &self,
         sampling_points: &crate::types::TimeArray,
     ) -> Result<Array, ValidationError> {
-        let n_points = sampling_points.len();
-        if n_points == 0 || sampling_points.iter().any(|t| !t.is_finite()) {
-            return Err(ValidationError::InvalidParameter(
-                "expected nonempty finite sampling times".into(),
-            ));
-        }
-        let n_columns = self.n_columns();
-
-        // Initialize design matrix
-        let mut design_matrix = Array2::zeros((n_points, n_columns));
-
-        // Fill in values at event times
-        for (i, (onset, duration)) in self.onsets.iter().zip(self.durations.iter()).enumerate() {
-            let values = self.values.row(i);
-
-            if *duration == 0.0 {
-                // Impulse event - find nearest sampling point
-                let nearest_idx = sampling_points
-                    .iter()
-                    .enumerate()
-                    .min_by(|(_, a), (_, b)| (**a - onset).abs().total_cmp(&(**b - onset).abs()))
-                    .map(|(i, _)| i)
-                    .unwrap_or(0);
-
-                for j in 0..n_columns {
-                    design_matrix[[nearest_idx, j]] += values[j];
-                }
-            } else {
-                // Extended event - fill duration
-                for (t_idx, &t) in sampling_points.iter().enumerate() {
-                    if t >= *onset && t < onset + duration {
-                        for j in 0..n_columns {
-                            design_matrix[[t_idx, j]] += values[j];
-                        }
-                    }
-                }
-            }
-        }
-
+        let mut design_matrix = Array2::zeros((sampling_points.len(), self.n_columns()));
+        super::visit_samples(
+            &self.onsets,
+            &self.durations,
+            sampling_points,
+            None,
+            |i, j| {
+                design_matrix.row_mut(j).scaled_add(1., &self.values.row(i));
+            },
+        )?;
         Ok(design_matrix)
     }
 

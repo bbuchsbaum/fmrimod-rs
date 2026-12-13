@@ -129,40 +129,18 @@ impl EventSpec for EventBasis {
         &self,
         sampling_points: &crate::types::TimeArray,
     ) -> Result<Array, ValidationError> {
-        let n_points = sampling_points.len();
-        let n_basis = self.n_basis();
-
-        // Initialize design matrix
-        let mut design_matrix = Array2::zeros((n_points, n_basis));
-
-        // Fill in expanded values at event times
-        for (i, (onset, duration)) in self.onsets.iter().zip(self.durations.iter()).enumerate() {
-            let exp_values = self.expanded_values.row(i);
-
-            if *duration == 0.0 {
-                // Impulse event - find nearest sampling point
-                let nearest_idx = sampling_points
-                    .iter()
-                    .enumerate()
-                    .min_by_key(|(_, &t)| ((t - onset).abs() * 1000.0) as i64)
-                    .map(|(i, _)| i)
-                    .unwrap_or(0);
-
-                for j in 0..n_basis {
-                    design_matrix[[nearest_idx, j]] = exp_values[j];
-                }
-            } else {
-                // Extended event - fill duration
-                for (t_idx, &t) in sampling_points.iter().enumerate() {
-                    if t >= *onset && t < onset + duration {
-                        for j in 0..n_basis {
-                            design_matrix[[t_idx, j]] = exp_values[j];
-                        }
-                    }
-                }
-            }
-        }
-
+        let mut design_matrix = Array2::zeros((sampling_points.len(), self.n_basis()));
+        super::visit_samples(
+            &self.onsets,
+            &self.durations,
+            sampling_points,
+            None,
+            |i, j| {
+                design_matrix
+                    .row_mut(j)
+                    .scaled_add(1., &self.expanded_values.row(i));
+            },
+        )?;
         Ok(design_matrix)
     }
 

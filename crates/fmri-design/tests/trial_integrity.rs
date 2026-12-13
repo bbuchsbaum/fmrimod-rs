@@ -106,3 +106,31 @@ fn overlapping_amplitudes_add_in_each_column() {
         assert_eq!(x.design_matrix(&grid).unwrap(), array![[0.], [2.], [0.]]);
     }
 }
+
+#[test]
+fn adjacent_and_overlapping_blocks_have_distinct_semantics() {
+    let grid = array![0., 1., 2.];
+    for (starts, amps) in [(vec![0., 1.], vec![2., 3.]), (vec![1., 0.], vec![3., 2.])] {
+        let adjacent = EventVariable::new("v", starts, amps, vec![1., 1.]).unwrap();
+        assert_eq!(
+            adjacent.design_matrix(&grid).unwrap(),
+            array![[2.], [3.], [3.]]
+        );
+    }
+    let overlap = EventVariable::new("v", vec![0., 1.], vec![2., 3.], vec![2., 1.]).unwrap();
+    assert_eq!(overlap.design_matrix(&grid).unwrap()[[1, 0]], 5.);
+    let factor = EventFactor::new("v", vec![0., 1.], vec!["a", "b"], vec![1., 1.]).unwrap();
+    assert_eq!(
+        factor.design_matrix(&grid).unwrap(),
+        array![[1., 0.], [0., 1.], [0., 1.]]
+    );
+    let basis = fmri_design::events::EventBasis::new(
+        "v",
+        vec![1., 1.],
+        vec![1., 3.],
+        Box::new(fmri_design::basis::PolynomialBasis::new(1).with_raw(true)),
+        vec![0., 0.],
+    )
+    .unwrap();
+    assert_eq!(basis.design_matrix(&grid).unwrap()[[1, 0]], 4.);
+}

@@ -298,53 +298,16 @@ impl EventSpec for EventVariable {
         &self,
         sampling_points: &crate::types::TimeArray,
     ) -> Result<Array, ValidationError> {
-        let n_points = sampling_points.len();
-        if n_points == 0 || sampling_points.iter().any(|t| !t.is_finite()) {
-            return Err(ValidationError::InvalidParameter(
-                "expected nonempty finite sampling times".into(),
-            ));
-        }
-
-        // Initialize design matrix column
-        let mut design_matrix = Array2::zeros((n_points, 1));
-
-        // Fill in values at event times
-        for (i, (onset, duration)) in self.onsets.iter().zip(self.durations.iter()).enumerate() {
-            let value = self.values[i];
-
-            if *duration == 0.0 {
-                // Impulse event - find nearest sampling point
-                let nearest_idx = sampling_points
-                    .iter()
-                    .enumerate()
-                    .min_by(|(_, a), (_, b)| (**a - onset).abs().total_cmp(&(**b - onset).abs()))
-                    .map(|(i, _)| i)
-                    .unwrap_or(0);
-                design_matrix[[nearest_idx, 0]] += value;
-            } else {
-                // Extended event - check overlap with sampling intervals
-                for (t_idx, &t) in sampling_points.iter().enumerate() {
-                    // Get the TR to determine the sampling interval
-                    let tr = if t_idx + 1 < sampling_points.len() {
-                        sampling_points[t_idx + 1] - t
-                    } else if t_idx > 0 {
-                        t - sampling_points[t_idx - 1]
-                    } else {
-                        1.0 // Default TR if we can't determine it
-                    };
-
-                    // The sampling interval is [t - tr/2, t + tr/2)
-                    let sample_start = t - tr / 2.0;
-                    let sample_end = t + tr / 2.0;
-
-                    // Check if the event [onset, onset+duration) overlaps with [sample_start, sample_end)
-                    if sample_end > *onset && sample_start < onset + duration {
-                        design_matrix[[t_idx, 0]] += value;
-                    }
-                }
-            }
-        }
-
+        let mut design_matrix = Array2::zeros((sampling_points.len(), 1));
+        super::visit_samples(
+            &self.onsets,
+            &self.durations,
+            sampling_points,
+            Some(1.),
+            |i, j| {
+                design_matrix[[j, 0]] += self.values[i];
+            },
+        )?;
         Ok(design_matrix)
     }
 

@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "block28": {
+      "design": "bbfb261c1dd302bf119d1dbb91195c97f02f72ac10c9a0243f029e1aa62ae42e",
+      "frequency": 0.03564453125,
+      "max_error": 8.326672684688674e-17,
+      "variance": 0.09785497559738242
+    },
+    "block40": {
+      "design": "43616ce61995f6468a17768ebf124cf0ce844619ea89256002f845f0a0a48eb2",
+      "frequency": 0.02508544921875,
+      "max_error": 4.163336342344337e-17,
+      "variance": 0.06636192699940846
+    },
+    "event": {
+      "design": "0cc91ab8ed7eee3bec363914ec510a6a9ab9249e2464c953fb356a223e973e8a",
+      "frequency": 0.049336751302083336,
+      "max_error": 4.85722573273506e-17,
+      "variance": 0.051524043659919846
+    },
+    "slow": {
+      "design": "a6f7176f074db95e6f637c42284dfdb6a23bd81c28863e3f55ff332513a0b460",
+      "frequency": 0.013590494791666666,
+      "max_error": 6.591949208711867e-17,
+      "variance": 0.029786665857153366
+    }
+  },
+  "chunk": 2000,
+  "draws": 40000,
+  "lock": "eed1acbc649b33a02dcb4cd526af162734e623b606d885e90ed84fca5b686a1b",
+  "sources": {
+    "PEAK.md": "283cf57b8b24c04026b3e74f96ddd65652437b8999d3bf2e781f093ea8a07693",
+    "analyze.py": "cd0a5ce6cc2801bf235eaec5047a0c84e1e1b0934fb57b1203783bbbffcf13aa",
+    "peak.R": "2d78202fbfaf150fc89458c5b153c3fef18f078cc412e41ead9732c4fc8fadd7",
+    "peak.py": "d6bb94ea76835545100a606ffb19e9b18a22756a6b1d4f270ba98ddf892b70a9"
+  }
+}

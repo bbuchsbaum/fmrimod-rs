@@ -258,6 +258,108 @@ def inference(out, panels):
     )
 
 
+def agreement(out, root, panels):
+    """Where did the same procedures qualify on the same primary cells?"""
+    cells = {}
+    names = ALL + PRIOR
+    for file in MAIN + ("supplement",):
+        with (root / (file + "-intervals.csv")).open() as f:
+            for r in csv.DictReader(f):
+                task, m = r["task"], r["method"]
+                if task not in MAIN or m not in names or (file == "supplement" and m not in EXTRA):
+                    continue
+                key = task, r["noise"], r["position"]
+                pair = cells.setdefault(key, {}).setdefault(m, {})
+                assert r["effect"] not in pair
+                pair[r["effect"]] = r
+    assert len(cells) == 54
+    qualified = {m: set() for m in names}
+    for key, data in cells.items():
+        assert set(data) == set(names)
+        for m, pair in data.items():
+            assert set(pair) == {"null", "active"}
+            coverage = all(r["endpoint_pass"] == r["oracle_pass"] == "1" for r in pair.values())
+            power = float(pair["active"]["gap_hi"]) <= 0.10
+            for r in pair.values():
+                assert int(r["both_effects_pass"]) == coverage
+                assert int(r["power_cost_pass"]) == power
+            if coverage and power:
+                qualified[m].add(key)
+    for m in names:
+        assert len(qualified[m]) == sum(p["inference"][m]["coverage_and_power"] for p in panels[:2])
+
+    out.extend(
+        [
+            "## Where the procedures disagree",
+            "",
+            "Each row compares the same 54 combinations of design, noise and position. "
+            "A pass includes delivery, coverage and power. These descriptive counts "
+            "do not give a rule for choosing between methods in a new voxel.",
+            "",
+        ]
+    )
+    a = qualified["adaptive"]
+    counts = []
+    for m in names:
+        if m == "adaptive":
+            continue
+        b = qualified[m]
+        counts.append([m, len(a & b), len(a - b), len(b - a), len(cells.keys() - (a | b))])
+    table(out, ["Other method", "Both pass", "Only adaptive", "Only other", "Neither"], counts)
+    out.extend(
+        [
+            "### All conditions where the adaptive interval missed the requirements",
+            "",
+            "The adaptive columns give null rejection, active coverage and active "
+            "interval width relative to known-shape GLS. The last column lists every "
+            "estimated-noise procedure meeting all the requirements in that condition. "
+            "An empty set means none did. The [criteria](PROTOCOL.md) apply to the "
+            "uncertainty limits as well as the observed proportions.",
+            "",
+        ]
+    )
+    details = []
+    for task, noise, position in sorted(cells.keys() - a):
+        key = task, noise, position
+        data = cells[key]["adaptive"]
+        others = [m for m in names if key in qualified[m]]
+        details.append(
+            [
+                task,
+                noise,
+                position,
+                pct(float(data["null"]["reject"]), 2),
+                pct(float(data["active"]["coverage"]), 2),
+                num(float(data["active"]["width_ratio"]), 3),
+                ", ".join(others) or "None",
+            ]
+        )
+    table(out, ["Design", "Noise", "Location", "Null", "Coverage", "Width ×", "Passed"], details)
+    out.extend(
+        [
+            "### Null rejection near the task frequency",
+            "",
+            "Each value is the fraction of 5,000 attempts excluding zero for the "
+            "damped oscillation close to the block frequency. The true effect "
+            "is zero. These simulations use a common design and heterogeneous "
+            "images. The rates apply only to these fits and settings.",
+            "",
+        ]
+    )
+    rows = []
+    for task in MAIN:
+        for pos in ("interior", "edge", "island"):
+            g = cells[task, "near_task", pos]
+            rows.append(
+                [task, pos]
+                + [
+                    pct(float(g[m]["null"]["reject"]), 2)
+                    for m in PRIMARY + ("population", "envelope")
+                ]
+            )
+    table(out, ["Design", "Location", *PRIMARY, "Population", "Envelope"], rows)
+
+
 def sensitivity(out, root):
     """All methods must forecast every location to use raw mean differences."""
 
@@ -287,11 +389,13 @@ def sensitivity(out, root):
                 assert method == "adaptive" and abs(score - person[method]) < 1e-13
             person[method] = score
     motor = read(root, "motor")["methods"]
-    for name in ALL:
+    # Only the five planned peers enter this sensitivity check. Missing
+    # forecasts for any of them preclude differences of unpaired means.
+    for name in PRIMARY:
         rec = motor[name]["loss"]
-        assert rec["attempts"] == rec["delivered"]
+        assert rec["attempts"] == rec["delivered"] == rec["common"] == 5120
     for row in read_csv("motor.csv"):
-        people["Motor"][row["index"]] = {k: float(row["loss_" + k]) for k in ALL}
+        people["Motor"][row["index"]] = {k: float(row["loss_" + k]) for k in PRIMARY}
     assert list(map(len, people.values())) == [27, 27, 16, 10]
     people["BART, 14"] = {k: v for k, v in people["BART"].items() if k not in ("sub-07", "sub-08")}
     assert len(people["BART, 14"]) == 14
@@ -412,6 +516,7 @@ def participants(out, root, supplement):
                 a["attempts"] - a["available"] if a else "—",
                 num(estimate(b, "mean")),
                 interval(b["selected_minus_method"]) if name != "selected" else "—",
+                b["mean"]["n"],
                 b["attempts"] - b["delivered"],
             ]
         )
@@ -424,6 +529,7 @@ def participants(out, root, supplement):
             "Missing",
             "Motor loss",
             "Selected − method",
+            "People",
             "Missing",
         ],
         rows,
@@ -431,7 +537,9 @@ def participants(out, root, supplement):
     out.extend(
         [
             "[BART run scores](results/bart.csv) and [motor session scores](results/motor.csv) "
-            "retain participant-level results. No scan supplies the true activation or covariance.",
+            "retain participant-level results. One Rust FAST-style fit reached the iteration "
+            "limit, so that row has nine motor participants. The [diagnostic rerun](results/motor-fast-budget.json) "
+            "does not replace the missing forecasts. No scan supplies the true activation or covariance.",
             "",
         ]
     )
@@ -553,6 +661,146 @@ def extensions(out, root):
     )
 
 
+def shared(out, root):
+    out.extend(
+        [
+            "## Allowing a single common shape",
+            "",
+            "The [separate four-way comparison](SHARED.md) adds the option of "
+            "learning one shape for the whole field. Each simulation row uses "
+            "500 maps and reports mean autocorrelation error. The motor row "
+            "uses ten people and reports angular loss. A negative paired "
+            "difference favors four choices over three. The intervals are "
+            "descriptive 95% intervals. The failed column counts assessments "
+            "with incomplete support or a selection failure. Four-choice means and "
+            "paired differences use delivered decisions. Penalty assigns unit "
+            "autocorrelation error on each missing target in simulation.",
+            "",
+        ]
+    )
+    result = read(root, "shared-results")["panels"]
+    rows = []
+    for name in MAIN + TRANSFER + ("smooth", "permuted", "motor"):
+        record = result[name]
+        counts = Counter(record["decisions"])
+        metric = "loss" if name == "motor" else "acf"
+        scores = record["scores"][metric]
+        assert sum(counts.values()) == (10 if name == "motor" else 500)
+        estimate4 = interval(scores["mean"]) if scores["full_support"] else "—"
+        diff = scores.get("four_minus_method", {}).get("selected")
+        rows.append(
+            [
+                name,
+                counts["shared-shape"],
+                counts["failed"],
+                num(estimate(record["scores"]["penalized"], "mean")) if name != "motor" else "—",
+                estimate4,
+                interval(diff) if diff else "—",
+            ]
+        )
+    table(
+        out,
+        ["Setting", "Single shape chosen", "Failed", "Penalty", "Four choices", "Four minus three"],
+        rows,
+    )
+    out.extend(
+        [
+            "[Choices](results/shared-choices.csv) retain both decisions. "
+            "See the [scores](results/shared-results.json) for comparison to all "
+            "fixed methods, null rejection and prediction error. This option "
+            "has no effect on the Rust three-way selector.",
+            "",
+        ]
+    )
+
+    out.extend(
+        [
+            "### Matched locations after replay",
+            "",
+            "This additional analysis recomputes the [incomplete assessments](results/shared-support.csv). "
+            "It uses the exact common locations in all four models, subject to "
+            "the original 95% minimum. The [scores](results/shared-support.json) include "
+            "all 500 maps in each setting and all ten people. The motor values are "
+            "losses on a later visit. The simulation values are autocorrelation errors.",
+            "",
+        ]
+    )
+    diagnostic = read(root, "shared-support")["panels"]
+    rows = []
+    for name in MAIN + TRANSFER + ("smooth", "permuted", "motor"):
+        record = diagnostic[name]
+        m = "loss" if name == "motor" else "acf"
+        scores = record["scores"][m]
+        assert scores["mean"]["n"] == (10 if name == "motor" else 500)
+        rows.append(
+            [
+                name,
+                record["counts"].get("shared-shape", 0),
+                num(estimate(scores, "mean")),
+                interval(scores["four_minus_method"]["selected"]),
+                interval(scores["four_minus_method"]["SPM-FAST"]),
+            ]
+        )
+    table(
+        out,
+        [
+            "Setting",
+            "Single shape chosen",
+            "Four choices",
+            "Four minus three",
+            "Four minus SPM FAST",
+        ],
+        rows,
+    )
+
+
+def replay(out, root):
+    out.extend(
+        [
+            "## Replaying selection on previously seen cohorts",
+            "",
+            "After seeing the original results, we applied the same rule to run "
+            "one of the resting and BART data. This is exploratory. Differences "
+            "are selected minus fixed loss on the later run or runs. The intervals "
+            "are descriptive 95% intervals over people. Exact agreement with the "
+            "fixed method contributes a zero difference.",
+            "",
+        ]
+    )
+    report = read(root, "pooling-replay")["cohorts"]
+    rows = []
+    for site in SITES + ("ds000001",):
+        item = report[site]
+        d = Counter(item["decisions"])
+        delta = item["selected_minus_method"]
+        rows.append(
+            [site]
+            + [d[m] for m in POOL + ("failed",)]
+            + [interval(delta[m]) for m in ("adaptive", "AFNI")]
+        )
+    table(
+        out,
+        [
+            "Cohort",
+            "Adaptive",
+            "Local AR(6)",
+            "No spatial prior",
+            "Failed",
+            "Selected − adaptive",
+            "Selected − AFNI",
+        ],
+        rows,
+    )
+    out.extend(
+        [
+            "The [first-run decisions](results/pooling-replay-choices.json) are "
+            "separate from the [joined participant scores](results/pooling-replay.csv). "
+            "See the [full comparisons](results/pooling-replay.json) for all 17 fits.",
+            "",
+        ]
+    )
+
+
 def cost(out, root):
     out.extend(
         [
@@ -620,9 +868,12 @@ def build(root):
     out = []
     overview(out, root, panels, supplement)
     inference(out, panels)
+    agreement(out, root, panels)
     participants(out, root, supplement)
     sensitivity(out, root)
     extensions(out, root)
+    shared(out, root)
+    replay(out, root)
     cost(out, root)
     return "\n".join(out)
 

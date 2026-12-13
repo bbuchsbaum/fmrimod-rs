@@ -329,6 +329,30 @@ def check_selection(out):
             keys,
             ("acf", "forecast", "null", "penalized"),
         )
+    if (out / "shared-support.json").is_file() or out.resolve() == LOCKS.resolve():
+        replay = read(out / "shared-support.json")
+        assert replay["script"] == digest(ROOT / "shared_support.py")
+        assert replay["original"] == digest(LOCKS / "shared-inputs.json")
+        missing = {
+            (r["panel"], r["index"])
+            for r in csv_rows(out / "shared-choices.csv")
+            if r["four"] == "failed"
+        }
+        recovery = csv_rows(out / "shared-support.csv") if missing else []
+        assert len(missing) == len(recovery) == replay["assessments"]
+        assert {(r["panel"], r["index"]) for r in recovery} == missing
+        for rec in recovery:
+            for k in ("0", "1"):
+                assert 244 <= int(rec["common" + k]) <= 256
+                assert (
+                    0 <= float(rec["max_error" + k]) < 1e-6
+                    and len(rec["mask" + k]) == 64
+                )
+        print(
+            "Verified separate support diagnostic for",
+            len(recovery),
+            "incomplete assessments",
+        )
     print("Fresh map assignments, independent units and paired losses verified")
 
 
@@ -355,6 +379,8 @@ def check_motor(out):
         ("loss",),
     )
     print("All ten motor assignments and test-retest paired scores verified")
+    if (out / "motor-fast-budget.json").is_file() or out.resolve() == LOCKS.resolve():
+        check_budget(out)
 
 
 def check_r(out):
@@ -404,6 +430,43 @@ def check_r(out):
     print(
         "Independent R scores, coverage and power decisions and all 15 lead comparisons agree"
     )
+
+
+def check_budget(out):
+    from hashlib import sha256
+    from fast_budget import diagnostic_source
+
+    result = read(out / "motor-fast-budget.json")
+    assert result["selection"] == digest(LOCKS / "selection-inputs.json")
+    assert result["original_inputs"] == digest(out / "motor-staged.json")
+    assert result["script"] == digest(ROOT / "fast_budget.py")
+    assert result["runner"] == sha256(diagnostic_source().encode()).hexdigest()
+    audit = read(out / "motor-execution.json")
+    people = {
+        z["subject"]: z["execution"]["rust"][1]["methods"]["FAST-Rust"] for z in audit
+    }
+    assert set(people) == set(result["subjects"]) and len(people) == 10
+    for k, items in result["subjects"].items():
+        original = items["original"]
+        assert original["missing"] == people[k]["failures"]
+        assert original["error"] == people[k]["error"]
+        assert original["iterations"] == people[k]["diagnostic"]
+        for name, cap, tol in [
+            ("original", 48, 1e-9),
+            ("extended", 256, 1e-9),
+            ("strict", 1024, 1e-11),
+        ]:
+            fit = items[name]
+            assert fit["steps"] == cap and fit["tolerance"] == tol
+            if fit["error"]:
+                assert fit["missing"] == 512 and fit["iterations"] is None
+            else:
+                assert fit["missing"] == 0 and np.isfinite(fit["loss"])
+                assert 0 <= fit["iterations"] < cap
+        if original["missing"] == 0:
+            assert items["extended"]["output"] == original["output"]
+            assert items["extended"]["iterations"] == original["iterations"]
+    print("Matched all ten original FAST diagnostics and unchanged completed outputs")
 
 
 def check_cost(out):

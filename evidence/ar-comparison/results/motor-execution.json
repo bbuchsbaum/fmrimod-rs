@@ -1,0 +1,1022 @@
+[
+  {
+    "execution": {
+      "AFNI_s": 4.276274041971192,
+      "AR-full": {
+        "df": 166.9999999999099,
+        "selected": 7506
+      },
+      "FAST-full": {
+        "df": 166.99999999613408,
+        "selected": 7506
+      },
+      "FILM_s": 4.4254976669326425,
+      "SPM-AR_s": 3.2259537500794977,
+      "SPM-FAST_s": 3.331612499896437,
+      "afni_design_error": 1.9439814025190572e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.079567625,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": null,
+              "error": "invalid fit input: FAST iteration limit",
+              "failures": 512,
+              "seconds": 0.393306042
+            },
+            "REML": {
+              "diagnostic": 21041,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.028122458
+            },
+            "REML-wide": {
+              "diagnostic": 31398,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.038599125
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.903883042
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.909557042
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.145418875
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.155034125
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.873484875
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.374381666
+            },
+            "voxel-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.169916375
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.105116499820724
+    },
+    "extra": "19fd42aae0f5d8201ff7b21cdaf8a289f3f0e26f7921257a480bfb5ee1acdb5e",
+    "intervals": "73444caedca8fc6778ff14913ae751b431f3533b401bc86d78d89f7ec0771ced",
+    "loss": "356d141d3e2dccf40731595ab5467cb67840b2860b9a113bdfeb5bf7f8a24fa8",
+    "native": "9c8b716bc4729e754e0b82afb4062837f194795a779ae670c12c624ccdee7ad7",
+    "subject": "sub-01"
+  },
+  {
+    "execution": {
+      "AFNI_s": 4.771554125007242,
+      "AR-full": {
+        "df": 166.9999999999223,
+        "selected": 8416
+      },
+      "FAST-full": {
+        "df": 166.99999999793985,
+        "selected": 8416
+      },
+      "FILM_s": 4.144226000178605,
+      "SPM-AR_s": 3.100138750160113,
+      "SPM-FAST_s": 3.4386565000750124,
+      "afni_design_error": 2.648134769245303e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.076635583,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 13,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.134792625
+            },
+            "REML": {
+              "diagnostic": 19783,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.025598125
+            },
+            "REML-wide": {
+              "diagnostic": 30457,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.03760175
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.984504833
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.987965209
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.156476417
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.1627555
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.005173208
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.379777916
+            },
+            "voxel-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.174572125
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.161205832846463
+    },
+    "extra": "514d9b76da5cad448c72479b740c1eb21ecc88d1deceec2e6eda96948a5b89c7",
+    "intervals": "5cdd206e123fbac5902e17f0eff8fd332c6f5437c3ec89eb99efc5d2566a88f0",
+    "loss": "4da2be69ab2e61ced5f7eb0725eb6ec4fdaf2ebf8d711a158e7e91c26eab600b",
+    "native": "c3d280c51cfb9739dad6f636f42b0cd2cf51774735d8be7736ae4f86b5890eae",
+    "subject": "sub-02"
+  },
+  {
+    "execution": {
+      "AFNI_s": 4.56798587506637,
+      "AR-full": {
+        "df": 166.99999999992872,
+        "selected": 8803
+      },
+      "FAST-full": {
+        "df": 166.99999999747908,
+        "selected": 8803
+      },
+      "FILM_s": 3.9504695411305875,
+      "SPM-AR_s": 4.0086483338382095,
+      "SPM-FAST_s": 4.096218999940902,
+      "afni_design_error": 4.202875820702445e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.090495083,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 11,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.229515
+            },
+            "REML": {
+              "diagnostic": 20738,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.027449833
+            },
+            "REML-wide": {
+              "diagnostic": 31771,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.039948333
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.126260083
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.147997417
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.177902458
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.181066
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.075774833
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.542681417
+            },
+            "voxel-AR6": {
+              "diagnostic": 3,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.206566417
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.9234467500355095
+    },
+    "extra": "f6808a6204f45b08b6ac68bb3a2ddd470e72fa686aeceece62366afff96a465d",
+    "intervals": "d64b3820abc0b2c907d630e18c7907aef098ef2b3aa157f2b4aa1731accf3776",
+    "loss": "2a241ace015c996397d7eb03b9827599df0c2cd71d9e8e3cb8e1692358147034",
+    "native": "116554d41cd95e2e257f4daea72321bfbe3bd51628c7b731c19dba13bee27c9d",
+    "subject": "sub-03"
+  },
+  {
+    "execution": {
+      "AFNI_s": 5.236562291858718,
+      "AR-full": {
+        "df": 166.9999999996404,
+        "selected": 9762
+      },
+      "FAST-full": {
+        "df": 166.99999999916218,
+        "selected": 9762
+      },
+      "FILM_s": 4.320872334064916,
+      "SPM-AR_s": 3.942966500064358,
+      "SPM-FAST_s": 4.040418250020593,
+      "afni_design_error": 1.589966092119255e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.089429875,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 15,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.322698208
+            },
+            "REML": {
+              "diagnostic": 20391,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.029759042
+            },
+            "REML-wide": {
+              "diagnostic": 30430,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.044122042
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.11007175
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.087308875
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.184488583
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.19079425
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.62487375
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.584209542
+            },
+            "voxel-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.214315625
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 5.539698124863207
+    },
+    "extra": "ef784e0c2686063110f3dcaceb6d85476fd0843f0c86b05a94c05679b3ca89ea",
+    "intervals": "dcee76fa999dd00a5047a65ca51eb1fc02c19fc1849ac7bb05ba4ede576608e4",
+    "loss": "9d67707bbafe467b6e533da9faaa3301d34a58202a194eaebaa25c63546a9d91",
+    "native": "891f6a0e0e8fd9518060506aafe10a84054e42f787d9a89b41e08db8345d8cac",
+    "subject": "sub-04"
+  },
+  {
+    "execution": {
+      "AFNI_s": 5.117664915975183,
+      "AR-full": {
+        "df": 166.99999999976527,
+        "selected": 10308
+      },
+      "FAST-full": {
+        "df": 166.99999999818806,
+        "selected": 10308
+      },
+      "FILM_s": 4.137966375099495,
+      "SPM-AR_s": 3.0966234169900417,
+      "SPM-FAST_s": 3.7799307089298964,
+      "afni_design_error": 3.2893687196278165e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.0775915,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 8,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.103801708
+            },
+            "REML": {
+              "diagnostic": 20627,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.025953125
+            },
+            "REML-wide": {
+              "diagnostic": 31989,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.039433583
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.053137375
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.053148833
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.165030875
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.174265541
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.057223958
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.396496375
+            },
+            "voxel-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.1810665
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.365997166838497
+    },
+    "extra": "628a08a6793dd5fa5f04842f8587b81d5df7382a9fa9d4b0679035fb8a9d7871",
+    "intervals": "22b23e9c9788060d49be29f5fd55ba6a14c42c3609c6f27429a31890ea1e7cd9",
+    "loss": "5f98462f2fd175f2aac0218034544de268265d970fcdc78ce0933e9009a86d44",
+    "native": "a673cb477577cb89274781783ee6040fc19f36a7dd6fe669d3f17314b0d98a36",
+    "subject": "sub-05"
+  },
+  {
+    "execution": {
+      "AFNI_s": 5.272579749813303,
+      "AR-full": {
+        "df": 166.9999999999434,
+        "selected": 10408
+      },
+      "FAST-full": {
+        "df": 166.99999999831584,
+        "selected": 10408
+      },
+      "FILM_s": 4.232360583962873,
+      "SPM-AR_s": 3.1570624578744173,
+      "SPM-FAST_s": 3.5882169159594923,
+      "afni_design_error": 2.842161401783727e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.079454667,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 22,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.20103675
+            },
+            "REML": {
+              "diagnostic": 21262,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.025809
+            },
+            "REML-wide": {
+              "diagnostic": 33731,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.039823875
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.08148725
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.05492425
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.166893834
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.173894958
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.061580917
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.397042375
+            },
+            "voxel-AR6": {
+              "diagnostic": 4,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.182788833
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.5146038751117885
+    },
+    "extra": "6147235e8642696217beaf9df2a2a83099190d5bd4ca39796e31a91a17af1972",
+    "intervals": "ffa8f375e401413b62687450d95216baaeba7f9a88eb87df26fe5417be1b7c42",
+    "loss": "5248f0e531ddd1342421e2dba59a7f32c0b34a360fd5be305af0eb9037b2ea1b",
+    "native": "26fad7c1dafe1c7a5a5ec7da401a5b819ede8cc0a6beeddcc909cc64de2e47aa",
+    "subject": "sub-06"
+  },
+  {
+    "execution": {
+      "AFNI_s": 5.373241125140339,
+      "AR-full": {
+        "df": 166.99999999995748,
+        "selected": 7940
+      },
+      "FAST-full": {
+        "df": 166.9999999972108,
+        "selected": 7940
+      },
+      "FILM_s": 4.211304583121091,
+      "SPM-AR_s": 3.2228228750173002,
+      "SPM-FAST_s": 3.9459592080675066,
+      "afni_design_error": 1.749282336760416e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.114191584,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 13,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.159038625
+            },
+            "REML": {
+              "diagnostic": 20493,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.028141958
+            },
+            "REML-wide": {
+              "diagnostic": 29921,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.040692583
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.048992417
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.958347417
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.213641417
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.221429875
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.974405792
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.426006583
+            },
+            "voxel-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.278669167
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.52787150000222
+    },
+    "extra": "f1548e71a7c5be82c577ce3e405a5b68c18d76f83ba25c82a5f4232ecf254758",
+    "intervals": "ec57859896e1c3ef3170f47b7a451a64c320f82765d2897142c960fbba2a3059",
+    "loss": "84eb3a7e2321a72e0040ad7b7cf06d3b11a2468c630793b31ef9b09688b9fc0d",
+    "native": "1ea5e918880e58ed5ec42387ddf2db9190e4d8d581ebbabb8a512b4abd0f897c",
+    "subject": "sub-07"
+  },
+  {
+    "execution": {
+      "AFNI_s": 6.059980083955452,
+      "AR-full": {
+        "df": 166.99999999894914,
+        "selected": 9234
+      },
+      "FAST-full": {
+        "df": 166.9999999972705,
+        "selected": 9234
+      },
+      "FILM_s": 4.071598500013351,
+      "SPM-AR_s": 3.2317409578245133,
+      "SPM-FAST_s": 4.234721374930814,
+      "afni_design_error": 3.453355912341749e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.096811041,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 10,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.122117166
+            },
+            "REML": {
+              "diagnostic": 20039,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.027458583
+            },
+            "REML-wide": {
+              "diagnostic": 29677,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.036477334
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.206693791
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.040670833
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.16837625
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.171782917
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.183092667
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.415452125
+            },
+            "voxel-AR6": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.187108417
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.737974500050768
+    },
+    "extra": "b8bd5a90b778ec22db1b26d80e006733f981bfc10a990617f131c75fc0c15144",
+    "intervals": "e4687bcc927746aaec5ed1eea16d2dddbd554ce8e83699ef3486510c35e44ddb",
+    "loss": "09ca3145531bcf4ca72b2b20e701a73d4b66fd4c5f6c7fab497dda459882c130",
+    "native": "79b16a64d010b6ea11121656a2fb64088a7ff9dbef8f308a546babf10cb8d386",
+    "subject": "sub-08"
+  },
+  {
+    "execution": {
+      "AFNI_s": 5.116727208951488,
+      "AR-full": {
+        "df": 166.9999999999764,
+        "selected": 9505
+      },
+      "FAST-full": {
+        "df": 166.9999999971396,
+        "selected": 9505
+      },
+      "FILM_s": 4.011826042085886,
+      "SPM-AR_s": 3.2057007499970496,
+      "SPM-FAST_s": 3.4858459590468556,
+      "afni_design_error": 1.9721702537722763e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.074683375,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 14,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.144118667
+            },
+            "REML": {
+              "diagnostic": 20040,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.024672833
+            },
+            "REML-wide": {
+              "diagnostic": 32182,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.036123667
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.32463675
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.058258417
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.163124125
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.176554875
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.008348583
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.418873625
+            },
+            "voxel-AR6": {
+              "diagnostic": 14,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.179557541
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.650330625008792
+    },
+    "extra": "b5800039c765ebf32eff9a3c9d5830f9835dc28fd482f83a26825e90fe05289f",
+    "intervals": "81c8bbc38a5296ff8623edb2a27d536f21f4acabfb37a768b4388432451dbe1e",
+    "loss": "25b3f5c57d01a63da738f53bf82367314e97a3c1bb1a5a95c83cbb84b9d880be",
+    "native": "a051c9dfc812b64db7163a9044bfa69ccc4acf01b2d0eadc3a5472f2cd70e287",
+    "subject": "sub-09"
+  },
+  {
+    "execution": {
+      "AFNI_s": 4.348534834105521,
+      "AR-full": {
+        "df": 166.99999999988006,
+        "selected": 8059
+      },
+      "FAST-full": {
+        "df": 166.99999999836646,
+        "selected": 8059
+      },
+      "FILM_s": 3.41725212498568,
+      "SPM-AR_s": 3.085615082876757,
+      "SPM-FAST_s": 4.008246124954894,
+      "afni_design_error": 2.052859295886833e-07,
+      "afni_labels": [
+        "Full_Fstat",
+        "target#0_Coef",
+        "target#0_Tstat"
+      ],
+      "film_df": 167.0,
+      "film_lags": 12,
+      "rust": [
+        {
+          "backend": "Accelerate",
+          "setup_s": 0.084862375,
+          "threads": 1
+        },
+        {
+          "map": 0,
+          "methods": {
+            "FAST-Rust": {
+              "diagnostic": 19,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.19372475
+            },
+            "REML": {
+              "diagnostic": 20622,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.0258055
+            },
+            "REML-wide": {
+              "diagnostic": 31911,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.039599042
+            },
+            "adaptive": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.934752542
+            },
+            "library": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.955702792
+            },
+            "local-AR1": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.154410708
+            },
+            "local-AR6": {
+              "diagnostic": 0,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.164276708
+            },
+            "nonspatial": {
+              "diagnostic": 18,
+              "error": null,
+              "failures": 0,
+              "seconds": 1.119991416
+            },
+            "shared-shape": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.393446625
+            },
+            "voxel-AR6": {
+              "diagnostic": 1,
+              "error": null,
+              "failures": 0,
+              "seconds": 0.185072208
+            }
+          }
+        }
+      ],
+      "rust_elapsed": 4.3194808340631425
+    },
+    "extra": "f6328cd4688ad6df4aa06fd6884c5733aff8f7248f721d0dfc5b95f7b9cd1475",
+    "intervals": "e88211acbb4434d82d87476069379e6b6ef1bf7a96d1e46b89b8f1b7c997d0c2",
+    "loss": "be05ca7eba350f2994c18dfc7fbd343922da6043de54c9d93397d41856e8e2b3",
+    "native": "30a9d847b2a9a544d46fedda92efbc20a2ae7a44a16c8fbf0d7c9c62affeb6ea",
+    "subject": "sub-10"
+  }
+]

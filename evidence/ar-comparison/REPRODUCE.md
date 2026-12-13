@@ -18,6 +18,8 @@ export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python "$Q/check_metrics.py"
 python "$Q/check_study.py" --results "$Q/results"
 python "$Q/check_extensions.py" "$Q/results"
+python "$Q/selection_replay.py" verify "$Q/results"
+python "$Q/analyze_shared.py" "$Q/results" --verify
 ```
 
 [check_study.py](check_study.py) checks source and fixture provenance,
@@ -125,6 +127,7 @@ python "$Q/rust_batch.py" "$W/rust-maps" "$W/provider-maps" --mode freeze
 python "$Q/peak.py" "$W/peak" "$W/metrics" --mode freeze
 "$N" "$Q/continuous.py" "$W/continuous" "$W/metrics" --mode freeze
 "$N" "$Q/selection.py" "$W" --mode freeze
+"$N" "$Q/shared_check.py" "$W" --mode freeze
 python "$Q/check_study.py"
 ```
 
@@ -146,6 +149,7 @@ python "$Q/peak.py" "$W/peak" "$W/metrics" --mode run
 "$N" "$Q/continuous.py" "$W/continuous" "$W/metrics" --mode run --workers 2
 "$N" "$Q/selection.py" "$W" --mode simulate --workers 3
 "$N" "$Q/analyze_selection.py" "$W" "$W/metrics" --mode simulate
+"$N" "$Q/shared_check.py" "$W" --mode simulate --workers 2
 ```
 
 For the original execution the independent map files were scored by
@@ -182,13 +186,69 @@ python "$Q/bart_data.py" "$BART_CACHE" "$W/bart"
 python "$Q/motor_data.py" "$MOTOR_DATA" "$W/motor"
 "$N" "$Q/selection.py" "$W" --mode motor --workers 2
 "$N" "$Q/analyze_selection.py" "$W" "$W/metrics" --mode motor
+"$N" "$Q/shared_check.py" "$W" --mode motor
+python "$Q/analyze_shared.py" "$W/metrics"
+python "$Q/analyze_shared.py" "$W/metrics" --verify
+"$N" "$Q/shared_support.py" "$W" --workers 3
+```
+
+The [four-way extension](SHARED.md) adds one common shape to the
+original three alternatives. Its two extra score files come from
+the same 3,500 inputs and ten motor participants. The join verifies the
+input hashes and assessment sample for each case. The selector in
+`fmrimod` still uses the original three alternatives.
+
+The final command is a separate, retrospective [support check](shared_support.py).
+It reruns the four validation fits on the two segments when requiring all
+256 assessment locations prevented a choice. It requires a match to the
+original three common counts and mean losses within 1e−6, and to the
+original shared score across all sites within 1e−8. It then evaluates all
+four models on exactly the common coordinates with the original 95%
+minimum. This check preserves the original failures and scores.
+
+### Diagnosing a failed motor fit
+
+The optional [iteration diagnostic](fast_budget.py) copies the source into
+a temporary directory and builds a separate example that exposes just the
+optimizer limit and tolerance. It repeats the original ten motor fits,
+checks the original effects, widths, losses and failures and tries a
+256-step budget at unchanged tolerance and a 1,024-step budget with a
+stricter tolerance. It writes only `motor-fast-budget.json` to the results
+directory. The motor comparison retains every original failure.
+
+```sh
+python "$Q/fast_budget.py" "$W"
+```
+
+### Retrospective application of the within-run selector
+
+The [selector](SELECTION.md) was fixed before its new simulated maps and
+motor sessions. Its additional use on the two resting cohorts and BART
+was decided **after** inspecting those studies. No settings change.
+[The replay](selection_replay.py) checks the first-run arrays against the
+original records, chooses one strategy per person using only those arrays
+and records the two segment losses. A second command joins the choices to
+the completed full fits after verifying complete common support. The
+archive option `--rest-archive /path/to/rest-inputs.tar` can replace the
+unpacked resting arrays for the choice step.
+
+```sh
+"$N" "$Q/selection_replay.py" choose "$W/metrics" --root "$W"
+python "$Q/selection_replay.py" score "$W/metrics"
+python "$Q/selection_replay.py" verify "$W/metrics"
 ```
 
 ## Measure resource use and verify the new results
 
+The [R audit](#independent-r-audit) below is part of the final check. Run
+it on the fresh tables before validating all comparisons.
+
 ```sh
 python "$Q/cost.py" "$W/cost" --report "$W/metrics/cost.json"
 python "$Q/check_study.py" --results "$W/metrics"
+python "$Q/recheck.py" "$W" "$W/metrics"
+Rscript "$Q/verify_lead.R" "$W/metrics" > "$W/metrics/decisions.csv"
+Rscript "$Q/verify_choices.R" "$W/metrics"
 python "$Q/check_extensions.py" "$W/metrics"
 ```
 
@@ -202,25 +262,22 @@ when the finite-precision estimates agree.
 
 ## Independent R audit
 
-For a published table audit, the command below reconstructs the five
+[verify_choices.R](verify_choices.R) independently reconstructs the three
+and four alternatives from the two segment scores, the chosen losses on
+3,500 new maps and ten motor participants, and the 70 retrospective
+choices. It also checks the common-location replay. The second command
+reconstructs the five
 paired comparisons on each endpoint from the compressed map scores and
 the participant records. It uses `stats::t.test` with independent
 acquisitions and paired effects within each map or participant. It
 requires complete common coverage of all primary target locations by the
-five planned peers and the candidate. The second command checks the
+five planned peers and the candidate. The last command checks the
 result against the stored decision table.
 
 ```sh
+Rscript "$Q/verify_choices.R" "$Q/results"
 Rscript "$Q/verify_lead.R" "$Q/results" > "$W/decisions.csv"
 Rscript -e 'a <- commandArgs(TRUE); stopifnot(isTRUE(all.equal(read.csv(a[1]), read.csv(a[2]), tolerance=1e-10)))' "$Q/results/decisions.csv" "$W/decisions.csv"
-```
-
-For a replication, after generating the maps, per-person scores and
-supplementary reports, run the following from the separate source tree.
-
-```sh
-python "$Q/recheck.py" "$W" "$W/metrics"
-Rscript "$Q/verify_lead.R" "$W/metrics" > "$W/metrics/decisions.csv"
 ```
 
 [recheck.py](recheck.py) verifies the archived lock and map identities
@@ -236,3 +293,24 @@ decisions must agree exactly. Numerical differences above 1e−10 fail.
 These checks reassess the raw estimates. The [independent fixture
 tests](METHODS.md#independent-numerical-checks) address the estimators
 themselves.
+
+## Rebuild the figures and tables
+
+Once the audited CSV and JSON files are present, the presentation requires
+only Python’s standard library. Supply either the published results or
+the completed metrics directory for a replication. These commands write
+to a fresh folder.
+
+```sh
+mkdir "$W/render"
+python "$Q/tables.py" "$Q/results" "$W/render/TABLES.md"
+python "$Q/figures.py" "$Q/results" "$W/render"
+for name in TABLES.md coverage.svg comparisons.svg borrowing.svg; do
+  cmp "$Q/$name" "$W/render/$name"
+done
+```
+
+The participant sensitivity table checks that every forecast it compares
+had common support. A new study with missing predictions needs the paired
+scores on common locations and an explicit accounting of missing sites.
+Do not rank participants by losses computed on different subsets.

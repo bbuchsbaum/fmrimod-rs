@@ -147,6 +147,29 @@ and AFNI power 76.93%, at respective null rates of 5.09% and 5.08%.
 This diagnostic is unavailable in ordinary data. A blanket 95% interval
 recommendation would exceed the evidence.
 
+### Where the methods disagree
+
+The fixed and population physiological ranges and the adaptive interval
+each passed 44 conditions, with different exceptions. In either comparison,
+39 passed for both approaches, five only for the adaptive interval and five
+only for the physiological range. The range methods met the requirements
+at the three high-persistence locations missed by the adaptive interval.
+Only the adaptive method of these three passed at all three locations under
+the 28 s design with AR(6) noise.
+
+Five of the ten adaptive failures involved the oscillation near the task.
+At an isolated voxel with that oscillation, **none of the 22 estimated-noise
+procedures** met both requirements under either primary design. On the 28 s
+task, null rejection there was 9.78% for adaptive, 17.32% for AFNI, 27.68%
+for FILM, 29.48% for SPM AR and 20.28% for SPM FAST. Those rates describe
+this particular stress test. They do not estimate how often real scans
+contain the problem.
+
+The [overlap table](TABLES.md#where-the-procedures-disagree) lists every
+exception and the alternatives that met the requirements. These are
+descriptive comparisons. The true noise process and location class would
+be unknown in practice.
+
 ## Independent checks
 
 The [R audit](recheck.R) recomputed the generating correlations from

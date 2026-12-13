@@ -1,0 +1,55 @@
+{
+  "controls": {
+    "block28": {
+      "acf": 6.661338147750939e-16,
+      "coef": 3.370220769127741e-14,
+      "glm": 8.288481012641569e-11,
+      "hash": "975734442062ae14c5379eb06990ad4fc45b3bfeaabb0f70ebe95d5d2ebc31d9",
+      "map_seconds": 0.3752604580949992
+    },
+    "block40": {
+      "acf": 6.661338147750939e-16,
+      "coef": 2.9976021664879227e-14,
+      "glm": 7.709388682997087e-12,
+      "hash": "56c06d5a4b32a9a55c7d7f1c0ce3d5bb8301ea6b632cdb3071bf8cccb28d8c55",
+      "map_seconds": 0.42546266689896584
+    },
+    "event": {
+      "acf": 1.4432899320127035e-15,
+      "coef": 4.773959005888173e-14,
+      "glm": 5.325695440205891e-11,
+      "hash": "abc3e2505b85059b07b9cacfdf287db4e45c8e22ec77025fe27e68ba4e86304c",
+      "map_seconds": 0.4617525830399245
+    },
+    "homogeneous": {
+      "acf": 5.551115123125783e-16,
+      "coef": 1.8665624601510444e-14,
+      "glm": 1.0842882147699129e-11,
+      "hash": "5389359470d4c61b73a07d690fa017ad344e53ad1e5c4c02432b91f01bbeb830",
+      "map_seconds": 0.2846065419726074
+    },
+    "slow": {
+      "acf": 6.661338147750939e-16,
+      "coef": 4.31044089310717e-14,
+      "glm": 4.140832121635185e-11,
+      "hash": "74689c51e81cfbe44eae83eda2af70280210a6f3827a09cb54c6235cbbe92575",
+      "map_seconds": 0.4277362918946892
+    }
+  },
+  "methods": [
+    "Nilearn-AR1",
+    "Nilearn-AR6",
+    "smoothed-YW6"
+  ],
+  "seed": 5128100,
+  "source": {
+    "metrics.py": "efba76af555ecce9a23d99f50309c84f8034e6cd018794a212ecbe0bf1b3e487",
+    "nilearn.lock": "c04a598b549c1ca4c8143072d57e8660e6eb53eaa2fbf1b1bc240a1465d5c8c5",
+    "public_test.py": "4f81dcfeabf28c38b4a0e37795fe1b56af84be1c11746cd052fc9951595a90b7",
+    "results/candidate.json": "eed1acbc649b33a02dcb4cd526af162734e623b606d885e90ed84fca5b686a1b",
+    "simulation.py": "6fa3c51d840e5958575a523013de9965b48f64f7caa789c47a90b50ad2c1438f",
+    "supplement.R": "be3474edebe3e9042e678d590afe5ddb933d5fb94c3227f218c82cf49e28bc0f",
+    "supplement.py": "e62af0dfc4d73ea05585deb0a2b66a41fbbd14bf5534168c9d8a4fc7b05ed75e"
+  },
+  "version": "0.14.1"
+}

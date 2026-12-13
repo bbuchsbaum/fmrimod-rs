@@ -61,3 +61,31 @@ fn cubic_and_linear_hrfs_reproduce_an_affine_signal() {
         }
     }
 }
+
+#[test]
+fn uneven_cubic_hrf_matches_natural_spline_in_r() {
+    let h = empirical_hrf_with_method(
+        &array![0., 0.4, 1.7, 2.1, 4.8, 5.],
+        &array![0., 0.1, 1., 0.65, -0.15, 0.],
+        None,
+        None,
+        InterpolationMethod::Cubic,
+    )
+    .unwrap();
+    let result = h
+        .evaluate(&array![5., 1.9, 0., 0.25, 4.999999, 3.7, 1.9])
+        .unwrap();
+    // R 4.5.1 splinefun(method = "natural"), evidence/module-repairs/check.R.
+    let expected = [
+        0.,
+        0.8573875377604289,
+        0.,
+        0.04041834748880451,
+        -7.797764163411623e-7,
+        -0.40907147352637385,
+        0.8573875377604289,
+    ];
+    for (value, reference) in result.column(0).iter().zip(expected) {
+        assert!((value - reference).abs() < 1e-11, "{value} vs {reference}");
+    }
+}

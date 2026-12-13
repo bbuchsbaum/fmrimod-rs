@@ -230,7 +230,7 @@ impl<T: Float + Sum + 'static> NaturalSpline<T> {
         }
 
         // Remove first and last columns to approximate natural spline constraints
-        let start_col = if self.intercept { 1 } else { 1 };
+        let start_col = 1;
         let end_col = bspline_matrix.ncols() - 1;
 
         if start_col >= end_col {

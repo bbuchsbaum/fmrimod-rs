@@ -55,10 +55,13 @@ pub fn validate_degree(degree: usize) -> SplineResult<()> {
 
 /// Validate derivative order against spline order
 pub fn validate_derivative_order(deriv: usize, order: usize) -> SplineResult<()> {
-    if deriv >= order {
+    if order == 0 || deriv >= order {
         return Err(SplineError::InvalidDerivative {
-            order: deriv as i32,
-            max: (order - 1) as i32,
+            order: i32::try_from(deriv).unwrap_or(i32::MAX),
+            max: order
+                .checked_sub(1)
+                .and_then(|maximum| i32::try_from(maximum).ok())
+                .unwrap_or(-1),
         });
     }
     Ok(())

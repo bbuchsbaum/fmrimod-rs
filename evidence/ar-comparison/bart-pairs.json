@@ -1,0 +1,1146 @@
+{
+  "metadata": {
+    "ds000001/CHANGES": "24e31074ea73ce15a866b017d8d65f2bfaa27de150f54c8ccf2cf6093c3a1c88",
+    "ds000001/dataset_description.json": "082f6097dffc2343224238821fae6d6a4e17790b7b4a2bcfddce52852b52c2b5",
+    "ds000001/task-balloonanalogrisktask_bold.json": "ed4db48953f7d3ceaf80c56b5dc0060c658f391860408e7b189620d3602afbca",
+    "ds000001/README": "c4125c2a11befec7b2f35d99be099ed0811052b0969011e30e59a1a72306a64b"
+  },
+  "chosen": [
+    {
+      "subject": "sub-01",
+      "runs": [
+        {
+          "stem": "ds000001/sub-01/func/sub-01_task-balloonanalogrisktask_run-01",
+          "bytes": 47241449,
+          "geometry": [
+            64,
+            64,
+            33,
+            300
+          ],
+          "events": "d5b98488bd2d7c9ee3a1ca5b7b570f6c4bfa0065351c1d018fc5f9afac1186a4",
+          "trial_types": {
+            "pumps_demean": 87,
+            "explode_demean": 10,
+            "cash_demean": 9,
+            "control_pumps_demean": 52
+          },
+          "onset": [
+            0.061,
+            600.409
+          ],
+          "md5": "433b12536427334ded8e10eeb4a62d00"
+        },
+        {
+          "stem": "ds000001/sub-01/func/sub-01_task-balloonanalogrisktask_run-02",
+          "bytes": 47282515,
+          "geometry": [
+            64,
+            64,
+            33,
+            300
+          ],
+          "events": "8487a2b89d0501d2c9873b64378332da3ead68ea3fcf3702d33ffcadc9f792af",
+          "trial_types": {
+            "pumps_demean": 73,
+            "explode_demean": 10,
+            "cash_demean": 12,
+            "control_pumps_demean": 61
+          },
+          "onset": [
+            0.058,
+            611.332
+          ],
+          "md5": "c4070f68e7aa3a06755ba600ed9c3b01"
+        },
+        {
+          "stem": "ds000001/sub-01/func/sub-01_task-balloonanalogrisktask_run-03",
+          "bytes": 47347339,
+          "geometry": [
+            64,
+            64,
+            33,
+            300
+          ],
+          "events": "0f1660a3489c7c8d73bca2e0f0e55b78fd22c85fd4a155e475b9c8d9e6118650",
+          "trial_types": {
+            "pumps_demean": 74,
+            "cash_demean": 12,
+            "control_pumps_demean": 51,
+            "explode_demean": 12
+          },
+          "onset": [
+            0.058,
+            600.624
+          ],
+          "md5": "9b41e65067a1bc229a7db1dab3bd7922"
+        }
+      ]
+    },
+    {
+      "subject": "sub-02",
+      "runs": [
+        {
+          "stem": "ds000001/sub-02/func/sub-02_task-balloonanalogrisktask_run-01",
+          "bytes": 50786740,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "71ce381eaee7f1b89b95c5e1625bfd00abbdb2aee15d3734505d26b4141a9768",
+          "trial_types": {
+            "control_pumps_demean": 44,
+            "pumps_demean": 117,
+            "cash_demean": 11,
+            "explode_demean": 13
+          },
+          "onset": [
+            0.059,
+            599.359
+          ],
+          "md5": "916199b1d21011382fbd22ec27104892"
+        },
+        {
+          "stem": "ds000001/sub-02/func/sub-02_task-balloonanalogrisktask_run-02",
+          "bytes": 50719855,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "b01d9d14dcaca4bc5d12aba2040bbc950452c0d3b1ad9468db89bc1b948d0f61",
+          "trial_types": {
+            "pumps_demean": 148,
+            "explode_demean": 15,
+            "cash_demean": 6,
+            "control_pumps_demean": 15
+          },
+          "onset": [
+            0.061,
+            599.06
+          ],
+          "md5": "99f3ed59726a4f5f782f09559e5ab99b"
+        },
+        {
+          "stem": "ds000001/sub-02/func/sub-02_task-balloonanalogrisktask_run-03",
+          "bytes": 50733582,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "10be7d1df2c597e45da6492dde3ad366cc1bf61fcbec9b5e4ad0ae14360508e2",
+          "trial_types": {
+            "pumps_demean": 125,
+            "explode_demean": 15,
+            "control_pumps_demean": 39,
+            "cash_demean": 7
+          },
+          "onset": [
+            0.06,
+            611.347
+          ],
+          "md5": "2dd4be026060aac3d9a397011ac7a40e"
+        }
+      ]
+    },
+    {
+      "subject": "sub-03",
+      "runs": [
+        {
+          "stem": "ds000001/sub-03/func/sub-03_task-balloonanalogrisktask_run-01",
+          "bytes": 46171002,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "6a7aa7662595e11fa87dfa2d36fec59aa37add71a9543ff5397ab36279806912",
+          "trial_types": {
+            "pumps_demean": 60,
+            "explode_demean": 11,
+            "control_pumps_demean": 60,
+            "cash_demean": 19
+          },
+          "onset": [
+            0.063,
+            599.151
+          ],
+          "md5": "968e17112fc1a93fe75df10c1c4a143d"
+        },
+        {
+          "stem": "ds000001/sub-03/func/sub-03_task-balloonanalogrisktask_run-02",
+          "bytes": 46216265,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "5910cddfb61d863f970cb34109f44f13b198a9cf8124088ecb7bc75d5ac0fb57",
+          "trial_types": {
+            "pumps_demean": 79,
+            "cash_demean": 16,
+            "explode_demean": 9,
+            "control_pumps_demean": 65
+          },
+          "onset": [
+            0.063,
+            601.488
+          ],
+          "md5": "ad9c3558e1e244f5afc4e8c603a92cac"
+        },
+        {
+          "stem": "ds000001/sub-03/func/sub-03_task-balloonanalogrisktask_run-03",
+          "bytes": 46216487,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "fde3fb58332e2128e9edf5b1a7460dfe65f8eaef14383a3a551b81893a9e6aaf",
+          "trial_types": {
+            "pumps_demean": 91,
+            "cash_demean": 19,
+            "explode_demean": 10,
+            "control_pumps_demean": 55
+          },
+          "onset": [
+            0.064,
+            621.643
+          ],
+          "md5": "ec7b8fc23a313f1429e941fd94c2d268"
+        }
+      ]
+    },
+    {
+      "subject": "sub-04",
+      "runs": [
+        {
+          "stem": "ds000001/sub-04/func/sub-04_task-balloonanalogrisktask_run-01",
+          "bytes": 47671181,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "01c5c364245215e94f23242e864dec47739523b57e3986a76ca972b368bbe40c",
+          "trial_types": {
+            "pumps_demean": 108,
+            "cash_demean": 8,
+            "control_pumps_demean": 41,
+            "explode_demean": 9
+          },
+          "onset": [
+            0.065,
+            605.115
+          ],
+          "md5": "a8c1f9c4f66417a5bfeb19866d65c0bf"
+        },
+        {
+          "stem": "ds000001/sub-04/func/sub-04_task-balloonanalogrisktask_run-02",
+          "bytes": 47715158,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "e6ae428f268756e7bb6d51ef7fb9af10da8963e325603def891a4d7f2f7d99d1",
+          "trial_types": {
+            "pumps_demean": 124,
+            "explode_demean": 18,
+            "control_pumps_demean": 28,
+            "cash_demean": 5
+          },
+          "onset": [
+            0.085,
+            604.105
+          ],
+          "md5": "51510b94c6455d1a7df132ab6e712c86"
+        },
+        {
+          "stem": "ds000001/sub-04/func/sub-04_task-balloonanalogrisktask_run-03",
+          "bytes": 47761720,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "f961fbd81e9b2fe890a9cf8a802b2523dfbad3a27ba39bcd18cb805b126275ce",
+          "trial_types": {
+            "pumps_demean": 114,
+            "cash_demean": 6,
+            "explode_demean": 18,
+            "control_pumps_demean": 31
+          },
+          "onset": [
+            0.059,
+            610.881
+          ],
+          "md5": "a45ce37ca4e7e79cb37667a9904d5f99"
+        }
+      ]
+    },
+    {
+      "subject": "sub-05",
+      "runs": [
+        {
+          "stem": "ds000001/sub-05/func/sub-05_task-balloonanalogrisktask_run-01",
+          "bytes": 48511275,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "08db929e5e9e14448ab6a7492f9cd508d804389e30087191215802cc118c7839",
+          "trial_types": {
+            "pumps_demean": 65,
+            "cash_demean": 26,
+            "explode_demean": 5,
+            "control_pumps_demean": 39
+          },
+          "onset": [
+            0.058,
+            600.471
+          ],
+          "md5": "78f00eaece6098f7d75ec7fc36cea9da"
+        },
+        {
+          "stem": "ds000001/sub-05/func/sub-05_task-balloonanalogrisktask_run-02",
+          "bytes": 48438700,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "8640c490e88eb79e18a13d01716b300c52efc920e95ef6eebc0a221dab298a0f",
+          "trial_types": {
+            "pumps_demean": 57,
+            "explode_demean": 4,
+            "control_pumps_demean": 56,
+            "cash_demean": 21
+          },
+          "onset": [
+            0.061,
+            596.316
+          ],
+          "md5": "e13474a9f5a2b1c1e338301cfbc13367"
+        },
+        {
+          "stem": "ds000001/sub-05/func/sub-05_task-balloonanalogrisktask_run-03",
+          "bytes": 48374439,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "cd9baa6b9db73ac909e4492d2e214f783d2eff1e85fb9e1df3f58faa79b99608",
+          "trial_types": {
+            "pumps_demean": 62,
+            "cash_demean": 16,
+            "control_pumps_demean": 59,
+            "explode_demean": 9
+          },
+          "onset": [
+            0.061,
+            594.535
+          ],
+          "md5": "89ae0ff41ed066b60d0e0c47fc36d901"
+        }
+      ]
+    },
+    {
+      "subject": "sub-06",
+      "runs": [
+        {
+          "stem": "ds000001/sub-06/func/sub-06_task-balloonanalogrisktask_run-01",
+          "bytes": 47770121,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "807b42bfa2398b71340970fd47b965d43a538fe49c288f5865372943dae541b0",
+          "trial_types": {
+            "pumps_demean": 92,
+            "cash_demean": 10,
+            "control_pumps_demean": 66,
+            "explode_demean": 9
+          },
+          "onset": [
+            0.061,
+            608.379
+          ],
+          "md5": "af38539e00e77dd03cb0a5fa2466ac38"
+        },
+        {
+          "stem": "ds000001/sub-06/func/sub-06_task-balloonanalogrisktask_run-02",
+          "bytes": 47831294,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "a7a36dd8dc25203bfa0add1aec46a349ff5b6e7844acb0c491c6899884c4d7e0",
+          "trial_types": {
+            "pumps_demean": 118,
+            "cash_demean": 15,
+            "control_pumps_demean": 40,
+            "explode_demean": 14
+          },
+          "onset": [
+            0.063,
+            601.742
+          ],
+          "md5": "a0c9cd9ea3983147b5000dfbc6a86869"
+        },
+        {
+          "stem": "ds000001/sub-06/func/sub-06_task-balloonanalogrisktask_run-03",
+          "bytes": 47859496,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "611d7372e541ef16f2a4be308294ef4fcf1f54b560a1690d7f159fc636337434",
+          "trial_types": {
+            "pumps_demean": 84,
+            "cash_demean": 14,
+            "explode_demean": 11,
+            "control_pumps_demean": 63
+          },
+          "onset": [
+            0.063,
+            611.212
+          ],
+          "md5": "33e6fbcb96cda7718843c42a99a61a5e"
+        }
+      ]
+    },
+    {
+      "subject": "sub-07",
+      "runs": [
+        {
+          "stem": "ds000001/sub-07/func/sub-07_task-balloonanalogrisktask_run-01",
+          "bytes": 49114382,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "7c33a0259818be4d50989bf445f55ecefe8123688a4187ea7760e24eaa1d89a6",
+          "trial_types": {
+            "pumps_demean": 115,
+            "cash_demean": 14,
+            "explode_demean": 10,
+            "control_pumps_demean": 31
+          },
+          "onset": [
+            0.07,
+            610.337
+          ],
+          "md5": "9c5caa27967746651e02f7018543e4ea"
+        },
+        {
+          "stem": "ds000001/sub-07/func/sub-07_task-balloonanalogrisktask_run-02",
+          "bytes": 49806095,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "5f538d3d8208f7353e1a854affb0f5e9df6fb22191648c3610bc2f54041cd167",
+          "trial_types": {
+            "pumps_demean": 70,
+            "cash_demean": 17,
+            "control_pumps_demean": 64,
+            "explode_demean": 11
+          },
+          "onset": [
+            0.064,
+            599.303
+          ],
+          "md5": "fc242a23e4c89b1a2c431c542d50b948"
+        },
+        {
+          "stem": "ds000001/sub-07/func/sub-07_task-balloonanalogrisktask_run-03",
+          "bytes": 49829560,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "ef210de44f6978277ce97c2abe83315eb159b954e4ade368ff7a759eb9129ae7",
+          "trial_types": {
+            "pumps_demean": 76,
+            "cash_demean": 23,
+            "explode_demean": 6,
+            "control_pumps_demean": 55
+          },
+          "onset": [
+            0.065,
+            606.316
+          ],
+          "md5": "2e96cb5974cd2560737e626b2fe41449"
+        }
+      ]
+    },
+    {
+      "subject": "sub-08",
+      "runs": [
+        {
+          "stem": "ds000001/sub-08/func/sub-08_task-balloonanalogrisktask_run-01",
+          "bytes": 48357452,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "1e1b79d4d68eda825a94615cecb0818e20d91363cd793cf222e1efa1b70f75c4",
+          "trial_types": {
+            "pumps_demean": 82,
+            "cash_demean": 18,
+            "explode_demean": 12,
+            "control_pumps_demean": 51
+          },
+          "onset": [
+            0.065,
+            600.407
+          ],
+          "md5": "4de6f426305d37574865b91bf6480291"
+        },
+        {
+          "stem": "ds000001/sub-08/func/sub-08_task-balloonanalogrisktask_run-02",
+          "bytes": 48421239,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "e36fdf93cb2ae09ad9e6e97c85ed0c5164dcf904145875e19f849c015e30072c",
+          "trial_types": {
+            "pumps_demean": 91,
+            "cash_demean": 17,
+            "explode_demean": 12,
+            "control_pumps_demean": 46
+          },
+          "onset": [
+            0.059,
+            602.187
+          ],
+          "md5": "c026045005e8ee378c5d16753642fd11"
+        },
+        {
+          "stem": "ds000001/sub-08/func/sub-08_task-balloonanalogrisktask_run-03",
+          "bytes": 48489199,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "40549a5e83400a313708f7312d6cd41b27a2703dda349f4e9edba9e7a7d9b0e8",
+          "trial_types": {
+            "control_pumps_demean": 62,
+            "pumps_demean": 75,
+            "explode_demean": 10,
+            "cash_demean": 18
+          },
+          "onset": [
+            0.059,
+            598.402
+          ],
+          "md5": "dc596686c5f7df80bd63d15e164cc33d"
+        }
+      ]
+    },
+    {
+      "subject": "sub-09",
+      "runs": [
+        {
+          "stem": "ds000001/sub-09/func/sub-09_task-balloonanalogrisktask_run-01",
+          "bytes": 49324307,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "421876ab36f927ef3b937a970c1626ee7628bad67d3769f3744008dfff65fff5",
+          "trial_types": {
+            "control_pumps_demean": 46,
+            "pumps_demean": 105,
+            "explode_demean": 10,
+            "cash_demean": 11
+          },
+          "onset": [
+            0.066,
+            615.186
+          ],
+          "md5": "85f0d3ebf7a7818c603695fb294e589c"
+        },
+        {
+          "stem": "ds000001/sub-09/func/sub-09_task-balloonanalogrisktask_run-02",
+          "bytes": 49311072,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "795f09325fa778c6d6f6bd8ff54da34c3823d64b3e851537e91d65c361bf1b61",
+          "trial_types": {
+            "control_pumps_demean": 56,
+            "pumps_demean": 88,
+            "explode_demean": 11,
+            "cash_demean": 12
+          },
+          "onset": [
+            0.059,
+            595.81
+          ],
+          "md5": "9386a023fcf8b5faf464ecda7e5842ca"
+        },
+        {
+          "stem": "ds000001/sub-09/func/sub-09_task-balloonanalogrisktask_run-03",
+          "bytes": 49366094,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "cd273f43c65b0fdc534851570ea7ab693d77973e79e90a26ced318dca37c570c",
+          "trial_types": {
+            "pumps_demean": 78,
+            "cash_demean": 14,
+            "explode_demean": 13,
+            "control_pumps_demean": 53
+          },
+          "onset": [
+            0.065,
+            599.279
+          ],
+          "md5": "b18d123de0a01bd3b97180b414b5f47c"
+        }
+      ]
+    },
+    {
+      "subject": "sub-10",
+      "runs": [
+        {
+          "stem": "ds000001/sub-10/func/sub-10_task-balloonanalogrisktask_run-01",
+          "bytes": 48696943,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "50c516360f04498415b97ed30e77d8745faf483ffe15c81c12d08041cce461c9",
+          "trial_types": {
+            "control_pumps_demean": 52,
+            "pumps_demean": 96,
+            "cash_demean": 12,
+            "explode_demean": 15
+          },
+          "onset": [
+            0.065,
+            604.882
+          ],
+          "md5": "07c770ddbf615875279c586ec6aacdb6"
+        },
+        {
+          "stem": "ds000001/sub-10/func/sub-10_task-balloonanalogrisktask_run-02",
+          "bytes": 48666029,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "bcae499dce8a8e9581fb3ac93c007cd2490ee386434e0a70bbeadd2832bf2ebf",
+          "trial_types": {
+            "pumps_demean": 103,
+            "cash_demean": 20,
+            "control_pumps_demean": 43,
+            "explode_demean": 7
+          },
+          "onset": [
+            0.065,
+            599.134
+          ],
+          "md5": "0196f0accb0a018c8b849d2b5e9abbe0"
+        },
+        {
+          "stem": "ds000001/sub-10/func/sub-10_task-balloonanalogrisktask_run-03",
+          "bytes": 48603988,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "d755a0dfce0a5117466d42f5c611045d57e4fb247b5c252efe19c18c3a24d4e3",
+          "trial_types": {
+            "pumps_demean": 76,
+            "cash_demean": 17,
+            "explode_demean": 7,
+            "control_pumps_demean": 73
+          },
+          "onset": [
+            0.063,
+            599.463
+          ],
+          "md5": "747c1a65cad278d64684d9aa4a98b4df"
+        }
+      ]
+    },
+    {
+      "subject": "sub-11",
+      "runs": [
+        {
+          "stem": "ds000001/sub-11/func/sub-11_task-balloonanalogrisktask_run-01",
+          "bytes": 49249082,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "4c503205e53ddec878893c5d6e7d07404c77b4ed75d3cf5c38be49f3438e865e",
+          "trial_types": {
+            "control_pumps_demean": 48,
+            "pumps_demean": 85,
+            "cash_demean": 7,
+            "explode_demean": 10
+          },
+          "onset": [
+            0.064,
+            597.096
+          ],
+          "md5": "c54cbd95d3c0c81c473a7da9a3eff13e"
+        },
+        {
+          "stem": "ds000001/sub-11/func/sub-11_task-balloonanalogrisktask_run-02",
+          "bytes": 49316623,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "b7b7a7efd93da2297658ae9ea45629081b5a630e75f51b4ed8d8df9107f23c22",
+          "trial_types": {
+            "pumps_demean": 82,
+            "cash_demean": 15,
+            "explode_demean": 12,
+            "control_pumps_demean": 44
+          },
+          "onset": [
+            0.068,
+            594.676
+          ],
+          "md5": "7152f448fe4d7115e72eb43e7e2c051f"
+        },
+        {
+          "stem": "ds000001/sub-11/func/sub-11_task-balloonanalogrisktask_run-03",
+          "bytes": 49313427,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "118ca03e8a820c2bfe2ee30412f84f98989ade4e48c0821c16a67d28908601f9",
+          "trial_types": {
+            "control_pumps_demean": 79,
+            "pumps_demean": 68,
+            "explode_demean": 5,
+            "cash_demean": 16
+          },
+          "onset": [
+            0.06,
+            611.05
+          ],
+          "md5": "40c967884125876211adfaee53f09f9e"
+        }
+      ]
+    },
+    {
+      "subject": "sub-12",
+      "runs": [
+        {
+          "stem": "ds000001/sub-12/func/sub-12_task-balloonanalogrisktask_run-01",
+          "bytes": 49280086,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "7a73323392b44feafd68531f33ac30035c0091204d5b7cd8e5d0a0bf56b20dc1",
+          "trial_types": {
+            "pumps_demean": 97,
+            "cash_demean": 13,
+            "explode_demean": 9,
+            "control_pumps_demean": 30
+          },
+          "onset": [
+            0.063,
+            597.193
+          ],
+          "md5": "3c325382c8abe9346ce586fd6b4eaa2b"
+        },
+        {
+          "stem": "ds000001/sub-12/func/sub-12_task-balloonanalogrisktask_run-02",
+          "bytes": 49218549,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "8bf655cf09a473ac530233df61f5a8df4345a48a8b582855602fb6595eb5d1f2",
+          "trial_types": {
+            "pumps_demean": 95,
+            "explode_demean": 9,
+            "cash_demean": 10,
+            "control_pumps_demean": 42
+          },
+          "onset": [
+            0.06,
+            586.406
+          ],
+          "md5": "55b76cbb0bec00c95063e12c6adc5564"
+        },
+        {
+          "stem": "ds000001/sub-12/func/sub-12_task-balloonanalogrisktask_run-03",
+          "bytes": 49217174,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "b17a33c149deaea18824c1e0f4660f08c46f617bc19d68097166e7cf3c126bac",
+          "trial_types": {
+            "control_pumps_demean": 52,
+            "pumps_demean": 81,
+            "cash_demean": 7,
+            "explode_demean": 8
+          },
+          "onset": [
+            0.062,
+            617.929
+          ],
+          "md5": "479c3dcb9aa3f0906f405a1b471fbb0e"
+        }
+      ]
+    },
+    {
+      "subject": "sub-13",
+      "runs": [
+        {
+          "stem": "ds000001/sub-13/func/sub-13_task-balloonanalogrisktask_run-01",
+          "bytes": 45724317,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "53610b32580dad18cd3d02277ea699eb661d5cac9698fbbbb7669befd66c9958",
+          "trial_types": {
+            "pumps_demean": 93,
+            "explode_demean": 12,
+            "cash_demean": 11,
+            "control_pumps_demean": 35
+          },
+          "onset": [
+            0.064,
+            599.57
+          ],
+          "md5": "5e582556053f918a8d4616a5137efa0a"
+        },
+        {
+          "stem": "ds000001/sub-13/func/sub-13_task-balloonanalogrisktask_run-02",
+          "bytes": 45783814,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "eba88c5a11e4d46280e131d3a6e2a567fcf38453b633e2b2c6cfcca4de4ea761",
+          "trial_types": {
+            "control_pumps_demean": 73,
+            "pumps_demean": 76,
+            "explode_demean": 8,
+            "cash_demean": 15
+          },
+          "onset": [
+            0.064,
+            607.087
+          ],
+          "md5": "a79c5bde6c54138fbc49377c444e0b54"
+        },
+        {
+          "stem": "ds000001/sub-13/func/sub-13_task-balloonanalogrisktask_run-03",
+          "bytes": 45818355,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "e59b2983a4502f54373ad19003db6f3f7461530ed3951751630ccf681d8e31a5",
+          "trial_types": {
+            "pumps_demean": 80,
+            "explode_demean": 8,
+            "control_pumps_demean": 59,
+            "cash_demean": 15
+          },
+          "onset": [
+            0.065,
+            600.683
+          ],
+          "md5": "00d64910de54e22d9e101f7879f56507"
+        }
+      ]
+    },
+    {
+      "subject": "sub-14",
+      "runs": [
+        {
+          "stem": "ds000001/sub-14/func/sub-14_task-balloonanalogrisktask_run-01",
+          "bytes": 47601887,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "3db22f259f2c0b9aa0fd177314c7a5127285a241cdcd5d7fe3d36691c5ec8895",
+          "trial_types": {
+            "control_pumps_demean": 60,
+            "pumps_demean": 86,
+            "explode_demean": 11,
+            "cash_demean": 11
+          },
+          "onset": [
+            0.064,
+            616.695
+          ],
+          "md5": "a21e388cdb2476a028c8974b15861b0f"
+        },
+        {
+          "stem": "ds000001/sub-14/func/sub-14_task-balloonanalogrisktask_run-02",
+          "bytes": 47683998,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "c760350756cbdce4c0cf6c07777a24ed33a2fdf36dc9f333ac88f887140c02f4",
+          "trial_types": {
+            "pumps_demean": 101,
+            "cash_demean": 16,
+            "explode_demean": 14,
+            "control_pumps_demean": 42
+          },
+          "onset": [
+            0.063,
+            599.444
+          ],
+          "md5": "0429d2080e66ee11405f36be18db1105"
+        },
+        {
+          "stem": "ds000001/sub-14/func/sub-14_task-balloonanalogrisktask_run-03",
+          "bytes": 47768826,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "ecbc250729284f60b63b839c6714dc3841b5f59d8f3856a572ddd4c8fe318b2d",
+          "trial_types": {
+            "pumps_demean": 96,
+            "explode_demean": 9,
+            "cash_demean": 20,
+            "control_pumps_demean": 37
+          },
+          "onset": [
+            0.061,
+            596.203
+          ],
+          "md5": "e138e5b1224c277e8eafa7cb06671e7e"
+        }
+      ]
+    },
+    {
+      "subject": "sub-15",
+      "runs": [
+        {
+          "stem": "ds000001/sub-15/func/sub-15_task-balloonanalogrisktask_run-01",
+          "bytes": 46563498,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "5ee4b596480dc40fb1b8924cf14dd8f1aec45ca184656eea55b09082f4ed485a",
+          "trial_types": {
+            "pumps_demean": 74,
+            "explode_demean": 13,
+            "cash_demean": 15,
+            "control_pumps_demean": 47
+          },
+          "onset": [
+            0.058,
+            591.95
+          ],
+          "md5": "fb5ea0330ecbb010f2122f9e120f7aec"
+        },
+        {
+          "stem": "ds000001/sub-15/func/sub-15_task-balloonanalogrisktask_run-02",
+          "bytes": 46576433,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "d690aa6317df1d3fa2867ebf5633cebed532211743237710397c540a40c13876",
+          "trial_types": {
+            "pumps_demean": 54,
+            "cash_demean": 17,
+            "control_pumps_demean": 49,
+            "explode_demean": 7
+          },
+          "onset": [
+            0.064,
+            594.35
+          ],
+          "md5": "a788f548e9c47b72fadc2cef481dd5ba"
+        },
+        {
+          "stem": "ds000001/sub-15/func/sub-15_task-balloonanalogrisktask_run-03",
+          "bytes": 46604047,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "f60f777bcc5cc2c50dcfad69d1fd84c9c29021f679b3dd54dd0e7601d61f34b4",
+          "trial_types": {
+            "pumps_demean": 80,
+            "cash_demean": 28,
+            "explode_demean": 2,
+            "control_pumps_demean": 25
+          },
+          "onset": [
+            0.064,
+            606.802
+          ],
+          "md5": "53fc40e83979bf8068a792bc7b5a77cd"
+        }
+      ]
+    },
+    {
+      "subject": "sub-16",
+      "runs": [
+        {
+          "stem": "ds000001/sub-16/func/sub-16_task-balloonanalogrisktask_run-01",
+          "bytes": 50489238,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "66e8e2a8bccc431eea9d0cf24790ee81f51236a44f554e6c92139c2821a5cbce",
+          "trial_types": {
+            "pumps_demean": 54,
+            "explode_demean": 8,
+            "cash_demean": 7,
+            "control_pumps_demean": 52
+          },
+          "onset": [
+            0.053,
+            604.086
+          ],
+          "md5": "74cc94c18ee473ad8fb817a4d90ba0ea"
+        },
+        {
+          "stem": "ds000001/sub-16/func/sub-16_task-balloonanalogrisktask_run-02",
+          "bytes": 50486081,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "5aa99d130f861639e12133052c9daad8be06602b11e402130ac3b40666e15b0a",
+          "trial_types": {
+            "control_pumps_demean": 34,
+            "pumps_demean": 88,
+            "cash_demean": 11,
+            "explode_demean": 8
+          },
+          "onset": [
+            0.058,
+            598.284
+          ],
+          "md5": "8a0b12aab3834ea8e4e3c8741041327f"
+        },
+        {
+          "stem": "ds000001/sub-16/func/sub-16_task-balloonanalogrisktask_run-03",
+          "bytes": 50487612,
+          "geometry": [
+            64,
+            64,
+            34,
+            300
+          ],
+          "events": "9b8fbd48711d8796d0e8e51cc992bb06b722e8226ecd9b6a1580305168b8a0b0",
+          "trial_types": {
+            "pumps_demean": 83,
+            "cash_demean": 11,
+            "control_pumps_demean": 54,
+            "explode_demean": 9
+          },
+          "onset": [
+            0.063,
+            596.187
+          ],
+          "md5": "46f8262d488c9a70e92a5c93b594997d"
+        }
+      ]
+    }
+  ]
+}

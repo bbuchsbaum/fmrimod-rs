@@ -1,0 +1,10 @@
+{
+  "BART.md": "33e95933f5f0ec38a86175b00c5b80beff2f73970779a45a50044e5ba418aeba",
+  "analyze.py": "cd0a5ce6cc2801bf235eaec5047a0c84e1e1b0934fb57b1203783bbbffcf13aa",
+  "bart-pairs.json": "f193f2bdc7b35e6add2e157ab7919b6cf6d09acb3820cc9be1b81c0a9441c7fc",
+  "bart_cache.py": "329e1a48c4d1191e4e4c2b23565061c41f7622002dda6f5eb0b3389e60090539",
+  "bart_data.py": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+  "bart_test.py": "ae0843a4b198f9282dc9d5f4780e9add5f32990715c1f640df0a69fdd4000d20",
+  "results/candidate.json": "eed1acbc649b33a02dcb4cd526af162734e623b606d885e90ed84fca5b686a1b",
+  "results/supplement.json": "2e527984bcab8e99b6feb5965d0b2c71c5bf106d7ed4f1dd48f23be668e6ec27"
+}

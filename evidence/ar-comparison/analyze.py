@@ -174,10 +174,11 @@ def summarize_loss(task,loss,pred):
                 prediction_lo=pe["lo95"],prediction_hi=pe["hi95"]))
     return result,means,rows
 
-def summarize_inference(task,estimates,shift,sd,calibration):
+def summarize_inference(task,estimates,shift,sd,calibration,methods=NAMES):
     n=len(shift)
     count=estimates.shape[1]
-    labels=NAMES[:count]
+    labels=methods[:count]
+    assert len(labels)==count and labels[0]=="oracle"
     arr=estimates.reshape(n,count,9,3,2,2)
     target=shift.reshape(n,1,9,3,2)
     unit=sd.reshape(n,1,9,3,2)

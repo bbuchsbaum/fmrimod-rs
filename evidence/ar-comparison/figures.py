@@ -1,4 +1,4 @@
-"""Draw two accessible SVG figures from the same tables as the reports."""
+"""Draw accessible SVG figures from the same tables as the reports."""
 import argparse
 import csv
 from html import escape
@@ -217,6 +217,105 @@ def comparisons(root, target):
     p.save(target)
 
 
+def borrowing(root, target):
+    study = read(root, "continuous")["scores"]
+    methods = [
+        ("local-AR6", "Local AR(6)"),
+        ("adaptive", "Adaptive spectrum"),
+        ("nonspatial", "No spatial prior"),
+        ("voxel-AR6", "Voxelwise AR(6)"),
+        ("REML", "Rust REML"),
+        ("AFNI", "AFNI"),
+        ("FILM", "FILM"),
+        ("SPM-AR", "SPM AR"),
+        ("SPM-FAST", "SPM FAST"),
+        ("Nilearn-AR6", "Nilearn AR(6)"),
+        ("smoothed-YW6", "Smoothed Yule–Walker"),
+    ]
+    values = []
+    for m, label in methods:
+        a, b, c = [
+            study[s][m]["acf"]["absolute"] for s in ("smooth", "permuted", "permuted_minus_smooth")
+        ]
+        assert a["n"] == b["n"] == c["n"] == 1000
+        values.append((label, a, b, c))
+
+    title = "How much do neighboring voxels matter?"
+    p = Plot(
+        858,
+        title,
+        "Errors in two versions of each simulated field. The target data are identical. "
+        "The other voxels have smoothly varying or randomly permuted AR coefficients. "
+        "The continuous field table lists all methods and paired intervals.",
+    )
+    p.text(
+        30,
+        77,
+        "Each pair keeps 54 target time series fixed and changes the arrangement of noise in the rest of the image.",
+        18,
+        color=SLATE,
+    )
+    p.text(
+        30,
+        106,
+        "Smaller autocorrelation error is better. Each average uses 1,000 independent pairs.",
+        18,
+        color=SLATE,
+    )
+    p.text(30, 171, "Method", 17, 700)
+    p.text(496, 148, "Mean squared error at lags 1–24", 17, 700, anchor="middle")
+    p.text(837, 171, "Smooth", 17, 700, SEA, "end")
+    p.text(942, 171, "Permuted", 17, 700, RUST, "end")
+    p.text(1046, 171, "Change", 17, 700, INK, "end")
+    peak = max(item["hi95"] for _, a, b, _ in values for item in (a, b))
+    factor = 10 ** floor(log10(peak / 5))
+    step = next(v * factor for v in (1, 2, 2.5, 4, 5, 8, 10) if 5 * v * factor >= peak)
+    left = 262
+    width = 471
+
+    def coord(x):
+        return left + width * x / (5 * step)
+
+    for i in range(len(values)):
+        if i % 2 == 0:
+            p.rect(24, 192 + 50 * i, 1030, 49, "#f1f5f8", 4)
+    for i in range(6):
+        x = coord(i * step)
+        p.line(x, 189, x, 743, "#cfdae2")
+        p.text(x, 177, f"{i*step:.3f}", 15, 400, SLATE, "middle")
+    for i, (label, smooth, perm, change) in enumerate(values):
+        y = 216 + 50 * i
+        a, b = smooth["estimate"], perm["estimate"]
+        p.text(30, y + 6, label, 17, 700 if i < 3 else 400)
+        p.line(coord(a), y - 6, coord(b), y + 6, SLATE, 2)
+        for v, d, color in [(smooth, -6, SEA), (perm, 6, RUST)]:
+            x = coord(v["estimate"])
+            p.line(coord(v["lo95"]), y + d, coord(v["hi95"]), y + d, color, 3)
+            if d < 0:
+                p.items.append(f'<circle cx="{x:.2f}" cy="{y+d}" r="5.5" fill="{color}"/>')
+            else:
+                p.rect(x - 5, y + d - 5, 10, 10, color)
+        p.text(837, y + 6, f"{a:.5f}", 17, 700, SEA, "end")
+        p.text(942, y + 6, f"{b:.5f}", 17, 700, RUST, "end")
+        delta = change["estimate"]
+        signed = f"{delta:+.5f}".replace("-", "−") if abs(delta) >= 0.000005 else "0.00000"
+        p.text(1046, y + 6, signed, 17, 400, INK, "end")
+    p.items.append(f'<circle cx="36" cy="777" r="6" fill="{SEA}"/>')
+    p.text(54, 783, "Smooth coefficients", 17, 700, SEA)
+    p.rect(253, 771, 12, 12, RUST)
+    p.text(279, 783, "Permuted coefficients", 17, 700, RUST)
+    p.text(512, 783, "Change is permuted minus smooth.", 17, 400)
+    p.text(
+        30,
+        825,
+        "Lines through the symbols give 95% intervals. Some are narrower than the symbols. See the tables for all 17 fits.",
+        17,
+        400,
+        SLATE,
+    )
+    p.save(target)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
@@ -224,3 +323,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     coverage(args.results, args.output / "coverage.svg")
     comparisons(args.results, args.output / "comparisons.svg")
+    borrowing(args.results, args.output / "borrowing.svg")

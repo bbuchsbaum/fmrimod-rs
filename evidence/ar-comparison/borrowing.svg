@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="858" viewBox="0 0 1080 858" role="img" aria-labelledby="title desc">
+<title id="title">How much do neighboring voxels matter?</title>
+<desc id="desc">Errors in two versions of each simulated field. The target data are identical. The other voxels have smoothly varying or randomly permuted AR coefficients. The continuous field table lists all methods and paired intervals.</desc>
+<rect width="1080" height="858" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="30.00" y="42.00" font-size="28" text-anchor="start" fill="#122b41" font-weight="700">How much do neighboring voxels matter?</text>
+<text x="30.00" y="77.00" font-size="18" text-anchor="start" fill="#455c70" font-weight="400">Each pair keeps 54 target time series fixed and changes the arrangement of noise in the rest of the image.</text>
+<text x="30.00" y="106.00" font-size="18" text-anchor="start" fill="#455c70" font-weight="400">Smaller autocorrelation error is better. Each average uses 1,000 independent pairs.</text>
+<text x="30.00" y="171.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="700">Method</text>
+<text x="496.00" y="148.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Mean squared error at lags 1–24</text>
+<text x="837.00" y="171.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">Smooth</text>
+<text x="942.00" y="171.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">Permuted</text>
+<text x="1046.00" y="171.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="700">Change</text>
+<rect x="24.00" y="192" width="1030" height="49" rx="4" fill="#f1f5f8"/>
+<rect x="24.00" y="292" width="1030" height="49" rx="4" fill="#f1f5f8"/>
+<rect x="24.00" y="392" width="1030" height="49" rx="4" fill="#f1f5f8"/>
+<rect x="24.00" y="492" width="1030" height="49" rx="4" fill="#f1f5f8"/>
+<rect x="24.00" y="592" width="1030" height="49" rx="4" fill="#f1f5f8"/>
+<rect x="24.00" y="692" width="1030" height="49" rx="4" fill="#f1f5f8"/>
+<line x1="262.00" y1="189" x2="262.00" y2="743" stroke="#cfdae2" stroke-width="1"/>
+<text x="262.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0.000</text>
+<line x1="356.20" y1="189" x2="356.20" y2="743" stroke="#cfdae2" stroke-width="1"/>
+<text x="356.20" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0.005</text>
+<line x1="450.40" y1="189" x2="450.40" y2="743" stroke="#cfdae2" stroke-width="1"/>
+<text x="450.40" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0.010</text>
+<line x1="544.60" y1="189" x2="544.60" y2="743" stroke="#cfdae2" stroke-width="1"/>
+<text x="544.60" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0.015</text>
+<line x1="638.80" y1="189" x2="638.80" y2="743" stroke="#cfdae2" stroke-width="1"/>
+<text x="638.80" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0.020</text>
+<line x1="733.00" y1="189" x2="733.00" y2="743" stroke="#cfdae2" stroke-width="1"/>
+<text x="733.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0.025</text>
+<text x="30.00" y="222.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="700">Local AR(6)</text>
+<line x1="327.55" y1="210" x2="563.94" y2="222" stroke="#455c70" stroke-width="2"/>
+<line x1="325.55" y1="210" x2="329.54" y2="210" stroke="#00685e" stroke-width="3"/>
+<circle cx="327.55" cy="210" r="5.5" fill="#00685e"/>
+<line x1="558.21" y1="222" x2="569.67" y2="222" stroke="#96381e" stroke-width="3"/>
+<rect x="558.94" y="217" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="222.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.00348</text>
+<text x="942.00" y="222.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.01603</text>
+<text x="1046.00" y="222.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">+0.01255</text>
+<text x="30.00" y="272.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="700">Adaptive spectrum</text>
+<line x1="420.64" y1="260" x2="426.40" y2="272" stroke="#455c70" stroke-width="2"/>
+<line x1="414.89" y1="260" x2="426.40" y2="260" stroke="#00685e" stroke-width="3"/>
+<circle cx="420.64" cy="260" r="5.5" fill="#00685e"/>
+<line x1="421.22" y1="272" x2="431.58" y2="272" stroke="#96381e" stroke-width="3"/>
+<rect x="421.40" y="267" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="272.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.00842</text>
+<text x="942.00" y="272.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.00873</text>
+<text x="1046.00" y="272.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">+0.00031</text>
+<text x="30.00" y="322.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="700">No spatial prior</text>
+<line x1="425.36" y1="310" x2="425.80" y2="322" stroke="#455c70" stroke-width="2"/>
+<line x1="420.03" y1="310" x2="430.69" y2="310" stroke="#00685e" stroke-width="3"/>
+<circle cx="425.36" cy="310" r="5.5" fill="#00685e"/>
+<line x1="420.46" y1="322" x2="431.13" y2="322" stroke="#96381e" stroke-width="3"/>
+<rect x="420.80" y="317" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="322.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.00867</text>
+<text x="942.00" y="322.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.00869</text>
+<text x="1046.00" y="322.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">+0.00002</text>
+<text x="30.00" y="372.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">Voxelwise AR(6)</text>
+<line x1="432.92" y1="360" x2="432.92" y2="372" stroke="#455c70" stroke-width="2"/>
+<line x1="428.76" y1="360" x2="437.08" y2="360" stroke="#00685e" stroke-width="3"/>
+<circle cx="432.92" cy="360" r="5.5" fill="#00685e"/>
+<line x1="428.76" y1="372" x2="437.08" y2="372" stroke="#96381e" stroke-width="3"/>
+<rect x="427.92" y="367" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="372.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.00907</text>
+<text x="942.00" y="372.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.00907</text>
+<text x="1046.00" y="372.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">0.00000</text>
+<text x="30.00" y="422.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">Rust REML</text>
+<line x1="457.27" y1="410" x2="457.27" y2="422" stroke="#455c70" stroke-width="2"/>
+<line x1="453.01" y1="410" x2="461.53" y2="410" stroke="#00685e" stroke-width="3"/>
+<circle cx="457.27" cy="410" r="5.5" fill="#00685e"/>
+<line x1="453.01" y1="422" x2="461.53" y2="422" stroke="#96381e" stroke-width="3"/>
+<rect x="452.27" y="417" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="422.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.01036</text>
+<text x="942.00" y="422.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.01036</text>
+<text x="1046.00" y="422.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">0.00000</text>
+<text x="30.00" y="472.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">AFNI</text>
+<line x1="457.29" y1="460" x2="457.29" y2="472" stroke="#455c70" stroke-width="2"/>
+<line x1="453.03" y1="460" x2="461.55" y2="460" stroke="#00685e" stroke-width="3"/>
+<circle cx="457.29" cy="460" r="5.5" fill="#00685e"/>
+<line x1="453.03" y1="472" x2="461.55" y2="472" stroke="#96381e" stroke-width="3"/>
+<rect x="452.29" y="467" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="472.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.01037</text>
+<text x="942.00" y="472.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.01037</text>
+<text x="1046.00" y="472.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">0.00000</text>
+<text x="30.00" y="522.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">FILM</text>
+<line x1="496.92" y1="510" x2="589.62" y2="522" stroke="#455c70" stroke-width="2"/>
+<line x1="489.73" y1="510" x2="504.11" y2="510" stroke="#00685e" stroke-width="3"/>
+<circle cx="496.92" cy="510" r="5.5" fill="#00685e"/>
+<line x1="581.25" y1="522" x2="598.00" y2="522" stroke="#96381e" stroke-width="3"/>
+<rect x="584.62" y="517" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="522.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.01247</text>
+<text x="942.00" y="522.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.01739</text>
+<text x="1046.00" y="522.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">+0.00492</text>
+<text x="30.00" y="572.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">SPM AR</text>
+<line x1="674.65" y1="560" x2="674.67" y2="572" stroke="#455c70" stroke-width="2"/>
+<line x1="665.39" y1="560" x2="683.91" y2="560" stroke="#00685e" stroke-width="3"/>
+<circle cx="674.65" cy="560" r="5.5" fill="#00685e"/>
+<line x1="665.40" y1="572" x2="683.93" y2="572" stroke="#96381e" stroke-width="3"/>
+<rect x="669.67" y="567" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="572.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.02190</text>
+<text x="942.00" y="572.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.02190</text>
+<text x="1046.00" y="572.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">0.00000</text>
+<text x="30.00" y="622.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">SPM FAST</text>
+<line x1="625.76" y1="610" x2="625.78" y2="622" stroke="#455c70" stroke-width="2"/>
+<line x1="619.35" y1="610" x2="632.18" y2="610" stroke="#00685e" stroke-width="3"/>
+<circle cx="625.76" cy="610" r="5.5" fill="#00685e"/>
+<line x1="619.38" y1="622" x2="632.17" y2="622" stroke="#96381e" stroke-width="3"/>
+<rect x="620.78" y="617" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="622.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.01931</text>
+<text x="942.00" y="622.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.01931</text>
+<text x="1046.00" y="622.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">0.00000</text>
+<text x="30.00" y="672.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">Nilearn AR(6)</text>
+<line x1="490.15" y1="660" x2="491.10" y2="672" stroke="#455c70" stroke-width="2"/>
+<line x1="482.98" y1="660" x2="497.32" y2="660" stroke="#00685e" stroke-width="3"/>
+<circle cx="490.15" cy="660" r="5.5" fill="#00685e"/>
+<line x1="483.92" y1="672" x2="498.29" y2="672" stroke="#96381e" stroke-width="3"/>
+<rect x="486.10" y="667" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="672.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.01211</text>
+<text x="942.00" y="672.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.01216</text>
+<text x="1046.00" y="672.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">+0.00005</text>
+<text x="30.00" y="722.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">Smoothed Yule–Walker</text>
+<line x1="453.74" y1="710" x2="683.00" y2="722" stroke="#455c70" stroke-width="2"/>
+<line x1="447.15" y1="710" x2="460.32" y2="710" stroke="#00685e" stroke-width="3"/>
+<circle cx="453.74" cy="710" r="5.5" fill="#00685e"/>
+<line x1="673.31" y1="722" x2="692.68" y2="722" stroke="#96381e" stroke-width="3"/>
+<rect x="678.00" y="717" width="10" height="10" rx="0" fill="#96381e"/>
+<text x="837.00" y="722.00" font-size="17" text-anchor="end" fill="#00685e" font-weight="700">0.01018</text>
+<text x="942.00" y="722.00" font-size="17" text-anchor="end" fill="#96381e" font-weight="700">0.02235</text>
+<text x="1046.00" y="722.00" font-size="17" text-anchor="end" fill="#122b41" font-weight="400">+0.01217</text>
+<circle cx="36" cy="777" r="6" fill="#00685e"/>
+<text x="54.00" y="783.00" font-size="17" text-anchor="start" fill="#00685e" font-weight="700">Smooth coefficients</text>
+<rect x="253.00" y="771" width="12" height="12" rx="0" fill="#96381e"/>
+<text x="279.00" y="783.00" font-size="17" text-anchor="start" fill="#96381e" font-weight="700">Permuted coefficients</text>
+<text x="512.00" y="783.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="400">Change is permuted minus smooth.</text>
+<text x="30.00" y="825.00" font-size="17" text-anchor="start" fill="#455c70" font-weight="400">Lines through the symbols give 95% intervals. Some are narrower than the symbols. See the tables for all 17 fits.</text>
+</g>
+</svg>

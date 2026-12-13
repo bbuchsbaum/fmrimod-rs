@@ -357,6 +357,55 @@ def check_motor(out):
     print("All ten motor assignments and test-retest paired scores verified")
 
 
+def check_r(out):
+    extra = read(out / "supplement-results.json")
+    files = ["native-inputs.json", "candidate.json", "supplement.json"]
+    locks = [digest(LOCKS / name) for name in files]
+    for key in ("block40", "block28"):
+        r = read(out / (key + "-r.json"))
+        assert r["design"] == key and r["maps"] == 5000 and r["locks"] == locks
+        assert r["r"] == digest(ROOT / "recheck.R") and r["script"] == digest(
+            ROOT / "recheck.py"
+        )
+        report = read(out / (key + ".json"))["inference"]
+        for m in MORE:
+            report[m] = extra[key]["inference"][m]
+        assert r["endpoint_cells"] == 54 * len(report)
+        assert r["interval_attempts"] == 5000 * 54 * len(report)
+        assert r["acf_attempts"] == 5000 * 54 * len(BASE)
+        assert set(r["max_error"]) == {
+            "autocorrelation",
+            "paired_gap",
+            "width",
+            "wilson",
+        }
+        assert all(0.0 <= v < 1e-10 for v in r["max_error"].values())
+        assert r["coverage"] == {k: d["cell_passes"] for k, d in report.items()}
+        assert r["with_power"] == {
+            k: d["coverage_and_power"] for k, d in report.items()
+        }
+    reference = read(out / "primary.json")
+    public = read(out / "public.json")
+    rows = csv_rows(out / "decisions.csv")
+    paired = {(row["endpoint"], row["method"]): row for row in rows}
+    assert set(public) == {"ds003673", "ds003592"}
+    assert len(rows) == len(paired) == 15
+    for site in ("primary", *public):
+        data = reference if site == "primary" else public[site]
+        gate = "meets_simulation_gate" if site == "primary" else "meets_public_gate"
+        for m in (*NATIVE, "REML"):
+            row = paired[site, m]
+            d = data["methods"][m]["paired"]
+            assert int(row["n"]) == d["n"] == (10000 if site == "primary" else 27)
+            assert row["leads"] == str(data[gate]).upper()
+            close(float(row["difference"]), d["estimate"])
+            for field in ("lo95", "hi95", "lo99", "hi99"):
+                close(float(row[field]), d[field])
+    print(
+        "Independent R scores, coverage and power decisions and all 15 lead comparisons agree"
+    )
+
+
 def check_cost(out):
     report = read(out / "cost.json")
     assert report["settings"]["candidate"] == digest(LOCKS / "candidate.json")
@@ -396,6 +445,7 @@ if __name__ == "__main__":
         "selection": check_selection,
         "motor": check_motor,
         "cost": check_cost,
+        "r": check_r,
     }
     p.add_argument("--only", choices=list(tests))
     args = p.parse_args()

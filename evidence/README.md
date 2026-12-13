@@ -5,6 +5,15 @@ Current entry points are the [completion report](../docs/COMPLETION_REPORT.md),
 Numerical test fixtures live with their crates. This directory retains reviewed
 receipts, reference inputs, oracle summaries, source hashes and benchmark results.
 
+The [first-level temporal noise comparison](ar-comparison/README.md)
+includes matched AFNI, FILM, SPM, Nilearn and Rust fits. It reports
+simulation accuracy and pointwise inference separately from predicting
+another run in public resting and task data. The [replication guide](ar-comparison/REPRODUCE.md)
+includes checks that run without the original images. Use the
+[archive receipt](ar-comparison/results/archive-receipt.json) to verify the
+SHA-256 digests of the two `SHA256SUMS` files for the numerical archive
+and the separate OpenNeuro ds000001 download.
+
 ## Generated artifacts and recovery
 
 Raw logs, duplicate payloads, source snapshots and nested Git bundles are not

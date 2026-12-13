@@ -36,6 +36,55 @@ Unsupported lag pairs, nonstationary estimates, invalid ranks and insufficient
 budgets produce errors. Inspect those causes when adapting the example. The
 requested AR model does not silently become an IID fit.
 
+## When noise varies across voxels
+
+An AR estimate for the whole run can miss persistent noise in a small
+region. Pooling nearby voxels can help when they have similar noise. At a tissue
+boundary, check whether the nearby time series have different patterns.
+
+The [spatial example](https://github.com/bbuchsbaum/fmrimod-rs/blob/961f97d9789eec43a702fcd61ba434dd13c26e71/crates/fmri-reg/examples/spatial_noise.rs)
+shows how to estimate the noise at a voxel while retaining its own
+observed signal for the contrast. Run it from the workspace root.
+
+```sh
+cargo run --release -p fmri-reg --example spatial_noise
+```
+
+1. Give `TemporalDesign` the retained design, including nuisance columns.
+   Keep exactly the same row order in the responses. For a volume, pass
+   `VoxelGrid` the integer coordinates in response-column order and the
+   spacing in millimeters. Mask out unusable time series before fitting.
+2. For one contiguous run, the adaptive model `LocalSpectrum` estimates a mixture of temporal
+   covariance shapes at each voxel. Use `autocorrelation` to inspect the
+   result or `predictor(voxel, 6)` for the six weights predicting the
+   next observation, most recent lag first.
+3. If an explicit AR order or retained gaps matter, use `SpatialAr`
+   with a declared lag budget and gap policy. Check `retained_fraction`
+   for shrinkage needed to keep the recursion stable. For a single common
+   shape, `FastDesign` fits an exponential covariance model across all
+   supplied columns.
+4. Fit the contrast using the target series in its original units.
+   Report that the SE conditions on the fitted noise. These opt-in APIs
+   leave the `SubjectSession` workflow above unchanged.
+
+The [matched comparison](https://github.com/bbuchsbaum/fmrimod-rs/blob/961f97d9789eec43a702fcd61ba434dd13c26e71/evidence/ar-comparison/README.md)
+found 62.5% lower mean squared autocorrelation error for the adaptive
+model than for AFNI across two simulated block designs. The adaptive
+interval met coverage, delivery and power requirements in 44 of 54
+conditions. Near the task frequency, even this method sometimes rejected
+a true null about twice as often as intended. Local AR(6) was more
+accurate for smoothly varying AR(6) fields.
+
+If a pooled FAST-style fit reaches its iteration limit, increasing
+`max_iterations` on `FastOptions` can help. In a [motor diagnostic](https://github.com/bbuchsbaum/fmrimod-rs/blob/961f97d9789eec43a702fcd61ba434dd13c26e71/evidence/ar-comparison/TRANSFER_RESULTS.md#a-failed-fit)
+one fit needed 52 updates, exceeding the default cap of 48.
+
+The experimental [pooling example](https://github.com/bbuchsbaum/fmrimod-rs/blob/961f97d9789eec43a702fcd61ba434dd13c26e71/crates/fmrimod/examples/pooling.rs)
+compares three models on two segments of one run. Choose assessment
+locations without consulting activation estimates. `PoolingPlan` selects
+one model for the mask and refits the complete run. The segments can
+still be correlated. This procedure cannot establish 95% coverage.
+
 ## When to use the usual Student interval
 
 The [stratified coverage study](https://github.com/bbuchsbaum/fmrimod-rs/blob/18eef8dd8e57f9c014e321a88134df4c45dc6ae5/evidence/afni-reml/qualification/README.md)

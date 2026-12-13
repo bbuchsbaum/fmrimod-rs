@@ -1,0 +1,50 @@
+{
+  "archives": {
+    "extra": {
+      "archive": "extra.tar",
+      "bytes": 1264414720,
+      "members": 923,
+      "sha256": "3f7f4d561d9198c6ae1e9f9a541bc2ddaff4ccba0627c3346c8826590fc81dc8"
+    },
+    "maps-primary": {
+      "archive": "maps-primary.tar",
+      "bytes": 864512000,
+      "members": 683,
+      "sha256": "7d1d037d202af4dd59ef453d5afd32f96141926219766b32d28369e8ba25be98"
+    },
+    "rest-inputs": {
+      "archive": "rest-inputs.tar",
+      "bytes": 2335426560,
+      "members": 110,
+      "sha256": "7bd51df6eb48b18cb1e0d9a370d169b99e43ed5a5286a6d192e9ab98b1d9739c"
+    },
+    "rest-prediction": {
+      "archive": "rest-prediction.tar",
+      "bytes": 31795200,
+      "members": 108,
+      "sha256": "df53eb8c3d3827126a8c59dac48074c9f660b036fc0031c7da94e9e335e2211c"
+    },
+    "tasks": {
+      "archive": "tasks.tar",
+      "bytes": 381624320,
+      "members": 80,
+      "sha256": "a80a03af99c569a183327d4bb27767cead4f718d7e8ffa19c6f2a07193ae4c0d"
+    }
+  },
+  "arrays": {
+    "files": 1414,
+    "sha256": "81c8b303748611e9cf1cef9bf3881e0ca8af009128ce1c8fe4c96ed7f85ffdf3"
+  },
+  "bytes": 7565844584,
+  "checksums": "97f4cf1f8a079b568aff0f4194796c0e94b3b198a34319a4ed99ff146d32b63c",
+  "checksums_files": 1427,
+  "members": 3318,
+  "separate_download": {
+    "bold_runs": 48,
+    "bytes": 2320239120,
+    "checksums": "c10366d0488de8aad9a6776ef9c1baf2a0bd26fef65c41f5703da3769656ee21",
+    "dataset": "OpenNeuro ds000001",
+    "files": 100
+  },
+  "study_revision": "961f97d9789eec43a702fcd61ba434dd13c26e71"
+}

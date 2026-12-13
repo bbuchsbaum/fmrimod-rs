@@ -92,6 +92,8 @@ def summarize(folder,output):
         if not info["shift"]:
             assert receipt["arrays"]["y0"]==info["train"]
         results.extend(rows)
+        # Label the public study/subject identifier explicitly in the export.
+        info["pair_id"] = info.pop("key")
         diagnostics.append(info)
     table(output/"public.csv",results)
     save_json(output/"public-execution.json",diagnostics)

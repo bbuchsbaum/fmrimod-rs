@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="774" viewBox="0 0 1080 774" role="img" aria-labelledby="title desc">
+<title id="title">When do the adaptive model’s 95% intervals hold up?</title>
+<desc id="desc">Conditional coverage for null and active targets. See the interval tables for Wilson limits, delivery and paired power comparisons for each of 54 cells.</desc>
+<rect width="1080" height="774" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="30.00" y="42.00" font-size="28" text-anchor="start" fill="#122b41" font-weight="700">When do the adaptive model’s 95% intervals hold up?</text>
+<text x="30.00" y="75.00" font-size="18" text-anchor="start" fill="#455c70" font-weight="400">Each box gives coverage in percent for null / active targets. Each value uses 5,000 independent maps.</text>
+<text x="30.00" y="152.00" font-size="17" text-anchor="start" fill="#122b41" font-weight="700">Noise</text>
+<text x="395.00" y="116.00" font-size="20" text-anchor="middle" fill="#122b41" font-weight="700">40 s period, TR 2 s</text>
+<line x1="190.00" y1="128" x2="601.00" y2="128" stroke="#b9c9d2" stroke-width="1"/>
+<text x="256.00" y="152.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Interior</text>
+<text x="30.00" y="194.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">White</text>
+<rect x="190.00" y="166" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="195.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.3 / 94.6</text>
+<text x="30.00" y="246.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">AR(1), 0.40</text>
+<rect x="190.00" y="218" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="247.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.3 / 94.8</text>
+<text x="30.00" y="298.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">ARMA(1,1)</text>
+<rect x="190.00" y="270" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="299.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.6 / 94.5</text>
+<text x="30.00" y="350.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">AR(1), 0.90</text>
+<rect x="190.00" y="322" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="351.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.9 / 94.4</text>
+<text x="30.00" y="402.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">Mixed drift</text>
+<rect x="190.00" y="374" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="403.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 95.0</text>
+<text x="30.00" y="454.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">Breathing</text>
+<rect x="190.00" y="426" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="455.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">93.8 / 94.8</text>
+<text x="30.00" y="506.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="700">Near task</text>
+<rect x="190.00" y="478" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="256.00" y="507.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">93.6 / 94.1!</text>
+<text x="30.00" y="558.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">AR(6)</text>
+<rect x="190.00" y="530" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="256.00" y="559.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">93.6 / 94.2!</text>
+<text x="30.00" y="610.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="400">Pink</text>
+<rect x="190.00" y="582" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="256.00" y="611.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 95.4</text>
+<text x="395.00" y="152.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Edge</text>
+<rect x="329.00" y="166" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="195.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.0 / 95.5</text>
+<rect x="329.00" y="218" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="247.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.0 / 95.0</text>
+<rect x="329.00" y="270" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="299.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.5 / 94.4</text>
+<rect x="329.00" y="322" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="351.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.5 / 94.7</text>
+<rect x="329.00" y="374" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="403.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.7 / 95.1</text>
+<rect x="329.00" y="426" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="455.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.6 / 94.5</text>
+<rect x="329.00" y="478" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="395.00" y="507.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">93.8 / 93.5!</text>
+<rect x="329.00" y="530" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="559.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.3 / 94.6</text>
+<rect x="329.00" y="582" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="395.00" y="611.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.9 / 95.4</text>
+<text x="534.00" y="152.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Island</text>
+<rect x="468.00" y="166" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="534.00" y="195.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">96.4 / 96.1</text>
+<rect x="468.00" y="218" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="534.00" y="247.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">96.0 / 95.9</text>
+<rect x="468.00" y="270" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="534.00" y="299.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">93.7 / 93.9!</text>
+<rect x="468.00" y="322" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="534.00" y="351.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">92.8 / 92.1!</text>
+<rect x="468.00" y="374" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="534.00" y="403.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">93.9 / 94.0</text>
+<rect x="468.00" y="426" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="534.00" y="455.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">93.8 / 93.9</text>
+<rect x="468.00" y="478" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="534.00" y="507.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">89.7 / 90.1!</text>
+<rect x="468.00" y="530" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="534.00" y="559.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.0 / 94.5</text>
+<rect x="468.00" y="582" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="534.00" y="611.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.6 / 95.8</text>
+<text x="832.00" y="116.00" font-size="20" text-anchor="middle" fill="#122b41" font-weight="700">28 s period, TR 1 s</text>
+<line x1="627.00" y1="128" x2="1038.00" y2="128" stroke="#b9c9d2" stroke-width="1"/>
+<text x="693.00" y="152.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Interior</text>
+<rect x="627.00" y="166" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="195.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.4 / 95.0</text>
+<rect x="627.00" y="218" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="247.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 95.3</text>
+<rect x="627.00" y="270" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="299.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.0 / 94.7</text>
+<rect x="627.00" y="322" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="351.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.2 / 94.6</text>
+<rect x="627.00" y="374" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="403.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.9 / 95.9</text>
+<rect x="627.00" y="426" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="455.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.0 / 94.3</text>
+<rect x="627.00" y="478" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="507.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.1 / 94.2</text>
+<rect x="627.00" y="530" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="559.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.5 / 95.3</text>
+<rect x="627.00" y="582" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="693.00" y="611.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.8 / 95.1</text>
+<text x="832.00" y="152.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Edge</text>
+<rect x="766.00" y="166" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="195.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 95.1</text>
+<rect x="766.00" y="218" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="247.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.4 / 94.5</text>
+<rect x="766.00" y="270" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="299.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 94.0</text>
+<rect x="766.00" y="322" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="832.00" y="351.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">94.0 / 93.6!</text>
+<rect x="766.00" y="374" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="403.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 95.2</text>
+<rect x="766.00" y="426" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="455.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 94.9</text>
+<rect x="766.00" y="478" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="832.00" y="507.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">93.1 / 93.5!</text>
+<rect x="766.00" y="530" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="559.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.6 / 95.6</text>
+<rect x="766.00" y="582" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="832.00" y="611.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.2 / 95.0</text>
+<text x="971.00" y="152.00" font-size="17" text-anchor="middle" fill="#122b41" font-weight="700">Island</text>
+<rect x="905.00" y="166" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="195.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.1 / 95.5</text>
+<rect x="905.00" y="218" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="247.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">96.4 / 96.2</text>
+<rect x="905.00" y="270" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="299.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.6 / 93.9</text>
+<rect x="905.00" y="322" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="971.00" y="351.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">92.5 / 91.9!</text>
+<rect x="905.00" y="374" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="403.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.4 / 93.7</text>
+<rect x="905.00" y="426" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="455.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">94.1 / 94.6</text>
+<rect x="905.00" y="478" width="133" height="46" rx="5" fill="#fce1d6"/>
+<text x="971.00" y="507.00" font-size="17" text-anchor="middle" fill="#96381e" font-weight="700">90.2 / 89.6!</text>
+<rect x="905.00" y="530" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="559.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">96.0 / 96.3</text>
+<rect x="905.00" y="582" width="133" height="46" rx="5" fill="#def1eb"/>
+<text x="971.00" y="611.00" font-size="17" text-anchor="middle" fill="#00685e" font-weight="700">95.6 / 95.8</text>
+<rect x="30.00" y="653" width="20" height="20" rx="3" fill="#def1eb"/>
+<text x="59.00" y="669.00" font-size="17" text-anchor="start" fill="#00685e" font-weight="700">Both criteria met</text>
+<rect x="261.00" y="653" width="20" height="20" rx="3" fill="#fce1d6"/>
+<text x="290.00" y="669.00" font-size="17" text-anchor="start" fill="#96381e" font-weight="700">!   Coverage or delivery missed</text>
+<rect x="638.00" y="653" width="20" height="20" rx="3" fill="#deebfa"/>
+<text x="667.00" y="669.00" font-size="17" text-anchor="start" fill="#275887" font-weight="700">*   Coverage met, power missed</text>
+<text x="30.00" y="709.00" font-size="17" text-anchor="start" fill="#455c70" font-weight="400">Coverage requires both 95% Wilson intervals inside 93–97% and a failure upper limit of at most 1%.</text>
+<text x="30.00" y="738.00" font-size="17" text-anchor="start" fill="#455c70" font-weight="400">Power requires the upper 95% limit on loss versus known covariance to be at most 10 percentage points.</text>
+</g>
+</svg>

@@ -199,3 +199,40 @@ driver memory separately. Process startup, file I/O, provider setup and
 the performance of other jobs influence these measurements. Timings,
 absolute paths, binary hashes and other execution details can vary even
 when the finite-precision estimates agree.
+
+## Independent R audit
+
+For a published table audit, the command below reconstructs the five
+paired comparisons on each endpoint from the compressed map scores and
+the participant records. It uses `stats::t.test` with independent
+acquisitions and paired effects within each map or participant. It
+requires complete common coverage of all primary target locations by the
+five planned peers and the candidate. The second command checks the
+result against the stored decision table.
+
+```sh
+Rscript "$Q/verify_lead.R" "$Q/results" > "$W/decisions.csv"
+Rscript -e 'a <- commandArgs(TRUE); stopifnot(isTRUE(all.equal(read.csv(a[1]), read.csv(a[2]), tolerance=1e-10)))' "$Q/results/decisions.csv" "$W/decisions.csv"
+```
+
+For a replication, after generating the maps, per-person scores and
+supplementary reports, run the following from the separate source tree.
+
+```sh
+python "$Q/recheck.py" "$W" "$W/metrics"
+Rscript "$Q/verify_lead.R" "$W/metrics" > "$W/metrics/decisions.csv"
+```
+
+[recheck.py](recheck.py) verifies the archived lock and map identities
+and sends the raw estimates in 25-map batches to [recheck.R](recheck.R).
+R computes the generating autocorrelations independently, including
+`stats::ARMAacf` for the order-six filter. It reconstructs t intervals
+from the reported effects, SEs and degrees of freedom. Earlier interval
+procedures supply their own centers and half-widths. R compares the counts
+of delivered, covering and rejecting intervals, recomputes Wilson bounds
+with `stats::prop.test` without continuity correction and reconstructs
+the paired power comparison from discordant decisions. Counts and
+decisions must agree exactly. Numerical differences above 1e−10 fail.
+These checks reassess the raw estimates. The [independent fixture
+tests](METHODS.md#independent-numerical-checks) address the estimators
+themselves.

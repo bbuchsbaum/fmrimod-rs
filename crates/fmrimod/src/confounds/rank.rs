@@ -159,13 +159,23 @@ pub fn select_compcor_rank(
     ])?;
     options.budget.check(workspace)?;
 
-    let runs: Vec<_> = ranges
+    let mut runs: Vec<_> = ranges
         .into_iter()
         .enumerate()
         .map(|(fold, range)| ScoreRun::new(base, &options, fold + 1, range))
         .collect::<Result<_>>()?;
     let (scoring_features, denominators) =
         scoring_support(analysis.data(), &support, &runs, block)?;
+    // Score all ranks on exactly the same ordered, finite support. Cache
+    // each held-out block on its first use only when all n * features
+    // values fit alongside the existing working set. Otherwise retain
+    // the original bounded block path without increasing its minimum.
+    let spare_values = (options.budget.bytes() - workspace) / size_of::<f64>();
+    if k_max > 0 && n <= spare_values / scoring_features.len() {
+        for run in &mut runs {
+            run.targets = Some(Vec::new());
+        }
+    }
     let mut medians = Vec::with_capacity(k_max + 1);
     let mut invalid_runs = Vec::with_capacity(k_max + 1);
     for k in 0..=k_max {
@@ -181,7 +191,7 @@ pub fn select_compcor_rank(
         )?);
         let mut squared_errors = vec![0.0; scoring_features.len()];
         let mut invalid_run = None;
-        for (fold, run) in runs.iter().enumerate() {
+        for (fold, run) in runs.iter_mut().enumerate() {
             match run.add_prediction_errors(
                 &model,
                 &outputs,
@@ -214,13 +224,20 @@ pub fn select_compcor_rank(
         invalid_runs.push(invalid_run);
     }
 
+    drop(runs);
     if let Some(run) = invalid_runs[0] {
         return Err(CompCorError::NonestimableBaselineFold { run });
     }
     let baseline = medians[0].expect("every valid candidate records a median");
     let best = medians.iter().flatten().copied().fold(baseline, f64::max);
     let gain = best - baseline;
-    let threshold = baseline + options.gain_fraction * gain;
+    // Reconstructing the maximum via subtraction and addition can round
+    // either side of it, even when the fraction is exactly one.
+    let threshold = if options.gain_fraction == 1.0 {
+        best
+    } else {
+        (baseline + options.gain_fraction * gain).min(best)
+    };
     let chosen_rank = if gain <= 64.0 * f64::EPSILON * baseline.abs().max(best.abs()).max(1.0) {
         0
     } else {
@@ -272,6 +289,7 @@ struct ScoreRun {
     rows: Range<usize>,
     drift: Array2<f64>,
     task: Array2<f64>,
+    targets: Option<Vec<Array2<f64>>>,
 }
 
 impl ScoreRun {
@@ -305,12 +323,13 @@ impl ScoreRun {
         Ok(Self {
             rows,
             task: residualize(&drift, task),
+            targets: None,
             drift,
         })
     }
 
     fn add_prediction_errors(
-        &self,
+        &mut self,
         base: &ModelSpec,
         outputs: &OutputSpec,
         data: ArrayView2<'_, f64>,
@@ -327,9 +346,10 @@ impl ScoreRun {
             LinearModel::new(training_design.view(), base.tolerance)?.with_backend(base.backend);
         let plan = model.prepare_outputs(outputs)?;
         let mut workspace = plan.workspace(block_size.min(features.len()))?;
-        for (block, error) in features
+        for (index, (block, error)) in features
             .chunks(block_size)
             .zip(errors.chunks_mut(block_size))
+            .enumerate()
         {
             let train = read_columns(data, &training, block);
             let summary = plan.run_into(train.view(), &mut workspace)?;
@@ -337,7 +357,16 @@ impl ScoreRun {
                 unreachable!("requested estimates without uncertainty")
             };
             let predicted = self.task.dot(&estimate.estimates());
-            let target = self.target(data, block);
+            let temporary;
+            let target = if let Some(cache) = &mut self.targets {
+                if index == cache.len() {
+                    cache.push(Self::target(&self.rows, &self.drift, data, block));
+                }
+                &cache[index]
+            } else {
+                temporary = Self::target(&self.rows, &self.drift, data, block);
+                &temporary
+            };
             for (j, total) in error.iter_mut().enumerate() {
                 *total += predicted
                     .column(j)
@@ -350,11 +379,16 @@ impl ScoreRun {
         Ok(())
     }
 
-    fn target(&self, data: ArrayView2<'_, f64>, features: &[usize]) -> Array2<f64> {
-        let y = Array2::from_shape_fn((self.rows.len(), features.len()), |(i, j)| {
-            data[(self.rows.start + i, features[j])]
+    fn target(
+        rows: &Range<usize>,
+        drift: &Array2<f64>,
+        data: ArrayView2<'_, f64>,
+        features: &[usize],
+    ) -> Array2<f64> {
+        let y = Array2::from_shape_fn((rows.len(), features.len()), |(i, j)| {
+            data[(rows.start + i, features[j])]
         });
-        residualize(&self.drift, y)
+        residualize(drift, y)
     }
 }
 
@@ -388,7 +422,7 @@ fn scoring_support(
         }
         let mut squared = vec![0.0; finite.len()];
         for run in runs {
-            let targets = run.target(data, &finite);
+            let targets = ScoreRun::target(&run.rows, &run.drift, data, &finite);
             for (total, target) in squared.iter_mut().zip(targets.columns()) {
                 *total += target.iter().map(|v| v * v).sum::<f64>();
             }

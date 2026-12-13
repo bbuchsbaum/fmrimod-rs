@@ -519,3 +519,74 @@ fn glmdenoise_style_rank_matches_independent_r_predictions_and_refit() {
         .noise
         .contains(&ranks.scoring_sha256));
 }
+
+#[test]
+fn full_gain_selects_a_valid_maximum_with_or_without_cached_targets() {
+    let f = fixture();
+    let data = array(&f["rank_selection"]["source"]);
+    let n = data.nrows();
+    let selection =
+        ObservationSelection::new(numbers(&f["selected"]["lengths"]), (0..n).collect()).unwrap();
+    let baseline = Array2::from_shape_fn((n, 1), |(i, _)| (i + 1) as f64);
+    let reference = space(20..26);
+    let source = loaded(data.slice(s![.., 20..26]).to_owned(), reference.clone());
+    let candidates = estimate_compcor(
+        &source,
+        &selection,
+        baseline.view(),
+        CompCorPool::Anatomical(&reference),
+        options(2, 2),
+    )
+    .unwrap();
+    let analysis_space = space(0..2);
+    let base = spec(array(&f["selected"]["design"]), NoisePolicy::Ols);
+    let opts = |gain_fraction| CompCorRankOptions {
+        task_columns: &[2],
+        scoring_drift_columns: &[0, 1, 3, 4],
+        scoring_space: &analysis_space,
+        gain_fraction,
+        block_features: count(2),
+        budget: MemoryBudget::new(BUDGET),
+    };
+
+    // A known nuisance component and a shared task effect, with a small
+    // contribution from the existing two-run synthetic fixture.
+    let y = Array2::from_shape_fn((n, 2), |(i, j)| {
+        let (run, row, scale) = if i < 19 {
+            (0, i, -49.)
+        } else {
+            (1, i - 19, -44.)
+        };
+        scale * candidates.scores()[run][[row, 0]] + base.design[(i, 2)] + 0.03 * data[[i, j]]
+    });
+    let subject = loaded(y, analysis_space.clone());
+    let m = select_compcor_rank(&subject, &candidates, &base, opts(0.95)).unwrap();
+    let scores = &m
+        .receipt()
+        .rank_selection
+        .as_ref()
+        .unwrap()
+        .median_r_squared;
+    let best = scores
+        .iter()
+        .flatten()
+        .copied()
+        .fold(f64::NEG_INFINITY, f64::max);
+
+    assert_eq!(Some(best), scores[1]);
+    // At full gain the maximum is always attainable, even if all gains
+    // were measured relative to a large negative baseline.
+    let full = select_compcor_rank(&subject, &candidates, &base, opts(1.)).unwrap();
+    let selected = full.receipt().rank_selection.as_ref().unwrap();
+    assert_eq!(selected.chosen_rank, 1);
+    assert_eq!(&selected.median_r_squared, scores);
+    // The numeric working set is 44,864 bytes here. 45,000 leaves
+    // insufficient space for the additional 36 x 2 held-out values.
+    let mut tight = opts(1.);
+    tight.budget = MemoryBudget::new(45_000);
+    let fallback = select_compcor_rank(&subject, &candidates, &base, tight).unwrap();
+    assert_eq!(
+        fallback.receipt().rank_selection,
+        full.receipt().rank_selection
+    );
+}

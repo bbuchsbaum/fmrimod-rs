@@ -104,6 +104,38 @@ fn file_source_views_preserve_strides_repetitions_and_order() {
 }
 
 #[test]
+fn file_source_gathered_rows_coalesce_runs_without_changing_order() {
+    let [rows, columns] = [240, 3];
+    let values = (0..rows)
+        .flat_map(|row| (0..columns).map(move |column| (row * 100 + column) as f64))
+        .collect::<Vec<_>>();
+    let file = feature_major_fixture([rows, columns], &values);
+    let source = SourceSpec::feature_major_f64_file(file.path(), [rows, columns]).unwrap();
+    let selected_rows = (0..rows).filter(|&row| row != 120).collect::<Vec<_>>();
+    let selection = ReadSelection::new(
+        [rows, columns],
+        Selection::Indices(selected_rows.clone()),
+        Selection::Indices(vec![2, 0, 2]),
+    )
+    .unwrap();
+    let required = selected_rows.len() * 3 * 8 + 120 * 8;
+    let too_small = context(required - 1);
+    assert!(matches!(
+        too_small.read(&mut too_small.open(&source), &selection),
+        Err(FmriDatasetError::BudgetExceeded { .. })
+    ));
+    let execution = context(required);
+    let block = execution
+        .read(&mut execution.open(&source), &selection)
+        .unwrap();
+    let expected = selected_rows
+        .iter()
+        .flat_map(|&row| [2, 0, 2].map(move |column| (row * 100 + column) as f64))
+        .collect::<Vec<_>>();
+    assert_eq!(block.values(), &Values::F64(expected));
+}
+
+#[test]
 fn file_source_budget_includes_scratch_and_precedes_revalidation_io() {
     let values = vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0];
     let file = feature_major_fixture([3, 2], &values);

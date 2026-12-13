@@ -394,8 +394,36 @@ fn file_scratch_bytes(source: &SourceSpec, selection: &ReadSelection) -> Result<
             .map(|bytes| bytes.min(FILE_SCRATCH_BYTES))
             .ok_or(FmriDatasetError::SizeOverflow)
     } else {
-        Ok(std::mem::size_of::<f64>())
+        longest_selected_file_row_run(source, selection)?
+            .checked_mul(std::mem::size_of::<f64>())
+            .map(|bytes| bytes.min(FILE_SCRATCH_BYTES))
+            .ok_or(FmriDatasetError::SizeOverflow)
     }
+}
+
+fn longest_selected_file_row_run(source: &SourceSpec, selection: &ReadSelection) -> Result<usize> {
+    let rows = selection.shape()[0];
+    if rows == 0 {
+        return Ok(0);
+    }
+    let mut longest = 1;
+    let mut current = 1;
+    let mut previous = source
+        .root_coordinates(selection.rows().at(0), selection.columns().at(0))
+        .0;
+    for output_row in 1..rows {
+        let root_row = source
+            .root_coordinates(selection.rows().at(output_row), selection.columns().at(0))
+            .0;
+        if root_row == previous.saturating_add(1) {
+            current += 1;
+        } else {
+            longest = longest.max(current);
+            current = 1;
+        }
+        previous = root_row;
+    }
+    Ok(longest.max(current))
 }
 
 fn selected_file_block_is_contiguous(source: &SourceSpec, selection: &ReadSelection) -> bool {
@@ -490,25 +518,75 @@ fn read_file_values(
             }
         }
     } else {
-        let mut bytes = [0_u8; std::mem::size_of::<f64>()];
-        for output_row in 0..rows {
-            for output_col in 0..columns {
-                let (root_row, root_col) = source.root_coordinates(
-                    selection.rows().at(output_row),
-                    selection.columns().at(output_col),
-                );
-                let byte_offset = root_col
-                    .checked_mul(file_source.shape[0])
-                    .and_then(|offset| offset.checked_add(root_row))
-                    .and_then(|offset| offset.checked_mul(std::mem::size_of::<f64>()))
-                    .ok_or(FmriDatasetError::SizeOverflow)?;
-                file.seek(SeekFrom::Start(byte_offset as u64))?;
-                file.read_exact(&mut bytes)?;
-                output[output_row * columns + output_col] = f64::from_le_bytes(bytes);
-            }
-        }
+        read_file_gathered_rows(source, file_source, selection, &mut file, &mut output)?;
     }
     Ok(output)
+}
+
+/// Read an arbitrary row gather one contiguous output-order run at a time.
+/// Repetitions and reordered rows form separate runs, preserving their order
+/// without an auxiliary sorting allocation.
+fn read_file_gathered_rows(
+    source: &SourceSpec,
+    file_source: &FileSource,
+    selection: &ReadSelection,
+    file: &mut File,
+    output: &mut [f64],
+) -> Result<()> {
+    let [rows, columns] = selection.shape();
+    let scratch_len = file_scratch_bytes(source, selection)?;
+    let mut scratch = reserved(scratch_len)?;
+    scratch.resize(scratch_len, 0);
+
+    for output_col in 0..columns {
+        let root_col = source
+            .root_coordinates(selection.rows().at(0), selection.columns().at(output_col))
+            .1;
+        let mut run_start = 0;
+        while run_start < rows {
+            let first_row = source
+                .root_coordinates(selection.rows().at(run_start), selection.columns().at(0))
+                .0;
+            let mut run_end = run_start + 1;
+            let mut previous = first_row;
+            while run_end < rows {
+                let row = source
+                    .root_coordinates(selection.rows().at(run_end), selection.columns().at(0))
+                    .0;
+                if row != previous.saturating_add(1) {
+                    break;
+                }
+                previous = row;
+                run_end += 1;
+            }
+            let run_rows = run_end - run_start;
+            let byte_offset = root_col
+                .checked_mul(file_source.shape[0])
+                .and_then(|offset| offset.checked_add(first_row))
+                .and_then(|offset| offset.checked_mul(std::mem::size_of::<f64>()))
+                .ok_or(FmriDatasetError::SizeOverflow)?;
+            file.seek(SeekFrom::Start(byte_offset as u64))?;
+
+            let mut copied_rows = 0;
+            while copied_rows < run_rows {
+                let chunk_rows =
+                    (scratch.len() / std::mem::size_of::<f64>()).min(run_rows - copied_rows);
+                file.read_exact(&mut scratch[..chunk_rows * std::mem::size_of::<f64>()])?;
+                for (index, bytes) in scratch[..chunk_rows * std::mem::size_of::<f64>()]
+                    .as_chunks::<8>()
+                    .0
+                    .iter()
+                    .enumerate()
+                {
+                    output[(run_start + copied_rows + index) * columns + output_col] =
+                        f64::from_le_bytes(*bytes);
+                }
+                copied_rows += chunk_rows;
+            }
+            run_start = run_end;
+        }
+    }
+    Ok(())
 }
 
 pub(crate) fn reserved<T>(n: usize) -> Result<Vec<T>> {

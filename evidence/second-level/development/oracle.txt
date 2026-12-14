@@ -1,0 +1,2 @@
+R version 4.5.1 (2025-06-13) metafor 5.0.1
+20 witnesses 140 vector checks, maximum scaled absolute error 1.303001e-08

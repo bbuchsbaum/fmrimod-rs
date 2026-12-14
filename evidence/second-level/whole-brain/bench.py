@@ -312,7 +312,7 @@ def main(mode):
         prior = json.loads((dest / "host.json").read_text())
         if (
             prior["script"]
-            == "b4d3d0349a50c3d8b5f73cec16836b1be678cb58b214200c1e44b552e9176b67"
+            == "f4b9fa5c1218792ee12d10373f02456fa53cf1039107ab99fceb082a9834f37a"
         ):
             # Original primary run stored tuples, reloaded as JSON arrays.
             # Preserve the initial receipt and pin this resume separately.

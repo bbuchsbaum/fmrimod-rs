@@ -40,22 +40,49 @@ impl WeightedFit {
 
         // Work with scale*P to avoid forming powers of a large precision.
         // tr(P²) = tr(W²) - 2 tr(H W²) + ||Q' W Q||²_F for H=QQ'.
-        let q = self.qr.q();
-        let mut t2 = sum(self
-            .weights
-            .iter()
-            .enumerate()
-            .map(|(i, &w)| w * w * (1. - 2. * sum((0..p).map(|j| q[(i, j)].powi(2))))));
-        for j in 0..p {
-            for k in 0..=j {
-                let z = sum(self
-                    .weights
-                    .iter()
-                    .enumerate()
-                    .map(|(i, &w)| w * q[(i, j)] * q[(i, k)]));
-                t2 += if j == k { z * z } else { 2. * z * z };
+        let (t2, c) = if let Some(total) = self.scalar_sum {
+            let w = &self.weights;
+            let z = sum(w.iter().map(|wi| wi * wi)) / total;
+            let t2 = sum(w.iter().map(|wi| wi * wi * (1. - 2. * wi / total))) + z * z;
+            // Project W r off the normalized intercept without subtracting norms.
+            let component = sum(w
+                .iter()
+                .zip(&self.standardized)
+                .map(|(wi, r)| wi.sqrt() * wi * r))
+                / total;
+            let c = sum(w
+                .iter()
+                .zip(&self.standardized)
+                .map(|(wi, r)| (wi * r - wi.sqrt() * component).powi(2)));
+            (t2, c)
+        } else {
+            let q = self.qr.q();
+            let mut t2 = sum(self
+                .weights
+                .iter()
+                .enumerate()
+                .map(|(i, &w)| w * w * (1. - 2. * sum((0..p).map(|j| q[(i, j)].powi(2))))));
+            for j in 0..p {
+                for k in 0..=j {
+                    let z = sum(self
+                        .weights
+                        .iter()
+                        .enumerate()
+                        .map(|(i, &w)| w * q[(i, j)] * q[(i, k)]));
+                    t2 += if j == k { z * z } else { 2. * z * z };
+                }
             }
-        }
+            let mut wr = DVector::from_iterator(
+                v.len(),
+                self.weights
+                    .iter()
+                    .zip(&self.standardized)
+                    .map(|(w, r)| w * r),
+            );
+            self.qr.q_tr_mul(&mut wr);
+            let c = sum(wr.iter().skip(p).map(|r| r * r));
+            (t2, c)
+        };
         // Very high leverage can cancel the trace-of-square expression.
         // In this case use bounds instead of trusting a noisy derivative.
         let unreliable = t2 <= 1e-9 * sum(self.weights.iter().map(|w| w * w));
@@ -64,15 +91,6 @@ impl WeightedFit {
         } else {
             (t2 / trace) / scale
         };
-        let mut wr = DVector::from_iterator(
-            v.len(),
-            self.weights
-                .iter()
-                .zip(&self.standardized)
-                .map(|(w, r)| w * r),
-        );
-        self.qr.q_tr_mul(&mut wr);
-        let c = sum(wr.iter().skip(p).map(|r| r * r));
         let quadratic_rate = if d == 0. {
             0.
         } else {

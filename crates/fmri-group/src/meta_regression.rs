@@ -7,6 +7,7 @@ use crate::{
 use fmri_data::FeatureId;
 use nalgebra::{linalg::ColPivQR, DMatrix, DVector, Dyn};
 use ndarray::Array2;
+use rayon::prelude::*;
 use statrs::distribution::{ContinuousCDF, Normal, StudentsT};
 use std::collections::HashSet;
 
@@ -147,6 +148,8 @@ pub struct MetaRegressionReceipt {
     pub options: MetaRegressionOptions,
     pub outputs: MetaOutputSpec,
     pub weighted_evaluations: usize,
+    /// Maximum simultaneous independent feature workspaces.
+    pub workers: usize,
     /// Features solved by the explicitly prepared shared-weight geometry.
     pub shared_features: usize,
     /// Declared reference variances, bound to design row order. Actual normalized
@@ -351,6 +354,18 @@ impl PreparedMetaRegression {
     pub fn fit(
         &mut self,
         c: &IndependentCohort,
+        sink: impl FnMut(MetaRegressionBlock) -> Result<()>,
+    ) -> Result<MetaRegressionReceipt> {
+        self.fit_parallel(c, 1, sink)
+    }
+    /// Fit with a private bounded pool and deliver complete blocks in input order.
+    /// The reader and sink remain on the calling thread. The numeric workspace
+    /// budget covers simultaneous solves, excluding thread stacks and allocator
+    /// overhead. Shared-weight batches use their own serial implementation.
+    pub fn fit_parallel(
+        &mut self,
+        c: &IndependentCohort,
+        workers: usize,
         mut sink: impl FnMut(MetaRegressionBlock) -> Result<()>,
     ) -> Result<MetaRegressionReceipt> {
         if self.design.rows != c.frame().observations().ids() {
@@ -362,11 +377,35 @@ impl PreparedMetaRegression {
         let [n, nf] = c.frame().shape();
         let p = self.design.columns.len();
         let o = self.options.execution;
+        if workers == 0 || (workers > 1 && self.shared.is_some()) {
+            return Err(Error::Invalid("worker count or parallel shared weights"));
+        }
+        let workers = workers.min(o.block_features).min(nf.max(1));
         let capacity = self.retained_block.max(o.block_features.min(nf));
         let bytes = if self.shared.is_some() {
             shared_working_bytes(n, p, &self.outputs, &o, capacity)?
         } else {
             working_bytes(n, p, &self.outputs, &o, nf)?
+        };
+        // Charge all additional live designs, outputs and numeric scratch
+        // before constructing plans, starting a pool or reading any input.
+        let (bytes, mut plans, pool) = if workers > 1 {
+            let extra = working_bytes(n, p, &self.outputs, &o, 1)?;
+            let bytes = extra
+                .checked_mul(workers)
+                .and_then(|b| b.checked_add(bytes))
+                .filter(|b| *b <= o.max_working_bytes)
+                .ok_or(Error::Budget)?;
+            let plans = (0..workers)
+                .map(|_| Self::new(&self.design, self.outputs.clone(), self.options))
+                .collect::<Result<Vec<_>>>()?;
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(workers)
+                .build()
+                .map_err(|_| Error::Invalid("cannot start meta-regression workers"))?;
+            (bytes, plans, Some(pool))
+        } else {
+            (bytes, vec![], None)
         };
         self.retained_block = capacity;
         let mut run = crate::fit::receipt(
@@ -392,86 +431,66 @@ impl PreparedMetaRegression {
             let end = start + o.block_features.min(nf - start);
             let y = crate::fit::read(c, c.effect_assay(), start, end, bytes)?;
             let v = crate::fit::read(c, variance, start, end, bytes)?;
-            let mut features = Vec::with_capacity(end - start);
-            let shared_results = match self.shared.as_mut() {
-                Some(shared)
-                    if self.options.heterogeneity == HeterogeneityEstimator::CommonEffect
-                        && n >= o.min_observations =>
-                {
-                    shared.block(
-                        &self.design,
-                        &y,
-                        &v,
-                        self.constant,
-                        &self.outputs,
-                        self.options.inference,
-                    )
+            let ids = &c.frame().features().axis().ids()[start..end];
+            let mut features = Vec::with_capacity(ids.len());
+            if let Some(pool) = &pool {
+                let chunk = ids.len().div_ceil(workers);
+                let results = pool.install(|| {
+                    plans
+                        .par_iter_mut()
+                        .zip(ids.par_chunks(chunk))
+                        .enumerate()
+                        .map(|(i, (plan, part))| {
+                            part.iter()
+                                .enumerate()
+                                .map(|(offset, id)| {
+                                    plan.column(id.clone(), &y, &v, i * chunk + offset)
+                                })
+                                .collect::<Vec<_>>()
+                        })
+                        .collect::<Vec<_>>()
+                });
+                for (result, count) in results.into_iter().flatten() {
+                    run.factorizations += count.successful;
+                    weighted_evaluations += count.evaluations;
+                    features.push(result);
                 }
-                _ => (0..end - start).map(|_| None).collect(),
-            };
-            for (j, shared_result) in shared_results.into_iter().enumerate() {
-                if let Some((estimates, diagnostics)) = shared_result {
-                    features.push(MetaRegressionFeature {
-                        feature: c.frame().features().axis().ids()[start + j].clone(),
-                        n,
-                        rank: p,
-                        status: MetaStatus::Estimated,
-                        estimates: Some(estimates),
-                        diagnostics: Some(diagnostics),
-                    });
-                    shared_features += 1;
-                    weighted_evaluations += 1;
-                    continue;
-                }
-                self.rows.clear();
-                self.y.clear();
-                self.v.clear();
-                for i in 0..n {
-                    if y[(i, j)].is_finite() && v[(i, j)].is_finite() && v[(i, j)] > 0. {
-                        self.rows.push(i);
-                        self.y.push(y[(i, j)]);
-                        self.v.push(v[(i, j)]);
+            } else {
+                let shared_results = match self.shared.as_mut() {
+                    Some(shared)
+                        if self.options.heterogeneity == HeterogeneityEstimator::CommonEffect
+                            && n >= o.min_observations =>
+                    {
+                        shared.block(
+                            &self.design,
+                            &y,
+                            &v,
+                            self.constant,
+                            &self.outputs,
+                            self.options.inference,
+                        )
                     }
-                }
-                let mut result = MetaRegressionFeature {
-                    feature: c.frame().features().axis().ids()[start + j].clone(),
-                    n: self.rows.len(),
-                    rank: 0,
-                    status: MetaStatus::InsufficientObservations,
-                    estimates: None,
-                    diagnostics: None,
+                    _ => (0..end - start).map(|_| None).collect(),
                 };
-                if self.rows.len() != n && o.missingness == Missingness::RejectFeature {
-                    result.status = MetaStatus::MissingObservation;
-                } else if self.rows.len() >= o.min_observations && self.rows.len() > p {
-                    let mut counter = Counter::default();
-                    match self.estimate(&mut counter) {
-                        Ok(mut diagnostics) => {
-                            result.rank = p;
-                            diagnostics.evaluations = counter.evaluations;
-                            match requested_outputs(
-                                &mut self.workspace,
-                                &self.outputs,
-                                self.options.inference,
-                                &diagnostics,
-                            ) {
-                                Ok(estimates) => {
-                                    result.estimates = Some(estimates);
-                                    result.status = MetaStatus::Estimated;
-                                }
-                                Err(status) => result.status = status,
-                            }
-                            result.diagnostics = Some(diagnostics);
-                        }
-                        Err((status, diagnostics)) => {
-                            result.status = status;
-                            result.diagnostics = diagnostics;
-                        }
+                for (j, shared_result) in shared_results.into_iter().enumerate() {
+                    if let Some((estimates, diagnostics)) = shared_result {
+                        features.push(MetaRegressionFeature {
+                            feature: ids[j].clone(),
+                            n,
+                            rank: p,
+                            status: MetaStatus::Estimated,
+                            estimates: Some(estimates),
+                            diagnostics: Some(diagnostics),
+                        });
+                        shared_features += 1;
+                        weighted_evaluations += 1;
+                        continue;
                     }
-                    run.factorizations += counter.successful;
-                    weighted_evaluations += counter.evaluations;
+                    let (result, count) = self.column(ids[j].clone(), &y, &v, j);
+                    run.factorizations += count.successful;
+                    weighted_evaluations += count.evaluations;
+                    features.push(result);
                 }
-                features.push(result);
             }
             sink(MetaRegressionBlock {
                 start,
@@ -490,12 +509,80 @@ impl PreparedMetaRegression {
             options: self.options,
             outputs: self.outputs.clone(),
             weighted_evaluations,
+            workers,
             shared_features,
             shared_reference_variances: self.shared.as_ref().map(|s| s.reference.clone()),
         })
     }
+    fn column(
+        &mut self,
+        feature: FeatureId,
+        y: &Array2<f64>,
+        v: &Array2<f64>,
+        j: usize,
+    ) -> (MetaRegressionFeature, Counter) {
+        let o = self.options.execution;
+        let p = self.design.columns.len();
+        let n = y.nrows();
+        let mut counter = Counter::default();
+        self.rows.clear();
+        self.y.clear();
+        self.v.clear();
+        for i in 0..n {
+            if y[(i, j)].is_finite() && v[(i, j)].is_finite() && v[(i, j)] > 0. {
+                self.rows.push(i);
+                self.y.push(y[(i, j)]);
+                self.v.push(v[(i, j)]);
+            }
+        }
+        let mut result = MetaRegressionFeature {
+            feature,
+            n: self.rows.len(),
+            rank: 0,
+            status: MetaStatus::InsufficientObservations,
+            estimates: None,
+            diagnostics: None,
+        };
+        if self.rows.len() != n && o.missingness == Missingness::RejectFeature {
+            result.status = MetaStatus::MissingObservation;
+        } else if self.rows.len() >= o.min_observations && self.rows.len() > p {
+            match self.estimate(&mut counter) {
+                Ok(mut diagnostics) => {
+                    result.rank = p;
+                    diagnostics.evaluations = counter.evaluations;
+                    match requested_outputs(
+                        &mut self.workspace,
+                        &self.outputs,
+                        self.options.inference,
+                        &diagnostics,
+                    ) {
+                        Ok(estimates) => {
+                            result.estimates = Some(estimates);
+                            result.status = MetaStatus::Estimated;
+                        }
+                        Err(status) => result.status = status,
+                    }
+                    result.diagnostics = Some(diagnostics);
+                }
+                Err((status, diagnostics)) => {
+                    result.status = status;
+                    result.diagnostics = diagnostics;
+                }
+            }
+        }
+        (result, counter)
+    }
     fn evaluate(&mut self, tau: f64, count: &mut Counter) -> std::result::Result<(), MetaStatus> {
         count.evaluations += 1;
+        if self.constant == Some(0)
+            && self.design.columns.len() == 1
+            && self
+                .workspace
+                .intercept(&self.y, &self.v, tau, self.design.values[(0, 0)])
+        {
+            count.successful += 1;
+            return Ok(());
+        }
         self.workspace.update(
             &self.design,
             &self.rows,
@@ -848,6 +935,7 @@ fn sum(values: impl Iterator<Item = f64>) -> f64 {
 }
 #[derive(Debug)]
 struct WeightedFit {
+    scalar_sum: Option<f64>,
     design: DMatrix<f64>,
     qr: ColPivQR<f64, Dyn, Dyn>,
     r: DMatrix<f64>,
@@ -880,6 +968,7 @@ fn weighted_fit(
 impl WeightedFit {
     fn empty() -> Self {
         Self {
+            scalar_sum: None,
             design: DMatrix::zeros(0, 0),
             qr: DMatrix::zeros(0, 0).col_piv_qr(),
             r: DMatrix::zeros(0, 0),
@@ -897,6 +986,55 @@ impl WeightedFit {
             geometry: DMatrix::zeros(0, 0),
         }
     }
+    // For a single constant column the normalized R factor is sqrt(sum w).
+    // Use explicit centered residuals. Return to pivoted QR for extreme
+    // weights or arithmetic, including overflow in the raw response scale.
+    fn intercept(&mut self, y: &[f64], v: &[f64], tau: f64, x: f64) -> bool {
+        let scale = v.iter().copied().fold(f64::INFINITY, f64::min) + tau;
+        if !scale.is_normal() || scale <= 0. {
+            return false;
+        }
+        self.weights.clear();
+        self.weights.extend(v.iter().map(|vi| scale / (vi + tau)));
+        let w = &self.weights;
+        if w.iter().any(|wi| *wi < 1e-4 || !wi.is_finite()) {
+            return false;
+        }
+        let total = sum(w.iter().copied());
+        let anchor = y[0];
+        let mu = sum(w.iter().zip(y).map(|(wi, yi)| wi * (yi - anchor))) / total;
+        let beta = mu / x + anchor / x;
+        let sd = scale.sqrt();
+        self.standardized.clear();
+        self.standardized.extend(
+            w.iter()
+                .zip(y)
+                .map(|(wi, yi)| wi.sqrt() * (((yi - anchor) - mu) / sd)),
+        );
+        let r = &self.standardized;
+        let q = sum(r.iter().map(|ri| ri * ri));
+        let derivative = sum(r
+            .iter()
+            .zip(v)
+            .map(|(ri, vi)| (ri / (vi + tau).sqrt()).powi(2)));
+        if !beta.is_finite() || !q.is_finite() || !derivative.is_finite() {
+            return false;
+        }
+        self.coefficients.clear();
+        self.coefficients.push(beta);
+        self.column_scales.clear();
+        self.column_scales.push(x.abs());
+        if self.r.nrows() != 1 {
+            self.r = DMatrix::zeros(1, 1);
+        }
+        self.r[(0, 0)] = total.sqrt().copysign(x);
+        self.scalar_sum = Some(total);
+        self.q = q;
+        self.derivative_magnitude = derivative;
+        self.variance_scale = scale;
+        self.diagonal_ratio = 1.;
+        true
+    }
     #[allow(clippy::too_many_arguments)]
     fn update(
         &mut self,
@@ -908,6 +1046,7 @@ impl WeightedFit {
         constant: Option<usize>,
         tol: f64,
     ) -> std::result::Result<(), MetaStatus> {
+        self.scalar_sum = None;
         let n = rows.len();
         let p = d.columns.len();
         let variance_scale = v.iter().map(|v| v + tau).fold(f64::INFINITY, f64::min);
@@ -1122,6 +1261,12 @@ impl WeightedFit {
     /// would dominate the answer. Applying Q' to basis vectors uses O(n) scratch,
     /// not an n by n projector, and sums nonnegative complement squares.
     fn dl_denominator(&self) -> std::result::Result<(f64, bool), MetaStatus> {
+        if let Some(total) = self.scalar_sum {
+            return Ok((
+                sum(self.weights.iter().map(|w| w * (1. - w / total))),
+                false,
+            ));
+        }
         let q = self.qr.q();
         let sw = sum(self.weights.iter().copied());
         let fast = sum((0..q.nrows())
@@ -1164,7 +1309,9 @@ impl WeightedFit {
             for j in 0..p {
                 z[j] = contrast.weights[j] / self.column_scales[j] * self.variance_scale.sqrt();
             }
-            self.qr.p().permute_rows(&mut z);
+            if self.scalar_sum.is_none() {
+                self.qr.p().permute_rows(&mut z);
+            }
             for i in 0..p {
                 z[i] = (z[i] - sum((0..i).map(|j| self.r[(j, i)] * z[j]))) / self.r[(i, i)];
             }

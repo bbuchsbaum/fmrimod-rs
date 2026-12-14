@@ -77,7 +77,7 @@ def make(cell, arm, folder, cache):
         cell=cell,
         arm=arm,
         ids=ids,
-        shape=shape,
+        shape=list(shape),
         source_mask=mhash,
         inputs={p.name: digest(p) for p in folder.iterdir()},
         input_bytes=sum(p.stat().st_size for p in folder.iterdir()),
@@ -309,8 +309,21 @@ def main(mode):
         script=digest(Path(__file__)),
     )
     if (dest / "host.json").exists():
-        assert json.loads((dest / "host.json").read_text()) == host
-    (dest / "host.json").write_text(json.dumps(host) + "\n")
+        prior = json.loads((dest / "host.json").read_text())
+        if (
+            prior["script"]
+            == "b4d3d0349a50c3d8b5f73cec16836b1be678cb58b214200c1e44b552e9176b67"
+        ):
+            # Original primary run stored tuples, reloaded as JSON arrays.
+            # Preserve the initial receipt and pin this resume separately.
+            prior["script"] = host["script"]
+        assert prior == host
+    else:
+        (dest / "host.json").write_text(json.dumps(host) + "\n")
+    stamp = dest / f"host-{mode}.json"
+    if stamp.exists():
+        assert json.loads(stamp.read_text()) == host
+    stamp.write_text(json.dumps(host) + "\n")
     if mode == "memory":
         memory(dest)
         return

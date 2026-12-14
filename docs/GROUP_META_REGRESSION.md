@@ -93,6 +93,26 @@ does not cache weighted factorizations. `weighted_evaluations` counts attempts;
 `run.factorizations` counts successful weighted fits, excluding preparation's
 design-validation factorization.
 
+## Opt-in scalar REML
+
+Select `HeterogeneityEstimator::Reml` in `MetaRegressionOptions` for one
+nonnegative between-subject variance per feature. The existing common-effect
+default and independent `MetaInference` choice remain unchanged. This new
+enum variant requires an additional arm in downstream exhaustive matches.
+
+With total variance V and residual precision P, twice the negative restricted
+log likelihood up to constants is log|V| + log|X' V^-1 X| + Q. Its derivative
+with respect to the variance component is tr(P) − y'P²y. A nonnegative
+derivative at zero need not identify the global minimum. The implementation
+compares zero with interior candidates, using monotonicity bounds on the
+ratio y'P²y / tr(P) and safeguarded Newton steps. Equal sampling variance
+admits a closed form. See the [numerical evidence](../evidence/second-level/reml/README.md).
+
+The solver has its own 256-evaluation limit and a relative score tolerance
+of 2e-11. The PM settings do not configure REML. Exhaustion returns no
+estimate. The same conditional uncertainty limitations as for PM apply.
+Numerical agreement alone does not establish small-sample calibration.
+
 ## Acceptance and execution
 
 1. Fresh metafor fixtures with matched options and a dense QR/uniroot witness;

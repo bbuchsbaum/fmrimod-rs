@@ -1,7 +1,7 @@
 //! Identified independent-subject group analysis over bounded feature blocks.
 //!
 //! One scalar first-level estimand per cohort. OLS estimates residual scale;
-//! common-effect, DL and PM meta-regression treat supplied sampling variances as
+//! common-effect, DL, PM and REML meta-regression treat supplied sampling variances as
 //! fixed for inference, retaining their original provenance in the run receipt.
 //! Weighted regression supports named group contrasts and their joint covariance.
 //! Repeated participants use the separate covariance-bound repeated-model API.

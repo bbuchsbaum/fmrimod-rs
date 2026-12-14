@@ -4,7 +4,7 @@ use fmri_data::{FeatureId, ObservationId};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DeletionHeterogeneity {
-    /// Estimate tau² again using the selected FE/DL/PM method after each deletion.
+    /// Estimate tau² again using the selected FE/DL/PM/REML method after each deletion.
     Refit,
     /// Hold full-feature tau² fixed; refit coefficients and requested uncertainty.
     /// mKH still uses the deleted fit's Q and residual degrees of freedom.

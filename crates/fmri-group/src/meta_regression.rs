@@ -1,4 +1,5 @@
 //! Independent-subject weighted regression with explicitly requested inference.
+mod reml;
 use crate::{
     Distribution, Error, FitOptions, GroupContrast, GroupDesign, IndependentCohort, Missingness,
     ModelReceipt, Result, RunReceipt,
@@ -14,6 +15,8 @@ pub enum HeterogeneityEstimator {
     CommonEffect,
     DerSimonianLaird,
     PauleMandel,
+    /// Profile restricted likelihood with a nonnegative scalar variance component.
+    Reml,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MetaInference {
@@ -526,7 +529,17 @@ impl PreparedMetaRegression {
             dl_complement_fallback: false,
         };
         let method = self.options.heterogeneity;
-        if method != HeterogeneityEstimator::CommonEffect {
+        if method == HeterogeneityEstimator::Reml {
+            if let Err(status) = self.estimate_reml(count, &mut diag) {
+                diag.evaluations = count.evaluations;
+                diag.convergence = match status {
+                    MetaStatus::NonConvergence => TauConvergence::EvaluationLimit,
+                    MetaStatus::RankDeficient => TauConvergence::RankDeficient,
+                    _ => TauConvergence::NumericalFailure,
+                };
+                return Err((status, Some(diag)));
+            }
+        } else if method != HeterogeneityEstimator::CommonEffect {
             if self.workspace.q <= df as f64 {
                 diag.convergence = TauConvergence::Boundary;
             } else {

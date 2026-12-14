@@ -1,0 +1,5 @@
+c090d6762b6df1634d07664c74761ec7e8ba8b8a4d8679b0467c87022c4e5ca5  crates/fmri-group/src/meta_regression.rs
+4f19188aa7ca615c7e9d2428eeec7451a4e8ac13bf164e5e48cc0e445ff1cb11  crates/fmri-group/src/meta_regression/reml.rs
+257faf18c9e1bcedbbc7316233f9f68669b3d0a76c099c945b94c140214abd0a  crates/fmri-group/tests/reml.rs
+1270d101358f0248690eca3a75eee95b34f7415ac7e0b1c0dbd6d056bef59e8a  crates/fmri-group/tests/fixtures/reml.json
+9d03fcbf8713ea599940e835097cc266dd23320a4fb692146bf77858bc251e09  evidence/second-level/reml/generate.R

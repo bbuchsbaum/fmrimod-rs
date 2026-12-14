@@ -513,3 +513,95 @@ fn unequal_visits_match_dense_gls_and_independent_reml_optimizer() {
     assert!((e.g[(0, 0)] - f["ri_tau"].as_f64().unwrap()).abs() < 2e-5);
     assert!((e.objective - f["ri_objective"].as_f64().unwrap()).abs() < 1e-9);
 }
+
+#[test]
+fn balanced_score_t_uses_subjects_as_units_and_respects_singular_boundaries() {
+    let plan = ri(RepeatedModel::default(), 1., 0.);
+    let e = plan.balanced_student_t(0).unwrap().remove(0);
+    assert!((e.effect - 0.5).abs() < 1e-12);
+    assert!((e.standard_error - (5_f64 / 12.).sqrt()).abs() < 1e-12);
+    assert_eq!(e.distribution, fmri_group::Distribution::StudentT { df: 3 });
+    assert!(plan.balanced_student_t(1).is_err());
+    let visits = (0..15).map(|i| (i % 3) as f64 - 1.).collect::<Vec<_>>();
+    let x = Array2::from_shape_fn((15, 2), |(i, j)| if j == 0 { 1. } else { visits[i] });
+    let y: Vec<f64> = (0..15)
+        .map(|i| {
+            let k = (i / 3) as f64;
+            1. + k + (2. + k) * visits[i]
+        })
+        .collect();
+    for likelihood in [RepeatedLikelihood::Ml, RepeatedLikelihood::Reml] {
+        let model = RepeatedModel {
+            random_effects: RandomEffects::InterceptSlope,
+            time: Some(visits.clone()),
+            likelihood,
+            residual_variance: ResidualVariance::Estimate,
+            ..Default::default()
+        };
+        let plan = prepared(y.clone(), 3, x.clone(), Array2::eye(3) * 0.3, model).unwrap();
+        let fit = plan.fit_feature(0).unwrap();
+        let d = fit.diagnostics.unwrap();
+        assert!(d.balanced_solution && d.eta_boundary && d.g_rank == 1);
+        let b = fit.estimates.unwrap();
+        let tests = plan.balanced_student_t(0).unwrap();
+        for j in 0..2 {
+            assert!((tests[j].effect - 3. - j as f64).abs() < 1e-12);
+            assert!((tests[j].effect - b.beta[j]).abs() < 1e-10);
+            assert!((tests[j].standard_error - 0.5_f64.sqrt()).abs() < 1e-12);
+            assert_eq!(
+                tests[j].distribution,
+                fmri_group::Distribution::StudentT { df: 4 }
+            );
+        }
+    }
+}
+
+#[test]
+fn changed_sampling_block_and_incomplete_layout_decline_balanced_shortcut() {
+    let mut v = vec![Array2::eye(3) * 0.3; 4];
+    v[3][(2, 2)] = 0.31;
+    let y: Vec<f64> = (0..12).map(|i| (i / 3) as f64).collect();
+    let p = prepared_blocks(
+        y,
+        &[3; 4],
+        Array2::ones((12, 1)),
+        v,
+        RepeatedModel::default(),
+    )
+    .unwrap();
+    assert!(p.balanced_student_t(0).is_err());
+    assert!(
+        !p.fit_feature(0)
+            .unwrap()
+            .diagnostics
+            .unwrap()
+            .balanced_solution
+    );
+    let mut y = vec![1.; 12];
+    y[4] = f64::NAN;
+    let p = prepared(
+        y,
+        3,
+        Array2::ones((12, 1)),
+        Array2::eye(3) * 0.4,
+        RepeatedModel::default(),
+    )
+    .unwrap();
+    assert!(p.balanced_student_t(0).is_err());
+    assert_eq!(
+        p.fit_feature(0).unwrap().status,
+        RepeatedStatus::MissingObservation
+    );
+}
+
+#[test]
+fn covariance_preflight_counts_each_declared_subject_block() {
+    let bytes = (4 + 9 + 16) * 8 * 5;
+    assert_eq!(
+        RepeatedCohort::check_covariance_budget(&[2, 3, 4], 5, bytes).unwrap(),
+        bytes
+    );
+    assert!(RepeatedCohort::check_covariance_budget(&[2, 3, 4], 5, bytes - 1).is_err());
+    assert!(RepeatedCohort::check_covariance_budget(&[3, usize::MAX], 2, usize::MAX).is_err());
+    assert!(RepeatedCohort::check_covariance_budget(&[1, 0, 2], 2, usize::MAX).is_err());
+}

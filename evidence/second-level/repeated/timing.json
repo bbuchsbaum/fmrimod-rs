@@ -1,0 +1,2186 @@
+[
+  {
+    "trial": 0,
+    "method": "base",
+    "rss": 3866624,
+    "cases": [
+      {
+        "covered": [
+          46
+        ],
+        "evaluations": 1876,
+        "failures": {},
+        "fit_ms": 8.548707000000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 1.0128350000000004,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          42
+        ],
+        "evaluations": 11524,
+        "failures": {},
+        "fit_ms": 45.07645600000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.6214540000000002,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 6059,
+        "failures": {},
+        "fit_ms": 45.622414,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.930625,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 21044,
+        "failures": {},
+        "fit_ms": 154.91175000000004,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.9164610000000001,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48
+        ],
+        "evaluations": 1727,
+        "failures": {},
+        "fit_ms": 23.762705999999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9932050000000003,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          49
+        ],
+        "evaluations": 3418,
+        "failures": {},
+        "fit_ms": 47.410585,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.036246999999999,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 6208,
+        "failures": {},
+        "fit_ms": 155.680706,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.9947510000000004,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 25952,
+        "failures": {
+          "NonConvergence": 1
+        },
+        "fit_ms": 653.762295,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 3.3541679999999996,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "subjects": 30,
+        "successes": 49
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "method": "balanced",
+    "rss": 3768320,
+    "cases": [
+      {
+        "balanced": 50,
+        "covered": [
+          46
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.45279099999999983,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 1.2490000000000006,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "student_covered": [
+          46
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          42
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.3866670000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.6930860000000002,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "student_covered": [
+          43
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 491,
+        "failures": {},
+        "fit_ms": 0.7679169999999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.9366629999999999,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "student_covered": [
+          48,
+          50
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 685,
+        "failures": {},
+        "fit_ms": 0.7842080000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.9225429999999998,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9684199999999997,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.144044,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          49
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.884,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.0268720000000005,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 269,
+        "failures": {},
+        "fit_ms": 1.6637519999999997,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.779624,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "student_covered": [
+          46,
+          47
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          49
+        ],
+        "evaluations": 310,
+        "failures": {},
+        "fit_ms": 1.622581,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6394590000000004,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "method": "balanced",
+    "rss": 3751936,
+    "cases": [
+      {
+        "balanced": 50,
+        "covered": [
+          46
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.3818309999999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7124190000000004,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "student_covered": [
+          46
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          42
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.3445819999999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.6207500000000002,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "student_covered": [
+          43
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 491,
+        "failures": {},
+        "fit_ms": 0.7275000000000004,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8949209999999997,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "student_covered": [
+          48,
+          50
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 685,
+        "failures": {},
+        "fit_ms": 0.7450830000000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8749129999999997,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9641670000000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.097582,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          49
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9215380000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.0402899999999997,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 269,
+        "failures": {},
+        "fit_ms": 1.7267060000000003,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.826955,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "student_covered": [
+          46,
+          47
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          49
+        ],
+        "evaluations": 310,
+        "failures": {},
+        "fit_ms": 1.6829990000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.765209,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "method": "base",
+    "rss": 3899392,
+    "cases": [
+      {
+        "covered": [
+          46
+        ],
+        "evaluations": 1876,
+        "failures": {},
+        "fit_ms": 8.908458,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7935399999999997,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          42
+        ],
+        "evaluations": 11524,
+        "failures": {},
+        "fit_ms": 46.38145900000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.684588,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 6059,
+        "failures": {},
+        "fit_ms": 46.02508000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.9518769999999999,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 21044,
+        "failures": {},
+        "fit_ms": 159.82854300000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 1.1439569999999997,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48
+        ],
+        "evaluations": 1727,
+        "failures": {},
+        "fit_ms": 23.441502000000007,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.0743340000000003,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          49
+        ],
+        "evaluations": 3418,
+        "failures": {},
+        "fit_ms": 46.74516899999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.103877,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 6208,
+        "failures": {},
+        "fit_ms": 157.017461,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 3.040544,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 25952,
+        "failures": {
+          "NonConvergence": 1
+        },
+        "fit_ms": 650.8313760000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 3.0641670000000003,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "subjects": 30,
+        "successes": 49
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "method": "base",
+    "rss": 3801088,
+    "cases": [
+      {
+        "covered": [
+          46
+        ],
+        "evaluations": 1876,
+        "failures": {},
+        "fit_ms": 8.527288,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7351270000000003,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          42
+        ],
+        "evaluations": 11524,
+        "failures": {},
+        "fit_ms": 44.169250999999996,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.598039,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 6059,
+        "failures": {},
+        "fit_ms": 46.04729100000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.874459,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 21044,
+        "failures": {},
+        "fit_ms": 154.22400100000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8476279999999998,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48
+        ],
+        "evaluations": 1727,
+        "failures": {},
+        "fit_ms": 22.878960999999997,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.896208,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          49
+        ],
+        "evaluations": 3418,
+        "failures": {},
+        "fit_ms": 45.048418,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.8872489999999997,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 6208,
+        "failures": {},
+        "fit_ms": 151.201833,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.5924579999999997,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 25952,
+        "failures": {
+          "NonConvergence": 1
+        },
+        "fit_ms": 633.741714,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.708421000000001,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "subjects": 30,
+        "successes": 49
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "method": "balanced",
+    "rss": 3817472,
+    "cases": [
+      {
+        "balanced": 50,
+        "covered": [
+          46
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.4216680000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7688330000000001,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "student_covered": [
+          46
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          42
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.3644979999999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.662246,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "student_covered": [
+          43
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 491,
+        "failures": {},
+        "fit_ms": 0.7338330000000004,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.912669,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "student_covered": [
+          48,
+          50
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 685,
+        "failures": {},
+        "fit_ms": 0.76313,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.905043,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9268280000000004,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.0096689999999993,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          49
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.8966209999999997,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9638320000000002,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 269,
+        "failures": {},
+        "fit_ms": 1.6192060000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6837119999999994,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "student_covered": [
+          46,
+          47
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          49
+        ],
+        "evaluations": 310,
+        "failures": {},
+        "fit_ms": 1.6406219999999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6465819999999995,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "method": "balanced",
+    "rss": 3801088,
+    "cases": [
+      {
+        "balanced": 50,
+        "covered": [
+          46
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.41045800000000005,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7800830000000004,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "student_covered": [
+          46
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          42
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.36846200000000007,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.662457,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "student_covered": [
+          43
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 491,
+        "failures": {},
+        "fit_ms": 0.7277080000000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.90692,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "student_covered": [
+          48,
+          50
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 685,
+        "failures": {},
+        "fit_ms": 0.7461740000000003,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8952939999999997,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9476699999999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.0079560000000005,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          49
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.8991199999999996,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9518319999999993,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 269,
+        "failures": {},
+        "fit_ms": 1.6279160000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.665165,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "student_covered": [
+          46,
+          47
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          49
+        ],
+        "evaluations": 310,
+        "failures": {},
+        "fit_ms": 1.6128310000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6312119999999997,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      }
+    ]
+  },
+  {
+    "trial": 3,
+    "method": "base",
+    "rss": 3866624,
+    "cases": [
+      {
+        "covered": [
+          46
+        ],
+        "evaluations": 1876,
+        "failures": {},
+        "fit_ms": 8.516373,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7305860000000004,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          42
+        ],
+        "evaluations": 11524,
+        "failures": {},
+        "fit_ms": 43.989418999999984,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.5945,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 6059,
+        "failures": {},
+        "fit_ms": 45.178754000000005,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8701290000000002,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 21044,
+        "failures": {},
+        "fit_ms": 151.780625,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.842792,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48
+        ],
+        "evaluations": 1727,
+        "failures": {},
+        "fit_ms": 23.444126,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9833339999999995,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          49
+        ],
+        "evaluations": 3418,
+        "failures": {},
+        "fit_ms": 46.117960000000004,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9316649999999997,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 6208,
+        "failures": {},
+        "fit_ms": 151.46741500000005,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.655038,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 25952,
+        "failures": {
+          "NonConvergence": 1
+        },
+        "fit_ms": 625.6445839999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6308760000000007,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "subjects": 30,
+        "successes": 49
+      }
+    ]
+  },
+  {
+    "trial": 4,
+    "method": "base",
+    "rss": 3833856,
+    "cases": [
+      {
+        "covered": [
+          46
+        ],
+        "evaluations": 1876,
+        "failures": {},
+        "fit_ms": 8.574375,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7433740000000001,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          42
+        ],
+        "evaluations": 11524,
+        "failures": {},
+        "fit_ms": 43.922709,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.5847110000000002,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 6059,
+        "failures": {},
+        "fit_ms": 44.93866600000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8511650000000003,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 21044,
+        "failures": {},
+        "fit_ms": 155.009291,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8425419999999999,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48
+        ],
+        "evaluations": 1727,
+        "failures": {},
+        "fit_ms": 23.584706999999995,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9477940000000002,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          49
+        ],
+        "evaluations": 3418,
+        "failures": {},
+        "fit_ms": 46.33803999999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9194219999999997,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 6208,
+        "failures": {},
+        "fit_ms": 151.39512399999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.608539999999999,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 25952,
+        "failures": {
+          "NonConvergence": 1
+        },
+        "fit_ms": 626.53246,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6774180000000003,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "subjects": 30,
+        "successes": 49
+      }
+    ]
+  },
+  {
+    "trial": 4,
+    "method": "balanced",
+    "rss": 3784704,
+    "cases": [
+      {
+        "balanced": 50,
+        "covered": [
+          46
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.43083399999999994,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7997100000000001,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "student_covered": [
+          46
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          42
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.3780440000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.6779109999999999,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "student_covered": [
+          43
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 491,
+        "failures": {},
+        "fit_ms": 0.7485010000000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.9290419999999999,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "student_covered": [
+          48,
+          50
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 685,
+        "failures": {},
+        "fit_ms": 0.7454150000000003,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.9021659999999999,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9204130000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.025078,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          49
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.8817459999999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9647469999999998,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 269,
+        "failures": {},
+        "fit_ms": 1.6295850000000003,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.672254000000001,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "student_covered": [
+          46,
+          47
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          49
+        ],
+        "evaluations": 310,
+        "failures": {},
+        "fit_ms": 1.628002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6444560000000004,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      }
+    ]
+  },
+  {
+    "trial": 5,
+    "method": "balanced",
+    "rss": 3751936,
+    "cases": [
+      {
+        "balanced": 50,
+        "covered": [
+          46
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.41920800000000014,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7716659999999999,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "student_covered": [
+          46
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          42
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.374377,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.6677480000000002,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "student_covered": [
+          43
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 491,
+        "failures": {},
+        "fit_ms": 0.7257030000000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.906999,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "student_covered": [
+          48,
+          50
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 685,
+        "failures": {},
+        "fit_ms": 0.7436240000000001,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8967529999999999,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9402519999999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 2.0058319999999994,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          49
+        ],
+        "evaluations": 100,
+        "failures": {},
+        "fit_ms": 0.9053379999999996,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9689559999999997,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "student_covered": [
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 269,
+        "failures": {},
+        "fit_ms": 1.6208339999999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.655252,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "student_covered": [
+          46,
+          47
+        ],
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "balanced": 50,
+        "covered": [
+          48,
+          49
+        ],
+        "evaluations": 310,
+        "failures": {},
+        "fit_ms": 1.6143359999999998,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6220870000000014,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "student_covered": [
+          48,
+          49
+        ],
+        "subjects": 30,
+        "successes": 50
+      }
+    ]
+  },
+  {
+    "trial": 5,
+    "method": "base",
+    "rss": 3817472,
+    "cases": [
+      {
+        "covered": [
+          46
+        ],
+        "evaluations": 1876,
+        "failures": {},
+        "fit_ms": 8.564376,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.7262920000000003,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 94017,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          42
+        ],
+        "evaluations": 11524,
+        "failures": {},
+        "fit_ms": 44.566833,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 1,
+        "prepare_ms": 0.596674,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 94018,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48,
+          48
+        ],
+        "evaluations": 6059,
+        "failures": {},
+        "fit_ms": 45.880252,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8677089999999997,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 94019,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          45
+        ],
+        "evaluations": 21044,
+        "failures": {},
+        "fit_ms": 153.341002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 24,
+        "p": 2,
+        "prepare_ms": 0.8509169999999997,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 94020,
+        "subjects": 8,
+        "successes": 50
+      },
+      {
+        "covered": [
+          48
+        ],
+        "evaluations": 1727,
+        "failures": {},
+        "fit_ms": 23.005704999999992,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.9094630000000006,
+        "replicates": 50,
+        "scenario": "ri_boundary",
+        "seed": 96217,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          49
+        ],
+        "evaluations": 3418,
+        "failures": {},
+        "fit_ms": 45.40708599999999,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 1,
+        "prepare_ms": 1.902127,
+        "replicates": 50,
+        "scenario": "ri_interior",
+        "seed": 96218,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 6208,
+        "failures": {},
+        "fit_ms": 150.47220800000002,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.6490809999999994,
+        "replicates": 50,
+        "scenario": "slope_boundary",
+        "seed": 96219,
+        "subjects": 30,
+        "successes": 50
+      },
+      {
+        "covered": [
+          47,
+          48
+        ],
+        "evaluations": 25952,
+        "failures": {
+          "NonConvergence": 1
+        },
+        "fit_ms": 628.371171,
+        "kind": "repeated_calibration",
+        "likelihood": "REML",
+        "normal_plugin": true,
+        "observations": 90,
+        "p": 2,
+        "prepare_ms": 2.7399630000000004,
+        "replicates": 50,
+        "scenario": "slope_interior",
+        "seed": 96220,
+        "subjects": 30,
+        "successes": 49
+      }
+    ]
+  }
+]

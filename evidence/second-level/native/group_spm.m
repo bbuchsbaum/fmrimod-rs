@@ -1,0 +1,24 @@
+% SPM26 ordinary second-level summary-statistic GLM. No group pooling.
+addpath(getenv('SPM_DIR'));
+spm('defaults','FMRI');
+spm_get_defaults('cmdline',true);
+assert(strcmp(spm('ver'),'SPM26'));
+X=load('x.txt');
+[n,p]=size(X);
+S.swd=fullfile(pwd(),'spm');
+mkdir(S.swd);
+S.xY.VY=spm_vol(fullfile(pwd(),'cope.nii'));
+S.xX.X=X;
+S.xX.iB=[];
+S.xX.iG=[];
+S.xX.iH=1;
+S.xX.iC=2:p;
+S.xX.name=arrayfun(@(i) sprintf('x%d',i),1:p,'UniformOutput',false);
+S.xX.K=1;
+S.xM=struct('T',[],'TH',-Inf(n,1),'I',0,'VM',spm_vol(fullfile(pwd(),'mask.nii')));
+c=load('c.txt');
+S=spm_spm(S);
+S.xCon=spm_FcUtil('Set','target','T','c',c(:),S.xX.xKXs);
+S=spm_contrasts(S,1);
+df=S.xX.erdf;
+save('-ascii',fullfile(S.swd,'df.txt'),'df');

@@ -143,7 +143,7 @@ def spm(folder, mask):
     return b, t, 2 * stats.t.sf(abs(t), df)
 
 
-def flame(folder, mask, mode):
+def flame(folder, mask, mode, *, outliers=False):
     if mode not in {"flame1", "flame12"}:
         raise ValueError(mode)
     run(
@@ -161,13 +161,14 @@ def flame(folder, mask, mode):
             "--runmode=" + mode,
             "--seed=16483",
             "--sdof=-1",
+            *(["--inferoutliers"] if outliers else []),
         ],
     )
     b, z = [read(folder, f"{mode}/{s}1.nii", mask) for s in ("cope", "zstat")]
     return b, z, 2 * stats.norm.sf(abs(z))
 
 
-def mema(folder, mask, design, ids, x):
+def mema(folder, mask, design, ids, x, *, outliers=False, jobs=1):
     raw = read(folder, "cope.nii", mask)
     t_input = read(folder, "t.nii", mask)
     if np.any(t_input == 0) or not np.allclose(
@@ -200,7 +201,8 @@ def mema(folder, mask, design, ids, x):
         "mask.nii",
         "-HKtest",
         "-jobs",
-        "1",
+        str(jobs),
+        *(["-model_outliers"] if outliers else []),
     ]
     groups = ["A", "B"] if design == "diff" else ["A"]
     if design == "diff":

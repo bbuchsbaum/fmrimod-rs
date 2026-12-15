@@ -1,0 +1,1 @@
+{"actor":"codex-second-level","entity":"bd-01M9WFMN7NDWT3YRB2320NTFVJ","kind":"reserve_open","mode":"exclusive","op":"20261215T091432.825852Z-p52391-c0000-rb2b8-h657dcd","paths":["crates/fmri-group/src/lib.rs","crates/fmri-group/src/participant_mean.rs"],"reservation_id":"rv-01M9WFPTZSZJJXSA6PK4YEJW2M","ts":"2026-12-15T09:14:32.825852Z","ttl_s":3600,"v":2}

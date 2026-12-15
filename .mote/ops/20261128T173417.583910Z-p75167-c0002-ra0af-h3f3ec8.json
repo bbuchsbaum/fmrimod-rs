@@ -1,0 +1,1 @@
+{"actor":"codex-noise-extensions","entity":"bd-01M61EF807E4TFZ2VK99PA910G","kind":"note","note_kind":"progress","op":"20261128T173417.583910Z-p75167-c0002-ra0af-h3f3ec8","text":"Fix the full-grid feasible GLS rank mismatch reproduced in the AR audit for both public estimators.","ts":"2026-11-28T17:34:17.583910Z","v":1}

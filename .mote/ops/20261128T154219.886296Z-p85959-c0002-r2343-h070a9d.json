@@ -1,0 +1,1 @@
+{"actor":"codex-noise-extensions","entity":"bd-01M61EF8FANAG70JQ3TTMKEF6H","kind":"note","note_kind":"progress","op":"20261128T154219.886296Z-p85959-c0002-r2343-h070a9d","text":"Prevent signed events before a sampled neural-input window from being moved to its first bin.","ts":"2026-11-28T15:42:19.886296Z","v":1}

@@ -1,0 +1,1 @@
+{"actor":"codex-afni-reml","entity":"bd-01M8HVRD6ECESREDNZGYJQF4WE","kind":"reserve_open","mode":"exclusive","op":"20261128T211827.411344Z-p90567-c0000-r296d-hcddd3c","paths":["crates/fmri-reg/src/reml_band.rs","crates/fmrimod/src/reml.rs","crates/fmrimod/src/lib.rs"],"reservation_id":"rv-01M8J0C4JKTMH784BGC5XTADCF","ts":"2026-11-28T21:18:27.411344Z","ttl_s":3600,"v":2}

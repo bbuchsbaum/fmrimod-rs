@@ -1,4 +1,6 @@
-"""Audit the post-lock lint-only loop and optionally refit all frozen draws."""
+"""Reconstruct locked SL1 inputs and optionally refit all frozen draws."""
+
+import subprocess
 from pathlib import Path
 import hashlib
 import json
@@ -14,12 +16,37 @@ NEW = b"""            for (offset, &reset) in self.resets[start..start + len].it
                 if reset {"""
 
 
+def sl1_sources():
+    # Reconstruct the two original files without modifying the checkout.
+    # The patch only applies to the exact reviewed SL2 versions. Hash each
+    # reconstructed file against the original SL1 manifest below.
+    names = ("crates/fmri-group/src/lib.rs", "crates/fmri-group/src/meta_regression.rs")
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in names:
+            out = Path(tmp) / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(Path(name).read_bytes())
+        subprocess.run(
+            [
+                "git",
+                "apply",
+                "--reverse",
+                "--unidiff-zero",
+                HERE / "sl2/baseline.patch",
+            ],
+            cwd=tmp,
+            check=True,
+        )
+        return {name: (Path(tmp) / name).read_bytes() for name in names}
+
+
 def check_sources():
     checked = 0
+    originals = sl1_sources()
     manifest = HERE / "qualification/SHA256SUMS"
     for line in manifest.read_text().splitlines():
         expected, name = line.split("  ", 1)
-        data = Path(name).read_bytes()
+        data = originals.pop(name) if name in originals else Path(name).read_bytes()
         if name == NAME:
             if data.count(NEW) != 1:
                 raise ValueError("unexpected AR reset loop")
@@ -29,9 +56,9 @@ def check_sources():
             checked += 1
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(name)
-    if checked != 1:
-        raise ValueError("missing AR source in manifest")
-    print("PASS complete SL1 source lock with one verified reset-loop substitution")
+    if originals or checked != 1:
+        raise ValueError("missing restored source in manifest")
+    print("PASS complete SL1 source lock after AR and SL2 reconstruction")
 
 
 def refit():

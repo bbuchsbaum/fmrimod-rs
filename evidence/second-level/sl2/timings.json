@@ -1,0 +1,900 @@
+{
+  "inputs": {
+    "t.nii": "b8e18d23925790ba4c40d9424a51906415deb5fde0380d6f38388b67bba702b2",
+    "design.con": "e9d77549f9ea7f11c20bd21c8022039982d876bc096d988a6a043d8d4e23905f",
+    "design.grp": "0739fba6b30c9d008f6ef6bbd8ff35d70267a59e7808236b38119cbe63e1b4d3",
+    "mask.nii": "65ba7b4b9555f8a99a89440add9c95c64f3d91b4524541d4c97ac960049d1f29",
+    "varcope.nii": "7998ada5fba91b5eb98252a6e42dad7a761989edac49fcc31219e5c8a993966d",
+    "design.mat": "ec639e20e3b3da8860e3ea46648eda31cfb8d72c9f92a6080bd532abf3c7a5b1",
+    "x.txt": "169ffa675f07617ebf44ff7a2549105ba0e6ab371d36db2058fb9c1c06ea5ab2",
+    "c.txt": "88fb1949a818a3ac0a5721e13e120088287f89eeaeff214e69a16587b6b159b9",
+    "ids.txt": "ffb71fbaf43ba71a82f414c142f79b6b2a402d1e18d2c21f3a7f203b58f2ae70",
+    "cope.nii": "45509d556e73b3a78a481135d19d70c848e6c41dd7f197a0b34406fad43c9172"
+  },
+  "pins": {
+    "3dMEMA": "d731acd0cb1d82450c29d86beac4efd58a2a79e954ccd63f1fd9db2e185fac47",
+    "3dMEMA.R": "b2ae6ee5f8bd5156d499bbc4603e33eafb34614f49f83178941e3a129a3b2f0b",
+    "3dinfo": "51ff2689fe8b5253a2c33fc183e38eb6762ae9fccd1bac8770093f565d4391a4",
+    "3dnewid": "c6160b07aff5de476a2076f375b265df7084e13031fe0bf99d30416db7d34592",
+    "@GetAfniOrient": "ecdc44052019e52e255abd8934e205f37ef592c9bd052c5b0a05d34d30122609",
+    "@global_parse": "bece8e687a1da6759edc6ca67ded9805d28c9307a6b2fcf3c47217a748f4e28a",
+    "AFNIio.R": "798b2f74fd4c084f0d9e3438a03515b8fc1c883424bada022eb8a6c909c2aa62",
+    "R_io.so": "09e3b2e6db76d9eb0a1fa4352c649234822ce67ee629ab0bdfb96c26f9c3873c",
+    "flameo": "e96fb468f3e9b02ef2b4df9a5602dd94bbfe1e2c87b63b212944876fa79b36fa",
+    "spm_spm.m": "a875f92603f4d72ec2593c7eae9cc08fc15333908e421496a87fd4e0641c9479",
+    "spm_contrasts.m": "51912d5f02f0c9b417cfd2630f58068adf66ea6de9fc50c9f8b77a38a46cc8e3",
+    "spm_SpUtil.m": "429bc0e6a73ff161c1912c3adf85746e954e623efe9f840874a7bcca144dc010",
+    "spm_sp.m": "1e24912d14ff9c6a2e92ca7a0d648cfb9ea1ffdf0d43111ee9f972e65d760f8e",
+    "spm_FcUtil.m": "54be385c5be96911a19aabac1fcb2ca1fd861afb937c574bdd6e803e159c4671",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "nibabel": "5.5.0",
+    "octave": "GNU Octave (aarch64-apple-darwin23.6.0) version 11.1.0",
+    "R": "R version 4.5.1 (2025-06-13)"
+  },
+  "binaries": {
+    "baseline": "4862fc332fd40d6835dc926ad2ad1159c26032eac31b57ab7bea7b146b2b6553",
+    "rust": "36f78f4c18180b67ec45ada65b7340a356b8a19d3916f6d9d18e73f0ecb7adee",
+    "ols": "f60f526e67aef955e6f04203754d22a73d178c4541c4c38f1ee9018588af113c"
+  },
+  "runs": [
+    {
+      "baseline": {
+        "wall": 5.398998834192753,
+        "rss": 975175680,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.176616833,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.6667612919118255,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.270514874951914,
+        "rss": 975978496,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.286351875,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.539826750056818,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 1.3295199580024928,
+        "rss": 645021696,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.597905500093475,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 5.150058291852474,
+        "rss": 1162969088,
+        "threads": 6,
+        "processes": 3,
+        "snow": 0,
+        "programs": [
+          "bash",
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 4.442543999990448,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      }
+    },
+    {
+      "rust": {
+        "wall": 4.1815846669487655,
+        "rss": 975421440,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.23829975,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.473756624851376,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 1.038513750070706,
+        "rss": 644759552,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.30056045902892947,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 4.703102333005518,
+        "rss": 1166409728,
+        "threads": 6,
+        "processes": 3,
+        "snow": 0,
+        "programs": [
+          "bash",
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 3.992627458181232,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      },
+      "baseline": {
+        "wall": 5.1720174581278116,
+        "rss": 975126528,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.239816666,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.4729299591854215,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      }
+    },
+    {
+      "ols": {
+        "wall": 1.0178175000473857,
+        "rss": 645677056,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.29182883305475116,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 4.97896970808506,
+        "rss": 1165066240,
+        "threads": 5,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 4.2709134160541,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      },
+      "baseline": {
+        "wall": 5.314869666937739,
+        "rss": 975732736,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.193513708,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.553037417121232,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.198370249941945,
+        "rss": 975454208,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.211627375,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.4651276250369847,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      }
+    },
+    {
+      "spm": {
+        "wall": 4.639691041084006,
+        "rss": 1166114816,
+        "threads": 5,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 3.9787304589990526,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      },
+      "baseline": {
+        "wall": 5.203361249994487,
+        "rss": 975273984,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.247226833,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.509479457978159,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.138619666919112,
+        "rss": 976601088,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.201774917,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.4333304578904063,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 0.9353160839527845,
+        "rss": 642088960,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.2840858749113977,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      }
+    },
+    {
+      "baseline": {
+        "wall": 5.14680933393538,
+        "rss": 974995456,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.271224042,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.493614082923159,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.190246375044808,
+        "rss": 976896000,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.24016775,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.479543791152537,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 1.0509563749656081,
+        "rss": 645267456,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.32714291708543897,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 4.665842999937013,
+        "rss": 1167081472,
+        "threads": 6,
+        "processes": 3,
+        "snow": 0,
+        "programs": [
+          "bash",
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 3.9753336671274155,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      }
+    },
+    {
+      "rust": {
+        "wall": 4.168265749933198,
+        "rss": 976568320,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.2304114999999998,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.4646345840301365,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 0.9496287079527974,
+        "rss": 645316608,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.2817622919101268,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 4.5830796249210835,
+        "rss": 1164115968,
+        "threads": 6,
+        "processes": 3,
+        "snow": 0,
+        "programs": [
+          "octave-cli-11.1.",
+          "python3.12",
+          "xattr"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 3.933303124969825,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      },
+      "baseline": {
+        "wall": 5.264933333033696,
+        "rss": 972603392,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.3621208750000005,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.603253250010312,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      }
+    },
+    {
+      "ols": {
+        "wall": 1.0414201251696795,
+        "rss": 646152192,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.2981582919601351,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 4.396873167017475,
+        "rss": 1166278656,
+        "threads": 6,
+        "processes": 3,
+        "snow": 0,
+        "programs": [
+          "octave-cli-11.1.",
+          "python3.12",
+          "xattr"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 3.695380999939516,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      },
+      "baseline": {
+        "wall": 5.107108833035454,
+        "rss": 974979072,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.209625125,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.43412150000222,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.0929900840856135,
+        "rss": 975765504,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.219815042,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.4334198751021177,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      }
+    },
+    {
+      "spm": {
+        "wall": 4.645504374988377,
+        "rss": 1166475264,
+        "threads": 5,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 3.924898417200893,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      },
+      "baseline": {
+        "wall": 5.183378542074934,
+        "rss": 975142912,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.260491709,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.483703457983211,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.138026915956289,
+        "rss": 973422592,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.238598375,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.469578290823847,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 1.0247452920302749,
+        "rss": 645513216,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.3007030840963125,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      }
+    },
+    {
+      "baseline": {
+        "wall": 5.220548541052267,
+        "rss": 975831040,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 4.234107083,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 4.482054666848853,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "rust": {
+        "wall": 4.477962957927957,
+        "rss": 956563456,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "python3.12",
+          "second_level_images"
+        ],
+        "evaluations": 1438314,
+        "fit_and_emit": 3.314605292,
+        "numeric": 13884128,
+        "workers": 1,
+        "args": [
+          "second_level_images",
+          "PM",
+          "100",
+          "200000",
+          "1",
+          "3"
+        ],
+        "seconds": 3.702810083050281,
+        "output": "c5ea4219fd92c005e8c8709cb7d426833538ef64c28b5ddaf9d25a8516d76155"
+      },
+      "ols": {
+        "wall": 1.0243127499707043,
+        "rss": 646430720,
+        "threads": 2,
+        "processes": 2,
+        "snow": 0,
+        "programs": [
+          "participant_ols",
+          "python3.12"
+        ],
+        "seconds": 0.3014680000487715,
+        "workers": 1,
+        "args": [
+          "participant_ols",
+          "100",
+          "200000",
+          "3"
+        ],
+        "output": "7157ce8815b6bebdd1e5637c951272bf9fbc83f122ec9499573e8fcf690a05f7"
+      },
+      "spm": {
+        "wall": 5.228219709126279,
+        "rss": 1047150592,
+        "threads": 6,
+        "processes": 3,
+        "snow": 0,
+        "programs": [
+          "hostname",
+          "octave-cli-11.1.",
+          "python3.12"
+        ],
+        "args": [
+          "octave-cli",
+          "-qf",
+          "group_spm.m"
+        ],
+        "seconds": 4.524974541040137,
+        "workers": 1,
+        "output": "fe325bda4e5b3cef6beb7a145b929c536fe66392538d610af3fe6a8a73dde45c"
+      }
+    }
+  ],
+  "ols_max_abs": [
+    1.4901161193847656e-08,
+    4.76837158203125e-07,
+    5.960464477539063e-08
+  ],
+  "seconds": {
+    "baseline": 4.488658770453185,
+    "rust": 3.467352957930416,
+    "ols": 0.2993593754945323,
+    "spm": 3.977032063063234,
+    "paired": {
+      "baseline/rust": 1.2918748797779798,
+      "spm/rust": 1.1459279135860734,
+      "spm/ols": 13.621795849351304
+    }
+  },
+  "wall": {
+    "baseline": 5.19336989603471,
+    "rust": 4.174925208440982,
+    "ols": 1.0245290210004896,
+    "spm": 4.655673687462695,
+    "paired": {
+      "baseline/rust": 1.2501952231709637,
+      "spm/rust": 1.1218548221260278,
+      "spm/ols": 4.679753238940039
+    }
+  },
+  "rss": {
+    "baseline": 975134720.0,
+    "rust": 975609856.0,
+    "ols": 645414912.0,
+    "spm": 1166196736.0
+  }
+}

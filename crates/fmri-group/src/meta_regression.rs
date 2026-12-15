@@ -1049,18 +1049,16 @@ impl WeightedFit {
         self.scalar_sum = None;
         let n = rows.len();
         let p = d.columns.len();
-        let variance_scale = v.iter().map(|v| v + tau).fold(f64::INFINITY, f64::min);
-        if variance_scale <= 0.
-            || !variance_scale.is_finite()
-            || v.iter().any(|v| !(v + tau).is_finite())
-        {
+        let variance_scale = v.iter().copied().fold(f64::INFINITY, f64::min) + tau;
+        if variance_scale <= 0. || !variance_scale.is_finite() {
             return Err(MetaStatus::NumericalFailure);
         }
         self.weights.clear();
         self.weights
             .extend(v.iter().map(|v| variance_scale / (v + tau)));
         let weights = &self.weights;
-        if weights.iter().any(|&w| w < f64::MIN_POSITIVE) {
+        if weights.iter().any(|&w| !w.is_normal() || w <= 0.) {
+            // This also catches overflow of v + tau (zero weight).
             // Subnormal normalized weights have insufficient relative precision for
             // this QR path's residual/complement calculations. Report unsupported
             // arithmetic instead of silently dropping or flooring an observation.
@@ -1077,23 +1075,31 @@ impl WeightedFit {
             self.design = DMatrix::zeros(n, p);
         }
         let a = &mut self.design;
-        for j in 0..p {
-            for i in 0..n {
-                a[(i, j)] = weights[i].sqrt() * d.values[(rows[i], j)];
-            }
+        // Reuse the coordinate buffer as sqrt(W) until projection. Materialize
+        // the scaled columns once for both QR and explicit residuals.
+        if self.coordinates.len() != n {
+            self.coordinates = DVector::zeros(n);
+        }
+        let roots = self.coordinates.as_mut_slice();
+        for (root, w) in roots.iter_mut().zip(weights) {
+            *root = w.sqrt();
         }
         self.column_scales.clear();
-        self.column_scales
-            .extend((0..p).map(|j| a.column(j).iter().map(|x| x.abs()).fold(0_f64, f64::max)));
-        let column_scales = &self.column_scales;
-        if column_scales.iter().any(|s| !s.is_finite() || *s <= 0.) {
-            return Err(MetaStatus::RankDeficient);
-        }
-        for j in 0..p {
-            for i in 0..n {
-                a[(i, j)] /= column_scales[j];
+        for (j, mut col) in a.column_iter_mut().enumerate() {
+            let mut maximum = 0_f64;
+            for ((value, &row), &root) in col.iter_mut().zip(rows).zip(roots.iter()) {
+                *value = root * d.values[(row, j)];
+                maximum = maximum.max(value.abs());
+            }
+            if !maximum.is_finite() || maximum <= 0. {
+                return Err(MetaStatus::RankDeficient);
+            }
+            self.column_scales.push(maximum);
+            for value in col.iter_mut() {
+                *value /= maximum;
             }
         }
+        let column_scales = &self.column_scales;
         self.qr = a.clone().col_piv_qr();
         let qr = &self.qr;
         self.r = qr.r();
@@ -1111,9 +1117,15 @@ impl WeightedFit {
             self.rhs = DVector::zeros(n);
         }
         let rhs = &mut self.rhs;
-        for i in 0..n {
-            rhs[i] = weights[i].sqrt() * ((y[i] - anchor) / response_scale);
-        }
+        self.standardized.clear();
+        let standardized = &mut self.standardized;
+        standardized.extend(
+            roots
+                .iter()
+                .zip(y)
+                .map(|(w, y)| w * ((y - anchor) / response_scale)),
+        );
+        rhs.as_mut_slice().copy_from_slice(standardized);
         qr.q_tr_mul(rhs);
         if self.gamma.len() != p {
             self.gamma = DVector::zeros(p);
@@ -1149,20 +1161,25 @@ impl WeightedFit {
             coefficients[j] += anchor / d.values[(rows[0], j)];
         }
         let multiplier = response_scale / variance_scale.sqrt();
-        self.standardized.clear();
-        let standardized = &mut self.standardized;
-        for i in 0..n {
-            let sw = weights[i].sqrt();
-            let predicted =
-                sum((0..p).map(|j| (sw * d.values[(rows[i], j)] / column_scales[j]) * gamma[j]));
-            standardized.push((sw * ((y[i] - anchor) / response_scale) - predicted) * multiplier);
+        // Preserve compensated summation order. A fixed-width loop lets
+        // the compiler unroll the common intercept + two-covariate design.
+        if p == 3 {
+            let (x, rest) = a.as_slice().split_at(n);
+            let (u, v) = rest.split_at(n);
+            let (b, c, d) = (gamma[0], gamma[1], gamma[2]);
+            for (((r, &xi), &ui), &vi) in standardized.iter_mut().zip(x).zip(u).zip(v) {
+                let predicted = sum([xi * b, ui * c, vi * d].into_iter());
+                *r = (*r - predicted) * multiplier;
+            }
+        } else {
+            for (i, r) in standardized.iter_mut().enumerate() {
+                let predicted = sum((0..p).map(|j| a[(i, j)] * gamma[j]));
+                *r = (*r - predicted) * multiplier;
+            }
         }
         // Project the explicit residual, rather than the original response, into QR
         // coordinates. This removes fitted-space coefficient-rounding contamination
         // without subtracting squared norms (important with high-leverage rows).
-        if self.coordinates.len() != n {
-            self.coordinates = DVector::zeros(n);
-        }
         let coordinates = &mut self.coordinates;
         coordinates.as_mut_slice().copy_from_slice(standardized);
         qr.q_tr_mul(coordinates);

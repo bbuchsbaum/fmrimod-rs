@@ -4,6 +4,17 @@ Mote: `bd-01M5YYH13D02EYKG9ZVJFN7NDE`. The five deliverables are:
 FE/DL regression, analytic-derivative PM, selectable normal/mKH inference,
 requested outputs, and independent numerical/performance qualification.
 
+## Choosing a population model
+
+The [SL1 decision table](../evidence/second-level/RESULTS.md) reports
+held-out results by design. For the tested 30-person population mean,
+choose Paule–Mandel with modified Knapp–Hartung when sampling variances
+are known. For the 20-df estimated variances or the tested censored
+AR(1) pipeline, choose REML with the same correction. The adjusted
+100-person test used Paule–Mandel. Evidence for eight participants and
+15 vs 15 was inconclusive. Do not choose a method by looking at each
+voxel's p-value. Precision tied to the true effect can bias the mean.
+
 ## Numerical contract
 
 One independent subject effect and genuine positive sampling variance per row.
@@ -11,7 +22,7 @@ Rows and contrasts bind to `GroupDesign`; missingness/minimum n are explicit.
 This API requires full column rank and n>p on the retained rows. It does not
 silently drop predictors. Legacy rank-aware group OLS and scalar FE/DL remain.
 
-Use column-scaled, column-pivoted QR of sqrt(W)X; numerical rank is based on
+For general designs use column-scaled, column-pivoted QR of sqrt(W)X. Numerical rank is based on
 relative R-diagonal magnitudes after scaling. Weights are feature-dependent.
 Reuse retained-row buffers and design metadata, never a factorization across unequal weights.
 Center responses when a nonzero constant design column permits it. Project explicit
@@ -82,6 +93,16 @@ cargo run -p fmri-group --example weighted_group
 It generates first-level contrasts, admits independent subjects, and requests PM
 with mKH intervals and joint covariance for an adjusted mean and a covariate slope.
 This is a usage example with synthetic data, not a scientific calibration exercise.
+
+Use `plan.fit_parallel(&cohort, workers, sink)` for independent feature
+blocks. It charges worker scratch before any reads and delivers blocks
+in order. Set a positive worker count and allow for worker stacks outside
+the numeric budget. The explicit shared-weight plan requires one worker.
+The receipt now records `workers`. Update downstream struct literals or
+exhaustive destructuring when migrating. Existing `fit` calls stay serial.
+A single constant column can use compensated weighted sums and its scalar
+triangular factor. Difficult weights return to pivoted QR. See the
+[profile and numerical safeguards](../evidence/second-level/parallel/README.md).
 
 The general prepared path reuses numeric buffers, but nalgebra still allocates each
 weighted QR. The later [portable execution tranche](GROUP_PORTABLE_EXECUTION.md)

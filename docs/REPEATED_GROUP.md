@@ -80,3 +80,18 @@ Before materializing a batch, call
 `RepeatedCohort::check_covariance_budget(&visit_counts, features, budget)`
 to check the dense covariance payload alone. Use separate allowances for
 working memory, effects, IDs and other metadata.
+
+## Interpreting the balanced test
+
+The [held-out study](../evidence/second-level/qualification/README.md)
+supported the intercept and time slope for 30 independent participants
+with three complete visits, the tested sampling covariance and Gaussian
+random effects. Require a successful REML fit before reporting the
+separate participant test under this policy. Use the returned participant
+SE and a t critical value with 29 df. The fitted covariance's normal
+interval answers a different uncertainty question. Do not stack visits
+as independent participants. Unequal visits require the general fit and
+have no corresponding interval recommendation here.
+
+For [example calls and migration](../evidence/second-level/RESULTS.md),
+note that downstream exhaustive diagnostics now include `balanced_solution`.

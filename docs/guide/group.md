@@ -34,6 +34,23 @@ within-person sampling covariance. The separate
 contract. Arbitrary correlated measurements are outside the scalar independent
 cohort profile used here.
 
+## Choosing a group fit
+
+For the tested 30-participant means, the held-out simulations supported
+Paule–Mandel with modified Knapp–Hartung for known sampling variances and
+REML with the same correction for variances estimated with 20 degrees of
+freedom. The adjusted 100-participant mean used Paule–Mandel. The tests
+with eight participants or two groups of 15 were inconclusive. Treat this
+guide's 12-participant fit as an example. When the underlying effect and
+its precision are related, weighting can bias a population mean.
+
+Use [fit_parallel](api/fmri_group/struct.PreparedMetaRegression.html#method.fit_parallel)
+to process feature blocks with a bounded worker count. Existing serial
+calls still work. For a complete common visit grid and common sampling
+covariance, inspect the requirements of the separate
+[participant t test](api/fmri_group/struct.PreparedRepeatedModel.html#method.balanced_student_t).
+The tested repeated models had 30 participants with three visits each.
+
 Next, [interpret the results and diagnose failures](interpret.md). For covariates,
 contrasts and heterogeneity policies, consult the
 [group API](api/fmri_group/index.html).

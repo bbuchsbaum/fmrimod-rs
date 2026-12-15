@@ -363,3 +363,36 @@ fn verified_source_detects_unchanged_header_with_replaced_values() {
     let error = reader.read(&selection, budget).unwrap_err();
     assert!(error.to_string().contains("content SHA-256 changed"));
 }
+
+#[test]
+fn typed_t_export_preserves_zero_and_marks_undefined_values() {
+    use fmri_data::write_nifti_t_map;
+    use nifti::{IntoNdArray, NiftiObject, ReaderOptions};
+
+    let directory = tempdir().unwrap();
+    let input = directory.path().join("input.nii");
+    fs::write(&input, fixture(2, 1, &[0; 8])).unwrap();
+    let space = source(&input);
+    let path = directory.path().join("t.nii.gz");
+    let values = [0.0, f64::NAN, -2.0];
+    for df in [0, 16_777_217] {
+        assert!(
+            write_nifti_t_map(&path, space.space(), &values, df, MemoryBudget::new(32)).is_err()
+        );
+        assert!(!path.exists());
+    }
+    assert!(write_nifti_t_map(&path, space.space(), &values, 18, MemoryBudget::new(31)).is_err());
+    assert!(!path.exists());
+
+    write_nifti_t_map(&path, space.space(), &values, 18, MemoryBudget::new(32)).unwrap();
+    let image = ReaderOptions::new().read_file(&path).unwrap();
+    let header = image.header();
+    assert_eq!((header.intent_code, header.intent_p1), (3, 18.0));
+    assert_eq!((header.intent_p2, header.intent_p3), (0.0, 0.0));
+    let observed = image.into_volume().into_ndarray::<f64>().unwrap();
+    assert_eq!(observed[[1, 1, 0]], 0.0);
+    assert_eq!(observed[[0, 1, 0]], -2.0);
+    assert!(observed[[0, 0, 0]].is_nan());
+    assert!(observed[[1, 0, 0]].is_nan());
+    assert!(write_nifti_t_map(&path, space.space(), &values, 18, MemoryBudget::new(32)).is_err());
+}

@@ -317,23 +317,9 @@ impl Default for FormulaContext {
     }
 }
 
-/// Validate onset times
+/// Validate finite, signed onset times.
 pub fn validate_onsets(onsets: Vec<f64>) -> Result<OnsetArray, ValidationError> {
-    if onsets.is_empty() {
-        return Err(ValidationError::EmptyArray);
-    }
-
-    let array = Array1::from_vec(onsets);
-
-    if array.iter().any(|&x| x < 0.0) {
-        return Err(ValidationError::NegativeValues);
-    }
-
-    if array.iter().any(|&x| !x.is_finite()) {
-        return Err(ValidationError::NonFiniteValues);
-    }
-
-    Ok(array)
+    crate::utils::validation::validate_onsets(onsets)
 }
 
 /// Validate durations
@@ -391,12 +377,7 @@ mod tests {
             Err(ValidationError::EmptyArray)
         ));
 
-        // Negative onsets
-        let onsets = vec![0.0, -1.0, 2.0];
-        assert!(matches!(
-            validate_onsets(onsets),
-            Err(ValidationError::NegativeValues)
-        ));
+        assert_eq!(validate_onsets(vec![0.0, -1.0, 2.0]).unwrap()[1], -1.0);
 
         // Non-finite onsets
         let onsets = vec![0.0, f64::NAN, 2.0];

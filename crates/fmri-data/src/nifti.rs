@@ -305,10 +305,46 @@ pub fn write_nifti_map(
     fill: f64,
     budget: MemoryBudget,
 ) -> Result<()> {
+    write_nifti_scalar(path.as_ref(), space, values, fill, budget, None)
+}
+
+/// Write a scalar Student's t map. Unsupported voxels are NaN. Values may
+/// also contain NaN for undefined statistics within the analysis support.
+pub fn write_nifti_t_map(
+    path: impl AsRef<std::path::Path>,
+    space: &VolumeSpace,
+    values: &[f64],
+    residual_df: usize,
+    budget: MemoryBudget,
+) -> Result<()> {
+    let df = residual_df as f32;
+    // NIfTI-1 stores intent parameters as single-precision floats.
+    if residual_df == 0 || (df as u128) != residual_df as u128 {
+        return Err(invalid(
+            "NIfTI t degrees of freedom",
+            "requires a positive exactly representable value",
+        ));
+    }
+    if values.iter().any(|v| v.is_infinite()) {
+        return Err(invalid(
+            "NIfTI t statistic",
+            "expected finite values or NaN",
+        ));
+    }
+    write_nifti_scalar(path.as_ref(), space, values, f64::NAN, budget, Some(df))
+}
+
+fn write_nifti_scalar(
+    path: &std::path::Path,
+    space: &VolumeSpace,
+    values: &[f64],
+    fill: f64,
+    budget: MemoryBudget,
+    t_df: Option<f32>,
+) -> Result<()> {
     use ndarray::{Array3, ShapeBuilder};
     use nifti::writer::WriterOptions;
 
-    let path = path.as_ref();
     let name = path
         .file_name()
         .and_then(|x| x.to_str())
@@ -353,6 +389,8 @@ pub fn write_nifti_map(
     let array = Array3::from_shape_vec((x, y, z).f(), dense)
         .map_err(|_| invalid("NIfTI output", "invalid volume shape"))?;
     let header = NiftiHeader {
+        intent_code: t_df.map_or(0, |_| nifti::Intent::Ttest as i16),
+        intent_p1: t_df.unwrap_or_default(),
         sform_code: 2,
         qform_code: 0,
         xyzt_units: Unit::Mm as u8,

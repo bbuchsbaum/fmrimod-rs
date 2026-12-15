@@ -218,6 +218,35 @@ The regression-level `RetainedFit` carries an opaque exact-model identity, so
 `PreparedOutputs::summarize_retained` cannot combine it with another model. This
 is an in-process cache, not a serialized or cross-session compatibility promise.
 
+## Design checks and scalar contrast maps
+
+Call `ModelSpec::inspect_design` with an `EstimandSet` and a memory budget to
+inspect a model before reading voxel data. It reports numerical rank, residual
+degrees of freedom, and one variance factor per estimable contrast. A missing
+factor identifies a contrast outside the numerical row space. For specified
+covariance the check uses the fit's whitening and retained acquisition rows.
+For estimated AR it reports provisional factors for the unwhitened design.
+
+Request marginal or joint uncertainty and call `SubjectOutput::t_contrast_map`
+with a contrast ID. It uses the same output path for fresh and retained fits.
+The resulting `TContrastMap` pairs effect, contrast variance, and an optional
+t statistic in feature order, with design column identities, weights, and a
+fit receipt. Uncertainty for estimated AR remains conditional on the fitted
+whitening. A voxel with exactly zero residual variance retains its effect
+and zero variance, with an undefined t statistic. For joint F tests at the
+regression level, `FitView::f_contrast_map` carries the statistic validity and
+both degrees of freedom.
+
+With the `nifti` feature, `TContrastMap::write_nifti` writes the effect,
+variance, statistic, analysis support, or statistic validity as a separate
+layer. The statistic uses NIfTI t intent and residual degrees of freedom.
+Unsupported voxels and undefined t values are NaN in the statistic layer.
+Use the two masks to distinguish excluded voxels from undefined statistics
+inside the analysis support. The two budgets cover the owned map samples and
+the export workspace respectively. Reserve both when the map and writer are
+active together. The standalone replay in `evidence/first-level-maps/` covers
+independent readback and retained-fit verification.
+
 ## Larger workload qualification
 
 The example accepts `COHORT_BUDGET_MIB` (default 1024), `COHORT_LOAD_WORKERS`

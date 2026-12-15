@@ -287,7 +287,9 @@ fn resident_updates_reuse_exact_models_and_preserve_failed_updates() {
 #[test]
 fn file_fallback_budgets_match_executor_and_low_level_outputs() {
     let (_fixture, sources) = fixture();
-    let req = requests(&sources, 1., true);
+    let mut req = requests(&sources, 1., true);
+    // Estimated AR must honor the same rank tolerance as SubjectSession.
+    req[0].model.tolerance = 1e-8;
     let one = ExecutionPolicy {
         workers: 1,
         block_features: 16,

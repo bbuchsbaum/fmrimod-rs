@@ -81,7 +81,7 @@ def prepare(raw, stage):
     print(f"prepared {len(subjects)} subjects and {len(support)} shared voxels")
 
 
-def independent_fit(image, spec, support):
+def independent_fit(image, spec, support, contrast=None):
     n = image.shape[3]
     scan = np.arange(n)[:, None] * spec["tr"]
     onsets, labels = zip(*spec["events"])
@@ -98,7 +98,8 @@ def independent_fit(image, spec, support):
     chol = np.linalg.cholesky(cov)
     wx = np.linalg.solve(chol, x[rows])
     q, r = np.linalg.qr(wx)
-    contrast = np.array([0., -1., 1., 0., 0., 0., 0., 0., 0., 0.])
+    if contrast is None:
+        contrast = np.array([0., -1., 1., 0., 0., 0., 0., 0., 0., 0.])
     direction = np.linalg.solve(r.T, contrast)
     geometry = direction @ direction
     df = len(rows) - x.shape[1]

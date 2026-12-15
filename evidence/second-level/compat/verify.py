@@ -17,13 +17,27 @@ NEW = b"""            for (offset, &reset) in self.resets[start..start + len].it
 
 
 def sl1_sources():
-    # Reconstruct the original group files without modifying the checkout.
-    # Reverse the SL2 and module-repairs changes separately. Hash each
+    # Reconstruct the original group and first-level files without modifying the checkout.
+    # Reverse the SL2, module-repairs and GLM changes separately. Hash each
     # reconstructed file against the original SL1 manifest below.
     names = (
         "crates/fmri-group/src/lib.rs",
         "crates/fmri-group/src/meta_regression.rs",
         "crates/fmri-group/src/resampling.rs",
+        "crates/fmri-noise/src/ar.rs",
+        "crates/fmri-noise/src/correction.rs",
+        "crates/fmri-noise/src/extensions.rs",
+        "crates/fmri-noise/src/lib.rs",
+        "crates/fmri-noise/src/selected.rs",
+        "crates/fmri-noise/src/selected_estimation.rs",
+        "crates/fmri-noise/src/stationary_arma.rs",
+        "crates/fmri-reg/src/backend.rs",
+        "crates/fmri-reg/src/finite.rs",
+        "crates/fmri-reg/src/lib.rs",
+        "crates/fmri-reg/src/output.rs",
+        "crates/fmri-reg/src/reml.rs",
+        "crates/fmri-reg/src/reml_band.rs",
+        "crates/fmri-reg/src/selected_estimation.rs",
     )
     with tempfile.TemporaryDirectory() as tmp:
         for name in names:
@@ -38,6 +52,7 @@ def sl1_sources():
                 "--unidiff-zero",
                 HERE / "sl2/baseline.patch",
                 HERE / "compat/module-repairs.patch",
+                HERE / "compat/glm.patch",
             ],
             cwd=tmp,
             check=True,
@@ -63,15 +78,16 @@ def check_sources():
             raise ValueError(name)
     if originals or checked != 1:
         raise ValueError("missing restored source in manifest")
-    print("PASS complete SL1 source lock after AR, SL2 and module-repairs reconstruction")
+    print("PASS complete SL1 source lock after AR, SL2, module-repairs and GLM reconstruction")
 
 
-def refit():
+def refit(*, compare_glm=False):
     import numpy as np
     import run
 
     original = run.ROOT / "evaluation"
     count = 0
+    differences = {}
     for cell in run.PRIMARY + run.STRESS:
         n = 10000 if cell in run.PRIMARY else 1000
         for arm in run.ARMS:
@@ -93,21 +109,31 @@ def refit():
 
                             if discrete(a[field]) != discrete(b[field]):
                                 raise ValueError((name, field))
+                        elif compare_glm and cell in ("ar30", "ar95") and field == "ar":
+                            # Pre-conversion, double precision first-level estimates.
+                            # Keep exact checks for all group inputs, fits and failures.
+                            new, old = a[field], b[field]
+                            np.testing.assert_allclose(
+                                new, old, rtol=0, atol=1e-12, strict=True
+                            )
+                            differences[name] = float(np.nanmax(np.abs(new - old)))
                         else:
                             np.testing.assert_array_equal(
                                 a[field], b[field], strict=True
                             )
             count += n
-    print(
-        "PASS",
-        count,
-        "cohort draws with identical inputs and delivered numerical results",
-    )
+    if compare_glm:
+        if len(differences) != 2 * len(run.ARMS):
+            raise ValueError("incomplete first-level comparison")
+        print("Maximum first-level absolute errors", differences)
+    print("PASS", count, "cohort draws with identical group inputs and results")
 
 
 if __name__ == "__main__":
     check_sources()
     if sys.argv[1:] == ["--refit"]:
         refit()
+    elif sys.argv[1:] == ["--compare-glm"]:
+        refit(compare_glm=True)
     elif sys.argv[1:]:
-        raise SystemExit("expected --refit or no arguments")
+        raise SystemExit("expected --refit, --compare-glm or no arguments")

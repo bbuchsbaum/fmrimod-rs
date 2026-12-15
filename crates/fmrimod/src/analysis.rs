@@ -827,7 +827,7 @@ fn compile(sources: &[NiftiSubject], requests: Vec<SubjectRequest>) -> Result<Co
                 "consumer subject/model binding mismatch",
             ));
         }
-        validate_noise(&request.model, source.shape())?;
+        request.model.noise.validate_shape(source.shape())?;
         outputs.push(compile_requirements(
             &request.model.columns,
             &request.consumers,
@@ -836,60 +836,4 @@ fn compile(sources: &[NiftiSubject], requests: Vec<SubjectRequest>) -> Result<Co
         ids.push(request.model_id);
     }
     Ok((models, ids, outputs))
-}
-fn validate_noise(model: &ModelSpec, shape: [usize; 2]) -> Result<()> {
-    let runs = match &model.noise {
-        NoisePolicy::Ols => return Ok(()),
-        NoisePolicy::Selected { .. } => {
-            return Ok(model.noise.validate_selection(shape[0], shape[1])?)
-        }
-        NoisePolicy::FixedAr { run_lengths, .. } | NoisePolicy::EstimateAr { run_lengths, .. } => {
-            run_lengths
-        }
-    };
-    if runs.contains(&0) || runs.iter().try_fold(0usize, |a, b| add(a, *b))? != shape[0] {
-        return Err(AnalysisError::Invalid(
-            "noise runs must partition observations",
-        ));
-    }
-    match &model.noise {
-        NoisePolicy::FixedAr {
-            coefficients,
-            resets,
-            ..
-        } => {
-            if coefficients.len() != runs.len()
-                || coefficients
-                    .iter()
-                    .any(|c| c.iter().any(|v| !v.is_finite()))
-                || resets.iter().any(|r| *r >= shape[0])
-            {
-                return Err(AnalysisError::Invalid("fixed AR coefficients or resets"));
-            }
-        }
-        NoisePolicy::EstimateAr {
-            noise_valid,
-            feature_indices,
-            order,
-            correction_max_lag,
-            ..
-        } => {
-            let mut ids = std::collections::HashSet::new();
-            if model.tolerance.to_bits() != 1e-12f64.to_bits()
-                || *order == 0
-                || *correction_max_lag < *order
-                || noise_valid.as_ref().is_some_and(|v| v.len() != shape[0])
-                || feature_indices.is_empty()
-                || feature_indices
-                    .iter()
-                    .any(|i| *i >= shape[1] || !ids.insert(i))
-            {
-                return Err(AnalysisError::Invalid(
-                    "estimated AR policy, tolerance or feature sample",
-                ));
-            }
-        }
-        NoisePolicy::Ols | NoisePolicy::Selected { .. } => {}
-    }
-    Ok(())
 }

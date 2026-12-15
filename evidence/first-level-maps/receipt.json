@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "base_git_revision": "5323d4dbe42bb18a9eb9e5cc31b720eee63452b3",
+  "working_tree_sources_sha256": {
+    "Cargo.lock": "449ca283e0405ff526ddb5409d8b0d7153593fd52ad964126a23b6890242d162",
+    "crates/fmri-data/src/lib.rs": "8be7d36c34edbfd51c90214ff04942e5fbcea2f86290307d88d1800d3c0d2288",
+    "crates/fmri-data/src/nifti.rs": "535c415db9476906845ec9b735a42f5267cd25048d47f5af9c6648df63533cff",
+    "crates/fmri-data/tests/nifti.rs": "dbc7158fdb0dea39f0f3694ee8e09c3ad3eb1a87c5970c72a66cc658ab9620d5",
+    "crates/fmri-design/src/types.rs": "23a48d9c7094da5ca67dde03e37f9c30017254a6a7372dd570fc6787880318f9",
+    "crates/fmri-design/src/utils/validation.rs": "991e0e72e605b759348dbeb98efb628dc6a5ffa1d5493c825f142844e0f51171",
+    "crates/fmri-hrf/src/regressor/core.rs": "b29d53b046df4faf82c7cc8b146df89c4610f504dd62c7ac4dae98bae622cf56",
+    "crates/fmri-hrf/src/regressor/event_design.rs": "66bb1642333a146913882c8b05c2f22873bb8e02e7ab0be41a8f94c7a1cd1938",
+    "crates/fmri-hrf/src/regressor/neural_input.rs": "209fde941a229b92287edea6bd7cbc2a480802ee85c8ccb0e8e2cab329ee29a5",
+    "crates/fmri-hrf/tests/convolution_contract.rs": "8cfd229d1f6dc84133580da0783b010381c58f6daf65fe355f114c828d7c5ca9",
+    "crates/fmri-reg/src/lib.rs": "0fc2766fbf9b5c98f7f4f3d54fe13317f971c0897dc623e4d3e575f35be9e832",
+    "crates/fmri-reg/src/output.rs": "6d3e191332185bed6a89250762008b59ad7b015c55c2d1f1199a25f2fbdfa010",
+    "crates/fmri-reg/tests/output.rs": "789e4447fb03d42fb502de793c1d37c97f987314d78cf9fe0fb085a49475ab58",
+    "crates/fmrimod/Cargo.toml": "011116ee91a6e2cd0a02567fb816013fecc2f7d3fc0cd14e949fbc1669d4a974",
+    "crates/fmrimod/examples/first_level_maps.rs": "02ffd3b4813a9ccfff6fe2b22077dcabcb6f89476b405f0c7f1d1da4ba3f45e2",
+    "crates/fmrimod/src/session.rs": "a3ce3161983777d34716534a892b5915c7a2f903c8da74efce3ad96352870fee",
+    "crates/fmrimod/tests/session.rs": "972897025855f2f9e713e5c4b6c005497b6744739fd71448bf9e3f8d6915d28f",
+    "evidence/first-level-maps/check.py": "35febee8a3506cf95555b5305df34ef13828f49209600e48b3650550000575f6",
+    "evidence/real-workflow/check.py": "05a228cf4faa0825b461e51dfcf9a039fe5bd66969b3a68c8cb54d5efa7ae776"
+  },
+  "environment": {
+    "architecture": "arm64",
+    "os": "macOS 27.2",
+    "rust": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "python": "Python 3.12.11"
+  },
+  "independent_replay": {
+    "fixture_sha256": "68abd226d83918e89264fac4a6ca9cad7f1d1f3fd8850e6824f031737c3266b1",
+    "bold_sha256": "f09bb06dc4260e9bfdb5ffb86388c55044bf58fa3deeedb9b3afe5b7fbb84c34",
+    "result_sha256": {
+      "go-effect.nii.gz": "0d28e87eb47cdfbb63b73cc7b5864c6804eb46bf2d19eeddfe481e7b4f59ca56",
+      "go-support.nii.gz": "36f8755d0e3f1d92bebc4028e0fcb58206b3bab2433ef2d8f3383994e5c146e5",
+      "go-t.nii.gz": "e8c8c8113b22ff8703042f6a8e9ae1674a7a7d46a1ac95d9715f06075a3b6499",
+      "go-valid.nii.gz": "38b2d142bcd65ad58df2411c0331029a0d19172f8dd9408d828312b8b05a0a46",
+      "go-variance.nii.gz": "3653758ac320897e4b965e75d432b06f17bb9002022463a63b29c52567aea6f9",
+      "result.json": "7aa6b43299e0529e58484a3b904bcaf999a4017ac1d52ab6fcfe2937e7425246",
+      "stop-minus-go-effect.nii.gz": "89a870c63f277d9ef7fd8cf551d8d632b8d726bf4ad20b196b3fd1f50ec66caa",
+      "stop-minus-go-support.nii.gz": "36f8755d0e3f1d92bebc4028e0fcb58206b3bab2433ef2d8f3383994e5c146e5",
+      "stop-minus-go-t.nii.gz": "f2ea6742e3197fac79b9d678ce247f0301776ceb2b846146e4e776e947a83ae7",
+      "stop-minus-go-valid.nii.gz": "38b2d142bcd65ad58df2411c0331029a0d19172f8dd9408d828312b8b05a0a46",
+      "stop-minus-go-variance.nii.gz": "8ef748b6f7c73413687fe6b1252973463e555ec35633e33cc5836396ddac2526"
+    },
+    "tolerances": {
+      "design": 1e-12,
+      "effect": 5e-10,
+      "variance": 5e-10,
+      "t": 5e-10,
+      "variance_factor": 5e-10
+    },
+    "maximum_absolute_errors": {
+      "stop-minus-go/design": 2.220446049250313e-16,
+      "stop-minus-go/variance_factor": 2.842170943040401e-14,
+      "stop-minus-go/effect": 2.9976021664879227e-15,
+      "stop-minus-go/variance": 2.842170943040401e-14,
+      "stop-minus-go/t": 7.494005416219807e-16,
+      "go/design": 2.220446049250313e-16,
+      "go/variance_factor": 1.0658141036401503e-14,
+      "go/effect": 7.327471962526033e-15,
+      "go/variance": 0.0,
+      "go/t": 1.4432899320127035e-15
+    },
+    "runtime": {
+      "numpy": "2.4.3",
+      "nibabel": "5.3.2"
+    },
+    "execution_receipts": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "cancellation": {
+    "fixture_sha256": "288e0d925b9f15bb47eeadf557b3356ec284b4ec50493ca6bce3aa0f20f0f6c6",
+    "bold_sha256": "9da61f7871b3d31297d4020e430f15dec033df42c1b2ce46ade3c2bbe948e7df",
+    "compressed_bytes": 116876733,
+    "dimensions": [
+      64,
+      64,
+      32
+    ],
+    "source_hash_verification": true,
+    "storage": "resident",
+    "backend": "portable",
+    "requested_delay_ms": 10,
+    "peak_rss_source": "getrusage RUSAGE_CHILDREN on macOS, one child per measurement",
+    "samples": [
+      {
+        "trial": 1,
+        "block_features": 2048,
+        "columns": 10,
+        "completed_subjects": 0,
+        "features": 81920,
+        "frames": 240,
+        "observed_at": "preparing",
+        "phase": "loading",
+        "phase_start_to_request_ms": 10.487290999999999,
+        "request_to_observation_ms": 1171.952917,
+        "request_to_return_ms": 1171.957042,
+        "reserved_numeric_bytes": 170655592,
+        "workers": 1,
+        "peak_rss_bytes": 203505664
+      },
+      {
+        "trial": 1,
+        "block_features": 2048,
+        "columns": 10,
+        "completed_subjects": 1,
+        "features": 81920,
+        "frames": 240,
+        "observed_at": "fitting",
+        "phase": "fitting",
+        "phase_start_to_request_ms": 12.052541999999999,
+        "request_to_observation_ms": 465.799541,
+        "request_to_return_ms": 466.045375,
+        "reserved_numeric_bytes": 170655592,
+        "workers": 1,
+        "peak_rss_bytes": 216743936
+      },
+      {
+        "trial": 2,
+        "block_features": 2048,
+        "columns": 10,
+        "completed_subjects": 0,
+        "features": 81920,
+        "frames": 240,
+        "observed_at": "preparing",
+        "phase": "loading",
+        "phase_start_to_request_ms": 12.593417,
+        "request_to_observation_ms": 1224.983333,
+        "request_to_return_ms": 1224.988583,
+        "reserved_numeric_bytes": 170655592,
+        "workers": 1,
+        "peak_rss_bytes": 201293824
+      },
+      {
+        "trial": 2,
+        "block_features": 2048,
+        "columns": 10,
+        "completed_subjects": 1,
+        "features": 81920,
+        "frames": 240,
+        "observed_at": "fitting",
+        "phase": "fitting",
+        "phase_start_to_request_ms": 11.078125,
+        "request_to_observation_ms": 457.50629100000003,
+        "request_to_return_ms": 457.55962500000004,
+        "reserved_numeric_bytes": 170655592,
+        "workers": 1,
+        "peak_rss_bytes": 217464832
+      },
+      {
+        "trial": 3,
+        "block_features": 2048,
+        "columns": 10,
+        "completed_subjects": 0,
+        "features": 81920,
+        "frames": 240,
+        "observed_at": "preparing",
+        "phase": "loading",
+        "phase_start_to_request_ms": 12.608667,
+        "request_to_observation_ms": 1095.0235,
+        "request_to_return_ms": 1095.028333,
+        "reserved_numeric_bytes": 170655592,
+        "workers": 1,
+        "peak_rss_bytes": 205258752
+      },
+      {
+        "trial": 3,
+        "block_features": 2048,
+        "columns": 10,
+        "completed_subjects": 1,
+        "features": 81920,
+        "frames": 240,
+        "observed_at": "fitting",
+        "phase": "fitting",
+        "phase_start_to_request_ms": 15.301917,
+        "request_to_observation_ms": 475.710833,
+        "request_to_return_ms": 475.75025,
+        "reserved_numeric_bytes": 170655592,
+        "workers": 1,
+        "peak_rss_bytes": 215056384
+      }
+    ]
+  }
+}

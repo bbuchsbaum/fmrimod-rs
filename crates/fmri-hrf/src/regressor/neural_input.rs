@@ -142,6 +142,20 @@ mod tests {
     use approx::assert_relative_eq;
 
     #[test]
+    fn neural_input_clips_signed_events_to_the_requested_window() {
+        let (_, signal) = neural_input_core(
+            &[-2., -1., -1., 2.5],
+            &[0., 0.5, 2., 0.],
+            &[3., 4., 1., 5.],
+            0.,
+            2.,
+            1.,
+        )
+        .unwrap();
+        assert_eq!(signal.to_vec(), vec![1., 1., 0.]);
+    }
+
+    #[test]
     fn test_neural_input_impulse() {
         let onsets = vec![1.0, 2.0, 3.0];
         let durations = vec![0.0, 0.0, 0.0];

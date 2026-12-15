@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "base_git_revision": "efa2ff9b04a59d88131cf8973acf298287b76c2b",
+  "rust": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "working_tree_sources_sha256": {
+    "Cargo.lock": "f07f8747e61881a6c4cd1023879621a7549deb922c95ac2f3f1e6b86303fedba",
+    "crates/fmri-data/src/lib.rs": "8be7d36c34edbfd51c90214ff04942e5fbcea2f86290307d88d1800d3c0d2288",
+    "crates/fmri-data/src/nifti.rs": "5c2d5cb42ca53acb14f1eda0f2adb3aa3e0e9fde1b987bc6f1ae07d5614e215d",
+    "crates/fmri-data/tests/nifti.rs": "3998e0d4ec6138de9ef6c234dec7fad99d55c1cef86dcc891608b1a7246bce6b",
+    "crates/fmri-design/src/types.rs": "23a48d9c7094da5ca67dde03e37f9c30017254a6a7372dd570fc6787880318f9",
+    "crates/fmri-design/src/utils/validation.rs": "991e0e72e605b759348dbeb98efb628dc6a5ffa1d5493c825f142844e0f51171",
+    "crates/fmri-hrf/src/regressor/core.rs": "b29d53b046df4faf82c7cc8b146df89c4610f504dd62c7ac4dae98bae622cf56",
+    "crates/fmri-hrf/src/regressor/event_design.rs": "66bb1642333a146913882c8b05c2f22873bb8e02e7ab0be41a8f94c7a1cd1938",
+    "crates/fmri-hrf/src/regressor/neural_input.rs": "37f5ab5bbf1334ae340b4c9e2009331e79c868e92bed14568859d8b3bbce67d8",
+    "crates/fmri-hrf/tests/convolution_contract.rs": "8cfd229d1f6dc84133580da0783b010381c58f6daf65fe355f114c828d7c5ca9",
+    "crates/fmri-noise/src/correction.rs": "9d7b5a636687e395f54bb7fd1b953ad5fbe9a898f3059eaef46a7e1d3dae10b9",
+    "crates/fmri-noise/src/factor.rs": "82ce192d3cba6029af9c1841c218e1b16b3a937b365ad321611930db18acf2f4",
+    "crates/fmri-noise/src/lib.rs": "753ebc25af21f39720f4222550095e15932511c549ea940c9422fc36da2c2f51",
+    "crates/fmri-noise/src/selected.rs": "4cfb0be9a3289c9c8dab76689d7f64352f3e0b17e126f79ed1eb11ad5a179e26",
+    "crates/fmri-noise/src/selected_estimation.rs": "0aa0fdda9e7db4b242537a54f2cd201cd82ce2cfdb1b90839fd2e4758f1c8ded",
+    "crates/fmri-reg/src/lib.rs": "f7770ef2860e745a07ea9f85a1ddcbd59d670c0fdf9ae341da92cf7a7f78a220",
+    "crates/fmri-reg/src/output.rs": "af78461700d959b73519aae0725597a4b3911eb02bf6be0be3966c876322e32c",
+    "crates/fmri-reg/tests/output.rs": "df6b11b1d1593fc90c8a86685f2d12b9f1a649fc6ef327e1b49226c3b5230d65",
+    "crates/fmrimod/Cargo.toml": "cd6e7a40985597ab44e2953f26a156dd345de3cc5b2d71bf668f8094563b3434",
+    "crates/fmrimod/examples/first_level_maps.rs": "0c6d4a2d83c4d42829dadc4891d1730170c165e76f029583cb877291d1aa6cf3",
+    "crates/fmrimod/src/analysis.rs": "1117a71dbde2c836c19015a8e91948b716ee3723b089fc602456dea45494e048",
+    "crates/fmrimod/src/session.rs": "8a6062dc87530f984351553733485d8eaba5a03a9c9416c4af113d85f325d677",
+    "crates/fmrimod/tests/analysis.rs": "9ab7fa085273efd6f0f28c77976681466010ee67afe4c7bf7aa5e87b8de2c006",
+    "crates/fmrimod/tests/session.rs": "2b422d06a6511101a9b50c935f53ff4de376b65d4964309fc7cf3b4b1d1e3f93",
+    "evidence/first-level-maps/check.py": "35febee8a3506cf95555b5305df34ef13828f49209600e48b3650550000575f6",
+    "evidence/real-workflow/check.py": "05a228cf4faa0825b461e51dfcf9a039fe5bd66969b3a68c8cb54d5efa7ae776"
+  },
+  "independent_replay": {
+    "fixture_sha256": "68abd226d83918e89264fac4a6ca9cad7f1d1f3fd8850e6824f031737c3266b1",
+    "bold_sha256": "f09bb06dc4260e9bfdb5ffb86388c55044bf58fa3deeedb9b3afe5b7fbb84c34",
+    "result_sha256": {
+      "go-effect.nii.gz": "1b835a32a7d12524a8abf3b7a2c3d5c57392983e20ecfed447a72e02e604988f",
+      "go-support.nii.gz": "36f8755d0e3f1d92bebc4028e0fcb58206b3bab2433ef2d8f3383994e5c146e5",
+      "go-t.nii.gz": "7c2aae32730ffcc5cb2f6e48722e339cc7b68f67999d26917f862428e97ab100",
+      "go-valid.nii.gz": "38b2d142bcd65ad58df2411c0331029a0d19172f8dd9408d828312b8b05a0a46",
+      "go-variance.nii.gz": "68913b61d5ad281bec52f996226e6f664812d0804e3d76f0871f2ae4a670f945",
+      "result.json": "f0f142777e56d8f53dde527a0d3405ed5b9499d60d9944452bc368356cc026e4",
+      "stop-minus-go-effect.nii.gz": "e9d23eae5f4868596fd4eba718b9ef3cf8983ffa1b6a102780c58cda9985514b",
+      "stop-minus-go-support.nii.gz": "36f8755d0e3f1d92bebc4028e0fcb58206b3bab2433ef2d8f3383994e5c146e5",
+      "stop-minus-go-t.nii.gz": "eba9ee2d534e684981c6bf8ae174025708dd0d15e04400d1e43665cda799c77e",
+      "stop-minus-go-valid.nii.gz": "38b2d142bcd65ad58df2411c0331029a0d19172f8dd9408d828312b8b05a0a46",
+      "stop-minus-go-variance.nii.gz": "ab3ee7ffe4b847d0a6ad26e8d976a7125730a73b06e6c318739029e039c05ab8"
+    },
+    "tolerances": {
+      "design": 1e-12,
+      "effect": 5e-10,
+      "variance": 5e-10,
+      "t": 5e-10,
+      "variance_factor": 5e-10
+    },
+    "maximum_absolute_errors": {
+      "stop-minus-go/design": 2.220446049250313e-16,
+      "stop-minus-go/variance_factor": 1.4210854715202004e-14,
+      "stop-minus-go/effect": 3.552713678800501e-15,
+      "stop-minus-go/variance": 3.552713678800501e-14,
+      "stop-minus-go/t": 6.938893903907228e-16,
+      "go/design": 2.220446049250313e-16,
+      "go/variance_factor": 1.4210854715202004e-14,
+      "go/effect": 6.661338147750939e-15,
+      "go/variance": 1.0658141036401503e-14,
+      "go/t": 1.3322676295501878e-15
+    },
+    "runtime": {
+      "numpy": "2.5.5",
+      "nibabel": "5.5.0"
+    },
+    "execution_receipts": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+}

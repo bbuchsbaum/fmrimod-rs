@@ -482,3 +482,37 @@ fn arp_simulations_recovery_whitening_and_independent_target_coverage() {
         }
     }
 }
+
+#[test]
+fn zero_variance_run_can_supply_moments_but_cannot_be_fitted() {
+    let rows = ObservationSelection::new(vec![10, 10], (0..20).collect()).unwrap();
+    let x = Array2::from_shape_fn((20, 1), |(i, _)| f64::from(i == 0));
+    let residuals = Array2::from_shape_fn((20, 1), |(i, _)| {
+        if i < 10 {
+            0.
+        } else if i % 2 == 0 {
+            1.
+        } else {
+            -1.
+        }
+    });
+    let ar1 =
+        SelectedAr1Estimator::new(x.view(), rows, GapPolicy::Preserve, Pooling::Run, 2, 1e-12)
+            .unwrap();
+    let moments = ar1.moments(residuals.view()).unwrap();
+    assert_eq!(moments.corrected_acvf[0][0], 0.);
+    assert!(moments.corrected_acvf[1][0] > 0.);
+    assert!(matches!(
+        ar1.fit(residuals.view()),
+        Err(fmri_noise::NoiseError::Invalid(
+            "nonpositive corrected selected variance"
+        ))
+    ));
+    let ar2 = SelectedArEstimator::new(ar1, 2).unwrap();
+    assert!(matches!(
+        ar2.estimate(residuals.view()),
+        Err(fmri_noise::NoiseError::Invalid(
+            "nonpositive corrected selected variance"
+        ))
+    ));
+}

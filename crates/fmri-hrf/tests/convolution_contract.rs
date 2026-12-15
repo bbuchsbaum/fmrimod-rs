@@ -4,6 +4,40 @@ use fmri_hrf::regressor::{convolve_hrf, Regressor};
 use ndarray::{array, Array1, Array2};
 use std::sync::Arc;
 
+#[test]
+fn pre_scan_impulse_and_block_preserve_their_tails_and_run_boundary() {
+    use fmri_hrf::regressor::{ConvolutionMethod, EventTable};
+    use fmri_hrf::SamplingFrame;
+
+    let frame = SamplingFrame::new(vec![2, 2], vec![1.0], Some(vec![0.0]), 0.01).unwrap();
+    let amplitudes = array![[1., 0.], [0., 1.]];
+    let table = EventTable {
+        onsets: &[-2.0, -1.0],
+        durations: &[0.0, 2.0],
+        amplitudes: amplitudes.view(),
+        run_ids: &[0, 0],
+    };
+    for method in [
+        ConvolutionMethod::Loop,
+        ConvolutionMethod::Direct,
+        ConvolutionMethod::Fft,
+        ConvolutionMethod::Auto,
+    ] {
+        let got = table.evaluate(&frame, &Ramp, method).unwrap();
+        // The block integrates a ramp over [0,1] at t=0 and [0,2] at t=1.
+        let expected = array![
+            [2., 0.5, 4., 1.],
+            [3., 2., 6., 4.],
+            [0., 0., 0., 0.],
+            [0., 0., 0., 0.]
+        ];
+        assert_eq!(got.dim(), expected.dim());
+        for (&actual, &expected) in got.iter().zip(&expected) {
+            assert_abs_diff_eq!(actual, expected, epsilon = 1e-11);
+        }
+    }
+}
+
 #[derive(Debug)]
 struct Ramp;
 impl Hrf for Ramp {

@@ -1,0 +1,2 @@
+# Keep the bytes of hash-verified R reference scripts stable on Windows.
+evidence/**/*.R text eol=lf

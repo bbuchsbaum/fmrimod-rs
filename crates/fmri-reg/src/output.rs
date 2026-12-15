@@ -707,6 +707,14 @@ fn prepare<'m, M>(
     })
 }
 impl LinearModel {
+    /// Geometric multiplier of residual variance for one estimable linear functional.
+    pub fn estimand_variance_factor(&self, weights: ArrayView1<'_, f64>) -> Result<f64> {
+        if weights.len() == self.design.ncols() && weights.iter().all(|&w| w == 0.0) {
+            return Ok(0.0);
+        }
+        self.check_contrast(weights)?;
+        variance_factor(self, weights)
+    }
     /// Validate estimands at this model's numerical rank and prepare output.
     pub fn prepare_outputs(&self, spec: &OutputSpec) -> Result<PreparedOutputs<'_, Self>> {
         prepare(self, self, spec, false)

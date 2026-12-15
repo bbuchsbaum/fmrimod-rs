@@ -49,6 +49,76 @@ The two primary 30-person intercept-only Paule–Mandel/modified Knapp–Hartung
 panels passed. The results do not establish a general group calibration claim
 or calibration of the end-to-end plug-in first-level to group pipeline.
 
+## First-level contrast map milestone
+
+Qualify the standalone Rust path from run-local events and a masked BOLD
+series to a typed contrast result and a portable NIfTI map. This work advances
+the existing R1–R3 gates. The acceptance fixture uses a single run, specified
+stationary AR(1), and a scalar t contrast. Group inference and spatial
+correction retain their own qualification gates.
+
+1. **Freeze the acceptance case.** Add a small synthetic volume with a
+   nontrivial affine, an out-of-mask voxel, an in-mask all-zero time series,
+   a −2 s event, and an interior censored frame. Reuse the independent analytic
+   HRF and dense NumPy GLS calculation in the
+   [stop-signal replay](../evidence/real-workflow/check.py). Fix the input hashes,
+   tolerances, design columns, two distinct estimable contrasts, and expected
+   voxel validity. Compare the full design, original retained row indices,
+   residual df, effects, contrast variances, and t values. Use the original row
+   distances to form the selected covariance.
+2. **Accept signed event onsets.** Trace validation through `fmri-hrf` and
+   `fmri-design`, including the public event constructors. Accept finite signed
+   onsets on the same run-local clock as the sampling grid. For BIDS timing,
+   zero is the first stored sample. Keep durations finite and nonnegative.
+   Evaluate on the original sampling grid before selecting fit rows. Test
+   pre-scan impulses and blocks, including a block spanning time zero,
+   across Loop, Direct, FFT, and Auto with tolerances appropriate to their
+   sampling. Check that an event in one run cannot affect another run's design.
+3. **Evaluate contrasts with voxel-level validity.** Add a map-oriented path
+   using `fmri-reg`'s existing estimability and uncertainty calculations. A
+   zero residual variance leaves a finite effect and zero variance available
+   and marks the t or F statistic undefined at that voxel. Keep the strict
+   contrast calls available. Test mixed valid and degenerate voxels for t and F,
+   check results across block sizes, and verify that non-estimable contrasts
+   still fail at model level. Expose the scalar map through `fmrimod` using
+   the same output path for fresh and retained fits.
+4. **Export typed results and close the fixture.** Carry statistic kind and df,
+   contrast ID and weights with their column identities, fit provenance, spatial
+   geometry, analysis support, and statistic validity in the facade result.
+   Keep NIfTI serialization in `fmri-data`. Use the standard t intent and
+   residual df for the first export, and carry support, validity, and provenance
+   with the map. Read back with NiBabel and assert affine, mask placement,
+   intent, df, and values. Make the staged BOLD file unavailable after the
+   initial fit and change only the contrast weights. Verify the new result
+   against NumPy with zero source
+   reads or fit rebuilds. Reuse the existing retained-fit counters for this check.
+
+Run focused tests with
+`cargo test --locked -p fmri-hrf -p fmri-design -p fmri-reg -p fmri-data -p fmrimod --all-features`.
+Before landing, run `cargo test --locked --workspace --all-features`,
+`cargo fmt --all --check`, and `python scripts/check_repository.py`. Record the
+independent replay command, fixture and source hashes, tolerances, and observed
+errors alongside the fixture.
+
+**Design diagnostics and cancellation follow-up.** Expose a design-only check
+through the facade using the same selected rows, rank tolerance, and contrast
+preparation as the fit. Report rank, residual df, and each contrast's estimability
+and variance factor. Use the supplied whitening for specified covariance and
+identify the unwhitened pre-fit report as provisional for estimated AR. Check
+fixed-model agreement with fitted results and prove zero voxel reads. Instrument
+the Rust executor on a representative full-size run and measure elapsed time
+from a cancellation request to return during load and fit. Record input size,
+compression, workers, batching, and peak memory. Use the measurements to decide
+whether finer cancellation checkpoints are warranted.
+
+**2026-11-28 milestone result.** The standalone replay in
+`evidence/first-level-maps/` matched both contrasts against NumPy and recovered
+t intent and 13 residual degrees of freedom with NiBabel. The contrast edit
+required zero source reads, preparations, or fit rebuilds. The full-size
+synthetic run measured cancellation at the next progress checkpoint during
+compressed load and fitting. Keep the cooperative contract. A subsecond
+response target for this workload would require a checkpoint within loading.
+
 **1. Assessed state and release objective**
 
 Assessed checkout: `d000f0f4be974feb215ebf6c635682bd6f46c9a0`, initially clean.

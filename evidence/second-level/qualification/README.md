@@ -75,15 +75,31 @@ current Rust linter. The [compatibility checker](../compat/verify.py)
 checks the entire original source manifest after reconstructing that
 loop in memory. In a temporary directory it reverses the
 [SL2 changes](../sl2/baseline.patch) to the group API and regression
-and the [permutation repair](../compat/module-repairs.patch) to
-`resampling.rs`. The original SL1 source and executable pins stay intact.
-The SL2 manifest tracks the updated replay tool and its additional patch.
+along with the [permutation repair](../compat/module-repairs.patch) to
+`resampling.rs`. It also reverses the [first-level GLM changes](../compat/glm.patch)
+using the versions in f237801 as the baseline. The original SL1 source
+and executable pins stay intact.
+The SL2 manifest tracks the updated replay tool and the additional patches.
 For the pre-merge SL2 tooling use revision 915fde5.
+
 To compare a current build against archived inputs and outputs, point
 SLROOT at the original archive, build the examples below, export the
 paths shown below and run `python3 evidence/second-level/compat/verify.py --refit`.
 This is a regression check on the same draws. It excludes elapsed time
 and requires exact numerical replication, including all failure outcomes.
+The GLM integration changes the last few digits of first-level estimates,
+so the strict check stops at `ar30-null`. Use f237801 for the earlier
+exact replay.
+
+For the integrated GLM, run
+`python3 evidence/second-level/compat/verify.py --compare-glm` instead.
+This separate check allows an absolute difference of `1e-12` with no
+relative tolerance only in the double-precision first-level `ar` arrays
+for `ar30` and `ar95`. The independent dense GLS checks still run.
+The maximum observed difference was `1.613e-14` across both arms and
+both cells. After the study's original conversion to single precision,
+group inputs, fit results and failure outcomes matched exactly across
+all 186,000 cohort draws. These draws repeat the original evaluation.
 
 For fresh original runs, set up the [native programs](../native/README.md).
 Set AR_SOURCE to the archived task directory containing tasks.json and

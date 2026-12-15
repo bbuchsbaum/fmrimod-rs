@@ -5,7 +5,7 @@ use ndarray::Array1;
 
 /// Validate onset times.
 ///
-/// Ensures onsets are non-negative and finite.
+/// Ensures onsets are finite. Events may precede the first acquired sample.
 pub fn validate_onsets<T: IntoIterator<Item = f64>>(
     onsets: T,
 ) -> Result<OnsetArray, ValidationError> {
@@ -18,9 +18,6 @@ pub fn validate_onsets<T: IntoIterator<Item = f64>>(
     for &val in array.iter() {
         if !val.is_finite() {
             return Err(ValidationError::NonFiniteValues);
-        }
-        if val < 0.0 {
-            return Err(ValidationError::NegativeValues);
         }
     }
 
@@ -83,8 +80,7 @@ mod tests {
         // Empty array
         assert!(validate_onsets(vec![]).is_err());
 
-        // Negative values
-        assert!(validate_onsets(vec![0.0, -1.0, 2.0]).is_err());
+        assert_eq!(validate_onsets(vec![0.0, -1.0, 2.0]).unwrap()[1], -1.0);
 
         // Non-finite values
         assert!(validate_onsets(vec![0.0, f64::INFINITY, 2.0]).is_err());

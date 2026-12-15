@@ -149,9 +149,6 @@ impl Regressor {
                         "onsets must contain finite numeric values".into(),
                     ));
                 }
-                if onset < 0.0 {
-                    return Err(HrfError::InvalidInput("onsets must be non-negative".into()));
-                }
             }
 
             for &duration in &self.durations {

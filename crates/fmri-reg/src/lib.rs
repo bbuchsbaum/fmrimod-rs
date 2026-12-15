@@ -682,6 +682,10 @@ impl<P: fmri_noise::WhiteningPlan> GlsModel<P> {
     pub fn rank(&self) -> usize {
         self.model.rank()
     }
+    /// Geometric multiplier of whitened residual variance for one estimand.
+    pub fn estimand_variance_factor(&self, weights: ArrayView1<'_, f64>) -> Result<f64> {
+        self.model.estimand_variance_factor(weights)
+    }
     /// Original observation count minus the whitened design's numerical rank.
     pub fn residual_df(&self) -> usize {
         self.model.residual_df()

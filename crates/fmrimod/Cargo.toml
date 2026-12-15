@@ -55,3 +55,7 @@ required-features = ["nifti"]
 [[example]]
 name = "voxelwise_reml_maps"
 required-features = ["nifti"]
+
+[[example]]
+name = "first_level_maps"
+required-features = ["nifti"]

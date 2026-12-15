@@ -22,7 +22,7 @@ use fmri_noise::{
 };
 use fmri_reg::selected_estimation::{estimate_selected_ar_parameters, SelectedArOptions};
 use fmri_reg::{
-    output::{EstimandSet, OutputSpec, RetainedFit, Summary, SummaryView, Uncertainty},
+    output::{EstimandSet, OutputSpec, RetainedFit, Summary, SummaryView, TMapSample, Uncertainty},
     ArOptions, FitError, GlsModel, LinearModel, MatrixBackend,
 };
 
@@ -307,7 +307,60 @@ impl NoisePolicy {
         1 + usize::from(self.whitening()) + usize::from(self.selection().is_some())
     }
 
-    pub(crate) fn validate_selection(&self, n: usize, nf: usize) -> Result<()> {
+    pub(crate) fn validate_shape(&self, shape: [usize; 2]) -> Result<()> {
+        let runs = match self {
+            NoisePolicy::Ols => return Ok(()),
+            NoisePolicy::Selected { .. } => return self.validate_selection(shape[0], shape[1]),
+            NoisePolicy::FixedAr { run_lengths, .. }
+            | NoisePolicy::EstimateAr { run_lengths, .. } => run_lengths,
+        };
+        if runs.contains(&0) || runs.iter().try_fold(0usize, |a, b| add(a, *b))? != shape[0] {
+            return Err(SessionError::Invalid(
+                "noise runs must partition observations",
+            ));
+        }
+        match self {
+            NoisePolicy::FixedAr {
+                coefficients,
+                resets,
+                ..
+            } => {
+                if coefficients.len() != runs.len()
+                    || coefficients
+                        .iter()
+                        .any(|c| c.iter().any(|v| !v.is_finite()))
+                    || resets.iter().any(|r| *r >= shape[0])
+                {
+                    return Err(SessionError::Invalid("fixed AR coefficients or resets"));
+                }
+            }
+            NoisePolicy::EstimateAr {
+                noise_valid,
+                feature_indices,
+                order,
+                correction_max_lag,
+                ..
+            } => {
+                let mut ids = std::collections::HashSet::new();
+                if *order == 0
+                    || *correction_max_lag < *order
+                    || noise_valid.as_ref().is_some_and(|v| v.len() != shape[0])
+                    || feature_indices.is_empty()
+                    || feature_indices
+                        .iter()
+                        .any(|i| *i >= shape[1] || !ids.insert(i))
+                {
+                    return Err(SessionError::Invalid(
+                        "estimated AR policy or feature sample",
+                    ));
+                }
+            }
+            NoisePolicy::Ols | NoisePolicy::Selected { .. } => {}
+        }
+        Ok(())
+    }
+
+    fn validate_selection(&self, n: usize, nf: usize) -> Result<()> {
         let Self::Selected { selection, noise } = self else {
             return Ok(());
         };
@@ -383,6 +436,85 @@ impl Clone for ModelSpec {
     }
 }
 impl ModelSpec {
+    /// Inspect a selected design and its contrast geometry without accessing voxels.
+    /// For estimated AR the factors are provisional and use the unwhitened design.
+    pub fn inspect_design(
+        &self,
+        estimands: &EstimandSet,
+        budget: MemoryBudget,
+    ) -> Result<DesignDiagnostics> {
+        self.validate_metadata(&self.observation_ids)?;
+        let mut seen = std::collections::HashSet::new();
+        if self
+            .observation_ids
+            .iter()
+            .any(|id| !seen.insert(id.as_str()))
+        {
+            return Err(SessionError::Invalid("duplicate observation ID"));
+        }
+        // Voxel bounds are unknown at design inspection. Check the other
+        // selection constraints, including the original time axis.
+        self.noise
+            .validate_shape([self.design.nrows(), usize::MAX])?;
+        if estimands.weights().ncols() != self.design.ncols() {
+            return Err(SessionError::Invalid("output weights do not match design"));
+        }
+        let provisional = self.noise.estimates_noise();
+        let required = if provisional {
+            let rows = self
+                .noise
+                .selection()
+                .map_or(self.design.nrows(), |selection| {
+                    selection.retained_indices().len()
+                });
+            let columns = self.design.ncols();
+            let resident = linear_resident_values(rows, columns)?;
+            let prepare = linear_preparation_values(rows, columns)?;
+            let selected = if self.noise.selection().is_some() {
+                mul(rows, columns)?
+            } else {
+                0
+            };
+            bytes(add(add(resident, prepare)?, selected)?)?
+        } else {
+            preparation_bytes(self)?
+        };
+        budget.check(required)?;
+        let model = build_model(None, self)?;
+        let (rank, residual_df) = match &model {
+            PreparedModel::Ols(m) => (m.rank(), m.residual_df()),
+            PreparedModel::Ar(m) => (m.rank(), m.residual_df()),
+            PreparedModel::SelectedAr(m, ..) => (m.rank(), m.residual_df()),
+        };
+        let contrasts = estimands
+            .ids()
+            .iter()
+            .zip(estimands.weights().rows())
+            .map(|(id, row)| {
+                let factor = match &model {
+                    PreparedModel::Ols(m) => m.estimand_variance_factor(row),
+                    PreparedModel::Ar(m) => m.estimand_variance_factor(row),
+                    PreparedModel::SelectedAr(m, ..) => m.estimand_variance_factor(row),
+                };
+                let variance_factor = match factor {
+                    Ok(factor) => Some(factor),
+                    Err(FitError::NotEstimable) => None,
+                    Err(error) => return Err(error),
+                };
+                Ok(ContrastDiagnostic {
+                    id: id.clone(),
+                    variance_factor,
+                })
+            })
+            .collect::<std::result::Result<Vec<_>, FitError>>()?;
+        Ok(DesignDiagnostics {
+            rank,
+            residual_df,
+            provisional,
+            contrasts,
+        })
+    }
+
     pub(crate) fn validate_metadata(&self, rows: &[ObservationId]) -> Result<()> {
         if self.design.nrows() != rows.len()
             || self.observation_ids != rows
@@ -457,6 +589,21 @@ impl ModelSpec {
             && self.tolerance.to_bits() == other.tolerance.to_bits()
             && self.backend == other.backend
     }
+}
+
+#[derive(Debug)]
+pub struct DesignDiagnostics {
+    pub rank: usize,
+    pub residual_df: usize,
+    pub provisional: bool,
+    pub contrasts: Vec<ContrastDiagnostic>,
+}
+
+#[derive(Debug)]
+pub struct ContrastDiagnostic {
+    pub id: String,
+    /// `None` when the contrast is outside the numerical row space.
+    pub variance_factor: Option<f64>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -794,7 +941,7 @@ impl SubjectSession {
                 budget: working_budget,
             });
         }
-        let model = build_model(&self.subject, spec)?;
+        let model = build_model(Some(&self.subject), spec)?;
         self.generation += 1;
         let mut receipt = model_receipt(&model, spec, &self.subject, self.generation);
         receipt.compcor = compcor.cloned();
@@ -1074,7 +1221,7 @@ fn model_receipt(
 fn validate_spec(subject: &LoadedSubject, spec: &ModelSpec) -> Result<()> {
     spec.validate_metadata(&subject.observation_ids)?;
     spec.noise
-        .validate_selection(subject.data.nrows(), subject.data.ncols())
+        .validate_shape([subject.data.nrows(), subject.data.ncols()])
 }
 
 fn select_rows<'a>(
@@ -1095,6 +1242,10 @@ fn selection_workspace_bytes(noise: &NoisePolicy, n: usize, block: usize) -> Res
     }
 }
 
+fn linear_preparation_values(n: usize, p: usize) -> Result<usize> {
+    add(add(mul(2, mul(n, p)?)?, mul(p, p)?)?, p)
+}
+
 fn preparation_bytes(spec: &ModelSpec) -> Result<usize> {
     let (n, p) = spec.design.dim();
     let np = mul(n, p)?;
@@ -1102,7 +1253,7 @@ fn preparation_bytes(spec: &ModelSpec) -> Result<usize> {
     // Conservative sum of explicitly visible arrays across preparation phases.
     // Exposed SVD outputs are included; decomposition-private work arrays,
     // allocator excess capacity, and semantic/index metadata are excluded.
-    let mut values = add(add(mul(2, np)?, p2)?, p)?;
+    let mut values = linear_preparation_values(n, p)?;
     match &spec.noise {
         NoisePolicy::Ols => {}
         NoisePolicy::FixedAr { coefficients, .. } => {
@@ -1238,10 +1389,14 @@ fn selected_step_values(order: usize) -> Result<usize> {
     add(add(mul(p, p)?, p)?, 1)
 }
 
+fn linear_resident_values(n: usize, p: usize) -> Result<usize> {
+    // Cached ModelSpec design plus LinearModel design/inverse/covariance/row-space.
+    add(mul(3, mul(n, p)?)?, mul(2, mul(p, p)?)?)
+}
+
 fn resident_model_values(spec: &ModelSpec) -> Result<usize> {
     let (n, p) = spec.design.dim();
-    // Cached ModelSpec design plus LinearModel design/inverse/covariance/row-space.
-    let base = add(mul(3, mul(n, p)?)?, mul(2, mul(p, p)?)?)?;
+    let base = linear_resident_values(n, p)?;
     let ar = match &spec.noise {
         NoisePolicy::FixedAr {
             run_lengths,
@@ -1299,7 +1454,9 @@ fn resident_model_bytes(spec: &ModelSpec) -> Result<usize> {
     };
     add(bytes(resident_model_values(spec)?)?, diagnostic_bytes)
 }
-fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedModel> {
+// Only design inspection may omit the subject. Its unwhitened factors
+// for estimated noise are explicitly provisional. Fitting always passes data.
+fn build_model(subject: Option<&LoadedSubject>, spec: &ModelSpec) -> Result<PreparedModel> {
     match &spec.noise {
         NoisePolicy::Ols => Ok(PreparedModel::Ols(
             LinearModel::new(spec.design.view(), spec.tolerance)?.with_backend(spec.backend),
@@ -1325,19 +1482,12 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedMode
             startup,
             feature_indices,
         } => {
-            if feature_indices.is_empty()
-                || feature_indices.iter().any(|&i| i >= subject.data.ncols())
-            {
-                return Err(SessionError::Invalid(
-                    "estimated AR feature subset is empty or out of bounds",
+            let Some(subject) = subject else {
+                return Ok(PreparedModel::Ols(
+                    LinearModel::new(spec.design.view(), spec.tolerance)?
+                        .with_backend(spec.backend),
                 ));
-            }
-            let mut seen = std::collections::HashSet::new();
-            if feature_indices.iter().any(|i| !seen.insert(*i)) {
-                return Err(SessionError::Invalid(
-                    "estimated AR feature subset contains duplicates",
-                ));
-            }
+            };
             let noise_data = subject.data.select(Axis(1), feature_indices);
             let options = ArOptions {
                 run_lengths: run_lengths.clone(),
@@ -1378,6 +1528,11 @@ fn build_model(subject: &LoadedSubject, spec: &ModelSpec) -> Result<PreparedMode
                     gaps,
                     feature_indices,
                 } => {
+                    let Some(subject) = subject else {
+                        return Ok(PreparedModel::Ols(
+                            LinearModel::new(x.view(), spec.tolerance)?.with_backend(spec.backend),
+                        ));
+                    };
                     let rows = noise_rows.as_ref().unwrap_or(selection);
                     let separate_design;
                     let noise_design = if rows == selection {
@@ -1500,4 +1655,119 @@ impl SubjectOutput {
     pub fn receipt(&self) -> &PreparationReceipt {
         &self.receipt
     }
+
+    /// Assemble a scalar t contrast in feature order from a variance-bearing output.
+    /// The budget covers the newly owned samples. Model-level failures remain errors.
+    pub fn t_contrast_map(&self, id: &str, budget: MemoryBudget) -> Result<TContrastMap<'_>> {
+        let index = self
+            .estimands()
+            .ids()
+            .iter()
+            .position(|name| name == id)
+            .ok_or(SessionError::Invalid("unknown contrast ID"))?;
+        let count = self.features.space().ids().len();
+        budget.check(mul(count, std::mem::size_of::<TMapSample>())?)?;
+        let mut samples = Vec::new();
+        samples
+            .try_reserve_exact(count)
+            .map_err(|_| SessionError::Overflow)?;
+        for (range, block) in &self.blocks {
+            for voxel in 0..range.len() {
+                samples.push(block.t_map_sample(index, voxel)?);
+            }
+        }
+        Ok(TContrastMap {
+            output: self,
+            index,
+            samples,
+        })
+    }
+}
+
+/// A typed first-level Student's t map with aligned effect and variance samples.
+#[derive(Debug)]
+pub struct TContrastMap<'a> {
+    output: &'a SubjectOutput,
+    index: usize,
+    samples: Vec<TMapSample>,
+}
+
+impl TContrastMap<'_> {
+    pub fn subject_id(&self) -> &str {
+        self.output.subject_id()
+    }
+    pub fn contrast_id(&self) -> &str {
+        &self.output.estimands().ids()[self.index]
+    }
+    pub fn weights(&self) -> ndarray::ArrayView1<'_, f64> {
+        self.output.estimands().weights().row(self.index)
+    }
+    pub fn design_columns(&self) -> &DesignColumns {
+        self.output.design_columns()
+    }
+    pub fn features(&self) -> &FeatureAxis {
+        self.output.features()
+    }
+    pub fn receipt(&self) -> &PreparationReceipt {
+        self.output.receipt()
+    }
+    pub fn residual_df(&self) -> usize {
+        self.receipt().residual_df
+    }
+    pub fn samples(&self) -> &[TMapSample] {
+        &self.samples
+    }
+
+    /// Write one layer in the fitted volume geometry. The budget includes both
+    /// the temporary feature vector and the dense output volume.
+    #[cfg(feature = "nifti")]
+    pub fn write_nifti(
+        &self,
+        path: impl AsRef<std::path::Path>,
+        layer: TMapLayer,
+        budget: MemoryBudget,
+    ) -> Result<()> {
+        use crate::dataset::{write_nifti_map, write_nifti_t_map, FeatureSpace};
+        let FeatureSpace::Volume(space) = self.features().space() else {
+            return Err(SessionError::Invalid(
+                "NIfTI export requires a volume feature space",
+            ));
+        };
+        let [x, y, z] = space.dimensions();
+        let dense_bytes = bytes(mul(mul(x, y)?, z)?)?;
+        let feature_bytes = bytes(self.samples.len())?;
+        budget.check(add(dense_bytes, feature_bytes)?)?;
+        let values: Vec<_> = self
+            .samples
+            .iter()
+            .map(|sample| match layer {
+                TMapLayer::Effect => sample.effect,
+                TMapLayer::Variance => sample.variance,
+                TMapLayer::Statistic => sample.statistic.unwrap_or(f64::NAN),
+                TMapLayer::AnalysisSupport => 1.0,
+                TMapLayer::StatisticValidity => f64::from(sample.statistic.is_some()),
+            })
+            .collect();
+        let dense_budget = MemoryBudget::new(budget.bytes() - feature_bytes);
+        if layer == TMapLayer::Statistic {
+            write_nifti_t_map(path, space, &values, self.residual_df(), dense_budget)?;
+        } else {
+            let fill = match layer {
+                TMapLayer::AnalysisSupport | TMapLayer::StatisticValidity => 0.0,
+                _ => f64::NAN,
+            };
+            write_nifti_map(path, space, &values, fill, dense_budget)?;
+        }
+        Ok(())
+    }
+}
+
+#[cfg(feature = "nifti")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TMapLayer {
+    Effect,
+    Variance,
+    Statistic,
+    AnalysisSupport,
+    StatisticValidity,
 }

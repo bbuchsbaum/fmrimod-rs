@@ -30,7 +30,7 @@ The [rank case](rank_speed.rs) uses three runs of 80 scans, 2,048 scoring voxels
 
 ## Reproduction
 
-Run these commands from the repository root. The [first R script](../module-review-20261213/reference.R) checks the spline and group examples. The [second](check.R) regenerates [the R design reference](reference.txt). The timing script uses local Git commits and temporary exports. Source and reference hashes are recorded in [SHA256SUMS](SHA256SUMS).
+Run these commands from the repository root at revision `4c949a6`. The manifest pins the sources measured there, before the first-level map and signed-onset changes. The [first R script](../module-review-20261213/reference.R) checks the spline and group examples. The [second](check.R) regenerates [the R design reference](reference.txt). The timing script uses local Git commits and temporary exports. Source and reference hashes are recorded in [SHA256SUMS](SHA256SUMS).
 
 ```sh
 Rscript --vanilla evidence/module-review-20261213/reference.R

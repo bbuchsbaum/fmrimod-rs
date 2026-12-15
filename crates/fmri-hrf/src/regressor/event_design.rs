@@ -11,7 +11,7 @@ use ndarray::{Array1, Array2, ArrayView2};
 /// Evaluation preserves empty runs and never carries an HRF tail across runs.
 #[derive(Debug, Clone, Copy)]
 pub struct EventTable<'a> {
-    /// Event onsets relative to the start of their run, in seconds.
+    /// Signed event onsets relative to the start of their run, in seconds.
     pub onsets: &'a [f64],
     /// Nonnegative durations, scalar or one per event.
     pub durations: &'a [f64],
@@ -47,12 +47,12 @@ impl EventTable<'_> {
                 "event lengths must agree and run indices must belong to the sampling frame".into(),
             ));
         }
-        if self.onsets.iter().any(|v| !v.is_finite() || *v < 0.0)
+        if self.onsets.iter().any(|v| !v.is_finite())
             || self.durations.iter().any(|v| !v.is_finite() || *v < 0.0)
             || self.amplitudes.iter().any(|v| !v.is_finite())
         {
             return Err(HrfError::InvalidInput(
-                "events must be finite with nonnegative onsets and durations".into(),
+                "events must be finite with nonnegative durations".into(),
             ));
         }
         let predictors = self.amplitudes.ncols();

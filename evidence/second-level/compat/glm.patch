@@ -1,0 +1,2388 @@
+diff --git a/crates/fmri-noise/src/ar.rs b/crates/fmri-noise/src/ar.rs
+index 8c67bdd..0105e05 100644
+--- a/crates/fmri-noise/src/ar.rs
++++ b/crates/fmri-noise/src/ar.rs
+@@ -163,55 +162,0 @@ impl ArPlan {
+-                } else if phi.len() <= 4 {
+-                    // Keep the original per-feature `0.0 + phi[0] * y[t - 1]
+-                    // + ...` evaluation order, but visit each output feature only
+-                    // once. Zip handles arbitrary row strides, including negative
+-                    // strides, without a contiguity assumption.
+-                    match phi.len().min(offset) {
+-                        0 => Zip::from(out.row_mut(t))
+-                            .and(values.row(t))
+-                            .for_each(|output, &current| *output = current),
+-                        1 => Zip::from(out.row_mut(t))
+-                            .and(values.row(t))
+-                            .and(values.row(t - 1))
+-                            .for_each(|output, &current, &lag_1| {
+-                                let mut sum = 0.0;
+-                                sum += phi[0] * lag_1;
+-                                *output = current - sum;
+-                            }),
+-                        2 => Zip::from(out.row_mut(t))
+-                            .and(values.row(t))
+-                            .and(values.row(t - 1))
+-                            .and(values.row(t - 2))
+-                            .for_each(|output, &current, &lag_1, &lag_2| {
+-                                let mut sum = 0.0;
+-                                sum += phi[0] * lag_1;
+-                                sum += phi[1] * lag_2;
+-                                *output = current - sum;
+-                            }),
+-                        3 => Zip::from(out.row_mut(t))
+-                            .and(values.row(t))
+-                            .and(values.row(t - 1))
+-                            .and(values.row(t - 2))
+-                            .and(values.row(t - 3))
+-                            .for_each(|output, &current, &lag_1, &lag_2, &lag_3| {
+-                                let mut sum = 0.0;
+-                                sum += phi[0] * lag_1;
+-                                sum += phi[1] * lag_2;
+-                                sum += phi[2] * lag_3;
+-                                *output = current - sum;
+-                            }),
+-                        4 => Zip::from(out.row_mut(t))
+-                            .and(values.row(t))
+-                            .and(values.row(t - 1))
+-                            .and(values.row(t - 2))
+-                            .and(values.row(t - 3))
+-                            .and(values.row(t - 4))
+-                            .for_each(|output, &current, &lag_1, &lag_2, &lag_3, &lag_4| {
+-                                let mut sum = 0.0;
+-                                sum += phi[0] * lag_1;
+-                                sum += phi[1] * lag_2;
+-                                sum += phi[2] * lag_3;
+-                                sum += phi[3] * lag_4;
+-                                *output = current - sum;
+-                            }),
+-                        _ => unreachable!("small-order AR path has at most four lags"),
+-                    }
+@@ -219,11 +164 @@ impl ArPlan {
+-                    // Keep the lag sum separate from the final subtraction: this
+-                    // preserves the original floating-point evaluation order.
+-                    out.row_mut(t).fill(0.0);
+-                    for (k, &coefficient) in phi.iter().take(offset).enumerate() {
+-                        Zip::from(out.row_mut(t))
+-                            .and(values.row(t - k - 1))
+-                            .for_each(|sum, &value| *sum += coefficient * value);
+-                    }
+-                    Zip::from(out.row_mut(t))
+-                        .and(values.row(t))
+-                        .for_each(|sum, &current| *sum = current - *sum);
++                    apply_lags(values, &mut out, t, phi, offset);
+@@ -240,0 +176,79 @@ impl ArPlan {
++// Shared steady-state and zero-history kernel. The caller guarantees
++// that the last min(offset, phi.len()) observations are in the same segment.
++pub(crate) fn apply_lags(
++    values: ArrayView2<'_, f64>,
++    out: &mut ArrayViewMut2<'_, f64>,
++    t: usize,
++    phi: &[f64],
++    offset: usize,
++) {
++    if phi.len() <= 4 {
++        // Keep the original per-feature `0.0 + phi[0] * y[t - 1]
++        // + ...` evaluation order, but visit each output feature only
++        // once. Zip handles arbitrary row strides, including negative
++        // strides, without a contiguity assumption.
++        match phi.len().min(offset) {
++            0 => Zip::from(out.row_mut(t))
++                .and(values.row(t))
++                .for_each(|output, &current| *output = current),
++            1 => Zip::from(out.row_mut(t))
++                .and(values.row(t))
++                .and(values.row(t - 1))
++                .for_each(|output, &current, &lag_1| {
++                    let mut sum = 0.0;
++                    sum += phi[0] * lag_1;
++                    *output = current - sum;
++                }),
++            2 => Zip::from(out.row_mut(t))
++                .and(values.row(t))
++                .and(values.row(t - 1))
++                .and(values.row(t - 2))
++                .for_each(|output, &current, &lag_1, &lag_2| {
++                    let mut sum = 0.0;
++                    sum += phi[0] * lag_1;
++                    sum += phi[1] * lag_2;
++                    *output = current - sum;
++                }),
++            3 => Zip::from(out.row_mut(t))
++                .and(values.row(t))
++                .and(values.row(t - 1))
++                .and(values.row(t - 2))
++                .and(values.row(t - 3))
++                .for_each(|output, &current, &lag_1, &lag_2, &lag_3| {
++                    let mut sum = 0.0;
++                    sum += phi[0] * lag_1;
++                    sum += phi[1] * lag_2;
++                    sum += phi[2] * lag_3;
++                    *output = current - sum;
++                }),
++            4 => Zip::from(out.row_mut(t))
++                .and(values.row(t))
++                .and(values.row(t - 1))
++                .and(values.row(t - 2))
++                .and(values.row(t - 3))
++                .and(values.row(t - 4))
++                .for_each(|output, &current, &lag_1, &lag_2, &lag_3, &lag_4| {
++                    let mut sum = 0.0;
++                    sum += phi[0] * lag_1;
++                    sum += phi[1] * lag_2;
++                    sum += phi[2] * lag_3;
++                    sum += phi[3] * lag_4;
++                    *output = current - sum;
++                }),
++            _ => unreachable!("small-order AR path has at most four lags"),
++        }
++    } else {
++        // Keep the lag sum separate from the final subtraction: this
++        // preserves the original floating-point evaluation order.
++        out.row_mut(t).fill(0.0);
++        for (k, &coefficient) in phi.iter().take(offset).enumerate() {
++            Zip::from(out.row_mut(t))
++                .and(values.row(t - k - 1))
++                .for_each(|sum, &value| *sum += coefficient * value);
++        }
++        Zip::from(out.row_mut(t))
++            .and(values.row(t))
++            .for_each(|sum, &current| *sum = current - *sum);
++    }
++}
++
+diff --git a/crates/fmri-noise/src/correction.rs b/crates/fmri-noise/src/correction.rs
+index 05a0a1b..3aa869c 100644
+--- a/crates/fmri-noise/src/correction.rs
++++ b/crates/fmri-noise/src/correction.rs
+@@ -31,11 +31,2 @@ impl Ar1Estimator {
+-        let plan = Ar1Plan::new(
+-            lengths.clone(),
+-            vec![0.0; lengths.len()],
+-            FirstSample::Stationary,
+-        )?;
+-        if n != plan.observations()
+-            || p == 0
+-            || max_lag == 0
+-            || design.iter().any(|x| !x.is_finite())
+-            || valid.is_some_and(|v| v.len() != n)
+-        {
++        Self::validate_inputs(n, &lengths, valid, max_lag)?;
++        if p == 0 || design.iter().any(|x| !x.is_finite()) {
+@@ -46 +37 @@ impl Ar1Estimator {
+-        let svd = DMatrix::from_fn(n, p, |i, j| design[(i, j)]).svd(true, false);
++        let svd = crate::factor::checked_svd(design).map_err(NoiseError::Invalid)?;
+@@ -52,0 +44,58 @@ impl Ar1Estimator {
++        let u = svd.u.ok_or(NoiseError::Invalid("design SVD failed"))?;
++        let q = Array2::from_shape_fn((n, rank), |(i, j)| u[(i, j)]);
++        Self::prepare(q, lengths, valid, max_lag, pooling)
++    }
++
++    /// Prepare correction for residuals formed with this orthonormal basis.
++    /// Reuse the exact retained OLS column space when the design rank is truncated.
++    pub fn from_orthonormal_basis(
++        q: Array2<f64>,
++        lengths: Vec<usize>,
++        valid: Option<&[bool]>,
++        max_lag: usize,
++        pooling: Pooling,
++    ) -> Result<Self> {
++        Self::validate_inputs(q.nrows(), &lengths, valid, max_lag)?;
++        if q.ncols() == 0 || q.ncols() >= q.nrows() {
++            return Err(NoiseError::Invalid("invalid correction basis rank"));
++        }
++        let gram = q.t().dot(&q);
++        if gram
++            .indexed_iter()
++            .any(|((i, j), &v)| !v.is_finite() || (v - f64::from(i == j)).abs() > 1e-10)
++        {
++            return Err(NoiseError::Invalid("correction basis must be orthonormal"));
++        }
++        Self::prepare(q, lengths, valid, max_lag, pooling)
++    }
++
++    fn validate_inputs(
++        n: usize,
++        lengths: &[usize],
++        valid: Option<&[bool]>,
++        max_lag: usize,
++    ) -> Result<()> {
++        let total = lengths
++            .iter()
++            .try_fold(0usize, |n, &len| n.checked_add(len));
++        if lengths.contains(&0)
++            || n == 0
++            || total != Some(n)
++            || max_lag == 0
++            || valid.is_some_and(|v| v.len() != n)
++        {
++            return Err(NoiseError::Invalid(
++                "correction design, runs, mask or lag budget",
++            ));
++        }
++        Ok(())
++    }
++
++    fn prepare(
++        q: Array2<f64>,
++        lengths: Vec<usize>,
++        valid: Option<&[bool]>,
++        max_lag: usize,
++        pooling: Pooling,
++    ) -> Result<Self> {
++        let (n, rank) = q.dim();
+@@ -58,2 +106,0 @@ impl Ar1Estimator {
+-        let u = svd.u.ok_or(NoiseError::Invalid("design SVD failed"))?;
+-        let q = Array2::from_shape_fn((n, rank), |(i, j)| u[(i, j)]);
+@@ -88 +135 @@ impl Ar1Estimator {
+-            let svd = m.clone().svd(false, false);
++            let svd = crate::factor::checked_svd(a.view()).map_err(NoiseError::Invalid)?;
+@@ -292,0 +340,12 @@ impl ArEstimator {
++        Self::from_correction(correction, order, startup)
++    }
++
++    /// Choose the AR order and whitening startup for an already prepared correction.
++    pub fn from_correction(
++        correction: Ar1Estimator,
++        order: usize,
++        startup: crate::ArStart,
++    ) -> Result<Self> {
++        if order == 0 {
++            return Err(NoiseError::Invalid("positive AR order required"));
++        }
+@@ -327,0 +387,10 @@ mod arp_reference {
++
++    #[test]
++    fn supplied_basis_must_be_orthonormal() {
++        let q = ndarray::array![[1., 1.], [0., 0.], [0., 0.], [0., 0.], [0., 0.]];
++        assert!(matches!(
++            Ar1Estimator::from_orthonormal_basis(q, vec![5], None, 1, Pooling::Run),
++            Err(NoiseError::Invalid("correction basis must be orthonormal"))
++        ));
++    }
++
+diff --git a/crates/fmri-noise/src/extensions.rs b/crates/fmri-noise/src/extensions.rs
+index 3abd44e..b1efd4a 100644
+--- a/crates/fmri-noise/src/extensions.rs
++++ b/crates/fmri-noise/src/extensions.rs
+@@ -32 +32 @@ fn solve_least_squares(design: &DMatrix<f64>, response: &DVector<f64>) -> Result
+-    let svd = design.clone().svd(true, true);
++    let svd = crate::factor::checked_matrix_svd(design).map_err(NoiseError::Invalid)?;
+diff --git a/crates/fmri-noise/src/lib.rs b/crates/fmri-noise/src/lib.rs
+index 0aed6d1..08b1a01 100644
+--- a/crates/fmri-noise/src/lib.rs
++++ b/crates/fmri-noise/src/lib.rs
+@@ -4,0 +5,2 @@ use thiserror::Error;
++#[doc(hidden)]
++pub mod factor;
+diff --git a/crates/fmri-noise/src/selected.rs b/crates/fmri-noise/src/selected.rs
+index 5fe8af3..ad5e59c 100644
+--- a/crates/fmri-noise/src/selected.rs
++++ b/crates/fmri-noise/src/selected.rs
+@@ -2 +2 @@
+-use crate::{ArStart, NoiseError, Result, WhiteningPlan};
++use crate::{ArPlan, ArStart, NoiseError, Result, WhiteningPlan};
+@@ -4 +4 @@ use nalgebra::{DMatrix, DVector};
+-use ndarray::{Array2, ArrayView2, ArrayViewMut2, Axis};
++use ndarray::{Array2, ArrayView2, ArrayViewMut2, Axis, Zip};
+@@ -69 +68,0 @@ struct Step {
+-    reset: bool,
+@@ -70,0 +70,23 @@ struct Step {
++
++/// A sequence of innovations with incomplete observed history. Once the
++/// last p observations are known, no earlier state needs to be propagated.
++#[derive(Debug, Clone)]
++struct Transient {
++    start: usize,
++    steps: Vec<Step>,
++}
++
++#[derive(Debug, Clone)]
++struct Run {
++    first: usize,
++    end: usize,
++    phi: Vec<f64>,
++    transients: Vec<Transient>,
++}
++
++#[derive(Debug, Clone)]
++enum Kernel {
++    Regular(ArPlan),
++    Preserved(Vec<Run>),
++}
++
+@@ -74 +96,2 @@ struct Step {
+-/// Storage is O(retained_rows * p²); application uses O(p) scratch per feature.
++/// Complete and restarted segments use the contiguous lag kernel. Across
++/// preserved gaps, store O(p²) values per transient row and use O(p) scratch.
+@@ -78 +101 @@ pub struct SelectedArPlan {
+-    steps: Vec<Step>,
++    kernel: Kernel,
+@@ -92,27 +115,17 @@ impl SelectedArPlan {
+-        let mut steps = Vec::with_capacity(selection.rows.len());
+-        let (mut base, mut selected) = (0, 0);
+-        for (&len, phi) in selection.lengths.iter().zip(&coefficients) {
+-            crate::ar::stationary(phi)?;
+-            let selected_end = selection.rows.partition_point(|&row| row < base + len);
+-            if selected_end == selected {
+-                base += len;
+-                continue;
+-            }
+-            let last_local = selection.rows[selected_end - 1] - base;
+-            let p = phi.len().max(1);
+-            let mut transition = DMatrix::zeros(p, p);
+-            for (j, &v) in phi.iter().enumerate() {
+-                transition[(0, j)] = v;
+-            }
+-            for i in 1..p {
+-                transition[(i, i - 1)] = 1.;
+-            }
+-            let initial = match startup {
+-                ArStart::Stationary => {
+-                    let gamma = crate::ar::unit_acvf(phi)?;
+-                    DMatrix::from_fn(p, p, |i, j| gamma[i.abs_diff(j)])
+-                }
+-                ArStart::ZeroHistory => {
+-                    let mut m = DMatrix::zeros(p, p);
+-                    m[(0, 0)] = 1.;
+-                    m
++        let kernel = if gaps == GapPolicy::Restart || selection.rows.len() == selection.total {
++            Kernel::Regular(regular_plan(&selection, coefficients, startup)?)
++        } else {
++            let mut runs = Vec::new();
++            let (mut base, mut first) = (0, 0);
++            for (&len, phi) in selection.lengths.iter().zip(coefficients) {
++                crate::ar::stationary(&phi)?;
++                let end = selection.rows.partition_point(|&row| row < base + len);
++                if end > first {
++                    let rows = &selection.rows[first..end];
++                    let transients = prepare_transients(rows, base, first, &phi, startup)?;
++                    runs.push(Run {
++                        first,
++                        end,
++                        phi,
++                        transients,
++                    });
+@@ -120,48 +133,2 @@ impl SelectedArPlan {
+-            };
+-            let mut covariance = initial.clone();
+-            let mut elapsed = DMatrix::identity(p, p);
+-            let mut previous = None;
+-            for local in 0..=last_local {
+-                let row = base + local;
+-                if local > 0 {
+-                    covariance = &transition * &covariance * transition.transpose();
+-                    covariance[(0, 0)] += 1.;
+-                    elapsed = &transition * elapsed;
+-                }
+-                if selection.rows.get(selected) != Some(&row) {
+-                    continue;
+-                }
+-                let reset = previous.is_none()
+-                    || (matches!(gaps, GapPolicy::Restart) && previous != Some(local - 1));
+-                if reset && matches!(gaps, GapPolicy::Restart) {
+-                    covariance = initial.clone();
+-                }
+-                let variance = covariance[(0, 0)];
+-                if !variance.is_finite() || variance <= 0. {
+-                    return Err(NoiseError::Invalid("invalid selected innovation variance"));
+-                }
+-                let gain = covariance.column(0).into_owned() / variance;
+-                let scale = 1. / variance.sqrt();
+-                if covariance
+-                    .iter()
+-                    .chain(elapsed.iter())
+-                    .chain(gain.iter())
+-                    .any(|v| !v.is_finite())
+-                    || !scale.is_finite()
+-                {
+-                    return Err(NoiseError::Invalid("selected AR preparation overflow"));
+-                }
+-                steps.push(Step {
+-                    transition: elapsed.clone(),
+-                    gain: gain.clone(),
+-                    scale,
+-                    reset,
+-                });
+-                covariance -= (&gain * gain.transpose()) * variance;
+-                // The observed state coordinate is known exactly; remove roundoff.
+-                covariance.row_mut(0).fill(0.);
+-                covariance.column_mut(0).fill(0.);
+-                covariance = (&covariance + covariance.transpose()) * 0.5;
+-                elapsed = DMatrix::identity(p, p);
+-                previous = Some(local);
+-                selected += 1;
++                first = end;
++                base += len;
+@@ -169,3 +136,3 @@ impl SelectedArPlan {
+-            base += len;
+-        }
+-        Ok(Self { selection, steps })
++            Kernel::Preserved(runs)
++        };
++        Ok(Self { selection, kernel })
+@@ -176,0 +144,130 @@ impl SelectedArPlan {
++
++fn regular_plan(
++    selection: &ObservationSelection,
++    coefficients: Vec<Vec<f64>>,
++    startup: ArStart,
++) -> Result<ArPlan> {
++    if selection.rows.len() == selection.total {
++        return ArPlan::new(selection.lengths.clone(), coefficients, startup);
++    }
++    let mut lengths = Vec::new();
++    let mut retained = Vec::new();
++    let mut end = 0;
++    let mut first = 0;
++    for (&len, phi) in selection.lengths.iter().zip(coefficients) {
++        end += len;
++        let next = selection.rows.partition_point(|&row| row < end);
++        if next == first {
++            // Coefficients for excluded runs must still be valid.
++            crate::ar::stationary(&phi)?;
++            continue;
++        }
++        lengths.push(next - first);
++        retained.push(phi);
++        first = next;
++    }
++    let starts: Vec<_> = selection
++        .rows
++        .windows(2)
++        .enumerate()
++        .filter_map(|(i, w)| (w[1] != w[0] + 1).then_some(i + 1))
++        .collect();
++    ArPlan::new(lengths, retained, startup)?.with_resets(&starts)
++}
++
++fn prepare_transients(
++    rows: &[usize],
++    base: usize,
++    first: usize,
++    phi: &[f64],
++    startup: ArStart,
++) -> Result<Vec<Transient>> {
++    let mut transients: Vec<Transient> = Vec::new();
++    let p = phi.len();
++    if p == 0 {
++        return Ok(transients);
++    }
++    let mut transition = DMatrix::zeros(p, p);
++    for (j, &v) in phi.iter().enumerate() {
++        transition[(0, j)] = v;
++    }
++    for i in 1..p {
++        transition[(i, i - 1)] = 1.;
++    }
++    let mut covariance = match startup {
++        ArStart::Stationary => {
++            let gamma = crate::ar::unit_acvf(phi)?;
++            DMatrix::from_fn(p, p, |i, j| gamma[i.abs_diff(j)])
++        }
++        ArStart::ZeroHistory => {
++            let mut m = DMatrix::zeros(p, p);
++            m[(0, 0)] = 1.;
++            m
++        }
++    };
++    let mut known = 0;
++    for (i, &row) in rows.iter().enumerate() {
++        let selected = first + i;
++        let missed = if i == 0 {
++            row - base
++        } else {
++            row - rows[i - 1] - 1
++        };
++        if missed > 0 {
++            known = 0;
++        }
++        if known == p {
++            // The whole state is observed. Its conditional covariance
++            // is exactly zero until the next missing observation.
++            continue;
++        }
++        // The initial covariance describes the first original time point.
++        // A leading gap matters for zero history even before the first sample.
++        let mut elapsed = DMatrix::identity(p, p);
++        for _ in 0..missed + usize::from(i != 0) {
++            covariance = &transition * &covariance * transition.transpose();
++            covariance[(0, 0)] += 1.;
++            elapsed = &transition * elapsed;
++        }
++        let variance = covariance[(0, 0)];
++        if !variance.is_finite() || variance <= 0. {
++            return Err(NoiseError::Invalid("invalid selected innovation variance"));
++        }
++        let gain = covariance.column(0).into_owned() / variance;
++        let scale = 1. / variance.sqrt();
++        if covariance
++            .iter()
++            .chain(elapsed.iter())
++            .chain(gain.iter())
++            .any(|v| !v.is_finite())
++            || !scale.is_finite()
++        {
++            return Err(NoiseError::Invalid("selected AR preparation overflow"));
++        }
++        known += 1;
++        if known == p {
++            covariance.fill(0.);
++        } else {
++            covariance -= (&gain * gain.transpose()) * variance;
++            covariance.row_mut(0).fill(0.);
++            covariance.column_mut(0).fill(0.);
++            covariance = (&covariance + covariance.transpose()) * 0.5;
++        }
++        if transients
++            .last()
++            .is_none_or(|t| t.start + t.steps.len() != selected)
++        {
++            transients.push(Transient {
++                start: selected,
++                steps: Vec::new(),
++            });
++        }
++        transients.last_mut().unwrap().steps.push(Step {
++            transition: elapsed,
++            gain,
++            scale,
++        });
++    }
++    Ok(transients)
++}
++
+@@ -179 +276 @@ impl WhiteningPlan for SelectedArPlan {
+-        self.steps.len()
++        self.selection.rows.len()
+@@ -193,0 +291,4 @@ impl WhiteningPlan for SelectedArPlan {
++        let runs = match &self.kernel {
++            Kernel::Regular(plan) => return plan.apply_into(values, out),
++            Kernel::Preserved(runs) => runs,
++        };
+@@ -197 +298 @@ impl WhiteningPlan for SelectedArPlan {
+-            || values.iter().any(|v| !v.is_finite())
++            || !crate::finite::all_finite(values)
+@@ -203 +304 @@ impl WhiteningPlan for SelectedArPlan {
+-        let max_p = self.steps.iter().map(|s| s.gain.len()).max().unwrap_or(0);
++        let max_p = runs.iter().map(|r| r.phi.len()).max().unwrap_or(0);
+@@ -205,0 +307,55 @@ impl WhiteningPlan for SelectedArPlan {
++        for run in runs {
++            let p = run.phi.len();
++            let mut next = run.first;
++            for transient in &run.transients {
++                for t in next..transient.start {
++                    crate::ar::apply_lags(values, &mut out, t, &run.phi, p);
++                }
++                transient.apply(
++                    values,
++                    &mut out,
++                    run.first,
++                    &mut state[..p],
++                    &mut prediction[..p],
++                );
++                next = transient.start + transient.steps.len();
++            }
++            for t in next..run.end {
++                crate::ar::apply_lags(values, &mut out, t, &run.phi, p);
++            }
++        }
++        if !crate::finite::all_finite(out.view()) {
++            return Err(NoiseError::Invalid("selected AR whitening overflow"));
++        }
++        Ok(())
++    }
++}
++
++impl Transient {
++    fn apply(
++        &self,
++        values: ArrayView2<'_, f64>,
++        out: &mut ArrayViewMut2<'_, f64>,
++        first: usize,
++        state: &mut [f64],
++        prediction: &mut [f64],
++    ) {
++        // With order one the previous retained observation is the whole state.
++        if state.len() == 1 {
++            for (i, step) in self.steps.iter().enumerate() {
++                let t = self.start + i;
++                if t == first {
++                    Zip::from(out.row_mut(t))
++                        .and(values.row(t))
++                        .for_each(|y, &x| *y = x * step.scale);
++                } else {
++                    Zip::from(out.row_mut(t))
++                        .and(values.row(t))
++                        .and(values.row(t - 1))
++                        .for_each(|y, &x, &prev| {
++                            *y = (x - step.transition[(0, 0)] * prev) * step.scale
++                        });
++                }
++            }
++            return;
++        }
+@@ -207,5 +363,7 @@ impl WhiteningPlan for SelectedArPlan {
+-            state.fill(0.);
+-            for (row, step) in self.steps.iter().enumerate() {
+-                let p = step.gain.len();
+-                if step.reset {
+-                    state.fill(0.);
++            if self.start == first {
++                state.fill(0.);
++            } else {
++                // An intervening direct lag row proves the preceding p
++                // observations are consecutive in this original run.
++                for (lag, value) in state.iter_mut().enumerate() {
++                    *value = values[(self.start - lag - 1, feature)];
+@@ -213,2 +371,9 @@ impl WhiteningPlan for SelectedArPlan {
+-                for (i, predicted) in prediction.iter_mut().enumerate().take(p) {
+-                    *predicted = (0..p).map(|j| step.transition[(i, j)] * state[j]).sum();
++            }
++            for (i, step) in self.steps.iter().enumerate() {
++                let row = self.start + i;
++                for (k, predicted) in prediction.iter_mut().enumerate() {
++                    *predicted = state
++                        .iter()
++                        .enumerate()
++                        .map(|(j, &v)| step.transition[(k, j)] * v)
++                        .sum();
+@@ -218,2 +383,2 @@ impl WhiteningPlan for SelectedArPlan {
+-                for i in 0..p {
+-                    state[i] = prediction[i] + step.gain[i] * innovation;
++                for (k, v) in state.iter_mut().enumerate() {
++                    *v = prediction[k] + step.gain[k] * innovation;
+@@ -223,4 +387,0 @@ impl WhiteningPlan for SelectedArPlan {
+-        if out.iter().any(|v| !v.is_finite()) {
+-            return Err(NoiseError::Invalid("selected AR whitening overflow"));
+-        }
+-        Ok(())
+diff --git a/crates/fmri-noise/src/selected_estimation.rs b/crates/fmri-noise/src/selected_estimation.rs
+index c6189ab..ffacc51 100644
+--- a/crates/fmri-noise/src/selected_estimation.rs
++++ b/crates/fmri-noise/src/selected_estimation.rs
+@@ -6 +6 @@ use nalgebra::{DMatrix, DVector};
+-use ndarray::{Array2, ArrayView2};
++use ndarray::{linalg::general_mat_mul, Array2, ArrayView2, ArrayViewMut2, Axis, ShapeBuilder};
+@@ -62 +62 @@ impl SelectedAr1Estimator {
+-        let svd = DMatrix::from_fn(n, p, |i, j| selected_design[(i, j)]).svd(true, false);
++        let svd = crate::factor::checked_svd(selected_design).map_err(NoiseError::Invalid)?;
+@@ -183 +183,3 @@ impl SelectedAr1Estimator {
+-        let s = a.clone().svd(false, false).singular_values;
++        let s = crate::factor::checked_svd(correction.view())
++            .map_err(NoiseError::Invalid)?
++            .singular_values;
+@@ -212,0 +215,44 @@ impl SelectedAr1Estimator {
++    const PREDICTION_ROWS: usize = 64;
++
++    /// Upper bound in f64 elements for the coordinates and prediction buffer
++    /// used by [`Self::residualize_into`]. Excludes backend-private scratch.
++    /// Pass the number of design columns if the retained rank is unknown.
++    pub fn residual_workspace_values(rows: usize, rank: usize, features: usize) -> Option<usize> {
++        rank.min(rows)
++            .checked_add(rows.min(Self::PREDICTION_ROWS))?
++            .checked_mul(features)
++    }
++
++    /// Replace representative data on the retained rows by its OLS residuals.
++    /// Reuse exactly the basis used by the correction, including rank truncation.
++    /// Form predictions separately in bounded tiles before subtracting.
++    pub fn residualize_into(&self, mut data: ArrayViewMut2<'_, f64>) -> Result<()> {
++        if data.nrows() != self.q.nrows()
++            || data.ncols() == 0
++            || !crate::finite::all_finite(data.view())
++        {
++            return Err(NoiseError::Invalid(
++                "selected representative data dimensions or values",
++            ));
++        }
++        let q = ArrayView2::from_shape(self.q.shape().f(), self.q.as_slice())
++            .expect("dense column-major correction basis");
++        let coordinates = q.t().dot(&data);
++        // C -= Q * coordinates can lose C when large partial products
++        // cancel across inner blocks. Keep C intact until the sum is final.
++        let rows = data.nrows().min(Self::PREDICTION_ROWS);
++        let mut buffer = Array2::zeros((rows, data.ncols()));
++        for (basis, mut values) in q
++            .axis_chunks_iter(Axis(0), rows)
++            .zip(data.axis_chunks_iter_mut(Axis(0), rows))
++        {
++            let mut fitted = buffer.slice_mut(ndarray::s![..basis.nrows(), ..]);
++            general_mat_mul(1., &basis, &coordinates, 0., &mut fitted);
++            values -= &fitted;
++        }
++        if !crate::finite::all_finite(data.view()) {
++            return Err(NoiseError::Invalid("selected residual projection overflow"));
++        }
++        Ok(())
++    }
++
+@@ -219 +265 @@ impl SelectedAr1Estimator {
+-        let mut diagnostics = self.moments(residuals)?;
++        let mut diagnostics = self.positive_moments(residuals)?;
+@@ -243 +289,17 @@ impl SelectedAr1Estimator {
+-    fn moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
++    fn positive_moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
++        let moments = self.moments(residuals)?;
++        if moments.corrected_acvf.iter().any(|g| g[0] <= 0.) {
++            return Err(NoiseError::Invalid(
++                "nonpositive corrected selected variance",
++            ));
++        }
++        Ok(moments)
++    }
++
++    /// Return corrected covariance moments before choosing an AR order. The
++    /// coefficients vector is empty. These estimates can be indefinite, even
++    /// at lag zero. Pool them first, then require positive variance and a
++    /// valid covariance before constructing a stationary transform. Both
++    /// strict selected AR fitters still reject nonpositive variance.
++    /// Residual columns are scaled together by the reported maximum magnitude.
++    pub fn moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
+@@ -297,4 +359,2 @@ impl SelectedAr1Estimator {
+-            if g.iter().any(|v| !v.is_finite()) || g[0] <= 0. {
+-                return Err(NoiseError::Invalid(
+-                    "nonpositive corrected selected variance",
+-                ));
++            if g.iter().any(|v| !v.is_finite()) {
++                return Err(NoiseError::Invalid("nonfinite corrected selected moment"));
+@@ -361 +421,14 @@ impl SelectedArEstimator {
+-        let moments = self.correction.moments(residuals)?;
++        let diagnostics = self.estimate(residuals)?;
++        let plan = SelectedArPlan::new(
++            self.correction.selection.clone(),
++            diagnostics.coefficients.clone(),
++            ArStart::Stationary,
++            self.correction.gaps,
++        )?;
++        Ok((plan, diagnostics))
++    }
++
++    /// Estimate stationary parameters from the selected OLS residuals without
++    /// constructing a whitening plan. The final fit may use other rows.
++    pub fn estimate(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedArDiagnostics> {
++        let moments = self.correction.positive_moments(residuals)?;
+@@ -380,21 +453,12 @@ impl SelectedArEstimator {
+-        let plan = SelectedArPlan::new(
+-            self.correction.selection.clone(),
+-            coefficients.clone(),
+-            ArStart::Stationary,
+-            self.correction.gaps,
+-        )?;
+-        Ok((
+-            plan,
+-            SelectedArDiagnostics {
+-                coefficients,
+-                corrected_acvf: moments.corrected_acvf,
+-                pair_counts: moments.pair_counts,
+-                residual_scale: moments.residual_scale,
+-                correction_lags: moments.correction_lags,
+-                correction_condition: moments.correction_condition,
+-                design_rank: moments.design_rank,
+-                yule_walker_condition: conditions,
+-                stability_margin: margins,
+-                innovation_variance_fraction: fractions,
+-            },
+-        ))
++        Ok(SelectedArDiagnostics {
++            coefficients,
++            corrected_acvf: moments.corrected_acvf,
++            pair_counts: moments.pair_counts,
++            residual_scale: moments.residual_scale,
++            correction_lags: moments.correction_lags,
++            correction_condition: moments.correction_condition,
++            design_rank: moments.design_rank,
++            yule_walker_condition: conditions,
++            stability_margin: margins,
++            innovation_variance_fraction: fractions,
++        })
+@@ -405 +469,3 @@ fn solve_selected_ar(gamma: &[f64], order: usize) -> Result<(Vec<f64>, f64, f64,
+-    let singular = covariance.clone().svd(false, false).singular_values;
++    let singular = crate::factor::checked_matrix_svd(&covariance)
++        .map_err(NoiseError::Invalid)?
++        .singular_values;
+@@ -449,0 +516,51 @@ mod strict_selected_ar_tests {
++
++    #[test]
++    fn selected_projection_bounds_scratch_and_checks_overflow() {
++        let cost = SelectedAr1Estimator::residual_workspace_values;
++        assert_eq!(cost(17, 3, 4), Some(20 * 4));
++        assert_eq!(cost(1024, 8, 64), Some(72 * 64));
++        assert_eq!(cost(100, 8, usize::MAX), None);
++        assert_eq!(cost(usize::MAX, usize::MAX, 1), None);
++    }
++
++    #[test]
++    fn selected_projection_keeps_unit_residuals_when_large_terms_cancel() {
++        // Use an exactly orthonormal Walsh basis so the test isolates the
++        // residual kernel from SVD rounding. The span is all 512-periodic
++        // series. Equal spikes lie in it, opposite unit impulses do not.
++        let (n, rank) = (1024_usize, 512_usize);
++        let mut estimator = SelectedAr1Estimator::new(
++            Array2::ones((n, 1)).view(),
++            ObservationSelection::new(vec![n], (0..n).collect()).unwrap(),
++            GapPolicy::Preserve,
++            Pooling::Global,
++            1,
++            1e-12,
++        )
++        .unwrap();
++        estimator.q = DMatrix::from_fn(n, rank, |i, j| {
++            if (i & j).count_ones().is_multiple_of(2) {
++                1. / 32.
++            } else {
++                -1. / 32.
++            }
++        });
++        let mut y = Array2::from_shape_fn((n, 3), |(i, j)| {
++            let amplitude = (j + 1) as f64;
++            match i {
++                0 => amplitude,
++                512 => -amplitude,
++                256 | 768 => 2f64.powi(60),
++                _ => 0.,
++            }
++        });
++        estimator.residualize_into(y.view_mut()).unwrap();
++        for ((i, j), &v) in y.indexed_iter() {
++            let expected = match i {
++                0 => (j + 1) as f64,
++                512 => -((j + 1) as f64),
++                _ => 0.,
++            };
++            assert_eq!(v, expected, "row {i}, feature {j}");
++        }
++    }
+diff --git a/crates/fmri-noise/src/stationary_arma.rs b/crates/fmri-noise/src/stationary_arma.rs
+index 418a302..e9c8794 100644
+--- a/crates/fmri-noise/src/stationary_arma.rs
++++ b/crates/fmri-noise/src/stationary_arma.rs
+@@ -113,0 +114,25 @@ impl StationaryArma11 {
++    /// Invert whitening on retained rows. Independent unit-variance innovations
++    /// give a unit marginal variance stationary series, including across gaps.
++    /// The first retained observation of each run starts independently.
++    pub fn color(&self, innovations: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
++        if innovations.nrows() != self.steps.len() || innovations.ncols() == 0 {
++            return Err(NoiseError::Invalid("ARMA innovation dimensions"));
++        }
++        let mut series = innovations.to_owned();
++        for (i, step) in self.steps.iter().enumerate() {
++            for j in 0..series.ncols() {
++                let mut value = innovations[(i, j)] / step.scale;
++                if i > 0 {
++                    value += step.previous_observed * series[(i - 1, j)]
++                        + step.previous_innovation
++                            * (innovations[(i - 1, j)] / self.steps[i - 1].scale);
++                }
++                if !value.is_finite() {
++                    return Err(NoiseError::Invalid("nonfinite ARMA simulation"));
++                }
++                series[(i, j)] = value;
++            }
++        }
++        Ok(series)
++    }
++
+@@ -123 +147,0 @@ impl StationaryArma11 {
+-}
+@@ -125,9 +149,3 @@ impl StationaryArma11 {
+-impl WhiteningPlan for StationaryArma11 {
+-    fn observations(&self) -> usize {
+-        self.steps.len()
+-    }
+-
+-    fn apply(&self, values: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
+-        let mut result = Array2::zeros(values.raw_dim());
+-        self.apply_into(values, result.view_mut())?;
+-        Ok(result)
++    /// Storage needed by a transform on this many retained observations.
++    pub fn required_coefficient_bytes(rows: usize) -> Option<usize> {
++        rows.checked_mul(std::mem::size_of::<Step>())
+@@ -136 +154,3 @@ impl WhiteningPlan for StationaryArma11 {
+-    fn apply_into(
++    /// Like whitening into an output view, reusing one scalar per feature.
++    /// Previous contents are overwritten on the first retained observation.
++    pub fn apply_into_with_workspace(
+@@ -139,0 +160 @@ impl WhiteningPlan for StationaryArma11 {
++        innovation: &mut [f64],
+@@ -144 +165,2 @@ impl WhiteningPlan for StationaryArma11 {
+-            || values.iter().any(|x| !x.is_finite())
++            || innovation.len() < values.ncols()
++            || !crate::finite::all_finite(values)
+@@ -150 +172 @@ impl WhiteningPlan for StationaryArma11 {
+-        let mut innovation = ndarray::Array1::zeros(values.ncols());
++        let mut innovation = ndarray::ArrayViewMut1::from(&mut innovation[..values.ncols()]);
+@@ -174 +196 @@ impl WhiteningPlan for StationaryArma11 {
+-        if out.iter().any(|x| !x.is_finite()) {
++        if !crate::finite::all_finite(out.view()) {
+@@ -179,0 +202,21 @@ impl WhiteningPlan for StationaryArma11 {
++
++impl WhiteningPlan for StationaryArma11 {
++    fn observations(&self) -> usize {
++        self.steps.len()
++    }
++
++    fn apply(&self, values: ArrayView2<'_, f64>) -> Result<Array2<f64>> {
++        let mut result = Array2::zeros(values.raw_dim());
++        self.apply_into(values, result.view_mut())?;
++        Ok(result)
++    }
++
++    fn apply_into(&self, values: ArrayView2<'_, f64>, out: ArrayViewMut2<'_, f64>) -> Result<()> {
++        if values.dim() != out.dim() || values.nrows() != self.observations() {
++            return Err(NoiseError::Invalid(
++                "ARMA input or output dimensions or values",
++            ));
++        }
++        self.apply_into_with_workspace(values, out, &mut vec![0.; values.ncols()])
++    }
++}
+diff --git a/crates/fmri-reg/src/backend.rs b/crates/fmri-reg/src/backend.rs
+index 18d9202..390565a 100644
+--- a/crates/fmri-reg/src/backend.rs
++++ b/crates/fmri-reg/src/backend.rs
+@@ -25,6 +25,2 @@ impl MatrixBackend {
+-        if self == Self::Accelerate
+-            && a.is_standard_layout()
+-            && b.is_standard_layout()
+-            && c.is_standard_layout()
+-        {
+-            if let (Ok(m), Ok(n), Ok(k)) = (
++        if self == Self::Accelerate && c.is_standard_layout() {
++            if let (Ok(m), Ok(n), Ok(k), Some((ta, lda)), Some((tb, ldb))) = (
+@@ -33,0 +30,2 @@ impl MatrixBackend {
++                input_layout(a.dim(), a.strides()),
++                input_layout(b.dim(), b.strides()),
+@@ -35,3 +33,4 @@ impl MatrixBackend {
+-                // SAFETY: all views are contiguous row-major f64 arrays with
+-                // checked matching dimensions representable by the LP64 ABI.
+-                // Rust's mutable view excludes aliasing with either input.
++                // SAFETY: The flags and positive leading dimensions describe
++                // exactly the two borrowed views in row-major CBLAS. The
++                // logical shapes match, all dimensions fit the LP64 ABI, and
++                // the contiguous output exclusively borrows m*n elements.
+@@ -41,2 +40,2 @@ impl MatrixBackend {
+-                        111,
+-                        111,
++                        ta,
++                        tb,
+@@ -48 +47 @@ impl MatrixBackend {
+-                        k,
++                        lda,
+@@ -50 +49 @@ impl MatrixBackend {
+-                        n,
++                        ldb,
+@@ -61,0 +61,38 @@ impl MatrixBackend {
++
++// CBLAS uses the physical distance between the starts of consecutive rows.
++// A Fortran-layout view is the transpose of a row-major physical matrix.
++// Reject negative strides, broadcasts, empty views and unrepresentable lda.
++#[cfg(any(test, all(feature = "accelerate", target_os = "macos")))]
++fn input_layout((rows, cols): (usize, usize), strides: &[isize]) -> Option<(i32, i32)> {
++    const NO_TRANSPOSE: i32 = 111;
++    const TRANSPOSE: i32 = 112;
++    if rows == 0 || cols == 0 {
++        return None;
++    }
++    match *strides {
++        [leading, 1] if leading > 0 && leading as usize >= cols => {
++            Some((NO_TRANSPOSE, i32::try_from(leading).ok()?))
++        }
++        [1, leading] if leading > 0 && leading as usize >= rows => {
++            Some((TRANSPOSE, i32::try_from(leading).ok()?))
++        }
++        _ => None,
++    }
++}
++
++#[test]
++fn layouts_respect_physical_leading_dimensions() {
++    assert_eq!(input_layout((300, 128), &[8192, 1]), Some((111, 8192)));
++    assert_eq!(input_layout((32, 300), &[1, 32]), Some((112, 32)));
++    assert_eq!(input_layout((1, 4), &[1, 1]), Some((112, 1)));
++    assert_eq!(input_layout((4, 1), &[1, 1]), Some((111, 1)));
++    assert_eq!(input_layout((0, 4), &[4, 1]), None);
++    assert_eq!(input_layout((2, 4), &[3, 1]), None);
++    assert_eq!(input_layout((2, 4), &[1, 1]), None);
++    for strides in [[-8, 1], [8, -1], [8, 2], [0, 1], [1, 0]] {
++        assert_eq!(input_layout((2, 4), &strides), None);
++    }
++    #[cfg(target_pointer_width = "64")]
++    assert_eq!(input_layout((2, 4), &[i32::MAX as isize + 1, 1]), None);
++}
++
+diff --git a/crates/fmri-reg/src/finite.rs b/crates/fmri-reg/src/finite.rs
+index 1016939..246ee3a 100644
+--- a/crates/fmri-reg/src/finite.rs
++++ b/crates/fmri-reg/src/finite.rs
+@@ -6,2 +6,2 @@ pub(crate) fn all_finite(values: ArrayView2<'_, f64>) -> bool {
+-    match values.as_slice_memory_order() {
+-        Some(values) => values
++    let scan = |slice: &[f64]| {
++        slice
+@@ -9 +9,10 @@ pub(crate) fn all_finite(values: ArrayView2<'_, f64>) -> bool {
+-            .all(|chunk| chunk.iter().fold(true, |finite, &v| finite & v.is_finite())),
++            .all(|chunk| chunk.iter().fold(true, |finite, &v| finite & v.is_finite()))
++    };
++    match values.as_slice_memory_order() {
++        Some(slice) => scan(slice),
++        // A column window of a resident run has contiguous rows separated
++        // by padding. Only inspect the requested features.
++        None if values.strides()[1] == 1 => values
++            .rows()
++            .into_iter()
++            .all(|row| scan(row.as_slice().expect("unit stride row"))),
+diff --git a/crates/fmri-reg/src/lib.rs b/crates/fmri-reg/src/lib.rs
+index 4478220..ac0da6a 100644
+--- a/crates/fmri-reg/src/lib.rs
++++ b/crates/fmri-reg/src/lib.rs
+@@ -6 +6 @@
+-use nalgebra::DMatrix;
++use nalgebra::{linalg::SVD, Dyn};
+@@ -8,0 +9 @@ mod backend;
++pub mod components;
+@@ -9,0 +11 @@ mod finite;
++pub mod local_spectrum;
+@@ -41 +43,2 @@ pub struct LinearModel {
+-    tolerance: f64,
++    estimability_tolerance: f64,
++    hypothesis_tolerance: f64,
+@@ -109,0 +113,65 @@ pub struct FContrast {
++/// Joint F statistic per feature. `None` marks zero residual variance.
++#[derive(Debug)]
++pub struct FContrastMap {
++    pub statistic: Array1<Option<f64>>,
++    pub numerator_df: usize,
++    pub denominator_df: usize,
++}
++
++fn checked_svd(matrix: ArrayView2<'_, f64>) -> Result<SVD<f64, Dyn, Dyn>> {
++    fmri_noise::factor::checked_svd(matrix).map_err(FitError::Invalid)
++}
++
++fn factor_design(
++    design: ArrayView2<'_, f64>,
++    tolerance: f64,
++) -> Result<(SVD<f64, Dyn, Dyn>, usize)> {
++    let (n, p) = design.dim();
++    if n == 0
++        || p == 0
++        || !tolerance.is_finite()
++        || tolerance <= 0.0
++        || tolerance >= 1.0
++        || design.iter().any(|x| !x.is_finite())
++    {
++        return Err(FitError::Invalid(
++            "empty/nonfinite design or invalid rank tolerance",
++        ));
++    }
++    let svd = checked_svd(design)?;
++    let cutoff = svd.singular_values[0] * tolerance;
++    let rank = svd
++        .singular_values
++        .iter()
++        .take_while(|s| **s > cutoff)
++        .count();
++    if rank == 0 || rank >= n {
++        return Err(FitError::Invalid(
++            "no residual degrees of freedom or zero rank",
++        ));
++    }
++    Ok((svd, rank))
++}
++
++// For exact aliases allow only projection roundoff. A genuinely nonzero
++// discarded direction can rotate the fitted subspace slightly after whitening.
++// Bound that extra allowance by both the relative spectral error of the
++// truncated design and sqrt(eps), where the lost squared length is one eps.
++// A loose user rank cutoff must never authorize a large unidentified component.
++fn estimability_tolerance(columns: usize, singular: &[f64], rank: usize) -> f64 {
++    let roundoff = 64. * f64::EPSILON * columns.max(8) as f64;
++    let discarded = singular.get(rank).copied().unwrap_or(0.) / singular[0];
++    roundoff.max(discarded.min(f64::EPSILON.sqrt()))
++}
++
++// Rows are scaled by their largest absolute weight before taking norms.
++fn check_row_space(tolerance: f64, error: f64, norm: f64) -> Result<()> {
++    if !error.is_finite() || !norm.is_finite() || norm == 0. {
++        return Err(FitError::Invalid("invalid contrast projection"));
++    }
++    if error > tolerance * norm {
++        return Err(FitError::NotEstimable);
++    }
++    Ok(())
++}
++
+@@ -111 +179,7 @@ impl LinearModel {
+-    /// Prepare a design; 1e-12 is a useful relative tolerance for well-scaled f64 designs.
++    /// Prepare a design. A relative tolerance of 1e-12 suits well-scaled f64 designs.
++    /// The cutoff selects the design and joint hypothesis ranks. Each nonzero
++    /// contrast must independently lie in the retained row space, with relative
++    /// Euclidean projection error bounded by the larger of projection roundoff
++    /// (64 times machine epsilon times max(8, columns)) and the relative first
++    /// discarded singular value capped at the square root of machine epsilon.
++    /// This test is independent of the requested rank cutoff for a fixed rank.
+@@ -114,13 +188 @@ impl LinearModel {
+-        if n == 0
+-            || p == 0
+-            || !relative_tolerance.is_finite()
+-            || relative_tolerance <= 0.0
+-            || relative_tolerance >= 1.0
+-            || design.iter().any(|x| !x.is_finite())
+-        {
+-            return Err(FitError::Invalid(
+-                "empty/nonfinite design or invalid rank tolerance",
+-            ));
+-        }
+-        let matrix = DMatrix::from_fn(n, p, |i, j| design[(i, j)]);
+-        let svd = matrix.svd(true, true);
++        let (svd, rank) = factor_design(design, relative_tolerance)?;
+@@ -129,14 +190,0 @@ impl LinearModel {
+-        let cutoff = svd.singular_values[0] * relative_tolerance;
+-        let retained: Vec<usize> = svd
+-            .singular_values
+-            .iter()
+-            .enumerate()
+-            .filter(|(_, s)| **s > cutoff)
+-            .map(|(i, _)| i)
+-            .collect();
+-        let rank = retained.len();
+-        if rank == 0 || rank >= n {
+-            return Err(FitError::Invalid(
+-                "no residual degrees of freedom or zero rank",
+-            ));
+-        }
+@@ -146 +194 @@ impl LinearModel {
+-        for k in retained {
++        for k in 0..rank {
+@@ -172 +220,2 @@ impl LinearModel {
+-            tolerance: relative_tolerance.max(64.0 * f64::EPSILON),
++            estimability_tolerance: estimability_tolerance(p, svd.singular_values.as_slice(), rank),
++            hypothesis_tolerance: relative_tolerance.max(64.0 * f64::EPSILON),
+@@ -312,4 +361,5 @@ impl LinearModel {
+-        if error > self.tolerance * 8.0 * normalized.dot(&normalized).sqrt() {
+-            return Err(FitError::NotEstimable);
+-        }
+-        Ok(())
++        check_row_space(
++            self.estimability_tolerance,
++            error,
++            normalized.dot(&normalized).sqrt(),
++        )
+@@ -347,0 +398,3 @@ impl<'m> Fit<'m> {
++    pub fn f_contrast_map(&self, c: ArrayView2<'_, f64>) -> Result<FContrastMap> {
++        self.as_view().f_contrast_map(c)
++    }
+@@ -354 +407 @@ impl FitView<'_, '_> {
+-        let v = c.dot(&self.model.covariance.dot(&c));
++        let v = output::variance_factor(self.model, c)?;
+@@ -385,0 +439,27 @@ impl FitView<'_, '_> {
++        let (statistic, q) = self.f_statistics(c, false)?;
++        let dist = FisherSnedecor::new(q as f64, self.df as f64)
++            .map_err(|_| FitError::Invalid("F degrees of freedom"))?;
++        let p_value = statistic.mapv(|f| dist.sf(f));
++        Ok(FContrast {
++            statistic,
++            p_value,
++            numerator_df: q,
++            denominator_df: self.df,
++        })
++    }
++
++    /// Joint F contrast with feature-level validity and model-level estimability.
++    pub fn f_contrast_map(&self, c: ArrayView2<'_, f64>) -> Result<FContrastMap> {
++        let (statistic, q) = self.f_statistics(c, true)?;
++        Ok(FContrastMap {
++            statistic: statistic.mapv(|f| f.is_finite().then_some(f)),
++            numerator_df: q,
++            denominator_df: self.df,
++        })
++    }
++
++    fn f_statistics(
++        &self,
++        c: ArrayView2<'_, f64>,
++        allow_zero: bool,
++    ) -> Result<(Array1<f64>, usize)> {
+@@ -393 +473 @@ impl FitView<'_, '_> {
+-        if fit.variance.iter().any(|s| *s <= 0.0) {
++        if !allow_zero && fit.variance.iter().any(|s| *s <= 0.0) {
+@@ -397,9 +477,20 @@ impl FitView<'_, '_> {
+-        let cov = c.dot(&self.model.covariance).dot(&c.t());
+-        let m = DMatrix::from_fn(q, q, |i, j| cov[(i, j)]);
+-        let eig = m.symmetric_eigen();
+-        let max = eig.eigenvalues.iter().copied().fold(0.0_f64, f64::max);
+-        if !max.is_finite()
+-            || eig
+-                .eigenvalues
+-                .iter()
+-                .any(|s| !s.is_finite() || *s <= max * self.model.tolerance)
++        let dependent =
++            || FitError::Invalid("F contrast rows are dependent or numerically singular");
++        if q > self.model.rank {
++            return Err(dependent());
++        }
++        // Normalize the weights first to remove arbitrary units, then give
++        // each row of H = C X^+ unit norm, carrying both scales into C beta.
++        // SVD of H avoids squaring its condition number in H H'.
++        let mut weights = c.to_owned();
++        for mut row in weights.rows_mut() {
++            let scale = row.iter().fold(0_f64, |m, x| m.max(x.abs()));
++            row /= scale;
++        }
++        let mut h = weights.dot(&self.model.inverse);
++        let max_variance = fit.variance.iter().copied().fold(0., f64::max);
++        for ((mut column, mut row), original) in h
++            .rows_mut()
++            .into_iter()
++            .zip(weights.rows_mut())
++            .zip(c.rows())
+@@ -407,3 +498,19 @@ impl FitView<'_, '_> {
+-            return Err(FitError::Invalid(
+-                "F contrast rows are dependent or numerically singular",
+-            ));
++            let scale = column.dot(&column).sqrt();
++            if !scale.is_finite() || scale == 0. {
++                return Err(dependent());
++            }
++            // Preserve the direct API's overflow error in the caller's units.
++            let units = original.iter().fold(0_f64, |m, x| m.max(x.abs()));
++            if !((units * scale).powi(2) * max_variance).is_finite() {
++                return Err(FitError::DegenerateVariance);
++            }
++            column /= scale;
++            row /= scale;
++        }
++        let svd = checked_svd(h.t())?;
++        let singular = svd.singular_values;
++        if singular
++            .iter()
++            .any(|s| !s.is_finite() || *s <= singular[0] * self.model.hypothesis_tolerance)
++        {
++            return Err(dependent());
+@@ -411 +518,2 @@ impl FitView<'_, '_> {
+-        let effects = c.dot(&fit.coefficients);
++        let rotation = svd.v_t.ok_or_else(dependent)?;
++        let effects = weights.dot(&fit.coefficients);
+@@ -413,0 +522,4 @@ impl FitView<'_, '_> {
++            if allow_zero && fit.variance[v] == 0.0 {
++                statistic[v] = f64::NAN;
++                continue;
++            }
+@@ -416,4 +528,2 @@ impl FitView<'_, '_> {
+-                let z: f64 = (0..q)
+-                    .map(|i| eig.eigenvectors[(i, k)] * effects[(i, v)])
+-                    .sum();
+-                sum += z * z / eig.eigenvalues[k];
++                let z: f64 = (0..q).map(|i| rotation[(k, i)] * effects[(i, v)]).sum();
++                sum += (z / singular[k]).powi(2);
+@@ -421,0 +532,5 @@ impl FitView<'_, '_> {
++            if !statistic[v].is_finite() {
++                return Err(FitError::Invalid(
++                    "F statistic overflow; rescale weights or inputs",
++                ));
++            }
+@@ -423,14 +538 @@ impl FitView<'_, '_> {
+-        let dist = FisherSnedecor::new(q as f64, fit.df as f64)
+-            .map_err(|_| FitError::Invalid("F degrees of freedom"))?;
+-        if statistic.iter().any(|f| !f.is_finite()) {
+-            return Err(FitError::Invalid(
+-                "F statistic overflow; rescale weights or inputs",
+-            ));
+-        }
+-        let p_value = statistic.mapv(|f| dist.sf(f));
+-        Ok(FContrast {
+-            statistic,
+-            p_value,
+-            numerator_df: q,
+-            denominator_df: fit.df,
+-        })
++        Ok((statistic, q))
+@@ -515,0 +618,26 @@ pub mod dataset;
++fn prepare_ar_correction(
++    design: ArrayView2<'_, f64>,
++    noise_data: ArrayView2<'_, f64>,
++    run_lengths: Vec<usize>,
++    valid: Option<&[bool]>,
++    max_lag: usize,
++    pooling: fmri_noise::Pooling,
++    tolerance: f64,
++) -> Result<(fmri_noise::Ar1Estimator, Array2<f64>)> {
++    if noise_data.nrows() != design.nrows() || noise_data.ncols() == 0 {
++        return Err(FitError::Invalid("data dimensions"));
++    }
++    if !finite::all_finite(noise_data) {
++        return Err(FitError::Invalid("nonfinite data"));
++    }
++    let (svd, rank) = factor_design(design, tolerance)?;
++    let u = svd.u.ok_or(FitError::Invalid("SVD did not produce U"))?;
++    let q = Array2::from_shape_fn((design.nrows(), rank), |(i, j)| u[(i, j)]);
++    // Project directly onto the retained left singular vectors to avoid
++    // subtracting fitted values reconstructed from ill-conditioned coefficients.
++    let residuals = &noise_data - &q.dot(&q.t().dot(&noise_data));
++    let correction =
++        fmri_noise::Ar1Estimator::from_orthonormal_basis(q, run_lengths, valid, max_lag, pooling)?;
++    Ok((correction, residuals))
++}
++
+@@ -535,4 +663 @@ impl GlsModel {
+-        let initial = LinearModel::new(design, tolerance)?;
+-        let fit = initial.fit(noise_data)?;
+-        let residuals = &noise_data - &design.dot(fit.coefficients());
+-        let estimator = fmri_noise::Ar1Estimator::new(
++        let (estimator, residuals) = prepare_ar_correction(
+@@ -539,0 +665 @@ impl GlsModel {
++            noise_data,
+@@ -543,0 +670 @@ impl GlsModel {
++            tolerance,
+@@ -557,0 +685,4 @@ impl<P: fmri_noise::WhiteningPlan> GlsModel<P> {
++    /// Geometric multiplier of whitened residual variance for one estimand.
++    pub fn estimand_variance_factor(&self, weights: ArrayView1<'_, f64>) -> Result<f64> {
++        self.model.estimand_variance_factor(weights)
++    }
+@@ -580,4 +711,7 @@ impl GlsModel<fmri_noise::ArPlan> {
+-        let initial = LinearModel::new(design, tolerance)?;
+-        let fit = initial.fit(noise_data)?;
+-        let residuals = &noise_data - &design.dot(fit.coefficients());
+-        let estimator = fmri_noise::ArEstimator::new(
++        if options.order == 0 || options.correction_max_lag < options.order {
++            return Err(fmri_noise::NoiseError::Invalid(
++                "positive AR order and correction budget >= order required",
++            )
++            .into());
++        }
++        let (correction, residuals) = prepare_ar_correction(
+@@ -584,0 +719 @@ impl GlsModel<fmri_noise::ArPlan> {
++            noise_data,
+@@ -587 +721,0 @@ impl GlsModel<fmri_noise::ArPlan> {
+-            options.order,
+@@ -590 +724 @@ impl GlsModel<fmri_noise::ArPlan> {
+-            options.startup,
++            tolerance,
+@@ -591,0 +726,2 @@ impl GlsModel<fmri_noise::ArPlan> {
++        let estimator =
++            fmri_noise::ArEstimator::from_correction(correction, options.order, options.startup)?;
+@@ -601,0 +738,2 @@ pub mod reml;
++pub mod spatial;
++pub mod temporal;
+diff --git a/crates/fmri-reg/src/output.rs b/crates/fmri-reg/src/output.rs
+index 892b013..85accdb 100644
+--- a/crates/fmri-reg/src/output.rs
++++ b/crates/fmri-reg/src/output.rs
+@@ -5,0 +6,4 @@
++pub mod calibration;
++pub mod ordinary;
++pub mod randomization;
++
+@@ -132,0 +137,9 @@ impl OutputContext {
++
++    fn variance_factor(&self, estimand: usize) -> Result<f64> {
++        let factor = match &self.geometry {
++            Geometry::None => return Err(FitError::Invalid("uncertainty was not requested")),
++            Geometry::Marginal(diagonal) => diagonal.get(estimand),
++            Geometry::Joint(matrix) => matrix.get((estimand, estimand)),
++        };
++        factor.copied().ok_or(FitError::Invalid("estimand index"))
++    }
+@@ -425,0 +439,9 @@ pub enum Summary {
++
++/// One voxel of a scalar t contrast. `None` marks zero residual variance.
++#[derive(Clone, Copy, Debug)]
++pub struct TMapSample {
++    pub effect: f64,
++    pub variance: f64,
++    pub statistic: Option<f64>,
++}
++
+@@ -455,0 +478,34 @@ impl Summary {
++    /// Evaluate the scalar statistic from compact outputs of a fresh or retained fit.
++    pub fn t_map_sample(&self, estimand: usize, feature: usize) -> Result<TMapSample> {
++        if self.context().variance_factor(estimand)? <= 0.0 {
++            return Err(FitError::DegenerateVariance);
++        }
++        let effect = self
++            .estimates()
++            .get((estimand, feature))
++            .copied()
++            .ok_or(FitError::Invalid("feature index"))?;
++        let (variance, scale) = match self {
++            Self::Marginal(value) => (value.variance(estimand, feature)?, value.scales[feature]),
++            Self::Joint(value) => (value.variance(estimand, feature)?, value.scales[feature]),
++            Self::Estimates(_) => return Err(FitError::Invalid("uncertainty was not requested")),
++        };
++        if scale == 0.0 {
++            return Ok(TMapSample {
++                effect,
++                variance,
++                statistic: None,
++            });
++        }
++        let statistic = effect / variance.sqrt();
++        if !statistic.is_finite() {
++            return Err(FitError::Invalid(
++                "t statistic overflow or variance underflow",
++            ));
++        }
++        Ok(TMapSample {
++            effect,
++            variance,
++            statistic: Some(statistic),
++        })
++    }
+@@ -571,0 +628,17 @@ fn scaled_geometry(
++pub(super) fn variance_factor(core: &LinearModel, row: ArrayView1<'_, f64>) -> Result<f64> {
++    // Squared norm of L X^+, computed without an intermediate allocation.
++    let mut value = 0.0;
++    for inverse_column in core.inverse.columns() {
++        let h = row
++            .iter()
++            .zip(inverse_column)
++            .map(|(w, x)| w * x)
++            .sum::<f64>();
++        value += h * h;
++    }
++    if !value.is_finite() {
++        return Err(FitError::Invalid("estimand covariance overflow"));
++    }
++    Ok(value)
++}
++
+@@ -594,18 +667 @@ fn prepare<'m, M>(
+-            let mut value = 0.0;
+-            for observation in 0..core.inverse.ncols() {
+-                let mut h = 0.0;
+-                for column in 0..row.len() {
+-                    h += row[column] * core.inverse[(column, observation)];
+-                }
+-                if !h.is_finite() {
+-                    return Err(FitError::Invalid("estimand covariance overflow"));
+-                }
+-                value += h * h;
+-            }
+-            if !value.is_finite() {
+-                return Err(FitError::Invalid("estimand covariance overflow"));
+-            }
+-            if value < 0.0 {
+-                return Err(FitError::Invalid("negative estimand variance geometry"));
+-            }
+-            diagonal[out] = value;
++            diagonal[out] = variance_factor(core, row)?;
+@@ -653,0 +710,8 @@ impl LinearModel {
++    /// Geometric multiplier of residual variance for one estimable linear functional.
++    pub fn estimand_variance_factor(&self, weights: ArrayView1<'_, f64>) -> Result<f64> {
++        if weights.len() == self.design.ncols() && weights.iter().all(|&w| w == 0.0) {
++            return Ok(0.0);
++        }
++        self.check_contrast(weights)?;
++        variance_factor(self, weights)
++    }
+diff --git a/crates/fmri-reg/src/reml.rs b/crates/fmri-reg/src/reml.rs
+index 8b8e2a7..d3634e4 100644
+--- a/crates/fmri-reg/src/reml.rs
++++ b/crates/fmri-reg/src/reml.rs
+@@ -2 +2 @@
+-use crate::{FitError, MatrixBackend, Result};
++use crate::{FitError, FitWorkspace, MatrixBackend, Result};
+@@ -5,0 +6 @@ use band::{lag_one, BandedArma11};
++use fmri_noise::factor::checked_matrix_svd;
+@@ -8 +9 @@ use nalgebra::DMatrix;
+-use ndarray::{Array2, ArrayView2};
++use ndarray::{Array2, ArrayView2, ArrayViewMut2, Zip};
+@@ -113 +114 @@ impl RemlSearch {
+-#[derive(Debug)]
++#[derive(Debug, PartialEq)]
+@@ -123 +124 @@ pub struct RemlTest {
+-#[derive(Debug)]
++#[derive(Debug, PartialEq)]
+@@ -171,0 +173,14 @@ impl CovarianceFactor {
++    fn within_budget(
++        selection: &ObservationSelection,
++        arma: Arma11,
++        cutoff: Option<f64>,
++        budget: usize,
++    ) -> Result<Option<Self>> {
++        if let Some(c) = cutoff {
++            Ok(BandedArma11::within_budget(selection, arma, c, budget)?.map(Self::Banded))
++        } else {
++            let plan = StationaryArma11::new(selection, arma)?;
++            Ok((plan.coefficient_bytes() <= budget).then_some(Self::Exact(plan)))
++        }
++    }
++
+@@ -200,0 +216,80 @@ struct Factor {
++// Compact prefixes keep arbitrary candidate groups and tail blocks contiguous.
++// The gathered data is dead after whitening, so the same storage can hold
++// explicit residuals for near cancellation and for the winning fit.
++struct CandidateBlock<'w> {
++    work: ArrayViewMut2<'w, f64>,
++    whitened: ArrayViewMut2<'w, f64>,
++    gamma: ArrayViewMut2<'w, f64>,
++    innovation: &'w mut [f64],
++}
++
++impl<'w> CandidateBlock<'w> {
++    fn buffers(workspace: &'w mut FitWorkspace, width: usize) -> Self {
++        let (n, r) = (workspace.n, workspace.p);
++        let time =
++            |v: &'w mut [f64]| ArrayViewMut2::from_shape((n, width), &mut v[..n * width]).unwrap();
++        Self {
++            work: time(&mut workspace.fitted),
++            innovation: &mut workspace.variance[..width],
++            whitened: time(&mut workspace.transformed),
++            gamma: ArrayViewMut2::from_shape((r, width), &mut workspace.coefficients[..r * width])
++                .unwrap(),
++        }
++    }
++
++    fn project(
++        backend: MatrixBackend,
++        factor: &Factor,
++        residual: &Array2<f64>,
++        features: &[usize],
++        workspace: &'w mut FitWorkspace,
++    ) -> Result<Self> {
++        let mut block = Self::buffers(workspace, features.len());
++        let identity =
++            features.len() == residual.ncols() && features.iter().copied().eq(0..residual.ncols());
++        let gather = |dest: &mut ArrayViewMut2<'_, f64>| {
++            for (mut target, source) in dest.rows_mut().into_iter().zip(residual.rows()) {
++                for (out, &index) in target.iter_mut().zip(features) {
++                    *out = source[index];
++                }
++            }
++        };
++        match &factor.noise {
++            CovarianceFactor::Exact(plan) => {
++                let innovation = &mut *block.innovation;
++                if identity {
++                    plan.apply_into_with_workspace(
++                        residual.view(),
++                        block.whitened.view_mut(),
++                        innovation,
++                    )?;
++                } else {
++                    gather(&mut block.work);
++                    plan.apply_into_with_workspace(
++                        block.work.view(),
++                        block.whitened.view_mut(),
++                        innovation,
++                    )?;
++                }
++            }
++            CovarianceFactor::Banded(plan) => {
++                if identity {
++                    block.whitened.assign(residual);
++                } else {
++                    gather(&mut block.whitened);
++                }
++                plan.apply_in_place(block.whitened.view_mut());
++            }
++        }
++        backend.multiply(factor.q.t(), block.whitened.view(), block.gamma.view_mut());
++        Ok(block)
++    }
++
++    fn explicit_residuals(&mut self, backend: MatrixBackend, q: &Array2<f64>) {
++        backend.multiply(q.view(), self.gamma.view(), self.work.view_mut());
++        Zip::from(&mut self.work)
++            .and(&self.whitened)
++            .for_each(|pred, &value| *pred = value - *pred);
++    }
++}
++
+@@ -219,0 +315,23 @@ impl PreparedReml<'_> {
++    /// Allocate reusable candidate buffers for one worker. Working bytes
++    /// exclude the selected response, search bookkeeping, outputs and cache.
++    pub fn workspace(&self, capacity: usize) -> Result<FitWorkspace> {
++        let (n, r) = self.design.basis.dim();
++        FitWorkspace::new(n, r, capacity, true)
++    }
++
++    /// Reuse projection and whitening buffers across blocks. A smaller tail
++    /// block can use a workspace sized for the largest preceding block.
++    pub fn fit_block_with_workspace(
++        &self,
++        data: ArrayView2<'_, f64>,
++        workspace: &mut FitWorkspace,
++    ) -> Result<RemlFit> {
++        let (n, r) = self.design.basis.dim();
++        if data.nrows() != n {
++            return Err(FitError::Invalid("REML block dimensions"));
++        }
++        workspace.check(n, r, data.ncols(), true)?;
++        self.design
++            .fit_using(data.to_owned(), self.search, &self.factors, workspace)
++    }
++
+@@ -234,0 +353 @@ impl RemlDesign {
++    /// Rank selection and contrast estimability follow [`crate::LinearModel::new`].
+@@ -243,19 +362,2 @@ impl RemlDesign {
+-        if n != selection.retained_indices().len()
+-            || p == 0
+-            || !(0. ..1.).contains(&relative_tolerance)
+-            || relative_tolerance == 0.
+-            || selected_design.iter().any(|x| !x.is_finite())
+-        {
+-            return Err(FitError::Invalid("invalid REML design or rank tolerance"));
+-        }
+-        let original = DMatrix::from_fn(n, p, |i, j| selected_design[(i, j)]);
+-        let design = original.clone().svd(true, true);
+-        let rank = design
+-            .singular_values
+-            .iter()
+-            .take_while(|&&s| s > relative_tolerance * design.singular_values[0])
+-            .count();
+-        if rank == 0 || rank >= n {
+-            return Err(FitError::Invalid(
+-                "REML needs a nonzero rank and residual df",
+-            ));
++        if n != selection.retained_indices().len() {
++            return Err(FitError::Invalid("REML design does not match selection"));
+@@ -262,0 +365,3 @@ impl RemlDesign {
++        let (design, rank) = crate::factor_design(selected_design, relative_tolerance)?;
++        let estimability =
++            crate::estimability_tolerance(p, design.singular_values.as_slice(), rank);
+@@ -275,8 +380,7 @@ impl RemlDesign {
+-                let error = &c - &c * vt.transpose() * &vt;
+-                for (row, e) in c.row_iter().zip(error.row_iter()) {
+-                    let norm = row.norm();
+-                    if norm == 0. || !norm.is_finite() || !e.norm().is_finite() {
+-                        return Err(FitError::Invalid("invalid REML contrast row norm"));
+-                    }
+-                    if e.norm() > 8. * relative_tolerance.max(64. * f64::EPSILON) * norm {
+-                        return Err(FitError::NotEstimable);
++                // Test unit-scaled rows without forming a p by p projector.
++                // Keep the original units when reporting effects and errors.
++                let mut scaled = c.transpose();
++                for mut row in scaled.column_iter_mut() {
++                    let scale = row.amax();
++                    if scale == 0. {
++                        return Err(FitError::Invalid("zero REML contrast row"));
+@@ -283,0 +388,5 @@ impl RemlDesign {
++                    row /= scale;
++                }
++                let error = &scaled - vt.transpose() * (&vt * &scaled);
++                for (row, e) in scaled.column_iter().zip(error.column_iter()) {
++                    crate::check_row_space(estimability, e.norm(), row.norm())?;
+@@ -290 +399,3 @@ impl RemlDesign {
+-                let singular = normalized.svd(false, false).singular_values;
++                let singular = checked_matrix_svd(&normalized)
++                    .map_err(FitError::Invalid)?
++                    .singular_values;
+@@ -308,2 +419,2 @@ impl RemlDesign {
+-                let z = DMatrix::from_fn(n, columns.len(), |i, j| original[(i, columns[j])]);
+-                let sub = (u.transpose() * z).svd(true, false);
++                let z = DMatrix::from_fn(n, columns.len(), |i, j| selected_design[(i, columns[j])]);
++                let sub = checked_matrix_svd(&(u.transpose() * z)).map_err(FitError::Invalid)?;
+@@ -317 +428,4 @@ impl RemlDesign {
+-                let orthogonal = null.svd(true, false).u.unwrap();
++                let orthogonal = checked_matrix_svd(&null)
++                    .map_err(FitError::Invalid)?
++                    .u
++                    .unwrap();
+@@ -348,4 +462,8 @@ impl RemlDesign {
+-        let noise = match cutoff {
+-            Some(c) => CovarianceFactor::Banded(BandedArma11::new(&self.selection, arma, c)?),
+-            None => CovarianceFactor::Exact(StationaryArma11::new(&self.selection, arma)?),
+-        };
++        let noise = CovarianceFactor::within_budget(&self.selection, arma, cutoff, usize::MAX)?
++            .ok_or(FitError::Invalid("REML factor size overflow"))?;
++        self.factor_transform(noise)
++    }
++
++    fn factor_transform(&self, noise: CovarianceFactor) -> Result<Factor> {
++        #[cfg(test)]
++        cache_screen::ATTEMPTS.set(cache_screen::ATTEMPTS.get() + 1);
+@@ -415,4 +533,18 @@ impl RemlDesign {
+-        let minimum_bytes = n
+-            .saturating_mul(r)
+-            .saturating_add(r.saturating_mul(r))
+-            .saturating_mul(8);
++        let overflow = || FitError::Invalid("REML cache byte overflow");
++        let qr_bytes = n
++            .checked_add(r)
++            .and_then(|rows| rows.checked_mul(r))
++            .and_then(|values| values.checked_mul(std::mem::size_of::<f64>()))
++            .ok_or_else(overflow)?;
++        let minimum_transform = if search.afni_cutoff.is_none() {
++            StationaryArma11::required_coefficient_bytes(n).ok_or_else(overflow)?
++        } else {
++            // A later band can be narrower. Only the diagonal and offsets
++            // are mandatory across all widths.
++            n.checked_mul(std::mem::size_of::<usize>() + std::mem::size_of::<f64>())
++                .and_then(|v| v.checked_add(std::mem::size_of::<usize>()))
++                .ok_or_else(overflow)?
++        };
++        let minimum_bytes = qr_bytes
++            .checked_add(minimum_transform)
++            .ok_or_else(overflow)?;
+@@ -420 +552,2 @@ impl RemlDesign {
+-            if cache_bytes - numeric_bytes < minimum_bytes {
++            let remaining = cache_bytes - numeric_bytes;
++            if remaining < minimum_bytes {
+@@ -423,6 +556,18 @@ impl RemlDesign {
+-            let factor = self.factor(search.candidates[i], search.afni_cutoff)?;
+-            let bytes = factor.noise.numeric_bytes()
+-                + (factor.q.len() + factor.r.len()) * std::mem::size_of::<f64>();
+-            if bytes <= cache_bytes - numeric_bytes {
+-                numeric_bytes += bytes;
+-                factors.insert(i, Arc::new(factor));
++            let Some(noise) = CovarianceFactor::within_budget(
++                &self.selection,
++                search.candidates[i],
++                search.afni_cutoff,
++                remaining - qr_bytes,
++            )?
++            else {
++                if search.afni_cutoff.is_none() {
++                    break;
++                }
++                continue;
++            };
++            let bytes = noise
++                .numeric_bytes()
++                .checked_add(qr_bytes)
++                .ok_or_else(overflow)?;
++            if bytes > remaining {
++                return Err(FitError::Invalid("REML transform exceeded its reservation"));
+@@ -429,0 +575,3 @@ impl RemlDesign {
++            let factor = self.factor_transform(noise)?;
++            numeric_bytes += bytes;
++            factors.insert(i, Arc::new(factor));
+@@ -439,22 +586,0 @@ impl RemlDesign {
+-    fn project(&self, q: &Array2<f64>, data: &Array2<f64>) -> Array2<f64> {
+-        let mut gamma = Array2::zeros((q.ncols(), data.ncols()));
+-        self.backend.multiply(q.t(), data.view(), gamma.view_mut());
+-        gamma
+-    }
+-
+-    fn fitted(&self, q: &Array2<f64>, gamma: &Array2<f64>) -> Array2<f64> {
+-        let mut fitted = Array2::zeros((q.nrows(), gamma.ncols()));
+-        self.backend
+-            .multiply(q.view(), gamma.view(), fitted.view_mut());
+-        fitted
+-    }
+-
+-    fn remove_projection(
+-        &self,
+-        data: &Array2<f64>,
+-        q: &Array2<f64>,
+-        gamma: &Array2<f64>,
+-    ) -> Array2<f64> {
+-        data - &self.fitted(q, gamma)
+-    }
+-
+@@ -476,0 +603,14 @@ impl RemlDesign {
++        let mut workspace = FitWorkspace::new(n, self.basis.ncols(), count, true)?;
++        self.fit_using(data.to_owned(), search, cache, &mut workspace)
++    }
++
++    fn fit_using(
++        &self,
++        mut residual: Array2<f64>,
++        search: &RemlSearch,
++        cache: &BTreeMap<usize, Arc<Factor>>,
++        workspace: &mut FitWorkspace,
++    ) -> Result<RemlFit> {
++        let (n, count) = residual.dim();
++        let r = self.basis.ncols();
++        workspace.check(n, r, count, true)?;
+@@ -478 +617,0 @@ impl RemlDesign {
+-        let mut y = data.to_owned();
+@@ -480 +619,2 @@ impl RemlDesign {
+-        for (v, mut col) in y.columns_mut().into_iter().enumerate() {
++        let mut y_scale = vec![0_f64; count];
++        for (v, mut col) in residual.columns_mut().into_iter().enumerate() {
+@@ -483,0 +624,2 @@ impl RemlDesign {
++            } else {
++                y_scale[v] = col.iter().map(|x| x.abs()).fold(0., f64::max);
+@@ -486,5 +628,17 @@ impl RemlDesign {
+-        let mut alpha_ols = self.project(&self.basis, &y);
+-        let residual = self.remove_projection(&y, &self.basis, &alpha_ols);
+-        let redo = self.project(&self.basis, &residual);
+-        alpha_ols += &redo;
+-        let mut residual = self.remove_projection(&residual, &self.basis, &redo);
++        // Deflate twice to protect small residuals next to large fitted signals.
++        // Retain only the original coordinates and the deflated response.
++        let mut alpha_ols = Array2::zeros((r, count));
++        {
++            let mut block = CandidateBlock::buffers(workspace, count);
++            self.backend
++                .multiply(self.basis.t(), residual.view(), alpha_ols.view_mut());
++            self.backend
++                .multiply(self.basis.view(), alpha_ols.view(), block.work.view_mut());
++            residual -= &block.work;
++            self.backend
++                .multiply(self.basis.t(), residual.view(), block.gamma.view_mut());
++            alpha_ols += &block.gamma;
++            self.backend
++                .multiply(self.basis.view(), block.gamma.view(), block.work.view_mut());
++            residual -= &block.work;
++        }
+@@ -497 +650,0 @@ impl RemlDesign {
+-            let y_scale = y.column(v).iter().map(|x| x.abs()).fold(0., f64::max);
+@@ -502 +655 @@ impl RemlDesign {
+-            } else if scale <= 32. * f64::EPSILON * y_scale {
++            } else if scale <= 32. * f64::EPSILON * y_scale[v] {
+@@ -516 +668,0 @@ impl RemlDesign {
+-        drop(y);
+@@ -536,8 +688,3 @@ impl RemlDesign {
+-        let mut seen = vec![Vec::new(); count];
+-        let mut positions = vec![(0, 0); search.candidates.len()];
+-        if let Some(grid) = &search.grid {
+-            for (flat, slot) in grid.slots.iter().enumerate() {
+-                if let Some(candidate) = slot {
+-                    positions[*candidate] =
+-                        (flat % (grid.ar_steps + 1), flat / (grid.ar_steps + 1));
+-                }
++        let mut visit = |candidate: usize, features: &[usize], best: &mut [Best]| -> Result<()> {
++            if features.is_empty() {
++                return Ok(());
+@@ -545,29 +692,15 @@ impl RemlDesign {
+-        }
+-        let mut visit = |requests: BTreeMap<usize, Vec<usize>>, best: &mut [Best]| -> Result<()> {
+-            for (candidate, features) in requests {
+-                if features.is_empty() {
+-                    continue;
+-                }
+-                let factor = acquire(candidate)?;
+-                let w = self.whiten_features(&factor, &residual, &features)?;
+-                let gamma = self.project(&factor.q, &w);
+-                let error_multiplier = 64. * f64::EPSILON * (w.nrows() + gamma.nrows()) as f64;
+-                let mut direct = None;
+-                for (local, v) in features.into_iter().enumerate() {
+-                    let energy = norm_squared(w.column(local));
+-                    let projection = norm_squared(gamma.column(local));
+-                    let difference = energy - projection;
+-                    let rss = if difference > 1e8 * error_multiplier * (energy + projection) {
+-                        difference
+-                    } else {
+-                        let residual = direct
+-                            .get_or_insert_with(|| self.remove_projection(&w, &factor.q, &gamma));
+-                        norm_squared(residual.column(local))
+-                    };
+-                    let score = self.residual_df() as f64 * rss.ln() + factor.log_determinants;
+-                    if !score.is_finite() {
+-                        return Err(FitError::Invalid("nonfinite REML candidate score"));
+-                    }
+-                    evaluations += 1;
+-                    if score < best[v].score {
+-                        best[v] = Best { candidate, score };
++            let factor = acquire(candidate)?;
++            let mut block =
++                CandidateBlock::project(self.backend, &factor, &residual, features, workspace)?;
++            let error_multiplier = 64. * f64::EPSILON * (n + r) as f64;
++            let mut direct = false;
++            for (local, &v) in features.iter().enumerate() {
++                let energy = norm_squared(block.whitened.column(local));
++                let projection = norm_squared(block.gamma.column(local));
++                let difference = energy - projection;
++                let rss = if difference > 1e8 * error_multiplier * (energy + projection) {
++                    difference
++                } else {
++                    if !direct {
++                        block.explicit_residuals(self.backend, &factor.q);
++                        direct = true;
+@@ -574,0 +708,9 @@ impl RemlDesign {
++                    norm_squared(block.work.column(local))
++                };
++                let score = self.residual_df() as f64 * rss.ln() + factor.log_determinants;
++                if !score.is_finite() {
++                    return Err(FitError::Invalid("nonfinite REML candidate score"));
++                }
++                evaluations += 1;
++                if score < best[v].score {
++                    best[v] = Best { candidate, score };
+@@ -580 +722,9 @@ impl RemlDesign {
+-            visit(BTreeMap::from([(0, active.clone())]), &mut best)?;
++            let mut seen = vec![Vec::new(); count];
++            let mut positions = vec![(0, 0); search.candidates.len()];
++            for (flat, slot) in grid.slots.iter().enumerate() {
++                if let Some(candidate) = slot {
++                    positions[*candidate] =
++                        (flat % (grid.ar_steps + 1), flat / (grid.ar_steps + 1));
++                }
++            }
++            visit(0, &active, &mut best)?;
+@@ -617 +767,3 @@ impl RemlDesign {
+-                visit(requests, &mut best)?;
++                for (candidate, features) in requests {
++                    visit(candidate, &features, &mut best)?;
++                }
+@@ -626 +778 @@ impl RemlDesign {
+-                visit(BTreeMap::from([(k, active.clone())]), &mut best)?;
++                visit(k, &active, &mut best)?;
+@@ -636,12 +788,15 @@ impl RemlDesign {
+-            let w = self.whiten_features(&factor, &residual, &features)?;
+-            let gamma = self.project(&factor.q, &w);
+-            let resid = self.remove_projection(&w, &factor.q, &gamma);
+-            let delta = factor
+-                .r
+-                .solve_upper_triangular(&DMatrix::from_fn(gamma.nrows(), gamma.ncols(), |i, j| {
+-                    gamma[(i, j)]
+-                }))
+-                .ok_or(FitError::Invalid("singular whitened REML design"))?;
+-            let alpha = DMatrix::from_fn(gamma.nrows(), gamma.ncols(), |i, j| {
+-                alpha_ols[(i, features[j])] + scales[features[j]] * delta[(i, j)]
+-            });
++            let mut block =
++                CandidateBlock::project(self.backend, &factor, &residual, &features, workspace)?;
++            block.explicit_residuals(self.backend, &factor.q);
++            let gamma = block.gamma;
++            // Solve in place, then convert the residual correction to the full
++            // response coefficients without another rank-by-block allocation.
++            let mut alpha = DMatrix::from_fn(r, features.len(), |i, j| gamma[(i, j)]);
++            if !factor.r.solve_upper_triangular_mut(&mut alpha) {
++                return Err(FitError::Invalid("singular whitened REML design"));
++            }
++            for (j, &v) in features.iter().enumerate() {
++                for i in 0..r {
++                    alpha[(i, j)] = alpha_ols[(i, v)] + scales[v] * alpha[(i, j)];
++                }
++            }
+@@ -661,2 +816,2 @@ impl RemlDesign {
+-                let sigma =
+-                    (norm_squared(resid.column(j)) / self.residual_df() as f64).sqrt() * scales[v];
++                let sigma = (norm_squared(block.work.column(j)) / self.residual_df() as f64).sqrt()
++                    * scales[v];
+@@ -672 +827 @@ impl RemlDesign {
+-                let gamma = gamma_full.column(j).into_owned();
++                let gamma = gamma_full.column(j);
+@@ -707,12 +861,0 @@ impl RemlDesign {
+-
+-    fn whiten_features(
+-        &self,
+-        factor: &Factor,
+-        residual: &Array2<f64>,
+-        features: &[usize],
+-    ) -> Result<Array2<f64>> {
+-        let x = Array2::from_shape_fn((residual.nrows(), features.len()), |(i, j)| {
+-            residual[(i, features[j])]
+-        });
+-        factor.noise.apply(x.view())
+-    }
+@@ -721 +864 @@ impl RemlDesign {
+-type Column = nalgebra::DVector<f64>;
++type Column<'a> = nalgebra::DVectorView<'a, f64>;
+@@ -737 +880 @@ impl ContrastGeometry {
+-        let svd = normalized.svd(true, false);
++        let svd = checked_matrix_svd(&normalized).map_err(FitError::Invalid)?;
+@@ -751,3 +894,6 @@ impl ContrastGeometry {
+-    fn f(&self, gamma: &Column, sigma: f64) -> f64 {
+-        let z = self.orthonormal.transpose() * gamma / sigma;
+-        z.norm_squared() / self.orthonormal.ncols() as f64
++    fn f(&self, gamma: &Column<'_>, sigma: f64) -> f64 {
++        self.orthonormal
++            .column_iter()
++            .map(|column| (column.dot(gamma) / sigma).powi(2))
++            .sum::<f64>()
++            / self.orthonormal.ncols() as f64
+@@ -756,2 +902,6 @@ impl ContrastGeometry {
+-    fn test(&self, gamma: &Column, sigma: f64) -> RemlTest {
+-        let effect = self.mapped.transpose() * gamma;
++    fn test(&self, gamma: &Column<'_>, sigma: f64) -> RemlTest {
++        let effects: Vec<_> = self
++            .mapped
++            .column_iter()
++            .map(|column| column.dot(gamma))
++            .collect();
+@@ -760,2 +910 @@ impl ContrastGeometry {
+-            effects: effect.as_slice().to_vec(),
+-            t: effect
++            t: effects
+@@ -765,0 +915 @@ impl ContrastGeometry {
++            effects,
+@@ -888 +1038,6 @@ impl BoundReml {
+-        let prepared = self.design.prepare_search(search, self.cache_bytes)?;
++        let kernel = RemlKernel {
++            design: &self.design,
++            search,
++            cache_bytes: self.cache_bytes,
++            prepared: std::sync::OnceLock::new(),
++        };
+@@ -890 +1045 @@ impl BoundReml {
+-            &RemlKernel(&prepared),
++            &kernel,
+@@ -902 +1057,12 @@ impl BoundReml {
+-struct RemlKernel<'a>(&'a PreparedReml<'a>);
++struct RemlKernel<'a> {
++    design: &'a RemlDesign,
++    search: &'a RemlSearch,
++    cache_bytes: usize,
++    prepared: std::sync::OnceLock<PreparedReml<'a>>,
++}
++
++#[cfg(feature = "dataset")]
++struct Worker {
++    scratch: FitWorkspace,
++    output: Option<RemlFit>,
++}
+@@ -906 +1072 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-    type Workspace = Option<RemlFit>;
++    type Workspace = Worker;
+@@ -913 +1079 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        self.0.design.selection.original_observations()
++        self.design.selection.original_observations()
+@@ -919,2 +1085,2 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        let (n, r) = self.0.design.basis.dim();
+-        let p = self.0.design.lift.nrows();
++        let (n, r) = self.design.basis.dim();
++        let p = self.design.lift.nrows();
+@@ -927 +1093 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        let contrast_rows = self.0.design.contrasts.iter().try_fold(0usize, |a, c| {
++        let contrast_rows = self.design.contrasts.iter().try_fold(0usize, |a, c| {
+@@ -930,2 +1096,2 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        let contrast_tests = self.0.design.contrasts.len();
+-        let visits_per_feature = if let Some(grid) = &self.0.search.grid {
++        let contrast_tests = self.design.contrasts.len();
++        let visits_per_feature = if let Some(grid) = &self.search.grid {
+@@ -940,3 +1106,2 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        let width = self.0.search.afni_cutoff.map_or(0, |c| {
+-            self.0
+-                .search
++        let width = self.search.afni_cutoff.map_or(0, |c| {
++            self.search
+@@ -949 +1114,4 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        let time_buffers = mul(mul(8, n)?, capacity)?;
++        // One reusable time-by-block gather/residual buffer, a whitening
++        // buffer, rank coordinates and the innovation vector, plus selected Y.
++        let scratch = FitWorkspace::required_bytes(n, r, capacity, true)?;
++        let selected = mul(n, capacity)?;
+@@ -965 +1133 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-            mul(2, self.0.search.candidates.len())?,
++            mul(2, self.search.candidates.len())?,
+@@ -967 +1135 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        mul(8, sum(&[time_buffers, block, factors])?)
++        sum(&[scratch, mul(8, sum(&[selected, block, factors])?)?])
+@@ -970,2 +1138,12 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-    fn workspace(&self, _: usize) -> Result<Self::Workspace> {
+-        Ok(None)
++    fn workspace(&self, capacity: usize) -> Result<Self::Workspace> {
++        // run_blocks creates workspaces only after validating reader costs
++        // and the full worker budget. Share one cache across all workers.
++        if self.prepared.get().is_none() {
++            let prepared = self.design.prepare_search(self.search, self.cache_bytes)?;
++            let _ = self.prepared.set(prepared);
++        }
++        let (n, r) = self.design.basis.dim();
++        Ok(Worker {
++            scratch: FitWorkspace::new(n, r, capacity, true)?,
++            output: None,
++        })
+@@ -975,2 +1153,12 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
+-        let selected = data.select(ndarray::Axis(0), self.0.design.selection.retained_indices());
+-        *workspace = Some(self.0.fit_block(selected.view())?);
++        workspace.output = None;
++        let prepared = self
++            .prepared
++            .get()
++            .ok_or(FitError::Invalid("missing REML search cache"))?;
++        let selected = data.select(ndarray::Axis(0), self.design.selection.retained_indices());
++        workspace.output = Some(self.design.fit_using(
++            selected,
++            self.search,
++            &prepared.factors,
++            &mut workspace.scratch,
++        )?);
+@@ -985,0 +1174 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
++            .output
+@@ -989,0 +1179,144 @@ impl crate::dataset::BlockKernel for RemlKernel<'_> {
++
++#[cfg(test)]
++mod cache_screen {
++    use super::*;
++
++    std::thread_local! {pub(super) static ATTEMPTS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };}
++
++    #[test]
++    #[cfg_attr(debug_assertions, ignore = "release cache boundary screen")]
++    fn refined_cache_prepares_only_reserved_factors() {
++        let x = Array2::from_shape_fn((300, 32), |(i, j)| {
++            ((i as f64 + 0.5) * std::f64::consts::PI * j as f64 / 300.).cos()
++        });
++        let selection = ObservationSelection::new(vec![150; 2], (0..300).collect()).unwrap();
++        let design = RemlDesign::new(x.view(), selection, &[], None, 1e-12).unwrap();
++        let grid = RemlSearch::refined(5, 0.8, 0.8, false).unwrap();
++        let mut counts = Vec::new();
++        for budget in [(8 << 20) - 8192, 8 << 20] {
++            ATTEMPTS.set(0);
++            let cache = design.prepare_search(&grid, budget).unwrap();
++            eprintln!(
++                "budget {budget}: {} calls, {} retained, {} bytes",
++                ATTEMPTS.get(),
++                cache.cached_factors(),
++                cache.cached_numeric_bytes()
++            );
++            assert_eq!(cache.cached_factors(), 90);
++            assert_eq!(cache.cached_numeric_bytes(), 8297280);
++            counts.push(ATTEMPTS.get());
++        }
++        assert_eq!(counts, [90, 90]);
++    }
++
++    #[test]
++    fn cache_boundaries_skip_wide_bands_and_preserve_all_results() {
++        let rows: Vec<_> = (0..84).filter(|i| i % 11 != 2).collect();
++        let n = rows.len();
++        let sel = ObservationSelection::new(vec![48, 36], rows).unwrap();
++        let x = Array2::from_shape_fn((n, 3), |(i, j)| (i as f64 * j as f64 * 0.05).cos());
++        let y = Array2::from_shape_fn((n, 5), |(i, j)| (i as f64 * (0.31 + j as f64 * 0.17)).sin());
++        let c = ndarray::array![[0., 1., 0.], [0., 0., 1.]];
++        let design = RemlDesign::new(x.view(), sel, &[c.view()], Some(&[0]), 1e-12).unwrap();
++        let candidates = [
++            Arma11::new(0., 0.).unwrap(),
++            Arma11::new(0.8, 0.2).unwrap(),
++            Arma11::new(0., 0.4).unwrap(),
++        ];
++        for cutoff in [None, Some(0.0001)] {
++            let mut search = RemlSearch::exhaustive(candidates).unwrap();
++            search.afni_cutoff = cutoff;
++            let reference = design.fit_block(y.view(), &search).unwrap();
++            let sizes = candidates.map(|candidate| {
++                let f = design.factor(candidate, cutoff).unwrap();
++                f.noise.numeric_bytes() + (f.q.len() + f.r.len()) * std::mem::size_of::<f64>()
++            });
++            let [white, wide, narrow] = sizes;
++            if cutoff.is_some() {
++                assert!(wide > narrow && narrow > white);
++            }
++            let two = if cutoff.is_some() {
++                vec![0, 2]
++            } else {
++                vec![0, 1]
++            };
++            for (budget, keys) in [
++                (0, vec![]),
++                (white - 1, vec![]),
++                (white, vec![0]),
++                (white + 1, vec![0]),
++                (white + narrow - 1, vec![0]),
++                (white + narrow, two),
++                (white + wide + narrow, vec![0, 1, 2]),
++            ] {
++                ATTEMPTS.set(0);
++                let cache = design.prepare_search(&search, budget).unwrap();
++                assert_eq!(ATTEMPTS.get(), keys.len());
++                assert_eq!(cache.factors.keys().copied().collect::<Vec<_>>(), keys);
++                assert_eq!(
++                    cache.cached_numeric_bytes(),
++                    keys.iter().map(|&i| sizes[i]).sum::<usize>()
++                );
++                assert!(cache.cached_numeric_bytes() <= budget);
++                let fit = cache.fit_block(y.view()).unwrap();
++                assert_eq!(fit.voxels, reference.voxels);
++                assert_eq!(fit.candidate_evaluations, reference.candidate_evaluations);
++                assert_eq!(fit.residual_df, reference.residual_df);
++            }
++        }
++    }
++
++    #[test]
++    #[cfg(feature = "dataset")]
++    fn rejected_worker_budget_never_initializes_the_shared_cache() {
++        use crate::dataset::{BlockKernel, BlockOptions};
++        use fmri_data::{
++            ExecutionContext, MemoryBudget, NumericBlock, ObservationId, SourceSpec, Values,
++        };
++        let ids: Vec<_> = (0..32)
++            .map(|i| ObservationId::new(format!("row{i}")).unwrap())
++            .collect();
++        let selection = ObservationSelection::new(vec![16; 2], (0..32).collect()).unwrap();
++        let bound = BoundReml::new(
++            Array2::ones((32, 1)).view(),
++            selection,
++            ids.clone(),
++            &[],
++            None,
++            1e-12,
++        )
++        .unwrap()
++        .with_factor_cache_bytes(8192);
++        let search =
++            RemlSearch::exhaustive([Arma11::new(0., 0.).unwrap(), Arma11::new(0.2, 0.1).unwrap()])
++                .unwrap();
++        let kernel = RemlKernel {
++            design: &bound.design,
++            search: &search,
++            cache_bytes: 8192,
++            prepared: std::sync::OnceLock::new(),
++        };
++        assert!(kernel.workspace_bytes(usize::MAX).is_err());
++        let src =
++            SourceSpec::memory(NumericBlock::new([32, 5], Values::F64(vec![0.; 32 * 5])).unwrap());
++        let ctx = ExecutionContext::new(MemoryBudget::new(1 << 20));
++        let mut reader = ctx.open(&src);
++        let mut opts = BlockOptions {
++            block_features: 2,
++            workers: 2,
++            working_bytes: 8192 + 2 * kernel.workspace_bytes(2).unwrap(),
++        };
++        ATTEMPTS.set(0);
++        assert!(bound
++            .run_reader(&ids, &mut reader, &search, opts, |_, _| panic!(
++                "sink invoked"
++            ))
++            .is_err());
++        assert_eq!(ATTEMPTS.get(), 0);
++        opts.working_bytes += 1 << 20;
++        bound
++            .run_reader(&ids, &mut reader, &search, opts, |_, _| Ok(()))
++            .unwrap();
++        assert_eq!(ATTEMPTS.get(), 2, "one cache shared by all workers");
++    }
++}
+diff --git a/crates/fmri-reg/src/reml_band.rs b/crates/fmri-reg/src/reml_band.rs
+index b352be9..d9e1dc2 100644
+--- a/crates/fmri-reg/src/reml_band.rs
++++ b/crates/fmri-reg/src/reml_band.rs
+@@ -4 +4 @@ use fmri_noise::{Arma11, ObservationSelection};
+-use ndarray::{Array2, ArrayView2, Zip};
++use ndarray::{Array2, ArrayView2, ArrayViewMut2, Zip};
+@@ -31 +31,8 @@ impl BandedArma11 {
+-    pub(super) fn new(selection: &ObservationSelection, arma: Arma11, cutoff: f64) -> Result<Self> {
++    /// Row offsets include the diagonal, even for a zero-width band. Compute
++    /// them before allocating coefficients or doing any Cholesky work.
++    pub(super) fn within_budget(
++        selection: &ObservationSelection,
++        arma: Arma11,
++        cutoff: f64,
++        budget: usize,
++    ) -> Result<Option<Self>> {
+@@ -40,7 +47,13 @@ impl BandedArma11 {
+-        // The cap of 0.9 bounds the bandwidth for the admitted cutoff.
+-        let mut correlation = Vec::with_capacity(width + 1);
+-        correlation.push(1.);
+-        let mut lagged = lam;
+-        for _ in 1..=width {
+-            correlation.push(lagged);
+-            lagged *= a;
++        let row_count = times
++            .len()
++            .checked_add(1)
++            .ok_or(FitError::Invalid("band row count overflow"))?;
++        let Some(available) = row_count
++            .checked_mul(std::mem::size_of::<usize>())
++            .and_then(|bytes| budget.checked_sub(bytes))
++        else {
++            return Ok(None);
++        };
++        let max_entries = available / std::mem::size_of::<f64>();
++        if max_entries < times.len() {
++            return Ok(None);
+@@ -48,2 +61,2 @@ impl BandedArma11 {
+-        let mut rows = Vec::with_capacity(times.len() + 1);
+-        let mut lower: Vec<f64> = Vec::new();
++        let mut rows = Vec::with_capacity(row_count);
++        rows.push(0usize);
+@@ -52 +64,0 @@ impl BandedArma11 {
+-        let mut log_determinant = 0.;
+@@ -61,2 +73,21 @@ impl BandedArma11 {
+-            rows.push(lower.len());
+-            let current = lower.len();
++            let end = rows[i]
++                .checked_add(i - start + 1)
++                .ok_or(FitError::Invalid("band coefficient count overflow"))?;
++            if end > max_entries {
++                return Ok(None);
++            }
++            rows.push(end);
++        }
++        // The cap of 0.9 bounds the bandwidth for the admitted cutoff.
++        let mut correlation = Vec::with_capacity(width + 1);
++        correlation.push(1.);
++        let mut lagged = lam;
++        for _ in 1..=width {
++            correlation.push(lagged);
++            lagged *= a;
++        }
++        let mut lower: Vec<f64> = Vec::with_capacity(rows[times.len()]);
++        let mut log_determinant = 0.;
++        for (i, &time) in times.iter().enumerate() {
++            let current = rows[i];
++            let start = i + 1 - (rows[i + 1] - current);
+@@ -82,2 +113 @@ impl BandedArma11 {
+-        rows.push(lower.len());
+-        Ok(Self {
++        Ok(Some(Self {
+@@ -87 +117 @@ impl BandedArma11 {
+-        })
++        }))
+@@ -100,0 +131,5 @@ impl BandedArma11 {
++        self.apply_in_place(out.view_mut());
++        out
++    }
++
++    pub(super) fn apply_in_place(&self, mut out: ArrayViewMut2<'_, f64>) {
+@@ -115 +149,0 @@ impl BandedArma11 {
+-        out
+diff --git a/crates/fmri-reg/src/selected_estimation.rs b/crates/fmri-reg/src/selected_estimation.rs
+index 23a5ced..734de71 100644
+--- a/crates/fmri-reg/src/selected_estimation.rs
++++ b/crates/fmri-reg/src/selected_estimation.rs
+@@ -2 +2 @@
+-use crate::{GlsModel, LinearModel, Result};
++use crate::{GlsModel, Result};
+@@ -4,2 +4,4 @@ use fmri_noise::{
+-    selected_estimation::{SelectedAr1Diagnostics, SelectedAr1Estimator},
+-    GapPolicy, ObservationSelection, Pooling, SelectedArPlan,
++    selected_estimation::{
++        SelectedAr1Diagnostics, SelectedAr1Estimator, SelectedArDiagnostics, SelectedArEstimator,
++    },
++    ArStart, GapPolicy, ObservationSelection, Pooling, SelectedArPlan,
+@@ -7 +9 @@ use fmri_noise::{
+-use ndarray::ArrayView2;
++use ndarray::{Array2, ArrayView2};
+@@ -31,4 +33 @@ pub fn estimate_selected_ar1(
+-    let y = options.selection.select(original_noise_data)?;
+-    let initial = LinearModel::new(x.view(), options.relative_tolerance)?;
+-    let fit = initial.fit(y.view())?;
+-    let residuals = &y - &x.dot(fit.coefficients());
++    let mut residuals = options.selection.select(original_noise_data)?;
+@@ -42,0 +42 @@ pub fn estimate_selected_ar1(
++    estimator.residualize_into(residuals.view_mut())?;
+@@ -61 +61 @@ pub struct EstimatedSelectedAr {
+-    pub diagnostics: fmri_noise::selected_estimation::SelectedArDiagnostics,
++    pub diagnostics: SelectedArDiagnostics,
+@@ -71,6 +71,3 @@ pub fn estimate_selected_ar(
+-    let y = options.selection.select(original_noise_data)?;
+-    let initial = LinearModel::new(x.view(), options.relative_tolerance)?;
+-    let fit = initial.fit(y.view())?;
+-    let residuals = &y - &x.dot(fit.coefficients());
+-    let correction = SelectedAr1Estimator::new(
+-        x.view(),
++    let representatives = options.selection.select(original_noise_data)?;
++    let diagnostics = estimate_selected_ar_parameters(x.view(), representatives, &options)?;
++    let noise = SelectedArPlan::new(
+@@ -77,0 +75,2 @@ pub fn estimate_selected_ar(
++        diagnostics.coefficients.clone(),
++        ArStart::Stationary,
+@@ -79,3 +77,0 @@ pub fn estimate_selected_ar(
+-        options.pooling,
+-        options.max_lag,
+-        options.relative_tolerance,
+@@ -83,3 +78,0 @@ pub fn estimate_selected_ar(
+-    let estimator =
+-        fmri_noise::selected_estimation::SelectedArEstimator::new(correction, options.order)?;
+-    let (noise, diagnostics) = estimator.fit(residuals.view())?;
+@@ -90,0 +84,21 @@ pub fn estimate_selected_ar(
++
++/// Estimate noise parameters only. The design and representative data must
++/// already contain the retained rows in the order specified by the selection.
++/// Consumes the representative matrix to reuse its storage for residuals.
++/// Use this when fitting another selection on the same original runs.
++pub fn estimate_selected_ar_parameters(
++    selected_design: ArrayView2<'_, f64>,
++    mut representatives: Array2<f64>,
++    options: &SelectedArOptions,
++) -> Result<SelectedArDiagnostics> {
++    let correction = SelectedAr1Estimator::new(
++        selected_design,
++        options.selection.clone(),
++        options.gaps,
++        options.pooling,
++        options.max_lag,
++        options.relative_tolerance,
++    )?;
++    correction.residualize_into(representatives.view_mut())?;
++    Ok(SelectedArEstimator::new(correction, options.order)?.estimate(representatives.view())?)
++}

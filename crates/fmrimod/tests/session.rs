@@ -579,3 +579,124 @@ fn detached_outputs_match_analytic_slopes_and_variances_without_data() {
     empty.prepare(&spec(&empty), usize::MAX).unwrap();
     assert!(empty.detach().run_owned(&request, 1, usize::MAX).is_err());
 }
+
+#[test]
+fn design_diagnostics_use_selected_rows_and_flag_estimated_whitening() {
+    use fmrimod::{
+        dataset::MemoryBudget,
+        noise::{GapPolicy, ObservationSelection, Pooling},
+        session::SelectedNoise,
+    };
+    let session = subject();
+    let mut model = spec(&session);
+    // The full design is rank two. Removing acquisition row 1 makes the
+    // retained design rank one, with the intercept as the only free column.
+    model.design = array![[1., 0.], [1., 1.], [1., 0.], [1., 0.]];
+    let selection = ObservationSelection::new(vec![4], vec![0, 2, 3]).unwrap();
+    let requests = EstimandSet::contrasts(
+        vec!["intercept".into(), "missing-column".into(), "zero".into()],
+        array![[1., 0.], [0., 1.], [0., 0.]],
+    )
+    .unwrap();
+    let budget = MemoryBudget::new(1024 * 1024);
+    model.noise = NoisePolicy::Selected {
+        selection: selection.clone(),
+        noise: SelectedNoise::Ols,
+    };
+    let ols = model.inspect_design(&requests, budget).unwrap();
+    assert_eq!((ols.rank, ols.residual_df, ols.provisional), (1, 2, false));
+    assert!((ols.contrasts[0].variance_factor.unwrap() - 1. / 3.).abs() < 1e-12);
+    assert_eq!(ols.contrasts[1].variance_factor, None);
+    assert_eq!(ols.contrasts[2].variance_factor, Some(0.));
+    assert!(model
+        .inspect_design(&requests, MemoryBudget::new(0))
+        .is_err());
+
+    model.noise = NoisePolicy::Selected {
+        selection,
+        noise: SelectedNoise::EstimateAr {
+            noise_rows: None,
+            order: 1,
+            correction_max_lag: 1,
+            pooling: Pooling::Global,
+            gaps: GapPolicy::Preserve,
+            feature_indices: vec![0],
+        },
+    };
+    let estimated = model.inspect_design(&requests, budget).unwrap();
+    assert_eq!(
+        (estimated.rank, estimated.residual_df, estimated.provisional),
+        (1, 2, true)
+    );
+    assert_eq!(
+        estimated.contrasts[0].variance_factor,
+        ols.contrasts[0].variance_factor
+    );
+
+    model.noise = NoisePolicy::EstimateAr {
+        run_lengths: vec![4],
+        noise_valid: None,
+        order: 1,
+        correction_max_lag: 1,
+        pooling: Pooling::Global,
+        startup: ArStart::ZeroHistory,
+        feature_indices: vec![0],
+    };
+    assert!(model.inspect_design(&requests, budget).unwrap().provisional);
+    if let NoisePolicy::EstimateAr { noise_valid, .. } = &mut model.noise {
+        *noise_valid = Some(vec![true; 3]);
+    }
+    assert!(model.inspect_design(&requests, budget).is_err());
+    model.noise = NoisePolicy::Ols;
+    model.observation_ids[1] = model.observation_ids[0].clone();
+    assert!(model.inspect_design(&requests, budget).is_err());
+}
+
+#[test]
+fn scalar_t_maps_match_across_blocks_and_retained_execution() {
+    use fmrimod::{dataset::MemoryBudget, regression::output::Uncertainty};
+    let original = subject();
+    let mut data = original.subject().data().to_owned();
+    data[[1, 0]] += 0.25;
+    data.column_mut(1).fill(0.);
+    let mut session = SubjectSession::new(
+        LoadedSubject::from_f64(
+            data,
+            original.subject().observation_ids().to_vec(),
+            original.subject().features().clone(),
+            "s1",
+            "source-1",
+        )
+        .unwrap(),
+    );
+    let model = spec(&session);
+    let output = output().with_uncertainty(Uncertainty::Marginal);
+    session.prepare(&model, usize::MAX).unwrap();
+    let fresh = session.run_owned(&output, 3, usize::MAX).unwrap();
+    let budget = MemoryBudget::new(1024);
+    let map = fresh.t_contrast_map("time", budget).unwrap();
+    assert_eq!(map.residual_df(), 2);
+    assert_eq!(map.weights().to_vec(), vec![0., 1.]);
+    assert!(map.samples()[0].statistic.is_some());
+    assert_eq!(map.samples()[1].statistic, None);
+    assert_eq!(map.samples()[1].variance, 0.);
+    assert!(map.samples()[2].statistic.is_some());
+    assert!(fresh.t_contrast_map("time", MemoryBudget::new(0)).is_err());
+    assert!(fresh.t_contrast_map("unknown", budget).is_err());
+
+    session.retain_for_edits(2, usize::MAX).unwrap();
+    let retained = session.detach().run_owned(&output, 1, usize::MAX).unwrap();
+    for (a, b) in map
+        .samples()
+        .iter()
+        .zip(retained.t_contrast_map("time", budget).unwrap().samples())
+    {
+        assert!((a.effect - b.effect).abs() < 1e-12);
+        assert!((a.variance - b.variance).abs() < 1e-12);
+        match (a.statistic, b.statistic) {
+            (Some(x), Some(y)) => assert!((x - y).abs() < 1e-12),
+            (None, None) => {}
+            _ => panic!("different statistic validity"),
+        }
+    }
+}

@@ -15,6 +15,43 @@ AR(1) pipeline, choose REML with the same correction. The adjusted
 15 vs 15 was inconclusive. Do not choose a method by looking at each
 voxel's p-value. Precision tied to the true effect can bias the mean.
 
+## When precision may depend on the effect
+
+Decide first whether the target is the average participant. If people
+with larger true responses tend to have smaller measurement errors,
+inverse-variance weighting can move the estimate away from that mean.
+Changing the variance estimator or widening an interval leaves this
+source of bias in place. This concerns a relationship with the underlying
+effect, which cannot be established by a correlation of two noisy maps.
+
+For a complete, unadjusted sample of independent, identically distributed
+participants with comparable unbiased measurements, give each participant
+equal weight. Use `fit_ols` with `GroupDesign::intercept` for the ordinary
+participant t test. For a sensitivity analysis of directional errors, the
+experimental `participant_mean_95` takes one effect per participant for
+one feature. It returns the arithmetic mean, empirical SE, adjusted
+skewness, transformed statistic, two-sided p and asymmetric 95% interval.
+The caller must check participant identity and order before passing an
+array view. Missing or nonfinite effects return an error.
+
+```rust
+use fmri_group::{participant_mean_95, Status};
+use ndarray::ArrayView1;
+
+fn interval(effects: ArrayView1<'_, f64>) -> Result<[f64; 2], Status> {
+    let fit = participant_mean_95(effects)?;
+    Ok(fit.interval_95)
+}
+```
+
+In [SL2](../evidence/second-level/sl2/README.md) both equal-weight
+methods passed the two-sided criteria in six simulated settings. The
+correction improved directional balance under strong dependence. Its
+power rose or fell with the direction of dependence. With independent
+precision, PM retained a power advantage. Prespecify the method. These
+results cover unadjusted means only. The adjusted runtime comparison
+does not establish robustness of covariate effects.
+
 ## Numerical contract
 
 One independent subject effect and genuine positive sampling variance per row.

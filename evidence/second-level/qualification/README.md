@@ -72,8 +72,10 @@ all 13 stress cases and both conditional and all-attempt counts.
 To reproduce the original experiment, use revision a1cedf6. Later
 revisions use the equivalent AR reset iterator from 068f037 for the
 current Rust linter. The [compatibility checker](../compat/verify.py)
-checks the entire original source manifest after reconstructing that one
-loop in memory. It leaves the original source and executable pins intact.
+checks the entire original source manifest after reconstructing that
+loop in memory and reversing the [SL2 changes](../sl2/baseline.patch)
+to the two affected group files in a temporary directory. It leaves
+the original source and executable pins intact.
 To compare a current build against archived inputs and outputs, point
 SLROOT at the original archive, build the examples below, export the
 paths shown below and run `python3 evidence/second-level/compat/verify.py --refit`.

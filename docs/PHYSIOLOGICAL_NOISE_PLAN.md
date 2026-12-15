@@ -52,6 +52,12 @@ curve, the chosen rank, invalid candidates, and scoring support. Request a
 fraction of peak gain such as 0.95. Rank zero is valid when no candidate
 improves baseline prediction.
 
+A gain fraction of 1 selects the first rank attaining the best stored score
+when there is a meaningful improvement. Candidate ranks reuse drift-adjusted
+held-out targets if the numeric budget has room for eight bytes per retained
+scan per scoring voxel in addition to the working set. With less room the
+selector recomputes each block and keeps the same scoring rule.
+
 The independent R fixture selected one PC. Median held-out R² was 0.094,
 0.302 and 0.148 for zero, one and two PCs. The Rust test checks the three
 scores, the final coefficients and marginal variance, a nonestimable

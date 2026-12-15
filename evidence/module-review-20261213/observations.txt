@@ -1,0 +1,117 @@
+Running tests/audit.rs
+
+running 1 test
+test gzip ... clean: stream to EOF Ok(368), fmri-data Ok(NumericBlock { shape: [2, 4], values: F64([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]) })
+corrupt_value: stream to EOF Err(Custom { kind: InvalidInput, error: "corrupt gzip stream does not have a matching checksum" }), fmri-data Ok(NumericBlock { shape: [2, 4], values: F64([17.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]) })
+truncated_trailer: stream to EOF Err(Kind(UnexpectedEof)), fmri-data Ok(NumericBlock { shape: [2, 4], values: F64([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]) })
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/review_speed.rs
+
+running 1 test
+test gaps ... file gapped vs read+filter vs two ranges us [[149766, 154267, 149196, 148177, 151658], [1249, 1213, 1138, 1205, 1161], [2626, 2174, 2232, 2312, 2333]]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+     Running tests/audit.rs
+
+running 2 tests
+test design ... custom split Ok([CVFold { fold: 0, train_indices: [0, 1], test_indices: [1, 2, 99] }])
+B train=[4.0] test=[2.0]
+B train=[2.0] test=[4.0]
+stratified Ok([CVFold { fold: 0, train_indices: [1, 3], test_indices: [0, 2] }, CVFold { fold: 1, train_indices: [0, 2], test_indices: [1, 3] }, CVFold { fold: 2, train_indices: [0, 1, 2, 3], test_indices: [] }])
+simultaneous [1.0, 3.0] output=[0.0, 3.0, 0.0]
+simultaneous [3.0, 1.0] output=[0.0, 1.0, 0.0]
+ok
+test polynomial ... x=2, rows=[0.0, 1.0, 2.0, 3.0, 4.0], shape=[5], strides=[1], layout=CFcf (0xf), const ndim=1, result=Ok(5.551115123125783e-17)
+x=2, rows=[1.0, 2.0, 3.0, 4.0], shape=[4], strides=[1], layout=CFcf (0xf), const ndim=1, result=Ok(-0.22360679774997888)
+x=2, rows=[2.0], shape=[1], strides=[1], layout=CFcf (0xf), const ndim=1, result=Err(InvalidParameter("orthogonal polynomial degree must be less than the number of distinct values"))
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/review_speed.rs
+
+running 1 test
+test contrasts ... validation vs shared factorization us [[23134, 23239, 23071, 23109, 23256], [953, 980, 983, 1026, 1048]]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/review_null.rs
+
+running 1 test
+test shift ... y=[1, 2, 4, 8, 7, 6] strict=28 ties=12 exact=40
+level=0 t=3.07810242174626 count=40 after_subtract_first=40
+level=100 t=3.07810242174626 count=38 after_subtract_first=40
+level=1000 t=3.07810242174615 count=35 after_subtract_first=40
+level=10000 t=3.07810242174603 count=35 after_subtract_first=40
+level=1000000 t=3.07810242154497 count=35 after_subtract_first=40
+y=[0, 1, 2, 4, 5, 3] strict=24 ties=18 exact=42
+level=0 t=2.95980010586301 count=42 after_subtract_first=42
+level=100 t=2.95980010586300 count=36 after_subtract_first=42
+level=1000 t=2.95980010586286 count=36 after_subtract_first=42
+level=10000 t=2.95980010586042 count=35 after_subtract_first=42
+level=1000000 t=2.95980010597940 count=34 after_subtract_first=42
+y=[1, 2, 4, 6, 3, 8] strict=32 ties=8 exact=40
+level=0 t=2.86445949615773 count=40 after_subtract_first=40
+level=100 t=2.86445949615774 count=39 after_subtract_first=40
+level=1000 t=2.86445949615770 count=37 after_subtract_first=40
+level=10000 t=2.86445949615837 count=36 after_subtract_first=40
+level=1000000 t=2.86445949609894 count=36 after_subtract_first=40
+y=[1, 1, 3, 5, 3, 5] strict=16 ties=32 exact=48
+level=0 t=3.05505046330389 count=48 after_subtract_first=48
+level=100 t=3.05505046330390 count=37 after_subtract_first=48
+level=1000 t=3.05505046330391 count=33 after_subtract_first=48
+level=10000 t=3.05505046330395 count=32 after_subtract_first=48
+level=1000000 t=3.05505046341509 count=31 after_subtract_first=48
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/audit.rs
+
+running 1 test
+test temporal ... linear HRF Linear [0.0, 0.5, 1.5, 2.5, 3.5, 4.5, 4.999999, 5.0]
+linear HRF Cubic [0.0, 0.49920886075949367, 1.5023734177215189, 2.4912974683544302, 3.532436708860759, 4.323839662447257, 4.559071289029536, 5.0]
+impulse=0.9 resolution=0.3 t=[0.0, 0.3333333333333333, 0.6666666666666666, 1.0] y=[0.0, 0.0, 0.0, 1.0]
+impulse=0 resolution=1 t=[1.0, 2.0, 3.0] y=[1.0, 0.0, 0.0]
+impulse=2.5 resolution=1 t=[0.0, 1.0, 2.0] y=[0.0, 0.0, 1.0]
+unequal inputs accepted=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/audit.rs
+
+running 1 test
+test basis ... cubic end=1: Ok([[1.0, -2.0, 1.0, 0.0],
+ [0.6666666666666666, 0.3333333333333333, 0.0, 0.0],
+ [0.0, 1.0, -2.0, 1.0]], shape=[3, 4], strides=[4, 1], layout=Cc (0x5), const ndim=2)
+cubic end=2: Ok([[1.0, -2.0, 1.0, 0.0],
+ [0.5, 0.5, 0.0, 0.0],
+ [0.0, 1.0, -2.0, 1.0]], shape=[3, 4], strides=[4, 1], layout=Cc (0x5), const ndim=2)
+linear x=0 scalar=Ok(0.0) vector=Ok(Ok(0.08315752461322082))
+linear x=1.5 scalar=Ok(1.5023734177215189) vector=Ok(Ok(1.4469676065456654))
+linear x=3.75 scalar=Ok(3.7813488924050627) vector=Ok(Ok(3.6063134642665418))
+linear x=4.999999 scalar=Ok(4.559071289029536) vector=Ok(Ok(4.407055549243446))
+
+thread 'basis' panicked at crates/fmri-splines/src/basis/evaluation.rs:255:40:
+range end index 9 out of range for slice of length 8
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+linear x=5 scalar=Ok(5.0) vector=Err(Any { .. })
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/review_rank.rs
+
+running 1 test
+test fraction_endpoint ... scores=[Some(-0.6437845903150833), Some(2.3324390693135744e-5), Some(8.389620399895659e-6)] best=2.3324390693135744e-5 threshold=2.3324390693191255e-5
+rank at full gain Err(Invalid("no valid CompCor rank reached the selection threshold"))
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -68,7 +68,7 @@ impl NiftiSource {
         self.sha256.as_deref()
     }
 
-    fn open_data(&self) -> Result<Box<dyn Read>> {
+    fn open_data(&self) -> Result<OpenedData> {
         let mut file = File::open(&self.path).map_err(nifti_error)?;
         if let Some(expected) = &self.sha256 {
             let mut hash = Sha256::new();
@@ -80,9 +80,9 @@ impl NiftiSource {
         }
         let raw = BufReader::new(file);
         if self.path.extension().is_some_and(|x| x == "gz") {
-            Ok(Box::new(flate2::bufread::GzDecoder::new(raw)))
+            Ok(OpenedData::Gzip(flate2::bufread::GzDecoder::new(raw)))
         } else {
-            Ok(Box::new(raw))
+            Ok(OpenedData::Plain(raw))
         }
     }
 
@@ -196,59 +196,95 @@ impl ArrayReader for NiftiReader {
         let mut values = crate::array::reserved(n)?;
         values.resize(n, 0.0);
 
-        let object =
-            StreamedNiftiObject::from_reader(self.source.open_data()?).map_err(nifti_error)?;
-        if HeaderSignature::from_header(object.header()) != self.source.signature {
-            return Err(invalid(
-                "NIfTI source",
-                "header changed while opening streamed reader",
-            ));
-        }
-        let mut volume = object.into_volume();
-        let dimensions = self.source.space.dimensions();
-        for time in 0..self.source.shape[0] {
-            let frame = volume
-                .next()
-                .ok_or_else(|| invalid("NIfTI data", "missing frame"))?
-                .map_err(nifti_error)?;
-            // Common fMRI input: decode endian-aware f32 once per frame through
-            // the provider, then gather support directly. Avoid repeated 3D
-            // coordinate validation and datatype dispatch for every voxel.
-            // Raw + typed frame overlap fits the existing two-frame budget.
-            if self.source.datatype == NiftiType::Float32 {
-                let frame = frame.into_nifti_typed_data::<f32>().map_err(nifti_error)?;
-                let slope = f32::from_bits(self.source.signature.slope) as f64;
-                let intercept = f32::from_bits(self.source.signature.intercept) as f64;
-                for out_row in 0..out_rows {
-                    if selection.rows().at(out_row) != time {
-                        continue;
-                    }
-                    for out_col in 0..out_columns {
-                        let position = self.source.space.support()[selection.columns().at(out_col)];
-                        let value = frame[position] as f64;
-                        values[out_row * out_columns + out_col] = if slope == 0.0 {
-                            value
-                        } else {
-                            value * slope + intercept
-                        };
-                    }
-                }
-                continue;
+        match self.source.open_data()? {
+            OpenedData::Plain(reader) => {
+                read_streamed_values(&self.source, reader, selection, &mut values)?;
             }
+            OpenedData::Gzip(mut decoder) => {
+                read_streamed_values(&self.source, &mut decoder, selection, &mut values)?;
+                // The volume iterator stops after the declared frames. Read
+                // once more through the same decoder to force trailer CRC and
+                // length validation without allocating another frame.
+                verify_gzip(&mut decoder)?;
+            }
+        }
+        NumericBlock::new(selection.shape(), Values::F64(values))
+    }
+}
+
+enum OpenedData {
+    Plain(BufReader<File>),
+    Gzip(flate2::bufread::GzDecoder<BufReader<File>>),
+}
+
+fn read_streamed_values<R: Read>(
+    source: &NiftiSource,
+    reader: R,
+    selection: &ReadSelection,
+    values: &mut [f64],
+) -> Result<()> {
+    let [out_rows, out_columns] = selection.shape();
+    let object = StreamedNiftiObject::from_reader(reader).map_err(nifti_error)?;
+    if HeaderSignature::from_header(object.header()) != source.signature {
+        return Err(invalid(
+            "NIfTI source",
+            "header changed while opening streamed reader",
+        ));
+    }
+    let mut volume = object.into_volume();
+    let dimensions = source.space.dimensions();
+    for time in 0..source.shape[0] {
+        let frame = volume
+            .next()
+            .ok_or_else(|| invalid("NIfTI data", "missing frame"))?
+            .map_err(nifti_error)?;
+        // Common fMRI input: decode endian-aware f32 once per frame through
+        // the provider, then gather support directly. Avoid repeated 3D
+        // coordinate validation and datatype dispatch for every voxel.
+        // Raw + typed frame overlap fits the existing two-frame budget.
+        if source.datatype == NiftiType::Float32 {
+            let frame = frame.into_nifti_typed_data::<f32>().map_err(nifti_error)?;
+            let slope = f32::from_bits(source.signature.slope) as f64;
+            let intercept = f32::from_bits(source.signature.intercept) as f64;
             for out_row in 0..out_rows {
                 if selection.rows().at(out_row) != time {
                     continue;
                 }
                 for out_col in 0..out_columns {
-                    let support_position =
-                        self.source.space.support()[selection.columns().at(out_col)];
-                    let coordinates = coords(support_position, dimensions)?;
-                    values[out_row * out_columns + out_col] =
-                        frame.get_f64(&coordinates).map_err(nifti_error)?;
+                    let position = source.space.support()[selection.columns().at(out_col)];
+                    let value = frame[position] as f64;
+                    values[out_row * out_columns + out_col] = if slope == 0.0 {
+                        value
+                    } else {
+                        value * slope + intercept
+                    };
                 }
             }
+            continue;
         }
-        NumericBlock::new(selection.shape(), Values::F64(values))
+        for out_row in 0..out_rows {
+            if selection.rows().at(out_row) != time {
+                continue;
+            }
+            for out_col in 0..out_columns {
+                let support_position = source.space.support()[selection.columns().at(out_col)];
+                let coordinates = coords(support_position, dimensions)?;
+                values[out_row * out_columns + out_col] =
+                    frame.get_f64(&coordinates).map_err(nifti_error)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn verify_gzip(gzip: &mut flate2::bufread::GzDecoder<BufReader<File>>) -> Result<()> {
+    let read = gzip
+        .read(&mut [0_u8])
+        .map_err(|error| invalid("NIfTI gzip", error.to_string()))?;
+    if read == 0 {
+        Ok(())
+    } else {
+        Err(invalid("NIfTI data", "trailing decompressed bytes"))
     }
 }
 

@@ -17,10 +17,14 @@ NEW = b"""            for (offset, &reset) in self.resets[start..start + len].it
 
 
 def sl1_sources():
-    # Reconstruct the two original files without modifying the checkout.
-    # The patch only applies to the exact reviewed SL2 versions. Hash each
+    # Reconstruct the original group files without modifying the checkout.
+    # Reverse the SL2 and module-repairs changes separately. Hash each
     # reconstructed file against the original SL1 manifest below.
-    names = ("crates/fmri-group/src/lib.rs", "crates/fmri-group/src/meta_regression.rs")
+    names = (
+        "crates/fmri-group/src/lib.rs",
+        "crates/fmri-group/src/meta_regression.rs",
+        "crates/fmri-group/src/resampling.rs",
+    )
     with tempfile.TemporaryDirectory() as tmp:
         for name in names:
             out = Path(tmp) / name
@@ -33,6 +37,7 @@ def sl1_sources():
                 "--reverse",
                 "--unidiff-zero",
                 HERE / "sl2/baseline.patch",
+                HERE / "compat/module-repairs.patch",
             ],
             cwd=tmp,
             check=True,
@@ -58,7 +63,7 @@ def check_sources():
             raise ValueError(name)
     if originals or checked != 1:
         raise ValueError("missing restored source in manifest")
-    print("PASS complete SL1 source lock after AR and SL2 reconstruction")
+    print("PASS complete SL1 source lock after AR, SL2 and module-repairs reconstruction")
 
 
 def refit():

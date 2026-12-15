@@ -113,7 +113,7 @@ pub fn empirical_hrf_with_method(
     }
 
     // Create interpolator
-    let interpolator = Interpolator::new(t_sorted.clone(), y_sorted.clone(), method)?;
+    let interpolator = Interpolator::new(t_sorted, y_sorted, method)?;
 
     // Create empirical HRF struct
     Ok(Box::new(EmpiricalHrf {
@@ -230,33 +230,34 @@ impl Interpolator {
         }
         let mut result = Array2::zeros((t_eval.len(), 1));
 
-        for (i, &t_val) in t_eval.iter().enumerate() {
-            result[[i, 0]] = self.interpolate_point(t_val)?;
-        }
-
-        Ok(result)
-    }
-
-    fn interpolate_point(&self, t_val: f64) -> Result<f64> {
-        // Handle extrapolation - return 0 outside bounds
-        if t_val < self.t[0] || t_val > self.t[self.t.len() - 1] {
-            return Ok(0.0);
-        }
-
-        match &self.spline {
-            Some(spline) => spline
-                .evaluate(t_val)
-                .map_err(|e| HrfError::NumericalError(e.to_string())),
-            None => {
+        // Preserve zero extrapolation and caller order, including repeated
+        // points, while validating and preparing the spline only once per batch.
+        let range = self.t[0]..=self.t[self.t.len() - 1];
+        let inside = t_eval
+            .iter()
+            .copied()
+            .enumerate()
+            .filter(|(_, v)| range.contains(v));
+        if let Some(spline) = &self.spline {
+            let points: Vec<_> = inside.clone().map(|(_, v)| v).collect();
+            let values = spline
+                .predict(&points)
+                .map_err(|e| HrfError::NumericalError(e.to_string()))?;
+            for ((i, _), &value) in inside.zip(&values.y) {
+                result[[i, 0]] = value;
+            }
+        } else {
+            for (i, t_val) in inside {
                 let idx = self
                     .t
                     .partition_point(|x| *x <= t_val)
                     .saturating_sub(1)
                     .min(self.t.len() - 2);
                 let alpha = (t_val - self.t[idx]) / (self.t[idx + 1] - self.t[idx]);
-                Ok(self.y[idx] * (1.0 - alpha) + self.y[idx + 1] * alpha)
+                result[[i, 0]] = self.y[idx] * (1.0 - alpha) + self.y[idx + 1] * alpha;
             }
         }
+        Ok(result)
     }
 }
 

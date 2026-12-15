@@ -1,5 +1,5 @@
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use fmri_splines::BSpline;
+use fmri_splines::{BSpline, Spline};
 
 fn benchmark_bspline_creation(c: &mut Criterion) {
     let x: Vec<f64> = (0..1000).map(|i| i as f64 / 100.0).collect();

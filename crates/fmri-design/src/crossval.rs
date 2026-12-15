@@ -106,7 +106,7 @@ impl CVSplitter {
             CVStrategy::Custom {
                 train_indices,
                 test_indices,
-            } => self.custom_split(train_indices, test_indices),
+            } => self.custom_split(n_samples, train_indices, test_indices),
         }
     }
 
@@ -202,6 +202,11 @@ impl CVSplitter {
 
     /// Leave-one-out split implementation.
     fn loo_split(&self, n_samples: usize) -> Result<Vec<CVFold>, ValidationError> {
+        if n_samples < 2 {
+            return Err(ValidationError::InvalidParameter(
+                "leave-one-out requires two or more samples".into(),
+            ));
+        }
         let mut folds = Vec::new();
 
         for i in 0..n_samples {
@@ -220,20 +225,27 @@ impl CVSplitter {
 
     /// Leave-P-out split implementation.
     fn lpo_split(&self, n_samples: usize, p: usize) -> Result<Vec<CVFold>, ValidationError> {
-        if p >= n_samples {
+        if p == 0 || p >= n_samples {
             return Err(ValidationError::InvalidParameter(format!(
-                "p ({}) must be less than number of samples ({})",
+                "p ({}) must be positive and less than number of samples ({})",
                 p, n_samples
             )));
         }
 
         // This can generate many combinations - limit for practical use
         let max_combinations = 100;
-        let n_combinations = num_integer::binomial(n_samples, p);
+        // Stop before either the count or the recursive enumeration can overflow.
+        let mut n_combinations = 1usize;
+        for k in 1..=p.min(n_samples - p) {
+            n_combinations = n_combinations.saturating_mul(n_samples - k + 1) / k;
+            if n_combinations > max_combinations {
+                break;
+            }
+        }
 
         if n_combinations > max_combinations {
             return Err(ValidationError::InvalidParameter(format!(
-                "Leave-{}-out would generate {} combinations (max: {})",
+                "Leave-{}-out would exceed the combination limit (at least {}, max: {})",
                 p, n_combinations, max_combinations
             )));
         }
@@ -267,16 +279,9 @@ impl CVSplitter {
         n_samples: usize,
         n_splits: usize,
     ) -> Result<Vec<CVFold>, ValidationError> {
-        if n_splits < 2 {
+        if n_splits < 2 || n_splits >= n_samples {
             return Err(ValidationError::InvalidParameter(
-                "Number of splits must be at least 2".to_string(),
-            ));
-        }
-
-        let min_train_size = n_samples / (n_splits + 1);
-        if min_train_size < 1 {
-            return Err(ValidationError::InvalidParameter(
-                "Not enough samples for requested number of splits".to_string(),
+                "Number of splits must be at least 2 and less than sample count".to_string(),
             ));
         }
 
@@ -284,7 +289,7 @@ impl CVSplitter {
         let test_size = n_samples / (n_splits + 1);
 
         for i in 0..n_splits {
-            let train_end = (i + 1) * test_size;
+            let train_end = n_samples - (n_splits - i) * test_size;
             let test_end = train_end + test_size;
 
             let train_indices: Vec<usize> = (0..train_end).collect();
@@ -310,6 +315,11 @@ impl CVSplitter {
         shuffle: bool,
         random_state: Option<u64>,
     ) -> Result<Vec<CVFold>, ValidationError> {
+        if !(2..=groups.len()).contains(&n_folds) {
+            return Err(ValidationError::InvalidParameter(
+                "invalid stratified fold count".into(),
+            ));
+        }
         // Group indices by class
         let mut class_indices: std::collections::BTreeMap<String, Vec<usize>> =
             std::collections::BTreeMap::new();
@@ -343,34 +353,16 @@ impl CVSplitter {
             })
             .collect();
 
-        // Distribute each class across folds
-        for (_, indices) in class_indices {
-            let class_size = indices.len();
-            let fold_size = class_size / n_folds;
-            let remainder = class_size % n_folds;
-
-            let mut start = 0;
-            for fold in 0..n_folds {
-                let current_fold_size = if fold < remainder {
-                    fold_size + 1
-                } else {
-                    fold_size
-                };
-
-                let end = start + current_fold_size;
-
-                // Add to test set for this fold
-                folds[fold].test_indices.extend(&indices[start..end]);
-
-                // Add to train sets for other folds
-                for other_fold in 0..n_folds {
-                    if other_fold != fold {
-                        folds[other_fold].train_indices.extend(&indices[start..end]);
-                    }
-                }
-
-                start = end;
-            }
+        // Continue the round-robin across class boundaries. Both overall
+        // test sizes and counts within each class then differ by at most one.
+        for (position, index) in class_indices.into_values().flatten().enumerate() {
+            folds[position % n_folds].test_indices.push(index);
+        }
+        for fold in &mut folds {
+            let held_out: HashSet<_> = fold.test_indices.iter().copied().collect();
+            fold.train_indices = (0..groups.len())
+                .filter(|i| !held_out.contains(i))
+                .collect();
         }
 
         Ok(folds)
@@ -379,6 +371,7 @@ impl CVSplitter {
     /// Custom split implementation.
     fn custom_split(
         &self,
+        n_samples: usize,
         train_indices: &[Vec<usize>],
         test_indices: &[Vec<usize>],
     ) -> Result<Vec<CVFold>, ValidationError> {
@@ -389,6 +382,14 @@ impl CVSplitter {
             });
         }
 
+        if train_indices.is_empty() {
+            return Err(ValidationError::InvalidParameter(
+                "expected at least one split".into(),
+            ));
+        }
+        for (train, test) in train_indices.iter().zip(test_indices) {
+            validate_split(n_samples, train, test)?;
+        }
         let folds: Vec<CVFold> = train_indices
             .iter()
             .zip(test_indices.iter())
@@ -434,48 +435,51 @@ fn generate_combinations<T: Clone>(items: &[T], k: usize) -> Vec<Vec<T>> {
     result
 }
 
-/// Split events based on fold indices.
+fn validate_split(n: usize, train: &[usize], test: &[usize]) -> Result<(), ValidationError> {
+    let mut seen = HashSet::new();
+    if train.is_empty()
+        || test.is_empty()
+        || train.iter().chain(test).any(|&i| i >= n || !seen.insert(i))
+    {
+        return Err(ValidationError::InvalidParameter(
+            "folds need nonempty, disjoint, unique in-range train and test indices".into(),
+        ));
+    }
+    Ok(())
+}
+
+fn trial_count(events: &[Box<dyn EventSpec>]) -> Result<usize, ValidationError> {
+    let first = events
+        .first()
+        .ok_or_else(|| ValidationError::InvalidParameter("model has no events".into()))?;
+    let n = first.n_events();
+    if events.iter().any(|event| event.n_events() != n) {
+        return Err(ValidationError::InvalidParameter(
+            "positional splits require equal-length, trial-aligned event series".into(),
+        ));
+    }
+    Ok(n)
+}
+
+/// Split trial-aligned event series by position, preserving original trial order.
+/// A custom split may leave out rows, for instance to separate training and test windows.
 pub fn split_events(
     events: &[Box<dyn EventSpec>],
     fold: &CVFold,
 ) -> Result<(Vec<Box<dyn EventSpec>>, Vec<Box<dyn EventSpec>>), ValidationError> {
-    let mut train_events = Vec::new();
-    let mut test_events = Vec::new();
-
-    for event in events {
-        // Get event onsets
-        let onsets = event.onsets();
-        let n_events = onsets.len();
-
-        // Create masks for train and test
-        let mut train_mask = vec![false; n_events];
-        let mut test_mask = vec![false; n_events];
-
-        for &idx in &fold.train_indices {
-            if idx < n_events {
-                train_mask[idx] = true;
-            }
+    let n = trial_count(events)?;
+    validate_split(n, &fold.train_indices, &fold.test_indices)?;
+    let subset = |indices: &[usize]| {
+        let mut mask = vec![false; n];
+        for &i in indices {
+            mask[i] = true;
         }
-
-        for &idx in &fold.test_indices {
-            if idx < n_events {
-                test_mask[idx] = true;
-            }
-        }
-
-        // Filter event based on masks
-        if train_mask.iter().any(|&x| x) {
-            let train_event = event.filter(&train_mask)?;
-            train_events.push(train_event);
-        }
-
-        if test_mask.iter().any(|&x| x) {
-            let test_event = event.filter(&test_mask)?;
-            test_events.push(test_event);
-        }
-    }
-
-    Ok((train_events, test_events))
+        events
+            .iter()
+            .map(|event| event.filter(&mask))
+            .collect::<Result<Vec<_>, _>>()
+    };
+    Ok((subset(&fold.train_indices)?, subset(&fold.test_indices)?))
 }
 
 /// Cross-validation iterator for EventModel.
@@ -490,15 +494,7 @@ pub struct CVIterator {
 impl CVIterator {
     /// Create a new cross-validation iterator.
     pub fn new(model: EventModel, splitter: CVSplitter) -> Result<Self, ValidationError> {
-        // Get total number of samples (use first event as reference)
-        let n_samples = if let Some(first_event) = model.events.first() {
-            first_event.onsets().len()
-        } else {
-            return Err(ValidationError::InvalidParameter(
-                "Model has no events".to_string(),
-            ));
-        };
-
+        let n_samples = trial_count(&model.events)?;
         let folds = splitter.split(n_samples)?;
 
         Ok(Self {

@@ -127,7 +127,7 @@ impl<T: Float + Sum + 'static> InterpolationSpline<T> {
         // This means: x[lenx] + x[lenx] - x[lenx - ordm1], x[lenx+1] + x[lenx] - x[lenx - ordm1], ...
         for i in 1..=ordm1 {
             let idx = len_x + i - ordm1 - 1; // Adjust for 0-based indexing
-            let boundary_knot = if idx < len_x && (len_x >= ordm1 + 1) {
+            let boundary_knot = if idx < len_x && len_x > ordm1 {
                 x_sorted[idx] + x_last - x_sorted[len_x - ordm1 - 1]
             } else {
                 // Fallback for edge cases
@@ -255,18 +255,7 @@ impl<T: Float + Sum + 'static> Spline<T> for InterpolationSpline<T> {
     }
 
     fn evaluate(&self, x: T) -> SplineResult<T> {
-        // Use the same design matrix approach that worked for computing coefficients
-        // This ensures consistency with the constraint system
-        let builder = DesignMatrixBuilder::new(self.knots.clone(), self.order);
-        let design_matrix = builder.build(&[x])?;
-
-        // Multiply design matrix row by coefficients
-        let mut result = T::zero();
-        for j in 0..self.coefficients.len() {
-            result = result + design_matrix[[0, j]] * self.coefficients[j];
-        }
-
-        Ok(result)
+        Ok(evaluate_spline(&self.knots, &self.coefficients, self.order, &[x], 0)?[0])
     }
 
     fn evaluate_with_deriv(&self, x: T, deriv: usize) -> SplineResult<T> {
@@ -448,6 +437,26 @@ mod tests {
                 (result - y[i]).abs()
             );
             assert_relative_eq!(result, y[i], epsilon = 1e-10);
+        }
+    }
+
+    #[test]
+    fn affine_data_agree_between_scalar_and_batch_evaluation_at_boundaries() {
+        let x = vec![0.0, 0.4, 1.7, 2.1, 4.8, 5.0];
+        let y = x.iter().map(|value| 2.5 * value - 3.0).collect::<Vec<_>>();
+        let spline = InterpolationSpline::new(&x, &y, 4).unwrap();
+        let points = vec![0.0, 0.25, 1.7, 3.75, 4.999_999, 5.0];
+        let batch = spline.predict(&points).unwrap();
+
+        for (index, &point) in points.iter().enumerate() {
+            let expected = 2.5 * point - 3.0;
+            assert_relative_eq!(spline.evaluate(point).unwrap(), expected, epsilon = 1e-10);
+            assert_relative_eq!(batch.y[index], expected, epsilon = 1e-10);
+            assert_relative_eq!(
+                spline.evaluate(point).unwrap(),
+                batch.y[index],
+                epsilon = 1e-12
+            );
         }
     }
 

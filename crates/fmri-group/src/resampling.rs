@@ -194,6 +194,18 @@ pub fn permutation_max_t(
         return Err(Error::Invalid("permutation contrast geometry"));
     }
     let hnorm = 1.;
+    // A constant column with zero contrast weight lies in the reduced
+    // model. Subtracting a per-feature origin along that column leaves
+    // the residual permutation law and contrast unchanged. Do it before
+    // projection so cancellation cannot split ties at large offsets.
+    let nuisance_offset = (0..p).any(|j| {
+        contrast.weights[j] == 0.0
+            && design
+                .values
+                .column(j)
+                .iter()
+                .all(|&v| v == design.values[(0, j)])
+    });
     let mut observed = Vec::with_capacity(nf);
     let mut counts = Vec::with_capacity(nf);
     let mut maxima = vec![0.0_f64; count];
@@ -205,7 +217,13 @@ pub fn permutation_max_t(
                 "permutation family must be complete and finite",
             ));
         }
-        let y = DMatrix::from_fn(n, end - start, |i, j| values[(i, j)]);
+        let y = DMatrix::from_fn(n, end - start, |i, j| {
+            if nuisance_offset {
+                values[(i, j)] - values[(0, j)]
+            } else {
+                values[(i, j)]
+            }
+        });
         // Exact contrast-null projection H0 = UU' - h_normalized h_normalized'.
         let fitted = if p == 1 {
             DMatrix::zeros(n, end - start)

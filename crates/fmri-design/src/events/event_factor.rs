@@ -212,57 +212,32 @@ impl EventSpec for EventFactor {
         &self,
         sampling_points: &crate::types::TimeArray,
     ) -> Result<Array, ValidationError> {
-        let n_points = sampling_points.len();
-        let n_levels = self.n_levels();
-
-        // Initialize design matrix
-        let mut design_matrix = Array2::zeros((n_points, n_levels));
-
-        // For each level, create indicator column
-        for (level_idx, level) in self.levels.iter().enumerate() {
-            let level_onsets = self.get_level_onsets(level);
-            let level_durations = self.get_level_durations(level);
-
-            // Create boxcar function for this level
-            for (onset, duration) in level_onsets.iter().zip(level_durations.iter()) {
-                if *duration == 0.0 {
-                    // Zero duration - create impulse at nearest sampling point
-                    let nearest_idx = sampling_points
-                        .iter()
-                        .enumerate()
-                        .min_by_key(|(_, &t)| ((t - onset).abs() * 1000.0) as i64)
-                        .map(|(i, _)| i)
-                        .unwrap_or(0);
-                    design_matrix[[nearest_idx, level_idx]] = 1.0;
-                } else {
-                    // Non-zero duration - create boxcar
-                    for (t_idx, &t) in sampling_points.iter().enumerate() {
-                        // Check if this sampling point overlaps with the event
-                        // We need to consider that the sampling point represents an interval
-                        // centered around t, so we check if the event overlaps with this interval
-
-                        // Get the TR to determine the sampling interval
-                        let tr = if t_idx + 1 < sampling_points.len() {
-                            sampling_points[t_idx + 1] - t
-                        } else if t_idx > 0 {
-                            t - sampling_points[t_idx - 1]
-                        } else {
-                            2.0 // Default TR if we can't determine it
-                        };
-
-                        // The sampling interval is [t - tr/2, t + tr/2)
-                        let sample_start = t - tr / 2.0;
-                        let sample_end = t + tr / 2.0;
-
-                        // Check if the event [onset, onset+duration) overlaps with [sample_start, sample_end)
-                        if sample_end > *onset && sample_start < onset + duration {
-                            design_matrix[[t_idx, level_idx]] = 1.0;
-                        }
-                    }
-                }
-            }
-        }
-
+        let mut design_matrix = Array2::zeros((sampling_points.len(), self.n_levels()));
+        let levels: HashMap<_, _> = self
+            .levels
+            .iter()
+            .enumerate()
+            .map(|(j, level)| (level, j))
+            .collect();
+        let indices = self
+            .values
+            .iter()
+            .map(|v| {
+                levels
+                    .get(v)
+                    .copied()
+                    .ok_or_else(|| ValidationError::InvalidValue(format!("unknown level: {v}")))
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        super::visit_samples(
+            &self.onsets,
+            &self.durations,
+            sampling_points,
+            Some(2.),
+            |i, j| {
+                design_matrix[[j, indices[i]]] += 1.;
+            },
+        )?;
         Ok(design_matrix)
     }
 

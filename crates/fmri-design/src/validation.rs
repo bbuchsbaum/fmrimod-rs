@@ -3,8 +3,8 @@
 //! Matches R's `validate_contrasts()` and `check_collinearity()` from
 //! `fmri_design/R/validate.R`.
 
-use nalgebra::DMatrix;
-use ndarray::{Array1, Array2};
+use nalgebra::{DMatrix, DVector};
+use ndarray::{Array2, ArrayView1};
 
 /// Result of validating a single contrast (or single column of an F-contrast).
 #[derive(Debug, Clone)]
@@ -67,12 +67,18 @@ pub fn validate_contrasts(
         None
     };
 
+    // Geometry depends on X alone. Keep the independent F rank check above.
+    let space = if inputs_valid && weights.iter().any(|&v| v != 0.) {
+        row_space(x, tol)
+    } else {
+        None
+    };
     let mut results = Vec::with_capacity(n_cols);
 
     for j in 0..n_cols {
-        let cvec: Array1<f64> = weights.column(j).to_owned();
+        let cvec = weights.column(j);
 
-        let estimable = inputs_valid && is_estimable(x, &cvec, tol);
+        let estimable = inputs_valid && is_estimable(space.as_ref(), cvec, x.nrows(), tol);
         let sum_to_zero = inputs_valid && cvec.sum().abs() < tol;
 
         let orthogonal_to_intercept = if !inputs_valid {
@@ -115,56 +121,41 @@ pub fn validate_contrasts(
     results
 }
 
-/// Check if a contrast vector is estimable given design matrix X.
-///
-/// A contrast c is estimable if it lies in the row-space of X, i.e.,
-/// its SVD row-space projection recovers c within the supplied relative tolerance.
-fn is_estimable(x: &Array2<f64>, cvec: &Array1<f64>, tol: f64) -> bool {
-    if cvec.len() != x.ncols()
-        || !tol.is_finite()
-        || tol < 0.0
-        || x.iter().any(|value| !value.is_finite())
-        || cvec.iter().any(|value| !value.is_finite())
-    {
-        return false;
+/// Rows are the retained right singular vectors, ordered by singular value.
+fn row_space(x: &Array2<f64>, tol: f64) -> Option<DMatrix<f64>> {
+    let scale = x.iter().map(|v| v.abs()).fold(0., f64::max);
+    if scale == 0. {
+        return None;
     }
+    let svd = DMatrix::from_fn(x.nrows(), x.ncols(), |i, j| x[[i, j]] / scale).svd(false, true);
+    let cutoff = tol * svd.singular_values.max();
+    let rank = svd
+        .singular_values
+        .iter()
+        .take_while(|&&v| v > cutoff)
+        .count();
+    Some(svd.v_t?.rows(0, rank).into_owned())
+}
 
-    let n = x.nrows();
-    let p = x.ncols();
-    if n == 0 || p == 0 {
-        return cvec.is_empty();
+fn is_estimable(
+    space: Option<&DMatrix<f64>>,
+    c: ArrayView1<'_, f64>,
+    observations: usize,
+    tol: f64,
+) -> bool {
+    if observations == 0 || c.is_empty() {
+        return c.is_empty();
     }
-
-    let contrast_scale = cvec.iter().map(|value| value.abs()).fold(0.0, f64::max);
-    if contrast_scale == 0.0 {
+    let scale = c.iter().map(|v| v.abs()).fold(0., f64::max);
+    if scale == 0. {
         return true;
     }
-    let design_scale = x.iter().map(|value| value.abs()).fold(0.0, f64::max);
-    if design_scale == 0.0 {
+    let Some(vt) = space else {
         return false;
-    }
-
-    let na_x = DMatrix::from_fn(n, p, |i, j| x[[i, j]] / design_scale);
-    let svd = na_x.svd(false, true);
-    let max_singular = svd.singular_values.iter().copied().fold(0.0_f64, f64::max);
-    if max_singular == 0.0 {
-        return cvec.iter().all(|&value| value == 0.0);
-    }
-    let threshold = tol * max_singular;
-    let v_t = match svd.v_t {
-        Some(v_t) => v_t,
-        None => return false,
     };
-    let c = DMatrix::from_iterator(p, 1, cvec.iter().map(|value| value / contrast_scale));
-    let mut projection = DMatrix::zeros(p, 1);
-    for (index, &singular) in svd.singular_values.iter().enumerate() {
-        if singular > threshold {
-            let v = v_t.row(index).transpose();
-            projection += &v * (v.transpose() * &c);
-        }
-    }
-    let residual = (&c - projection).norm();
-    residual <= tol * c.norm()
+    let weights = DVector::from_iterator(c.len(), c.iter().map(|v| v / scale));
+    let projected = vt.transpose() * (vt * &weights);
+    (&weights - projected).norm() <= tol * weights.norm()
 }
 
 /// Compute QR rank of a matrix.

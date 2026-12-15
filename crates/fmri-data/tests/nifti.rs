@@ -141,6 +141,33 @@ fn streamed_reader_preserves_order_scaling_and_gzip_parity() {
 }
 
 #[test]
+fn gzip_member_checksum_and_trailer_are_verified_after_streaming_values() {
+    let directory = tempdir().unwrap();
+    let path = directory.path().join("integrity.nii.gz");
+    let payload = fixture(2, 1, &[0, 1, 2, 3, 10, 11, 12, 13]);
+    let mut encoder = GzEncoder::new(Vec::new(), Compression::none());
+    std::io::Write::write_all(&mut encoder, &payload).unwrap();
+    let clean = encoder.finish().unwrap();
+    let selection = ReadSelection::all([2, 3]).unwrap();
+
+    for (name, mut bytes) in [("corrupted", clean.clone()), ("truncated", clean)] {
+        if name == "corrupted" {
+            let position = bytes
+                .windows(16)
+                .position(|window| window == &payload[352..])
+                .unwrap();
+            bytes[position] ^= 16;
+        } else {
+            bytes.truncate(bytes.len() - 8);
+        }
+        fs::write(&path, bytes).unwrap();
+        let input = source(&path);
+        let mut reader = input.open_reader().unwrap();
+        assert!(reader.read(&selection, MemoryBudget::new(128)).is_err());
+    }
+}
+
+#[test]
 fn invalid_geometry_is_rejected_before_values() {
     let directory = tempdir().unwrap();
     let no_units = directory.path().join("no-units.nii");

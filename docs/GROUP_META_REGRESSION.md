@@ -4,6 +4,54 @@ Mote: `bd-01M5YYH13D02EYKG9ZVJFN7NDE`. The five deliverables are:
 FE/DL regression, analytic-derivative PM, selectable normal/mKH inference,
 requested outputs, and independent numerical/performance qualification.
 
+## Choosing a population model
+
+The [SL1 decision table](../evidence/second-level/RESULTS.md) reports
+held-out results by design. For the tested 30-person population mean,
+choose Paule–Mandel with modified Knapp–Hartung when sampling variances
+are known. For the 20-df estimated variances or the tested censored
+AR(1) pipeline, choose REML with the same correction. The adjusted
+100-person test used Paule–Mandel. Evidence for eight participants and
+15 vs 15 was inconclusive. Do not choose a method by looking at each
+voxel's p-value. Precision tied to the true effect can bias the mean.
+
+## When precision may depend on the effect
+
+Decide first whether the target is the average participant. If people
+with larger true responses tend to have smaller measurement errors,
+inverse-variance weighting can move the estimate away from that mean.
+Changing the variance estimator or widening an interval leaves this
+source of bias in place. This concerns a relationship with the underlying
+effect, which cannot be established by a correlation of two noisy maps.
+
+For a complete, unadjusted sample of independent, identically distributed
+participants with comparable unbiased measurements, give each participant
+equal weight. Use `fit_ols` with `GroupDesign::intercept` for the ordinary
+participant t test. For a sensitivity analysis of directional errors, the
+experimental `participant_mean_95` takes one effect per participant for
+one feature. It returns the arithmetic mean, empirical SE, adjusted
+skewness, transformed statistic, two-sided p and asymmetric 95% interval.
+The caller must check participant identity and order before passing an
+array view. Missing or nonfinite effects return an error.
+
+```rust
+use fmri_group::{participant_mean_95, Status};
+use ndarray::ArrayView1;
+
+fn interval(effects: ArrayView1<'_, f64>) -> Result<[f64; 2], Status> {
+    let fit = participant_mean_95(effects)?;
+    Ok(fit.interval_95)
+}
+```
+
+In [SL2](../evidence/second-level/sl2/README.md) both equal-weight
+methods passed the two-sided criteria in six simulated settings. The
+correction improved directional balance under strong dependence. Its
+power rose or fell with the direction of dependence. With independent
+precision, PM retained a power advantage. Prespecify the method. These
+results cover unadjusted means only. The adjusted runtime comparison
+does not establish robustness of covariate effects.
+
 ## Numerical contract
 
 One independent subject effect and genuine positive sampling variance per row.
@@ -11,7 +59,7 @@ Rows and contrasts bind to `GroupDesign`; missingness/minimum n are explicit.
 This API requires full column rank and n>p on the retained rows. It does not
 silently drop predictors. Legacy rank-aware group OLS and scalar FE/DL remain.
 
-Use column-scaled, column-pivoted QR of sqrt(W)X; numerical rank is based on
+For general designs use column-scaled, column-pivoted QR of sqrt(W)X. Numerical rank is based on
 relative R-diagonal magnitudes after scaling. Weights are feature-dependent.
 Reuse retained-row buffers and design metadata, never a factorization across unequal weights.
 Center responses when a nonzero constant design column permits it. Project explicit
@@ -83,6 +131,16 @@ It generates first-level contrasts, admits independent subjects, and requests PM
 with mKH intervals and joint covariance for an adjusted mean and a covariate slope.
 This is a usage example with synthetic data, not a scientific calibration exercise.
 
+Use `plan.fit_parallel(&cohort, workers, sink)` for independent feature
+blocks. It charges worker scratch before any reads and delivers blocks
+in order. Set a positive worker count and allow for worker stacks outside
+the numeric budget. The explicit shared-weight plan requires one worker.
+The receipt now records `workers`. Update downstream struct literals or
+exhaustive destructuring when migrating. Existing `fit` calls stay serial.
+A single constant column can use compensated weighted sums and its scalar
+triangular factor. Difficult weights return to pivoted QR. See the
+[profile and numerical safeguards](../evidence/second-level/parallel/README.md).
+
 The general prepared path reuses numeric buffers, but nalgebra still allocates each
 weighted QR. The later [portable execution tranche](GROUP_PORTABLE_EXECUTION.md)
 adds an explicit shared-weight batch path for eligible common-effect fits.
@@ -92,6 +150,26 @@ estimate; the inherited pattern-cache allowance is reserved even though this API
 does not cache weighted factorizations. `weighted_evaluations` counts attempts;
 `run.factorizations` counts successful weighted fits, excluding preparation's
 design-validation factorization.
+
+## Opt-in scalar REML
+
+Select `HeterogeneityEstimator::Reml` in `MetaRegressionOptions` for one
+nonnegative between-subject variance per feature. The existing common-effect
+default and independent `MetaInference` choice remain unchanged. This new
+enum variant requires an additional arm in downstream exhaustive matches.
+
+With total variance V and residual precision P, twice the negative restricted
+log likelihood up to constants is log|V| + log|X' V^-1 X| + Q. Its derivative
+with respect to the variance component is tr(P) − y'P²y. A nonnegative
+derivative at zero need not identify the global minimum. The implementation
+compares zero with interior candidates, using monotonicity bounds on the
+ratio y'P²y / tr(P) and safeguarded Newton steps. Equal sampling variance
+admits a closed form. See the [numerical evidence](../evidence/second-level/reml/README.md).
+
+The solver has its own 256-evaluation limit and a relative score tolerance
+of 2e-11. The PM settings do not configure REML. Exhaustion returns no
+estimate. The same conditional uncertainty limitations as for PM apply.
+Numerical agreement alone does not establish small-sample calibration.
 
 ## Acceptance and execution
 

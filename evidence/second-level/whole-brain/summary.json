@@ -1,0 +1,1382 @@
+[
+  {
+    "cell": "mean30",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.28944229194894433,
+        "rss": 268943360,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5257,
+          "rust_detect": 5257
+        },
+        "median": 0.2799572921358049,
+        "minimum": 0.26417020917870104,
+        "maximum": 0.2894919579848647,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 14.029530250001699,
+        "rss": 873758720,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.999576666741516,
+          "median_abs_difference": 0.0016048550605773926,
+          "effect_rmse": 0.005083260592073202,
+          "median_abs_p_difference": 0.004757583141326904,
+          "decisions_differ": 366,
+          "peer_detect": 5411,
+          "rust_detect": 5257
+        },
+        "median": 13.910922291921452,
+        "minimum": 13.891261250013486,
+        "maximum": 14.031873541884124,
+        "paired": 49.61921564548836,
+        "launch_inclusive": 15.257562411138139
+      },
+      "flame1": {
+        "cold": 4.584387250011787,
+        "rss": 196182016,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9994527274289686,
+          "median_abs_difference": 0.0016680732369422913,
+          "effect_rmse": 0.005779711529612541,
+          "median_abs_p_difference": 0.008395984768867493,
+          "decisions_differ": 955,
+          "peer_detect": 5282,
+          "rust_detect": 5257
+        },
+        "median": 4.516675499966368,
+        "minimum": 4.451083666877821,
+        "maximum": 4.575755292084068,
+        "paired": 16.2357375667346,
+        "launch_inclusive": 5.471454111187695
+      },
+      "spm": {
+        "cold": 1.5090319160372019,
+        "rss": 433586176,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9514922097593306,
+          "median_abs_difference": 0.03734627738595009,
+          "effect_rmse": 0.05601303279399872,
+          "median_abs_p_difference": 0.0930890142917633,
+          "decisions_differ": 3205,
+          "peer_detect": 4930,
+          "rust_detect": 5257
+        },
+        "median": 1.4514295000117272,
+        "minimum": 1.4330658339895308,
+        "maximum": 1.4882781668566167,
+        "paired": 5.205674924484313,
+        "launch_inclusive": 2.2276686644559076
+      }
+    }
+  },
+  {
+    "cell": "mean30",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 8,
+    "methods": {
+      "rust": {
+        "cold": 0.1414479159284383,
+        "rss": 269565952,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5257,
+          "rust_detect": 5257
+        },
+        "median": 0.13397479197010398,
+        "minimum": 0.12664050003513694,
+        "maximum": 0.13522837520577013,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 6.219779083039612,
+        "rss": 2315042816,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.999576666741516,
+          "median_abs_difference": 0.0016048550605773926,
+          "effect_rmse": 0.005083260592073202,
+          "median_abs_p_difference": 0.004757583141326904,
+          "decisions_differ": 366,
+          "peer_detect": 5411,
+          "rust_detect": 5257
+        },
+        "median": 5.948030874831602,
+        "minimum": 5.939310416113585,
+        "maximum": 6.218377875164151,
+        "paired": 46.233951703637274,
+        "launch_inclusive": 7.9604199257896635
+      }
+    }
+  },
+  {
+    "cell": "mean30",
+    "arm": "observed",
+    "track": "refine",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.3228499998804182,
+        "rss": 268337152,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5257,
+          "rust_detect": 5257
+        },
+        "median": 0.27858187491074204,
+        "minimum": 0.27245274977758527,
+        "maximum": 0.32377358293160796,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "flame12": {
+        "cold": 378.0616911249235,
+        "rss": 185630720,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9968251756415986,
+          "median_abs_difference": 0.006411097943782806,
+          "effect_rmse": 0.013992288149893284,
+          "median_abs_p_difference": 0.026347383856773376,
+          "decisions_differ": 2400,
+          "peer_detect": 7415,
+          "rust_detect": 5257
+        },
+        "median": 379.95859920908697,
+        "minimum": 377.2473101669457,
+        "maximum": 389.59025937505066,
+        "paired": 1364.601102569462,
+        "launch_inclusive": 390.42395336207994
+      }
+    }
+  },
+  {
+    "cell": "adj30",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.8437725419644266,
+        "rss": 268288000,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5249,
+          "rust_detect": 5249
+        },
+        "median": 0.8540096660144627,
+        "minimum": 0.8427514580544084,
+        "maximum": 0.885196499992162,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 24.518191708950326,
+        "rss": 891928576,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9995770533253616,
+          "median_abs_difference": 0.0015676245093345642,
+          "effect_rmse": 0.005097380373626947,
+          "median_abs_p_difference": 0.004601344466209412,
+          "decisions_differ": 363,
+          "peer_detect": 5364,
+          "rust_detect": 5249
+        },
+        "median": 24.659469957929105,
+        "minimum": 24.513334792107344,
+        "maximum": 24.695438249967992,
+        "paired": 28.87493074055147,
+        "launch_inclusive": 16.185297430351056
+      },
+      "flame1": {
+        "cold": 6.713958832900971,
+        "rss": 201719808,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.999526205831829,
+          "median_abs_difference": 0.001566872000694275,
+          "effect_rmse": 0.005395093467086554,
+          "median_abs_p_difference": 0.008052349090576172,
+          "decisions_differ": 866,
+          "peer_detect": 5219,
+          "rust_detect": 5249
+        },
+        "median": 6.689244624925777,
+        "minimum": 6.671423708088696,
+        "maximum": 6.784556209109724,
+        "paired": 7.819966378294238,
+        "launch_inclusive": 4.82141563719344
+      },
+      "spm": {
+        "cold": 1.5037711670156568,
+        "rss": 429768704,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9550331784635051,
+          "median_abs_difference": 0.035886503756046295,
+          "effect_rmse": 0.05397817865014076,
+          "median_abs_p_difference": 0.08928647637367249,
+          "decisions_differ": 3095,
+          "peer_detect": 4944,
+          "rust_detect": 5249
+        },
+        "median": 1.46406654198654,
+        "minimum": 1.4141247500665486,
+        "maximum": 1.567033207975328,
+        "paired": 1.6872631201999022,
+        "launch_inclusive": 1.4170123040161977
+      }
+    }
+  },
+  {
+    "cell": "adj30",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 8,
+    "methods": {
+      "rust": {
+        "cold": 0.23377729207277298,
+        "rss": 269828096,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5249,
+          "rust_detect": 5249
+        },
+        "median": 0.23659641691483557,
+        "minimum": 0.2361492500640452,
+        "maximum": 0.2421155001502484,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 8.202585249906406,
+        "rss": 2338619392,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9995770533253616,
+          "median_abs_difference": 0.0015676245093345642,
+          "effect_rmse": 0.005097380373626947,
+          "median_abs_p_difference": 0.004601344466209412,
+          "decisions_differ": 363,
+          "peer_detect": 5364,
+          "rust_detect": 5249
+        },
+        "median": 7.770250458037481,
+        "minimum": 7.648356041871011,
+        "maximum": 7.897566250059754,
+        "paired": 32.61900310041612,
+        "launch_inclusive": 9.353987274642304
+      }
+    }
+  },
+  {
+    "cell": "adj30",
+    "arm": "observed",
+    "track": "refine",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.9205793750006706,
+        "rss": 268484608,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5249,
+          "rust_detect": 5249
+        },
+        "median": 0.8835388338193297,
+        "minimum": 0.8449063329026103,
+        "maximum": 1.0427634580992162,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "flame12": {
+        "cold": 563.586291667074,
+        "rss": 191070208,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 100000,
+          "effect_correlation": 0.9962771704620622,
+          "median_abs_difference": 0.007060473784804344,
+          "effect_rmse": 0.015228083357214928,
+          "median_abs_p_difference": 0.02865947037935257,
+          "decisions_differ": 2662,
+          "peer_detect": 7663,
+          "rust_detect": 5249
+        },
+        "median": 580.8388937090058,
+        "minimum": 565.1469451668672,
+        "maximum": 601.9169134579133,
+        "paired": 667.3800874673672,
+        "launch_inclusive": 338.2424075711464
+      }
+    }
+  },
+  {
+    "cell": "mean100",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 1.3649836669210345,
+        "rss": 976011264,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 10264,
+          "rust_detect": 10264
+        },
+        "median": 1.4794595411513,
+        "minimum": 1.4409480830654502,
+        "maximum": 1.6841938751749694,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 48.46697858301923,
+        "rss": 2872410112,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9998653713216393,
+          "median_abs_difference": 0.0005567683838307858,
+          "effect_rmse": 0.0015664325328543782,
+          "median_abs_p_difference": 0.0028820782899856567,
+          "decisions_differ": 302,
+          "peer_detect": 10272,
+          "rust_detect": 10264
+        },
+        "median": 50.08764062495902,
+        "minimum": 48.02989562484436,
+        "maximum": 51.744006832828745,
+        "paired": 33.56103876010759,
+        "launch_inclusive": 23.623220416651016
+      },
+      "flame1": {
+        "cold": 71.77228200016543,
+        "rss": 545538048,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9998700446576212,
+          "median_abs_difference": 0.0005241408944129944,
+          "effect_rmse": 0.0015390091575682163,
+          "median_abs_p_difference": 0.004892289638519287,
+          "decisions_differ": 915,
+          "peer_detect": 10229,
+          "rust_detect": 10264
+        },
+        "median": 71.73963583284058,
+        "minimum": 71.59096208401024,
+        "maximum": 71.83731370884925,
+        "paired": 48.55645707820182,
+        "launch_inclusive": 33.913537398893084
+      },
+      "spm": {
+        "cold": 4.219967167126015,
+        "rss": 1162166272,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9532130528220947,
+          "median_abs_difference": 0.020284639671444893,
+          "effect_rmse": 0.030194014310836792,
+          "median_abs_p_difference": 0.09330302476882935,
+          "decisions_differ": 5799,
+          "peer_detect": 9963,
+          "rust_detect": 10264
+        },
+        "median": 4.243223000084981,
+        "minimum": 3.802188416942954,
+        "maximum": 4.282782042166218,
+        "paired": 2.7778021633037016,
+        "launch_inclusive": 2.322181381141231
+      }
+    }
+  },
+  {
+    "cell": "mean100",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 8,
+    "methods": {
+      "rust": {
+        "cold": 0.49642908410169184,
+        "rss": 977207296,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 10264,
+          "rust_detect": 10264
+        },
+        "median": 0.5943166671786457,
+        "minimum": 0.4830118748359382,
+        "maximum": 0.6740569160319865,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 15.836514125112444,
+        "rss": 5980618752,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9998653713216393,
+          "median_abs_difference": 0.0005567683838307858,
+          "effect_rmse": 0.0015664325328543782,
+          "median_abs_p_difference": 0.0028820782899856567,
+          "decisions_differ": 302,
+          "peer_detect": 10272,
+          "rust_detect": 10264
+        },
+        "median": 15.665585875045508,
+        "minimum": 15.210815041093156,
+        "maximum": 15.77773299999535,
+        "paired": 26.37557774096305,
+        "launch_inclusive": 11.478067626896808
+      }
+    }
+  },
+  {
+    "cell": "mean100",
+    "arm": "observed",
+    "track": "refine",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 1.6457992079667747,
+        "rss": 978419712,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 10264,
+          "rust_detect": 10264
+        },
+        "median": 1.7887032919097692,
+        "minimum": 1.4543272079899907,
+        "maximum": 2.2870082079898566,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "flame12": {
+        "cold": 1902.7014584999997,
+        "rss": 464863232,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9993591834958283,
+          "median_abs_difference": 0.002738785929977894,
+          "effect_rmse": 0.004069242160767317,
+          "median_abs_p_difference": 0.016927435994148254,
+          "decisions_differ": 1600,
+          "peer_detect": 10382,
+          "rust_detect": 10264
+        },
+        "median": 2357.5889435000718,
+        "minimum": 1997.4594851250295,
+        "maximum": 2678.0685704168864,
+        "paired": 1318.225880939925,
+        "launch_inclusive": 888.7291684808831
+      }
+    }
+  },
+  {
+    "cell": "adj100",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 4.412076374981552,
+        "rss": 976977920,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 10279,
+          "rust_detect": 10279
+        },
+        "median": 4.567617165856063,
+        "minimum": 4.450890624895692,
+        "maximum": 4.6589613747783005,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 80.24064591689967,
+        "rss": 3788472320,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9998694293284532,
+          "median_abs_difference": 0.0005412306636571884,
+          "effect_rmse": 0.0015443129232153296,
+          "median_abs_p_difference": 0.0027898550033569336,
+          "decisions_differ": 269,
+          "peer_detect": 10294,
+          "rust_detect": 10279
+        },
+        "median": 81.55884141591378,
+        "minimum": 81.28371404204518,
+        "maximum": 82.07244374998845,
+        "paired": 17.855883813027052,
+        "launch_inclusive": 15.713040786830211
+      },
+      "flame1": {
+        "cold": 99.87521366705187,
+        "rss": 554205184,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9998731828457785,
+          "median_abs_difference": 0.0005188457434996963,
+          "effect_rmse": 0.0015219588531181216,
+          "median_abs_p_difference": 0.004852592945098877,
+          "decisions_differ": 887,
+          "peer_detect": 10214,
+          "rust_detect": 10279
+        },
+        "median": 99.80879704118706,
+        "minimum": 98.72297804197297,
+        "maximum": 100.03569395793602,
+        "paired": 21.8513928416067,
+        "launch_inclusive": 19.22291939758293
+      },
+      "spm": {
+        "cold": 4.1423467909917235,
+        "rss": 1166901248,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9541872098379129,
+          "median_abs_difference": 0.02009381726384163,
+          "effect_rmse": 0.029885530471801758,
+          "median_abs_p_difference": 0.09233666956424713,
+          "decisions_differ": 5726,
+          "peer_detect": 9953,
+          "rust_detect": 10279
+        },
+        "median": 4.130021000048146,
+        "minimum": 4.041014875052497,
+        "maximum": 4.184439584147185,
+        "paired": 0.9085196776160565,
+        "launch_inclusive": 0.9517728917679025
+      }
+    }
+  },
+  {
+    "cell": "adj100",
+    "arm": "observed",
+    "track": "primary",
+    "budget": 8,
+    "methods": {
+      "rust": {
+        "cold": 1.0272843749262393,
+        "rss": 977633280,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 10279,
+          "rust_detect": 10279
+        },
+        "median": 1.0896700001321733,
+        "minimum": 0.9673412500414997,
+        "maximum": 1.1875530409161001,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 21.71773879113607,
+        "rss": 6307250176,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9998694293284532,
+          "median_abs_difference": 0.0005412306636571884,
+          "effect_rmse": 0.0015443129232153296,
+          "median_abs_p_difference": 0.0027898550033569336,
+          "decisions_differ": 269,
+          "peer_detect": 10294,
+          "rust_detect": 10279
+        },
+        "median": 21.27399674989283,
+        "minimum": 21.00244220881723,
+        "maximum": 21.694068083073944,
+        "paired": 19.77985829227244,
+        "launch_inclusive": 11.874851220301672
+      }
+    }
+  },
+  {
+    "cell": "adj100",
+    "arm": "observed",
+    "track": "refine",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 4.839825042057782,
+        "rss": 977010688,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 10279,
+          "rust_detect": 10279
+        },
+        "median": 4.499466042034328,
+        "minimum": 4.404096249956638,
+        "maximum": 4.768067375058308,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "flame12": {
+        "cold": 2823.975102624856,
+        "rss": 473726976,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 200000,
+          "effect_correlation": 0.9992316080829875,
+          "median_abs_difference": 0.0022900686599314213,
+          "effect_rmse": 0.0037958810571581125,
+          "median_abs_p_difference": 0.016054045408964157,
+          "decisions_differ": 1646,
+          "peer_detect": 11085,
+          "rust_detect": 10279
+        },
+        "median": 2776.5157063750084,
+        "minimum": 2765.3387288330123,
+        "maximum": 2847.355329666054,
+        "paired": 615.9306149870743,
+        "launch_inclusive": 533.7787922114711
+      }
+    }
+  },
+  {
+    "cell": "bart",
+    "arm": "observed",
+    "track": "public",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.09849266684614122,
+        "rss": 127270912,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 589,
+          "rust_detect": 589
+        },
+        "median": 0.1089002089574933,
+        "minimum": 0.10438066581264138,
+        "maximum": 0.11719795898534358,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 5.1661518341861665,
+        "rss": 278036480,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9937026522604226,
+          "median_abs_difference": 0.017744719982147217,
+          "effect_rmse": 0.22266066074371338,
+          "median_abs_p_difference": 0.011866450309753418,
+          "decisions_differ": 101,
+          "peer_detect": 688,
+          "rust_detect": 589
+        },
+        "median": 5.125426667043939,
+        "minimum": 5.071792832808569,
+        "maximum": 5.216215249849483,
+        "paired": 46.572847576336855,
+        "launch_inclusive": 4.259984673163797
+      },
+      "flame1": {
+        "cold": 0.3820800839457661,
+        "rss": 130301952,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9999527654838353,
+          "median_abs_difference": 5.435943603515625e-05,
+          "effect_rmse": 0.01921655610203743,
+          "median_abs_p_difference": 0.006089597940444946,
+          "decisions_differ": 197,
+          "peer_detect": 786,
+          "rust_detect": 589
+        },
+        "median": 0.3420767078641802,
+        "minimum": 0.32983050029724836,
+        "maximum": 0.3677892501000315,
+        "paired": 3.1445775467601687,
+        "launch_inclusive": 1.1457220185446537
+      },
+      "spm": {
+        "cold": 2.467557458905503,
+        "rss": 270237696,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.7427161533011422,
+          "median_abs_difference": 1.0732067823410034,
+          "effect_rmse": 2.206913948059082,
+          "median_abs_p_difference": 0.1610749363899231,
+          "decisions_differ": 633,
+          "peer_detect": 578,
+          "rust_detect": 589
+        },
+        "median": 1.7708802910055965,
+        "minimum": 1.7003027910832316,
+        "maximum": 1.8613039162009954,
+        "paired": 16.515257578127127,
+        "launch_inclusive": 2.116479266185362
+      },
+      "flame12": {
+        "cold": 28.39064108277671,
+        "rss": 131956736,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9950027098797063,
+          "median_abs_difference": 0.08920396864414215,
+          "effect_rmse": 0.19938383996486664,
+          "median_abs_p_difference": 0.043676137924194336,
+          "decisions_differ": 587,
+          "peer_detect": 1168,
+          "rust_detect": 589
+        },
+        "median": 28.33870662515983,
+        "minimum": 28.273682750063017,
+        "maximum": 28.534195707179606,
+        "paired": 259.6292791421456,
+        "launch_inclusive": 19.595726144768758
+      }
+    }
+  },
+  {
+    "cell": "bart",
+    "arm": "observed",
+    "track": "public",
+    "budget": 8,
+    "methods": {
+      "rust": {
+        "cold": 0.07995879207737744,
+        "rss": 120422400,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 589,
+          "rust_detect": 589
+        },
+        "median": 0.07154291612096131,
+        "minimum": 0.06078891712240875,
+        "maximum": 0.07283849990926683,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 6.862052249722183,
+        "rss": 1069039616,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9937026522604226,
+          "median_abs_difference": 0.017744719982147217,
+          "effect_rmse": 0.22266066074371338,
+          "median_abs_p_difference": 0.011866450309753418,
+          "decisions_differ": 101,
+          "peer_detect": 688,
+          "rust_detect": 589
+        },
+        "median": 6.713453207863495,
+        "minimum": 6.6473079160787165,
+        "maximum": 6.745274000102654,
+        "paired": 94.28290550385269,
+        "launch_inclusive": 5.788825398834092
+      }
+    }
+  },
+  {
+    "cell": "bart",
+    "arm": "null",
+    "track": "public",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.08689570799469948,
+        "rss": 120487936,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 476,
+          "rust_detect": 476
+        }
+      },
+      "mema": {
+        "cold": 4.833391417050734,
+        "rss": 273776640,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9933982506048841,
+          "median_abs_difference": 0.021555066108703613,
+          "effect_rmse": 0.22587335109710693,
+          "median_abs_p_difference": 0.013197153806686401,
+          "decisions_differ": 95,
+          "peer_detect": 569,
+          "rust_detect": 476
+        }
+      },
+      "flame1": {
+        "cold": 0.3624963741749525,
+        "rss": 130859008,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.999999756614774,
+          "median_abs_difference": 5.599856376647949e-05,
+          "effect_rmse": 0.0013689253246411681,
+          "median_abs_p_difference": 0.006544291973114014,
+          "decisions_differ": 132,
+          "peer_detect": 608,
+          "rust_detect": 476
+        }
+      },
+      "spm": {
+        "cold": 1.773595375008881,
+        "rss": 267321344,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.7345522521214337,
+          "median_abs_difference": 1.0798821449279785,
+          "effect_rmse": 2.2088918685913086,
+          "median_abs_p_difference": 0.1792767345905304,
+          "decisions_differ": 505,
+          "peer_detect": 433,
+          "rust_detect": 476
+        }
+      },
+      "flame12": {
+        "cold": 28.501958374632522,
+        "rss": 130940928,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9952340256924747,
+          "median_abs_difference": 0.0871025025844574,
+          "effect_rmse": 0.1957961469888687,
+          "median_abs_p_difference": 0.04520910978317261,
+          "decisions_differ": 502,
+          "peer_detect": 976,
+          "rust_detect": 476
+        }
+      }
+    }
+  },
+  {
+    "cell": "bart",
+    "arm": "signal",
+    "track": "public",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.10212645889259875,
+        "rss": 127287296,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9999999999999999,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 5549,
+          "rust_detect": 5549
+        }
+      },
+      "mema": {
+        "cold": 7.238990667043254,
+        "rss": 288178176,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9997004441591721,
+          "median_abs_difference": 2.7179718017578125e-05,
+          "effect_rmse": 0.08204687386751175,
+          "median_abs_p_difference": 1.6823410987854004e-05,
+          "decisions_differ": 153,
+          "peer_detect": 5702,
+          "rust_detect": 5549
+        }
+      },
+      "flame1": {
+        "cold": 0.3650954170152545,
+        "rss": 130351104,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9999873046898121,
+          "median_abs_difference": 5.53131103515625e-05,
+          "effect_rmse": 0.016867399215698242,
+          "median_abs_p_difference": 0.0012342050904408097,
+          "decisions_differ": 413,
+          "peer_detect": 5962,
+          "rust_detect": 5549
+        }
+      },
+      "spm": {
+        "cold": 1.8822014168836176,
+        "rss": 269287424,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.8908583237211423,
+          "median_abs_difference": 1.0816459655761719,
+          "effect_rmse": 2.153244733810425,
+          "median_abs_p_difference": 0.06507529318332672,
+          "decisions_differ": 2637,
+          "peer_detect": 3390,
+          "rust_detect": 5549
+        }
+      },
+      "flame12": {
+        "cold": 28.261032373877242,
+        "rss": 130727936,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 10661,
+          "effect_correlation": 0.9983199713948234,
+          "median_abs_difference": 0.08697676658630371,
+          "effect_rmse": 0.1996583491563797,
+          "median_abs_p_difference": 0.013614612631499767,
+          "decisions_differ": 1059,
+          "peer_detect": 6594,
+          "rust_detect": 5549
+        }
+      }
+    }
+  },
+  {
+    "cell": "motor",
+    "arm": "observed",
+    "track": "public",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.05560033395886421,
+        "rss": 127483904,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 61,
+          "rust_detect": 61
+        },
+        "median": 0.048730624839663506,
+        "minimum": 0.04536645789630711,
+        "maximum": 0.0559234581887722,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 2.207587332930416,
+        "rss": 250167296,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.8902393427969795,
+          "median_abs_difference": 0.2891550064086914,
+          "effect_rmse": 4.644011974334717,
+          "median_abs_p_difference": 0.030556082725524902,
+          "decisions_differ": 8,
+          "peer_detect": 69,
+          "rust_detect": 61
+        },
+        "median": 2.072854041820392,
+        "minimum": 2.012178000062704,
+        "maximum": 2.202082166913897,
+        "paired": 42.536988775346586,
+        "launch_inclusive": 3.2640220399404836
+      },
+      "flame1": {
+        "cold": 0.19091804209165275,
+        "rss": 129679360,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9999348142156415,
+          "median_abs_difference": 0.00015246868133544922,
+          "effect_rmse": 0.09913894534111023,
+          "median_abs_p_difference": 0.008708059787750244,
+          "decisions_differ": 19,
+          "peer_detect": 80,
+          "rust_detect": 61
+        },
+        "median": 0.15996712516061962,
+        "minimum": 0.1473699170164764,
+        "maximum": 0.16610504197888076,
+        "paired": 3.0241745822336967,
+        "launch_inclusive": 0.9922015086274759
+      },
+      "spm": {
+        "cold": 0.8803499590139836,
+        "rss": 268845056,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9782090501308666,
+          "median_abs_difference": 1.3462257385253906,
+          "effect_rmse": 2.7733755111694336,
+          "median_abs_p_difference": 0.07753509283065796,
+          "decisions_differ": 53,
+          "peer_detect": 50,
+          "rust_detect": 61
+        },
+        "median": 0.8880206251051277,
+        "minimum": 0.7984299999661744,
+        "maximum": 0.9228753328789026,
+        "paired": 17.325799612262873,
+        "launch_inclusive": 1.9243312747245376
+      },
+      "flame12": {
+        "cold": 15.303198707988486,
+        "rss": 130613248,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9886187808244821,
+          "median_abs_difference": 0.19526976346969604,
+          "effect_rmse": 1.3096058368682861,
+          "median_abs_p_difference": 0.028169572353363037,
+          "decisions_differ": 94,
+          "peer_detect": 155,
+          "rust_detect": 61
+        },
+        "median": 15.339590459130704,
+        "minimum": 15.30785904219374,
+        "maximum": 15.378732624929398,
+        "paired": 314.3906776770785,
+        "launch_inclusive": 18.801004598225706
+      }
+    }
+  },
+  {
+    "cell": "motor",
+    "arm": "observed",
+    "track": "public",
+    "budget": 8,
+    "methods": {
+      "rust": {
+        "cold": 0.03431620798073709,
+        "rss": 122224640,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 61,
+          "rust_detect": 61
+        },
+        "median": 0.03123037493787706,
+        "minimum": 0.026157416868954897,
+        "maximum": 0.03324483288452029,
+        "paired": 1.0,
+        "launch_inclusive": 1.0
+      },
+      "mema": {
+        "cold": 3.4117380829993635,
+        "rss": 1012727808,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.8902393427969795,
+          "median_abs_difference": 0.2891550064086914,
+          "effect_rmse": 4.644011974334717,
+          "median_abs_p_difference": 0.030556082725524902,
+          "decisions_differ": 8,
+          "peer_detect": 69,
+          "rust_detect": 61
+        },
+        "median": 3.097459207987413,
+        "minimum": 3.0318281250074506,
+        "maximum": 3.192898500012234,
+        "paired": 101.25760074486621,
+        "launch_inclusive": 5.43632354768908
+      }
+    }
+  },
+  {
+    "cell": "motor",
+    "arm": "null",
+    "track": "public",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.05677787493914366,
+        "rss": 126976000,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 164,
+          "rust_detect": 164
+        }
+      },
+      "mema": {
+        "cold": 2.2384360840078443,
+        "rss": 251920384,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.933660745756139,
+          "median_abs_difference": 0.16277551651000977,
+          "effect_rmse": 3.44854474067688,
+          "median_abs_p_difference": 0.01794368028640747,
+          "decisions_differ": 14,
+          "peer_detect": 178,
+          "rust_detect": 164
+        }
+      },
+      "flame1": {
+        "cold": 0.19412187510170043,
+        "rss": 129220608,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.999926220150812,
+          "median_abs_difference": 0.00012314319610595703,
+          "effect_rmse": 0.1032567024230957,
+          "median_abs_p_difference": 0.011182904243469238,
+          "decisions_differ": 57,
+          "peer_detect": 221,
+          "rust_detect": 164
+        }
+      },
+      "spm": {
+        "cold": 0.949301959015429,
+        "rss": 269598720,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9753309203617999,
+          "median_abs_difference": 1.1857414245605469,
+          "effect_rmse": 2.55499267578125,
+          "median_abs_p_difference": 0.05629834532737732,
+          "decisions_differ": 134,
+          "peer_detect": 154,
+          "rust_detect": 164
+        }
+      },
+      "flame12": {
+        "cold": 15.283796958858147,
+        "rss": 130203648,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9963927257741692,
+          "median_abs_difference": 0.2009110450744629,
+          "effect_rmse": 0.7568796277046204,
+          "median_abs_p_difference": 0.029305100440979004,
+          "decisions_differ": 216,
+          "peer_detect": 380,
+          "rust_detect": 164
+        }
+      }
+    }
+  },
+  {
+    "cell": "motor",
+    "arm": "signal",
+    "track": "public",
+    "budget": 1,
+    "methods": {
+      "rust": {
+        "cold": 0.052626958116889,
+        "rss": 125681664,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 1.0,
+          "median_abs_difference": 0.0,
+          "effect_rmse": 0.0,
+          "median_abs_p_difference": 0.0,
+          "decisions_differ": 0,
+          "peer_detect": 1929,
+          "rust_detect": 1929
+        }
+      },
+      "mema": {
+        "cold": 3.061232459032908,
+        "rss": 257556480,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9998936988196676,
+          "median_abs_difference": 9.1552734375e-05,
+          "effect_rmse": 0.26035836338996887,
+          "median_abs_p_difference": 2.1457672119140625e-06,
+          "decisions_differ": 41,
+          "peer_detect": 1970,
+          "rust_detect": 1929
+        }
+      },
+      "flame1": {
+        "cold": 0.1572528751567006,
+        "rss": 129564672,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.99998340640783,
+          "median_abs_difference": 0.00012254714965820312,
+          "effect_rmse": 0.10209787636995316,
+          "median_abs_p_difference": 0.007558759301900864,
+          "decisions_differ": 382,
+          "peer_detect": 2311,
+          "rust_detect": 1929
+        }
+      },
+      "spm": {
+        "cold": 0.8717172080650926,
+        "rss": 268451840,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9932892301100481,
+          "median_abs_difference": 1.120849609375,
+          "effect_rmse": 2.4979774951934814,
+          "median_abs_p_difference": 0.016306109726428986,
+          "decisions_differ": 565,
+          "peer_detect": 1668,
+          "rust_detect": 1929
+        }
+      },
+      "flame12": {
+        "cold": 15.313179415883496,
+        "rss": 130809856,
+        "different_hashes": 1,
+        "agreement": {
+          "k": 6555,
+          "effect_correlation": 0.9993590434217187,
+          "median_abs_difference": 0.2001495361328125,
+          "effect_rmse": 0.695868194103241,
+          "median_abs_p_difference": 0.01592150330543518,
+          "decisions_differ": 757,
+          "peer_detect": 2660,
+          "rust_detect": 1929
+        }
+      }
+    }
+  }
+]

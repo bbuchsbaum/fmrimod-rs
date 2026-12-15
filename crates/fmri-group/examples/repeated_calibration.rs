@@ -60,11 +60,13 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             let mut rng = Rng(seed);
             let mut successes = 0usize;
             let mut covered = vec![0usize; p];
+            let mut student_covered = vec![0usize; p];
             let mut failures = BTreeMap::new();
             let mut samples = vec![];
             let mut prepare_ms = 0.;
             let mut fit_ms = 0.;
             let mut total_evaluations = 0usize;
+            let mut balanced = 0usize;
             for rep in 0..reps {
                 let mut y = vec![0.; n];
                 for subject in 0..ns {
@@ -92,8 +94,13 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                 let now = Instant::now();
                 let result = plan.fit_feature(0)?;
                 fit_ms += now.elapsed().as_secs_f64() * 1000.;
+                let tests = plan.balanced_student_t(0)?;
+                for (k, test) in tests.iter().enumerate() {
+                    student_covered[k] += usize::from(test.p_value > 0.05);
+                }
                 if let Some(ref d) = result.diagnostics {
                     total_evaluations += d.evaluations;
+                    balanced += usize::from(d.balanced_solution);
                 }
                 if let Some(e) = result.estimates {
                     successes += 1;
@@ -103,7 +110,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                         }
                     }
                     if rep < 10 {
-                        samples.push(serde_json::json!({"replicate":rep,"y":y,"beta":e.beta,"covariance":e.beta_covariance.iter().copied().collect::<Vec<_>>(),"g":e.g.iter().copied().collect::<Vec<_>>(),"eta":e.eta,"objective":e.objective}));
+                        samples.push(serde_json::json!({"replicate":rep,"student":tests.iter().map(|t| [t.effect,t.standard_error,t.p_value]).collect::<Vec<_>>(),"y":y,"beta":e.beta,"covariance":e.beta_covariance.iter().copied().collect::<Vec<_>>(),"g":e.g.iter().copied().collect::<Vec<_>>(),"eta":e.eta,"objective":e.objective}));
                     }
                 } else {
                     *failures
@@ -113,7 +120,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             }
             println!(
                 "{}",
-                serde_json::json!({"kind":"repeated_calibration","scenario":scenario,"subjects":ns,"observations":n,"p":p,"replicates":reps,"seed":seed,"successes":successes,"covered":covered,"failures":failures,"prepare_ms":prepare_ms,"fit_ms":fit_ms,"evaluations":total_evaluations,"samples":samples,"likelihood":"REML","normal_plugin":true})
+                serde_json::json!({"kind":"repeated_calibration","balanced":balanced,"student_covered":student_covered,"scenario":scenario,"subjects":ns,"observations":n,"p":p,"replicates":reps,"seed":seed,"successes":successes,"covered":covered,"failures":failures,"prepare_ms":prepare_ms,"fit_ms":fit_ms,"evaluations":total_evaluations,"samples":samples,"likelihood":"REML","normal_plugin":true})
             );
         }
     }

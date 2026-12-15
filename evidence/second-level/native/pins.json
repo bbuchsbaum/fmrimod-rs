@@ -1,0 +1,21 @@
+{
+  "3dMEMA": "d731acd0cb1d82450c29d86beac4efd58a2a79e954ccd63f1fd9db2e185fac47",
+  "3dMEMA.R": "b2ae6ee5f8bd5156d499bbc4603e33eafb34614f49f83178941e3a129a3b2f0b",
+  "3dinfo": "51ff2689fe8b5253a2c33fc183e38eb6762ae9fccd1bac8770093f565d4391a4",
+  "3dnewid": "c6160b07aff5de476a2076f375b265df7084e13031fe0bf99d30416db7d34592",
+  "@GetAfniOrient": "ecdc44052019e52e255abd8934e205f37ef592c9bd052c5b0a05d34d30122609",
+  "@global_parse": "bece8e687a1da6759edc6ca67ded9805d28c9307a6b2fcf3c47217a748f4e28a",
+  "AFNIio.R": "798b2f74fd4c084f0d9e3438a03515b8fc1c883424bada022eb8a6c909c2aa62",
+  "R": "R version 4.5.1 (2025-06-13)",
+  "R_io.so": "09e3b2e6db76d9eb0a1fa4352c649234822ce67ee629ab0bdfb96c26f9c3873c",
+  "flameo": "e96fb468f3e9b02ef2b4df9a5602dd94bbfe1e2c87b63b212944876fa79b36fa",
+  "nibabel": "5.5.0",
+  "numpy": "2.5.5",
+  "octave": "GNU Octave (aarch64-apple-darwin23.6.0) version 11.1.0",
+  "scipy": "1.18.1",
+  "spm_FcUtil.m": "54be385c5be96911a19aabac1fcb2ca1fd861afb937c574bdd6e803e159c4671",
+  "spm_SpUtil.m": "429bc0e6a73ff161c1912c3adf85746e954e623efe9f840874a7bcca144dc010",
+  "spm_contrasts.m": "51912d5f02f0c9b417cfd2630f58068adf66ea6de9fc50c9f8b77a38a46cc8e3",
+  "spm_sp.m": "1e24912d14ff9c6a2e92ca7a0d648cfb9ea1ffdf0d43111ee9f972e65d760f8e",
+  "spm_spm.m": "a875f92603f4d72ec2593c7eae9cc08fc15333908e421496a87fd4e0641c9479"
+}

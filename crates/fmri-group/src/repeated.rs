@@ -4,6 +4,7 @@
 //! [`IndependentCohort`]: repeated measurements of one participant are never
 //! silently treated as independent observations.  Covariances are supplied in
 //! subject blocks, and all likelihood work is done block by block.
+mod balanced;
 use crate::{nonblank, Admission, Error, Estimand, GroupContrast, GroupDesign, Result};
 use fmri_data::{FeatureId, FmriFrame, ObservationId};
 use nalgebra::{DMatrix, DVector};
@@ -48,6 +49,29 @@ pub struct RepeatedCohort {
     blocks: Vec<Vec<usize>>,
 }
 impl RepeatedCohort {
+    /// Preflight dense f64 sampling covariance storage before constructing a
+    /// feature batch. Excludes metadata, allocator overhead and fit workspace.
+    pub fn check_covariance_budget(
+        visits: &[usize],
+        features: usize,
+        budget: usize,
+    ) -> Result<usize> {
+        if visits.is_empty() || visits.contains(&0) || features == 0 {
+            return Err(Error::Invalid("empty covariance layout"));
+        }
+        let per_feature = visits
+            .iter()
+            .try_fold(0usize, |sum, &m| {
+                m.checked_mul(m).and_then(|count| sum.checked_add(count))
+            })
+            .ok_or(Error::Budget)?;
+        per_feature
+            .checked_mul(features)
+            .and_then(|cells| cells.checked_mul(std::mem::size_of::<f64>()))
+            .filter(|&bytes| bytes <= budget)
+            .ok_or(Error::Budget)
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         frame: FmriFrame,
@@ -220,6 +244,8 @@ pub enum RepeatedStatus {
 }
 #[derive(Clone, Debug)]
 pub struct RepeatedDiagnostics {
+    /// True only when the balanced profile passed the full-space score check.
+    pub balanced_solution: bool,
     pub evaluations: usize,
     pub projected_gradient: f64,
     pub start_objectives: Vec<f64>,
@@ -607,6 +633,7 @@ impl PreparedRepeatedModel {
         let q = self.z[0].ncols();
         let has_eta = self.model.residual_variance == ResidualVariance::Estimate;
         let mut evaluations = 0usize;
+        let mut balanced_solution = false;
         let (best, status, pg, starts) = if let Some((g, eta)) = fixed {
             if !eta.is_finite()
                 || eta < 0.
@@ -652,6 +679,9 @@ impl PreparedRepeatedModel {
                     Vec::new(),
                 ),
             }
+        } else if let Some((candidate, pg)) = self.balanced_fit(j, &ys, scale, &mut evaluations) {
+            balanced_solution = true;
+            (Some(candidate), RepeatedStatus::Estimated, pg, Vec::new())
         } else {
             self.optimize(j, &ys, scale, &mut evaluations)
         };
@@ -691,6 +721,7 @@ impl PreparedRepeatedModel {
         let objective = best.objective + 0.5 * dimension as f64 * scale.ln();
         let covariance_rank = best.g.clone().symmetric_eigen().eigenvalues;
         let diagnostics = RepeatedDiagnostics {
+            balanced_solution,
             evaluations,
             projected_gradient: pg,
             start_objectives: starts,

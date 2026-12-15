@@ -2,15 +2,27 @@
 
 use crate::types::{Array, BasisFunction, ValidationError, Vector};
 use nalgebra::DMatrix;
+use std::sync::OnceLock;
+
+#[derive(Debug, Clone)]
+struct PolynomialFit {
+    center: f64,
+    scale: f64,
+    triangular: DMatrix<f64>,
+}
+
 use ndarray::{Array1, Array2, ArrayView1};
 
-/// Polynomial basis functions.
+/// Orthogonal polynomials use the first successful evaluation as the
+/// training sample. Reuse this instance for prediction on new rows.
+/// Create a fresh instance for each independent training fold.
 #[derive(Debug, Clone)]
 pub struct PolynomialBasis {
     name: String,
     degree: usize,
     intercept: bool,
     raw: bool,
+    fitted: OnceLock<PolynomialFit>,
 }
 
 impl PolynomialBasis {
@@ -20,6 +32,7 @@ impl PolynomialBasis {
             name: format!("poly{}", degree),
             degree,
             intercept: false, // No intercept by default, consistent with R
+            fitted: OnceLock::new(),
             raw: false,
         }
     }
@@ -31,6 +44,7 @@ impl PolynomialBasis {
             degree,
             intercept,
             raw,
+            fitted: OnceLock::new(),
         }
     }
 
@@ -57,57 +71,76 @@ impl PolynomialBasis {
         self.evaluate(&x.view())
     }
 
-    /// Generate orthogonal polynomials using QR decomposition.
-    fn orthogonal_polynomials(&self, x: &ArrayView1<f64>) -> Result<Array, ValidationError> {
-        let n = x.len();
-        if x.iter().any(|v| !v.is_finite()) {
-            return Err(ValidationError::InvalidParameter(
-                "polynomial input must be finite".into(),
-            ));
-        }
-        let mut unique = x.to_vec();
-        unique.sort_by(f64::total_cmp);
-        unique.dedup();
-        if self.degree >= unique.len() {
+    fn fit(&self, x: &ArrayView1<f64>) -> Result<PolynomialFit, ValidationError> {
+        let mut distinct = x.to_vec();
+        distinct.sort_by(f64::total_cmp);
+        distinct.dedup();
+        if self.degree >= distinct.len() {
             return Err(ValidationError::InvalidParameter(
                 "orthogonal polynomial degree must be less than the number of distinct values"
                     .into(),
             ));
         }
-        // Include the constant during orthogonalization even when it is omitted
-        // from the returned basis (the stats::poly contract).
-        let n_basis = self.degree + 1;
-        let mut raw_basis = Array2::zeros((n, n_basis));
-        raw_basis.column_mut(0).fill(1.0);
-        let mut col = 1;
-
-        // Center x for numerical stability
-        let x_mean = x.mean().unwrap_or(0.0);
-        let x_centered = x.mapv(|v| v - x_mean);
-        let x_std = x_centered.std(0.0);
-        let x_scale = if x_std > 0.0 { x_std } else { 1.0 };
-        let x_norm = x_centered.mapv(|v| v / x_scale);
-
-        // Generate polynomial terms
-        for d in 1..=self.degree {
-            for i in 0..n {
-                raw_basis[[i, col]] = x_norm[i].powi(d as i32);
-            }
-            col += 1;
+        let center = x.mean().unwrap();
+        let scale = x.std(0.);
+        if !center.is_finite() || !(scale.is_finite() && scale > 0.) {
+            return Err(ValidationError::InvalidParameter(
+                "invalid polynomial scale".into(),
+            ));
         }
+        // Normalize the signs so all basis polynomials have positive leading coefficients.
+        let vandermonde = DMatrix::from_fn(x.len(), self.degree + 1, |i, j| {
+            ((x[i] - center) / scale).powi(j as i32)
+        });
+        let mut triangular = vandermonde.qr().unpack_r();
+        for i in 0..=self.degree {
+            let diagonal = triangular[(i, i)];
+            if !diagonal.is_finite() || diagonal == 0. {
+                return Err(ValidationError::InvalidParameter(
+                    "singular polynomial training basis".into(),
+                ));
+            }
+            if diagonal < 0. {
+                triangular.row_mut(i).scale_mut(-1.);
+            }
+        }
+        Ok(PolynomialFit {
+            center,
+            scale,
+            triangular,
+        })
+    }
 
-        // QR decomposition for orthogonalization using nalgebra
-        let na_mat = DMatrix::from_fn(n, n_basis, |i, j| raw_basis[[i, j]]);
-        let qr = na_mat.qr();
-        let q_na = qr.q();
-        let r_na = qr.r();
-
+    fn orthogonal_polynomials(&self, x: &ArrayView1<f64>) -> Result<Array, ValidationError> {
+        if x.iter().any(|v| !v.is_finite()) {
+            return Err(ValidationError::InvalidParameter(
+                "polynomial input must be finite".into(),
+            ));
+        }
+        if self.fitted.get().is_none() {
+            let _ = self.fitted.set(self.fit(x)?);
+        }
+        let fit = self.fitted.get().expect("successful fit installed");
         let first = usize::from(!self.intercept);
-        let mut result = Array2::zeros((n, self.nbasis()));
-        for j in first..n_basis {
-            let sign = if r_na[(j, j)] < 0.0 { -1.0 } else { 1.0 };
-            for i in 0..n {
-                result[[i, j - first]] = q_na[(i, j)] * sign;
+        let mut result = Array2::zeros((x.len(), self.nbasis()));
+        // Solve q R = [1, z, ..., z^degree] for each row, with the same
+        // training R even for a singleton or repeated prediction points.
+        let mut q = vec![0.; self.degree + 1];
+        for (i, &v) in x.iter().enumerate() {
+            let z = (v - fit.center) / fit.scale;
+            let mut power = 1.;
+            for j in 0..=self.degree {
+                let adjustment = (0..j).map(|k| q[k] * fit.triangular[(k, j)]).sum::<f64>();
+                q[j] = (power - adjustment) / fit.triangular[(j, j)];
+                if !q[j].is_finite() {
+                    return Err(ValidationError::InvalidParameter(
+                        "nonfinite polynomial prediction".into(),
+                    ));
+                }
+                if j >= first {
+                    result[[i, j - first]] = q[j];
+                }
+                power *= z;
             }
         }
         Ok(result)

@@ -1,7 +1,6 @@
 #[cfg(test)]
 mod rust_bs_comparison {
     use crate::basis::design_matrix::DesignMatrixBuilder;
-    use crate::core::bspline::BSpline;
     use ndarray::Array1;
 
     #[test]

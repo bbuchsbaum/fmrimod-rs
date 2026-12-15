@@ -19,6 +19,22 @@ Historical porting notes are kept under [docs/history](../../docs/history/README
 License: MIT OR Apache-2.0; both license texts are included here.
 
 
+## Trial splits and fitted bases
+
+`CVIterator` splits aligned event series by trial position. Supply the same
+trial order and count for every series. Unequal counts are rejected. Custom
+folds can omit trials but require nonempty, disjoint training and test sets
+with unique, in-range indices. The direct event matrices sum coincident
+contributions within each column, including repeated events of one level.
+For variable and factor events that meet at a shared edge, the acquisition
+center determines which block applies. A sample exactly on the edge belongs
+to the starting block.
+
+For orthogonal `PolynomialBasis`, first evaluate the training rows, then reuse
+the fitted instance for prediction. A new training fold needs a fresh instance.
+Cloning a fitted instance preserves its transformation. Raw powers do not
+require training.
+
 ## Formula construction
 
 The formula event-model builder accepts existing event columns, plain

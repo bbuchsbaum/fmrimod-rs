@@ -1,0 +1,30 @@
+Loading required package: lme4
+Loading required package: Matrix
+
+Attaching package: ‘lmerTest’
+
+The following object is masked from ‘package:lme4’:
+
+    lmer
+
+The following object is masked from ‘package:stats’:
+
+    step
+
+Warning messages:
+1: package ‘lmerTest’ was built under R version 4.5.2
+2: package ‘lme4’ was built under R version 4.5.2
+R version 4.5.1 (2025-06-13)
+lme4 2.0.1
+lmerTest 3.2.1
+pbkrtest 0.5.5
+n=8 ri_boundary delivered=1000 balanced=1000 target normal=944 subject-t=932
+n=8 ri_interior delivered=1000 balanced=1000 target normal=907 subject-t=952
+n=8 slope_boundary delivered=1000 balanced=1000 target normal=963 subject-t=954
+n=8 slope_interior delivered=1000 balanced=1000 target normal=922 subject-t=947
+n=30 ri_boundary delivered=1000 balanced=1000 target normal=960 subject-t=950
+n=30 ri_interior delivered=1000 balanced=1000 target normal=939 subject-t=950
+n=30 slope_boundary delivered=1000 balanced=1000 target normal=970 subject-t=956
+n=30 slope_interior delivered=1000 balanced=1000 target normal=941 subject-t=950
+PASS 120 participant t checks, 12 interior lme4 fits, max error 7.878e-08, KR 1.746e-08
+PASS: 80 repeated dense checks and 55 analytic REML parameter checks; errors 1.34e-14 / 5.4e-16

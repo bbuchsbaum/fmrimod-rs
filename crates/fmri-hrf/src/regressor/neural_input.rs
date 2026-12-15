@@ -8,6 +8,10 @@ use std::collections::HashMap;
 ///
 /// This function creates a boxcar time series representing neural activity,
 /// where each event contributes its amplitude during its duration.
+/// Labels are bin starts on the requested grid. Impulses occupy the containing
+/// bin. Blocks include both endpoint bins, clipped to the requested window.
+/// Overlapping contributions add. This sampled trace is separate from HRF
+/// convolution, which integrates block contributions at sub-bin precision.
 ///
 /// # Arguments
 /// * `onsets` - Event onset times
@@ -27,86 +31,60 @@ pub fn neural_input_core(
     end: f64,
     resolution: f64,
 ) -> Result<(Array1<f64>, Array1<f64>)> {
-    if resolution <= 0.0 {
-        return Err(crate::error::HrfError::InvalidInput(
-            "resolution must be positive".into(),
+    use crate::error::HrfError::InvalidInput;
+    if !(resolution.is_finite()
+        && resolution > 0.
+        && start.is_finite()
+        && end.is_finite()
+        && end >= start)
+    {
+        return Err(InvalidInput(
+            "need a finite ordered time window and positive finite resolution".into(),
         ));
     }
-
-    // Create time grid
-    let n_points = ((end - start) / resolution) as usize + 1;
-    let time = Array1::linspace(start, end, n_points);
-
-    // Use fast algorithm for efficiency
-    let neural = neural_input_fast(onsets, durations, amplitudes, start, end, resolution)?;
-
-    Ok((time, neural))
-}
-
-/// Fast neural input generation using difference array method.
-///
-/// This is an optimized O(E + N) algorithm where E is number of events
-/// and N is number of time points.
-fn neural_input_fast(
-    onsets: &[f64],
-    durations: &[f64],
-    amplitudes: &[f64],
-    start: f64,
-    end: f64,
-    resolution: f64,
-) -> Result<Array1<f64>> {
-    // Number of time bins
-    let n_bins = ((end - start) / resolution) as usize + 1;
-
-    // Initialize difference array with extra guard slot
-    let mut diff = vec![0.0; n_bins + 1];
-
-    // Process each event
-    for ((onset, duration), amplitude) in onsets.iter().zip(durations.iter()).zip(amplitudes.iter())
-    {
-        // Calculate start bin index
-        let start_idx = if *onset <= start {
-            0
-        } else {
-            ((onset - start) / resolution) as usize
-        };
-
-        // Skip if event starts after our time range
-        if start_idx >= n_bins {
+    if onsets.len() != durations.len() || onsets.len() != amplitudes.len() {
+        return Err(InvalidInput(
+            "onsets, durations and amplitudes must have the same length".into(),
+        ));
+    }
+    // A decimal grid endpoint such as 0.3 / 0.1 can round just below 3.
+    let bin = |t: f64| {
+        let q = (t - start) / resolution;
+        let close = (q - q.round()).abs() <= 4. * f64::EPSILON * q.abs().max(1.);
+        (if close { q.round() } else { q.floor() }) as usize
+    };
+    let too_large = || InvalidInput("time grid too large".into());
+    let n = bin(end).checked_add(1).ok_or_else(too_large)?;
+    let mut diff = Vec::<f64>::new();
+    diff.try_reserve_exact(n).map_err(|_| too_large())?;
+    diff.resize(n, 0.);
+    for ((&onset, &duration), &amplitude) in onsets.iter().zip(durations).zip(amplitudes) {
+        let stop = onset + duration;
+        if !onset.is_finite() || !stop.is_finite() || duration < 0. || !amplitude.is_finite() {
+            return Err(InvalidInput(
+                "events need finite times and amplitudes and nonnegative durations".into(),
+            ));
+        }
+        if stop < start || onset > end {
             continue;
         }
-
-        // Calculate end bin index
-        let end_idx = if *duration > 0.0 {
-            ((onset + duration - start) / resolution) as usize
-        } else {
-            // Impulse event
-            start_idx
-        };
-
-        let end_idx = end_idx.min(n_bins - 1);
-
-        // Skip if invalid range
-        if start_idx > end_idx {
-            continue;
-        }
-
-        // Add amplitude at start, subtract at end+1
-        diff[start_idx] += amplitude;
-        if end_idx + 1 < diff.len() {
-            diff[end_idx + 1] -= amplitude;
+        let first = bin(onset.max(start));
+        let last = bin(stop.min(end));
+        diff[first] += amplitude;
+        if last + 1 < n {
+            diff[last + 1] -= amplitude;
         }
     }
-
-    // Cumulative sum to get actual values (exclude guard slot)
-    let mut neural = Array1::zeros(n_bins);
-    let mut cumsum = 0.0;
-    for i in 0..n_bins {
-        cumsum += diff[i];
-        neural[i] = cumsum;
+    let mut total = 0.;
+    for value in &mut diff {
+        total += *value;
+        if !total.is_finite() {
+            return Err(InvalidInput("neural input overflow".into()));
+        }
+        *value = total;
     }
-
-    Ok(neural)
+    let times = Array1::from_shape_fn(n, |i| start + i as f64 * resolution);
+    Ok((times, Array1::from_vec(diff)))
 }
 
 /// Generate neural input time series from a Regressor.
@@ -138,7 +116,7 @@ pub fn neural_input(
                 .zip(regressor.durations.iter())
                 .map(|(onset, duration)| onset + duration)
                 .fold(f64::NEG_INFINITY, f64::max);
-            max_end + 10.0
+            (max_end + 10.0).max(start)
         }
     });
 

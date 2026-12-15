@@ -112,8 +112,9 @@ impl Ar1Plan {
                 FirstSample::Stationary => (1.0 - phi * phi).sqrt(),
                 FirstSample::ZeroHistory => 1.0,
             };
-            for t in start..start + len {
-                if self.resets[t] {
+            for (offset, &reset) in self.resets[start..start + len].iter().enumerate() {
+                let t = start + offset;
+                if reset {
                     Zip::from(out.row_mut(t))
                         .and(values.row(t))
                         .for_each(|output, &value| *output = scale * value);

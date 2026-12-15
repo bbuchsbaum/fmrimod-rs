@@ -69,7 +69,18 @@ all 13 stress cases and both conditional and all-attempt counts.
 
 ## Replay
 
-From this revision, set up the [native programs](../native/README.md).
+To reproduce the original experiment, use revision a1cedf6. Later
+revisions use the equivalent AR reset iterator from 068f037 for the
+current Rust linter. The [compatibility checker](../compat/verify.py)
+checks the entire original source manifest after reconstructing that one
+loop in memory. It leaves the original source and executable pins intact.
+To compare a current build against archived inputs and outputs, point
+SLROOT at the original archive, build the examples below, export the
+paths shown below and run `python3 evidence/second-level/compat/verify.py --refit`.
+This is a regression check on the same draws. It excludes elapsed time
+and requires exact numerical replication, including all failure outcomes.
+
+For fresh original runs, set up the [native programs](../native/README.md).
 Set AR_SOURCE to the archived task directory containing tasks.json and
 tasks.tar, SLROOT to a new empty writable directory, and python3 to the
 pinned interpreter. The archive is required for the locked public cohort

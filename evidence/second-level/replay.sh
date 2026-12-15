@@ -27,7 +27,8 @@ for directory, revision in [
     print(directory,revision,len(entries),"verified")
 PY
 fi
-for file in qualification/SHA256SUMS qualification/RESULTS.sha256 whole-brain/SHA256SUMS; do
+"$PY" "$base/compat/verify.py"
+for file in qualification/RESULTS.sha256 whole-brain/SHA256SUMS; do
   shasum -a 256 -c "$base/$file" >/dev/null
 done
 "$PY" "$base/native/check.py" "$base/native/results"

@@ -1,0 +1,16 @@
+{
+  "panel": "alignment",
+  "input": "a5889b2e4a8d7164dbd62f854c7ae42332b9a2f9ff772949c48893165d9df2c8",
+  "auditor": "1b268d651f4da1b8a8d2894b4533bb12bd9467d6869a4512efbb0f169b259238",
+  "helpers": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "loader": "bb0d5a33f0d300c84898268f6af637a77f127bb13a7e371aa2a191eb984bd316",
+  "max_unit_sd_difference": 6.938893903907228e-16,
+  "max_peak_variance_difference": 2.7755575615628914e-16,
+  "counts": {
+    "cells": 58,
+    "independent_datasets": 2320000,
+    "known_failed": 0,
+    "comparisons": 406,
+    "failed_fits": 0
+  }
+}

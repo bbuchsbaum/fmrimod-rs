@@ -1,0 +1,207 @@
+{
+  "panel": 6,
+  "pair": [
+    0.4,
+    0.0
+  ],
+  "seed": 12122026,
+  "truth": 0.0,
+  "spec": {
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "lengths": [
+      20,
+      20
+    ],
+    "count": 5000
+  },
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rust_sha256": "cc4c5031a72b991c07706636b717a197fa5120713405560cd3dfd0b510a7115f",
+  "hashes": {
+    "study.py": "a3f53f0ba8448013d71410bb340439bfa2b06cc4ba7824f46a3882b88e7025c8",
+    "PROTOCOL.md": "b2af418717c2d2744b90c48bd926b03d8149fddccc4bb1cbe9b51c7e89418735",
+    "reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b"
+  },
+  "known": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4766,
+    "coverage": 0.9532,
+    "joint": 0.9532,
+    "passes": true,
+    "wilson": [
+      0.9469896505406613,
+      0.9587145044163389
+    ],
+    "bias": -0.001988183385046098,
+    "empirical_sd": 0.8997272781695472,
+    "mean_se": 0.8958843516595313,
+    "mean_half_width": 1.822690418196799,
+    "reject_zero": 0.0468
+  },
+  "input_sha256": "980600dfae7afd6bc00792bfebededbc881749275ae6e74344392c98e94e848f",
+  "output_sha256": "2e6cfa6907b23a5c7e2e61fa13b380bc890f2f6f22b3ab30179870ea7bf8fcf7",
+  "seconds": [
+    0.48945149399999993,
+    2.5350474950000046,
+    2.946485917
+  ],
+  "selected_pairs": 80,
+  "shared": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4753,
+    "coverage": 0.9506,
+    "joint": 0.9506,
+    "passes": true,
+    "wilson": [
+      0.9442398676450816,
+      0.956268279362033
+    ],
+    "bias": -0.003435737994400716,
+    "empirical_sd": 0.9047982897405767,
+    "mean_se": 1.0516792400546102,
+    "mean_half_width": 1.9255045913686961,
+    "reject_zero": 0.0494,
+    "mean_critical": 1.8397144514608208
+  },
+  "shared_student": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4882,
+    "coverage": 0.9764,
+    "joint": 0.9764,
+    "passes": false,
+    "wilson": [
+      0.9718124250854874,
+      0.9802561085012622
+    ],
+    "bias": -0.003435737994400716,
+    "empirical_sd": 0.9047982897405767,
+    "mean_se": 1.0516792400546102,
+    "mean_half_width": 2.1396575019009996,
+    "reject_zero": 0.0236
+  },
+  "voxel": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4749,
+    "coverage": 0.9498,
+    "joint": 0.9498,
+    "passes": true,
+    "wilson": [
+      0.9433947174802964,
+      0.9555146578499303
+    ],
+    "bias": 0.0011356154735953708,
+    "empirical_sd": 0.915309665120158,
+    "mean_se": 0.9249848692221956,
+    "mean_half_width": 2.1543698167673213,
+    "reject_zero": 0.0502,
+    "mean_critical": 2.3281635971004024
+  },
+  "voxel_student": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4668,
+    "coverage": 0.9336,
+    "joint": 0.9336,
+    "passes": false,
+    "wilson": [
+      0.9263605009399494,
+      0.940173747933297
+    ],
+    "bias": 0.0011356154735953708,
+    "empirical_sd": 0.915309665120158,
+    "mean_se": 0.9249848692221956,
+    "mean_half_width": 1.8818958663417324,
+    "reject_zero": 0.0664
+  },
+  "bootstrap": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4724,
+    "coverage": 0.9448,
+    "joint": 0.9448,
+    "passes": true,
+    "wilson": [
+      0.9381217657086575,
+      0.9507952866410198
+    ],
+    "bias": 0.002334454761173171,
+    "empirical_sd": 0.9247818585227219,
+    "mean_se": 0.9579768310945347,
+    "mean_half_width": 2.3178830172622873,
+    "reject_zero": 0.0552,
+    "mean_critical": 2.322074047803097,
+    "upper_ar": 0.0542
+  },
+  "bootstrap_student": {
+    "attempts": 5000,
+    "delivered": 5000,
+    "failures": {},
+    "failure_upper": 0.0007677019450571243,
+    "covered": 4687,
+    "coverage": 0.9374,
+    "joint": 0.9374,
+    "passes": true,
+    "wilson": [
+      0.9303439051736697,
+      0.9437845091647943
+    ],
+    "bias": 0.002334454761173171,
+    "empirical_sd": 0.9247818585227219,
+    "mean_se": 0.9579768310945347,
+    "mean_half_width": 1.949018517463872,
+    "reject_zero": 0.0626
+  }
+}

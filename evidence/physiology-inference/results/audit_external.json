@@ -1,0 +1,27 @@
+{
+  "auditor": "d24d744e176f007ee5ecb3dfc97deb88d58cf7996e471a3b5335ecf348c41087",
+  "available": {
+    "block": {
+      "directional": 8192,
+      "fixed": 8192,
+      "informed": 8192,
+      "old_hull": 8192,
+      "population": 8192
+    },
+    "randomized": {
+      "assignment": 8192,
+      "directional": 8192,
+      "fixed": 8192,
+      "informed": 8192,
+      "old_hull": 8192,
+      "population": 8192
+    }
+  },
+  "bootstrap_resamples": 10000,
+  "input": "0f0315dc65efdd83443bc83d2af519ca5435d9766831ba2282ad45480e2145e0",
+  "max_shift_error": 1.5631940186722204e-13,
+  "max_width_error": 2.7000623958883807e-13,
+  "participants": 32,
+  "rank_tests": 16384,
+  "spectral_checks": 128
+}

@@ -1,0 +1,10 @@
+{
+  "script": "f5ab9c63f5d6dd871bf4b087a30fac562391703fd38a951d7a2c8d8c96f4a4fb",
+  "audit": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "loader": "bb0d5a33f0d300c84898268f6af637a77f127bb13a7e371aa2a191eb984bd316",
+  "input": "abe457909cb9784121117ea29cda1fd18f5ab2b52d251f583c40437d07f39daf",
+  "cases": 3,
+  "actual_refits": 120000,
+  "largest_shift_error": 2.842170943040401e-14,
+  "rejected": 15
+}

@@ -1,0 +1,24 @@
+{
+  "input": "06c101e50ad2f277f8da955d8ef5f7794e62806db1ccd19c7d4f002075d45ed2",
+  "sources": {
+    "check_refine.py": "e95515eda79241ffd3ddb7bc4760d5336b775f43b597855cc4f5cc3a0c73d3c8",
+    "control.R": "311403be81c6ff116307f94d8131daab5128b8fc383ba9cad3716efd2030b3a2"
+  },
+  "version": "R version 4.5.1 (2025-06-13)",
+  "output_sha256": "90020f1a37b48405556142eda7b80270228dbeb64b0a9d55ea5023304bcfd8c5",
+  "reference": {
+    "control": 0.503822643329742,
+    "quadrature_error": 8.758273779556783e-12,
+    "oracle_power": 0.7946468440448344,
+    "beta_error": 7.771561172376096e-16,
+    "first_precision": 0.601079103497229,
+    "min_eigen": 0.5522744102835557,
+    "max_eigen": 1.0563575156122857
+  },
+  "control_difference": 3.419486915845482e-14,
+  "power_difference": 4.38432512517295e-10,
+  "limits_with_R_control": [
+    0.6947347708388729,
+    0.6945504509790048
+  ]
+}

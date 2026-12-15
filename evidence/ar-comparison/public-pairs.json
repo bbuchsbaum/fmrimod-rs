@@ -1,0 +1,653 @@
+{
+  "chosen": [
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1700",
+      "stems": [
+        "ds003673/sub-pa1700/func/sub-pa1700_task-rest_run-01_bold",
+        "ds003673/sub-pa1700/func/sub-pa1700_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        577164849,
+        579145133
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1766",
+      "stems": [
+        "ds003673/sub-pa1766/func/sub-pa1766_task-rest_run-01_bold",
+        "ds003673/sub-pa1766/func/sub-pa1766_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        617567420,
+        619009855
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2220",
+      "stems": [
+        "ds003673/sub-pa2220/func/sub-pa2220_task-rest_run-01_bold",
+        "ds003673/sub-pa2220/func/sub-pa2220_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        573746671,
+        576938183
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1560",
+      "stems": [
+        "ds003673/sub-pa1560/func/sub-pa1560_task-rest_run-01_bold",
+        "ds003673/sub-pa1560/func/sub-pa1560_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        573361164,
+        574418954
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1416",
+      "stems": [
+        "ds003673/sub-pa1416/func/sub-pa1416_task-rest_run-01_bold",
+        "ds003673/sub-pa1416/func/sub-pa1416_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        592464405,
+        591242888
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1811",
+      "stems": [
+        "ds003673/sub-pa1811/func/sub-pa1811_task-rest_run-01_bold",
+        "ds003673/sub-pa1811/func/sub-pa1811_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        587463250,
+        589517601
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2226",
+      "stems": [
+        "ds003673/sub-pa2226/func/sub-pa2226_task-rest_run-01_bold",
+        "ds003673/sub-pa2226/func/sub-pa2226_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        573618938,
+        572108759
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2216",
+      "stems": [
+        "ds003673/sub-pa2216/func/sub-pa2216_task-rest_run-01_bold",
+        "ds003673/sub-pa2216/func/sub-pa2216_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        576991426,
+        572937023
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1582",
+      "stems": [
+        "ds003673/sub-pa1582/func/sub-pa1582_task-rest_run-01_bold",
+        "ds003673/sub-pa1582/func/sub-pa1582_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        573394802,
+        573980972
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2213",
+      "stems": [
+        "ds003673/sub-pa2213/func/sub-pa2213_task-rest_run-01_bold",
+        "ds003673/sub-pa2213/func/sub-pa2213_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        609172116,
+        610722187
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1834",
+      "stems": [
+        "ds003673/sub-pa1834/func/sub-pa1834_task-rest_run-01_bold",
+        "ds003673/sub-pa1834/func/sub-pa1834_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        575414593,
+        577676407
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1859",
+      "stems": [
+        "ds003673/sub-pa1859/func/sub-pa1859_task-rest_run-01_bold",
+        "ds003673/sub-pa1859/func/sub-pa1859_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        594188966,
+        593948257
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1940",
+      "stems": [
+        "ds003673/sub-pa1940/func/sub-pa1940_task-rest_run-01_bold",
+        "ds003673/sub-pa1940/func/sub-pa1940_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        605491758,
+        605249887
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2106",
+      "stems": [
+        "ds003673/sub-pa2106/func/sub-pa2106_task-rest_run-01_bold",
+        "ds003673/sub-pa2106/func/sub-pa2106_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        581818968,
+        579712718
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2079",
+      "stems": [
+        "ds003673/sub-pa2079/func/sub-pa2079_task-rest_run-01_bold",
+        "ds003673/sub-pa2079/func/sub-pa2079_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        581102044,
+        580795794
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2196",
+      "stems": [
+        "ds003673/sub-pa2196/func/sub-pa2196_task-rest_run-01_bold",
+        "ds003673/sub-pa2196/func/sub-pa2196_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        576932276,
+        579013364
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2221",
+      "stems": [
+        "ds003673/sub-pa2221/func/sub-pa2221_task-rest_run-01_bold",
+        "ds003673/sub-pa2221/func/sub-pa2221_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        569846920,
+        567716355
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa2100",
+      "stems": [
+        "ds003673/sub-pa2100/func/sub-pa2100_task-rest_run-01_bold",
+        "ds003673/sub-pa2100/func/sub-pa2100_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        583143574,
+        585167809
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1393",
+      "stems": [
+        "ds003673/sub-pa1393/func/sub-pa1393_task-rest_run-01_bold",
+        "ds003673/sub-pa1393/func/sub-pa1393_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        613240812,
+        618363082
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1792",
+      "stems": [
+        "ds003673/sub-pa1792/func/sub-pa1792_task-rest_run-01_bold",
+        "ds003673/sub-pa1792/func/sub-pa1792_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        591384165,
+        592303853
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1674",
+      "stems": [
+        "ds003673/sub-pa1674/func/sub-pa1674_task-rest_run-01_bold",
+        "ds003673/sub-pa1674/func/sub-pa1674_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        599120004,
+        600174851
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1372",
+      "stems": [
+        "ds003673/sub-pa1372/func/sub-pa1372_task-rest_run-01_bold",
+        "ds003673/sub-pa1372/func/sub-pa1372_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        586023555,
+        587827710
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1604",
+      "stems": [
+        "ds003673/sub-pa1604/func/sub-pa1604_task-rest_run-01_bold",
+        "ds003673/sub-pa1604/func/sub-pa1604_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        581780636,
+        585552093
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1913",
+      "stems": [
+        "ds003673/sub-pa1913/func/sub-pa1913_task-rest_run-01_bold",
+        "ds003673/sub-pa1913/func/sub-pa1913_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        559922551,
+        558692599
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1978",
+      "stems": [
+        "ds003673/sub-pa1978/func/sub-pa1978_task-rest_run-01_bold",
+        "ds003673/sub-pa1978/func/sub-pa1978_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        572563534,
+        569918916
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1841",
+      "stems": [
+        "ds003673/sub-pa1841/func/sub-pa1841_task-rest_run-01_bold",
+        "ds003673/sub-pa1841/func/sub-pa1841_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        590975691,
+        591637148
+      ]
+    },
+    {
+      "study": "ds003673",
+      "subject": "sub-pa1387",
+      "stems": [
+        "ds003673/sub-pa1387/func/sub-pa1387_task-rest_run-01_bold",
+        "ds003673/sub-pa1387/func/sub-pa1387_task-rest_run-02_bold"
+      ],
+      "sizes": [
+        600005357,
+        601289497
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-47",
+      "stems": [
+        "ds003592/sub-47/ses-1/func/sub-47_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-47/ses-2/func/sub-47_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        61648059,
+        61390524
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-299",
+      "stems": [
+        "ds003592/sub-299/ses-1/func/sub-299_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-299/ses-2/func/sub-299_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        42135671,
+        41838123
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-195",
+      "stems": [
+        "ds003592/sub-195/ses-1/func/sub-195_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-195/ses-2/func/sub-195_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        67758158,
+        67415436
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-31",
+      "stems": [
+        "ds003592/sub-31/ses-1/func/sub-31_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-31/ses-2/func/sub-31_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        62692418,
+        62616095
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-67",
+      "stems": [
+        "ds003592/sub-67/ses-1/func/sub-67_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-67/ses-2/func/sub-67_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        64598056,
+        64284414
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-107",
+      "stems": [
+        "ds003592/sub-107/ses-1/func/sub-107_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-107/ses-2/func/sub-107_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        66237188,
+        66262657
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-208",
+      "stems": [
+        "ds003592/sub-208/ses-1/func/sub-208_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-208/ses-2/func/sub-208_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        67033323,
+        66686988
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-63",
+      "stems": [
+        "ds003592/sub-63/ses-1/func/sub-63_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-63/ses-2/func/sub-63_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        64814163,
+        64779572
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-177",
+      "stems": [
+        "ds003592/sub-177/ses-1/func/sub-177_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-177/ses-2/func/sub-177_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        66004887,
+        65968347
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-86",
+      "stems": [
+        "ds003592/sub-86/ses-1/func/sub-86_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-86/ses-2/func/sub-86_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        64780135,
+        64371158
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-266",
+      "stems": [
+        "ds003592/sub-266/ses-1/func/sub-266_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-266/ses-2/func/sub-266_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        40239904,
+        39400687
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-139",
+      "stems": [
+        "ds003592/sub-139/ses-1/func/sub-139_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-139/ses-2/func/sub-139_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        63699341,
+        63653931
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-186",
+      "stems": [
+        "ds003592/sub-186/ses-1/func/sub-186_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-186/ses-2/func/sub-186_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        62545961,
+        62118750
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-129",
+      "stems": [
+        "ds003592/sub-129/ses-1/func/sub-129_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-129/ses-2/func/sub-129_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        57717906,
+        57527374
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-25",
+      "stems": [
+        "ds003592/sub-25/ses-1/func/sub-25_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-25/ses-2/func/sub-25_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        61352324,
+        61469504
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-83",
+      "stems": [
+        "ds003592/sub-83/ses-1/func/sub-83_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-83/ses-2/func/sub-83_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        66846426,
+        66573229
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-231",
+      "stems": [
+        "ds003592/sub-231/ses-1/func/sub-231_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-231/ses-2/func/sub-231_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        67729804,
+        67188602
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-108",
+      "stems": [
+        "ds003592/sub-108/ses-1/func/sub-108_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-108/ses-2/func/sub-108_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        63954358,
+        63558473
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-181",
+      "stems": [
+        "ds003592/sub-181/ses-1/func/sub-181_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-181/ses-2/func/sub-181_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        62649157,
+        62053631
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-230",
+      "stems": [
+        "ds003592/sub-230/ses-1/func/sub-230_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-230/ses-2/func/sub-230_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        66369726,
+        65883127
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-175",
+      "stems": [
+        "ds003592/sub-175/ses-1/func/sub-175_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-175/ses-2/func/sub-175_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        66506529,
+        66199623
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-42",
+      "stems": [
+        "ds003592/sub-42/ses-1/func/sub-42_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-42/ses-2/func/sub-42_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        62859397,
+        62989363
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-273",
+      "stems": [
+        "ds003592/sub-273/ses-1/func/sub-273_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-273/ses-2/func/sub-273_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        40847547,
+        40506651
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-142",
+      "stems": [
+        "ds003592/sub-142/ses-1/func/sub-142_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-142/ses-2/func/sub-142_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        65758671,
+        65367945
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-43",
+      "stems": [
+        "ds003592/sub-43/ses-1/func/sub-43_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-43/ses-2/func/sub-43_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        58298831,
+        58629811
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-154",
+      "stems": [
+        "ds003592/sub-154/ses-1/func/sub-154_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-154/ses-2/func/sub-154_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        68530274,
+        67609746
+      ]
+    },
+    {
+      "study": "ds003592",
+      "subject": "sub-165",
+      "stems": [
+        "ds003592/sub-165/ses-1/func/sub-165_ses-1_task-rest_echo-2_bold",
+        "ds003592/sub-165/ses-2/func/sub-165_ses-2_task-rest_echo-2_bold"
+      ],
+      "sizes": [
+        66658642,
+        66308151
+      ]
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,46 @@
+{
+  "sources": {
+    "prepare_balanced.py": "41693d39095877d16dece72d23a7e9e3d31a55f9b5e3c3f7cb1e61fdd0f72351",
+    "folded_cal.py": "bc36baa298dd0e2fe162de7851c869853f5d9789bc4428f1f39ddc45dd1fbb44",
+    "minwidth.py": "533abac3300265d4a372d5bf38ea55fbcce6e1a67c023c1e035bb8f79b6f9b39",
+    "density.py": "3d0f81d6635eb67f580d88c3e40e331e5e781bbdfd367dc14e4240b6d84c9d8d",
+    "FOLDED.md": "632e7cfe3a5e7363c13f232efe45d78fe4b991a012c47edd5523756bb390120e",
+    "BANDS.md": "508a0d865aecf3e550f85da326a196b5356ca33a5ca8ad223c062b7834669f6e",
+    "MATH.md": "4024e10ca932e2571bc12b38050f93d6ac578f4c33cb0b12b6c69c429012a531",
+    "test_balanced.py": "a9cfdfc56708fde321dcf114294feaad937e951fb32498253cfccf8cf899ebdc",
+    "audit_folded.py": "bdad539824bd8bec0082b53dd952e7658db508bc3a862d955867ad560046a318",
+    "test_runner.py": "46a67b5d39b0d90549a3ad7b7505dc89284ba16faa78a6384580fb8bee07ff28",
+    "check_design.py": "147c93e815b91061ef4411fbbff16ba05c3f142cb5772819ea703bd2dfddc864",
+    "research.py": "4fae23e6141577abb02706cc707b5186c3fa4a853a5add7eb562a3c98f54fd51",
+    "audit.py": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+    "audit_tools.py": "bb0d5a33f0d300c84898268f6af637a77f127bb13a7e371aa2a191eb984bd316"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sources": {
+      "../afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+      "../ordinary-inference/broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+      "../ordinary-inference/diagnose.py": "45b26da347137b15cbff0a46b59835b9f71f6b6c56fc1fc8d8e172adf8e6979a",
+      "bands.py": "cb45bfecb899c7b1b7b256ddb205e852996bcd5bd3a32edf8110f18918b90d12",
+      "coexist.py": "52eade1ec005c82d169346bf420e1769d8e282628be4390685a2dde46f639347",
+      "interval.py": "1f0a95d3f84871728ad9aec446e6fad6d202f4d1bcd8988d7f75d03171f925e8",
+      "optimizer.py": "9a74118753573686c03140c71679c732762db3fa1c953574e7521c5714d374fd",
+      "physical.py": "ee9a88570e9943ccfb7626e20f67d3195172653a04da66d75e7233af80d660e3",
+      "protection.py": "120a28f355c1e376a9fd3b7de4d0cddee444ba5494847631cc35dbd4a410ced1",
+      "receipts.py": "feb25d2e8e4d6cca9f258d2e18cd9cfabb93f006948c81721bb9359cf4cbfc25",
+      "research.py": "4fae23e6141577abb02706cc707b5186c3fa4a853a5add7eb562a3c98f54fd51"
+    }
+  },
+  "rejected": 2,
+  "delivered": 95,
+  "unavailable": 2,
+  "max_error": 8.881784197001252e-16,
+  "binding_check": {
+    "max_multiplier_error": 0.0,
+    "risk": 0.04753515537013784
+  },
+  "smoke_input": "4e2be48e4b4c421925fb575833c20727c150cd85b68c6cf805ed9661785c50ad",
+  "smoke_draws": 40000,
+  "smoke_decision": true
+}

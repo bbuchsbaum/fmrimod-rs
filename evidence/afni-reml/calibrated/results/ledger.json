@@ -1,0 +1,62 @@
+{
+  "issue": "bd-01M9NCH3PT1RQ32V0JFWMZDQN9",
+  "base": "fc0473c5fc5d584a59c9e01ce024b252b2ac4414",
+  "protocol": "28c721e0338e0e4b49fd97c8c3c176d19c6fd5ca",
+  "main": {
+    "revision": "ae730c4766bdf8042da082ea562145e01cbaaec2",
+    "runner": "cc4c5031a72b991c07706636b717a197fa5120713405560cd3dfd0b510a7115f",
+    "sources": {
+      "Cargo.lock": "bbe832addc0e0253ba486dd6919a31653e94cf9601d01dd5551db9b70db9839b",
+      "crates/fmri-reg/src/output/calibration.rs": "270879225cd42bb0a8cbf096003fae902ca26fdeecdd3344eb58108d9f88df31",
+      "crates/fmri-reg/examples/calibrated.rs": "47c9e7b02fef866db2868b33b6ef7088debafc43f32382b836495572206037bd",
+      "crates/fmri-noise/src/stationary_arma.rs": "c7a06ed6cb7f35e25e8bea39dbf71cafcc37f79c459e9ba016458ab5568c74ed",
+      "crates/fmri-reg/src/reml.rs": "7388541ad12525892f859058f2717032adda80096c33afdd3e810d2df2622fe3",
+      "crates/fmri-reg/tests/calibration.rs": "c231dd47aef15cb79d7b3fd9ddcd6b7741c68749fe8baf9e58c465825ad85d98",
+      "evidence/afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+      "evidence/afni-reml/calibrated/study.py": "a3f53f0ba8448013d71410bb340439bfa2b06cc4ba7824f46a3882b88e7025c8",
+      "evidence/afni-reml/calibrated/repeat.py": "95c0215dc8aef5bced19b717532e7e783ef0de7f6bb959a2485498f6ae97ace2",
+      "evidence/afni-reml/calibrated/PROTOCOL.md": "b2af418717c2d2744b90c48bd926b03d8149fddccc4bb1cbe9b51c7e89418735"
+    }
+  },
+  "precision": {
+    "revision": "ce1f86b998e667af9569f9db9058541414e5184b",
+    "runner": "c31b0c1efc28d7c263c17245ca15839a0ac036d627b1f3097ff9d9367fe14f3e",
+    "note": "Built before adding rustdoc examples. Same executable logic as ce1f86b."
+  },
+  "final": {
+    "revision": "4947997e80881e01a47af382c19a7edded195b07",
+    "runner": "c8f58a337782975e7f18987694ca24d04917690bf9e1a959438930db2f69e9f8",
+    "sources": {
+      "Cargo.lock": "bbe832addc0e0253ba486dd6919a31653e94cf9601d01dd5551db9b70db9839b",
+      "crates/fmri-reg/src/output/calibration.rs": "e957a58183a47d0679f09dcdbbca4637134e973bdd85aa27ebf7145e7b1c21b2",
+      "crates/fmri-reg/examples/calibrated.rs": "d9e6aa9566e04b46e60269c02d53e7cae2f14bd4e6d9732109bd95a9ed6e2ff5",
+      "crates/fmri-noise/src/stationary_arma.rs": "c7a06ed6cb7f35e25e8bea39dbf71cafcc37f79c459e9ba016458ab5568c74ed",
+      "crates/fmri-reg/src/reml.rs": "7388541ad12525892f859058f2717032adda80096c33afdd3e810d2df2622fe3",
+      "crates/fmri-reg/tests/calibration.rs": "5f5da3f03baf521ea6679aeb6e1bf52147c0e3c762677bb3a9dbcc6223b3a9b7",
+      "evidence/afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b",
+      "evidence/afni-reml/calibrated/study.py": "a3f53f0ba8448013d71410bb340439bfa2b06cc4ba7824f46a3882b88e7025c8",
+      "evidence/afni-reml/calibrated/repeat.py": "95c0215dc8aef5bced19b717532e7e783ef0de7f6bb959a2485498f6ae97ace2",
+      "evidence/afni-reml/calibrated/PROTOCOL.md": "b2af418717c2d2744b90c48bd926b03d8149fddccc4bb1cbe9b51c7e89418735",
+      "evidence/afni-reml/calibrated/check.py": "ad3836537a6a361d750bcdb4341a8704a7fc297645b4e92c1902a144f5c7d935",
+      "evidence/afni-reml/calibrated/precision.py": "265fff0ab68dc24385f0b41d13dfe4933f9405298f43cc6abdb505400cef379c"
+    }
+  },
+  "verification": {
+    "primary_targets": 30000,
+    "stress_targets": 25000,
+    "repeat_targets": 75000,
+    "precision_targets": 80000,
+    "dense_absolute_tolerance": 1e-09,
+    "selected_pair_absolute_tolerance": 1e-13,
+    "replay": "All raw outputs equal except elapsed seconds. Hash compact JSON with sorted keys without seconds.",
+    "replay_sha256": {
+      "0": "b0f3c3f7d1de0df6c340171a1f9acb5d18057a5cc210d73f461a137afc64cdc1",
+      "1": "8519532cf152955ac34fc07b4f87a363bbfddd95c5f85121c1adefca3e652622",
+      "2": "57914b84c7b94995dc5bc5674a4fbc649a9c7982f55d7ddbeb038d3a36af3ac0",
+      "3": "c55f1e92fd732b5e34ecaae9b071e0625489bf1a5defbfc91fa935b17bfcbb81",
+      "4": "69d3e59235ebfb7b8ace1d51286c04d5f150ff0f59aaff07786328a4e3176266",
+      "5": "55845d488a7cdfb8d038c2bc6760549feb12a16c871338cc3a69a6f1f9508014",
+      "9": "6b44f9df4359b55c9e08c868abdab0d082ff4404b16249d6030060b0d3ff8fe9"
+    }
+  }
+}

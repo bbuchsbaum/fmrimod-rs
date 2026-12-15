@@ -1,0 +1,43 @@
+{
+  "errors": {
+    "contrast": 4.285460875053104e-14,
+    "basis": 1.48991929904696e-13,
+    "tail": 0.0,
+    "covariance": 4.440892098500626e-16,
+    "bank": 8.881784197001252e-16
+  },
+  "queries": 21,
+  "columns": 137,
+  "largest_tail_sum": 5.62399995050917,
+  "bound": 5.6240000000000006,
+  "nodes": 3285,
+  "optimizer": [
+    {
+      "success": false,
+      "iterations": 125,
+      "cost": 1.9657548517762276,
+      "train_worst": 0.0474999950320677
+    },
+    {
+      "success": true,
+      "cost": 2.3352311512975232,
+      "max_width": 2.4071073686574564,
+      "training_risk": 0.0474999926356372,
+      "steps": 153
+    }
+  ],
+  "sources": {
+    "folded_check.py": "cbf9ff5060cfeded13a9994dbd6159ff8ed28e172566705191d062613828ae1f",
+    "folded_cal.py": "bc36baa298dd0e2fe162de7851c869853f5d9789bc4428f1f39ddc45dd1fbb44",
+    "minwidth.py": "533abac3300265d4a372d5bf38ea55fbcce6e1a67c023c1e035bb8f79b6f9b39",
+    "density.py": "3d0f81d6635eb67f580d88c3e40e331e5e781bbdfd367dc14e4240b6d84c9d8d",
+    "FOLDED.md": "632e7cfe3a5e7363c13f232efe45d78fe4b991a012c47edd5523756bb390120e",
+    "bands.py": "cb45bfecb899c7b1b7b256ddb205e852996bcd5bd3a32edf8110f18918b90d12",
+    "interval.py": "1f0a95d3f84871728ad9aec446e6fad6d202f4d1bcd8988d7f75d03171f925e8",
+    "physical.py": "ee9a88570e9943ccfb7626e20f67d3195172653a04da66d75e7233af80d660e3",
+    "protection.py": "120a28f355c1e376a9fd3b7de4d0cddee444ba5494847631cc35dbd4a410ced1",
+    "optimizer.py": "9a74118753573686c03140c71679c732762db3fa1c953574e7521c5714d374fd",
+    "checks.py": "bb0cd559338ee240fedc31779a119e24368c707dcc8813615e760fd108a770e7",
+    "research.py": "4fae23e6141577abb02706cc707b5186c3fa4a853a5add7eb562a3c98f54fd51"
+  }
+}

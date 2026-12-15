@@ -1,0 +1,13 @@
+{
+  "script": "df1b241a3c1365d083d4c74a9db7af11287685181ac1d5dd64123555a398011a",
+  "assignments": 128,
+  "rank_decisions": 26240,
+  "coverage": [
+    0.953125,
+    0.953125,
+    0.953125,
+    0.953125,
+    0.953125
+  ],
+  "all_ties_unbounded": true
+}

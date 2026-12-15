@@ -1,0 +1,13 @@
+{
+  "binaries": {
+    "ar_comparison": "8a7d5888385d42be0de7f4ddf5f081ddbf3fe093b05b2cfa4e91a31802929766",
+    "ordinary": "f45809f80a337395b7e3c5f5dc9578c155c0713397a2eb8819f315c6cbeaaee5"
+  },
+  "binary_identity": false,
+  "checks": "51ce6b2c5528ea507085413fd6f08026abf545f6ea9aa62d79c5497422211e2a",
+  "original": {
+    "ar_comparison": "bcfde517dd9bf89976d3689aa98aff76f944df063f42caf0b5697fae04afe8e3",
+    "ordinary": "2eb5ad2dab79e7e0b52ecbed3057d712d1cd373998d49fa89c19d4d33d956804"
+  },
+  "verification_outputs_identical": true
+}

@@ -1,0 +1,247 @@
+{
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sources": {
+      "research.py": "4fae23e6141577abb02706cc707b5186c3fa4a853a5add7eb562a3c98f54fd51",
+      "interval.py": "1f0a95d3f84871728ad9aec446e6fad6d202f4d1bcd8988d7f75d03171f925e8",
+      "physical.py": "ee9a88570e9943ccfb7626e20f67d3195172653a04da66d75e7233af80d660e3",
+      "protection.py": "120a28f355c1e376a9fd3b7de4d0cddee444ba5494847631cc35dbd4a410ced1",
+      "bands.py": "cb45bfecb899c7b1b7b256ddb205e852996bcd5bd3a32edf8110f18918b90d12",
+      "coexist.py": "52eade1ec005c82d169346bf420e1769d8e282628be4390685a2dde46f639347",
+      "optimizer.py": "9a74118753573686c03140c71679c732762db3fa1c953574e7521c5714d374fd",
+      "receipts.py": "feb25d2e8e4d6cca9f258d2e18cd9cfabb93f006948c81721bb9359cf4cbfc25",
+      "../ordinary-inference/diagnose.py": "45b26da347137b15cbff0a46b59835b9f71f6b6c56fc1fc8d8e172adf8e6979a",
+      "../ordinary-inference/broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+      "../afni-reml/reference.py": "df0108313b65204f7fe28d2de8f18c95879f0aae26aeadaee0e4273d4654c71b"
+    }
+  },
+  "sources": {
+    "timing.py": "138a660a7a2b90c3dbed74f6021e534a0b47d7a9dfb6ac0d1a13fc20fa5297e1",
+    "trajectories.py": "0a16078cf19bf3f16e7430e20050b1ea4791c9c211e1578de7bf301bffd9f662",
+    "../ordinary-inference/designs.py": "ced68cc2b99ee62c3c1054c953b56b396f5f7c36ffeb06a4c2eec957e70ec706",
+    "../afni-reml/calibrated/study.py": "a3f53f0ba8448013d71410bb340439bfa2b06cc4ba7824f46a3882b88e7025c8"
+  },
+  "os": "macOS-27.2-arm64-arm-64bit",
+  "arch": "arm64",
+  "python": "3.12.11",
+  "threads": {
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "studies": [
+    {
+      "name": "white",
+      "geometry": {
+        "n": 158,
+        "columns": 3,
+        "df": 155,
+        "tr": 2.0,
+        "x": "8e1ed4079a8eaa1ac56ee80cd018ed421ef8442e594247da5e8a8a6e83a87a8c",
+        "contrast": "04ae04134c8318578c932394683055fea108f3f586ff5b055613752c5f03e6f5",
+        "retained": "37763e0afaac83b15067ff78822f80602ad609ea95f01fe70dbc729dbc3fe285",
+        "runs": [
+          90,
+          90
+        ],
+        "condition": 1.0382433713612993
+      },
+      "targets": 50000,
+      "batch": 1024,
+      "workers": 1,
+      "seed": [
+        4610050,
+        0
+      ],
+      "training": [
+        4610051,
+        0
+      ],
+      "inputs_sha256": "1ad3382345a44696acad58d4f5b924558b6cf750c49912c7ba4d42fedbe5f612",
+      "repeats": [
+        {
+          "repetition": 0,
+          "prepare": {
+            "wall_seconds": 3.876075582811609,
+            "cpu_seconds": 3.0850790000000003
+          },
+          "apply": {
+            "wall_seconds": 0.7923991251736879,
+            "cpu_seconds": 0.7344530000000002
+          },
+          "reload": {
+            "wall_seconds": 0.03325650002807379,
+            "cpu_seconds": 0.03122399999999992
+          },
+          "reapply": {
+            "wall_seconds": 1.1719014171976596,
+            "cpu_seconds": 1.0299349999999983
+          },
+          "import_and_input_high_water_mib": 180.546875,
+          "peak_mib": 212.453125,
+          "max_error": 0.0,
+          "bank_bytes": 14039,
+          "lower": "c5a301cc2977e52846070c7d8935eabdc5948e4d46be9ccb52f38aeeff67767d",
+          "upper": "0b1c1478a4c688f9030e8ae1d0447ab22300d865e212157e6d80da79d66631f8"
+        },
+        {
+          "repetition": 1,
+          "prepare": {
+            "wall_seconds": 3.684914582874626,
+            "cpu_seconds": 3.5002889999999987
+          },
+          "apply": {
+            "wall_seconds": 0.7287918329238892,
+            "cpu_seconds": 0.6989389999999993
+          },
+          "reload": {
+            "wall_seconds": 0.02233929093927145,
+            "cpu_seconds": 0.022340999999999056
+          },
+          "reapply": {
+            "wall_seconds": 0.694845125079155,
+            "cpu_seconds": 0.6755589999999998
+          },
+          "import_and_input_high_water_mib": 180.546875,
+          "peak_mib": 219.0,
+          "max_error": 0.0,
+          "bank_bytes": 14039,
+          "lower": "c5a301cc2977e52846070c7d8935eabdc5948e4d46be9ccb52f38aeeff67767d",
+          "upper": "0b1c1478a4c688f9030e8ae1d0447ab22300d865e212157e6d80da79d66631f8"
+        },
+        {
+          "repetition": 2,
+          "prepare": {
+            "wall_seconds": 4.407756374916062,
+            "cpu_seconds": 3.2738119999999995
+          },
+          "apply": {
+            "wall_seconds": 0.8447380000725389,
+            "cpu_seconds": 0.7332380000000001
+          },
+          "reload": {
+            "wall_seconds": 0.05236541712656617,
+            "cpu_seconds": 0.04010800000000003
+          },
+          "reapply": {
+            "wall_seconds": 1.01895762514323,
+            "cpu_seconds": 0.70411
+          },
+          "import_and_input_high_water_mib": 180.546875,
+          "peak_mib": 221.640625,
+          "max_error": 0.0,
+          "bank_bytes": 14039,
+          "lower": "c5a301cc2977e52846070c7d8935eabdc5948e4d46be9ccb52f38aeeff67767d",
+          "upper": "0b1c1478a4c688f9030e8ae1d0447ab22300d865e212157e6d80da79d66631f8"
+        }
+      ]
+    },
+    {
+      "name": "respiratory",
+      "geometry": {
+        "n": 306,
+        "columns": 18,
+        "df": 288,
+        "tr": 0.5,
+        "x": "d2ea94f456ae614a057eb17c5bec923c332d507cea465cdc458b2428ea4a2c3e",
+        "contrast": "b0b8fa69a9f29775447811823e2846d5b51f7e25589a7faf5523501ba05fa149",
+        "retained": "2de434de24135a9a51aa4fe2770ea8bc879c0794b6cd8bd1e086433c99147cb1",
+        "runs": [
+          360
+        ],
+        "condition": 48.864480496347916
+      },
+      "targets": 50000,
+      "batch": 1024,
+      "workers": 1,
+      "seed": [
+        4610050,
+        1
+      ],
+      "training": [
+        4610051,
+        1
+      ],
+      "inputs_sha256": "163ae969f5e295dab7490104b7043d6aca56db4cc51f364a381253d0a417f917",
+      "repeats": [
+        {
+          "repetition": 0,
+          "prepare": {
+            "wall_seconds": 24.38277987507172,
+            "cpu_seconds": 15.132417
+          },
+          "apply": {
+            "wall_seconds": 3.597612125100568,
+            "cpu_seconds": 2.537816000000003
+          },
+          "reload": {
+            "wall_seconds": 0.09136979118920863,
+            "cpu_seconds": 0.08708999999999634
+          },
+          "reapply": {
+            "wall_seconds": 3.058089290978387,
+            "cpu_seconds": 2.341764000000005
+          },
+          "import_and_input_high_water_mib": 240.890625,
+          "peak_mib": 291.875,
+          "max_error": 0.0,
+          "bank_bytes": 20386,
+          "lower": "e92db62deeb0e06beb2ea4c850c73bd53af8a14c3b9013547f94149c1039acc7",
+          "upper": "eef1a4cd8f1e5c173ff87e89af98a952d67640e3a902e2c61ee2bfac2d8b78b1"
+        },
+        {
+          "repetition": 1,
+          "prepare": {
+            "wall_seconds": 18.128958125133067,
+            "cpu_seconds": 15.129950999999998
+          },
+          "apply": {
+            "wall_seconds": 2.1815478331409395,
+            "cpu_seconds": 2.1554809999999947
+          },
+          "reload": {
+            "wall_seconds": 0.08163370890542865,
+            "cpu_seconds": 0.08156199999999814
+          },
+          "reapply": {
+            "wall_seconds": 2.8957606670446694,
+            "cpu_seconds": 2.481155000000001
+          },
+          "import_and_input_high_water_mib": 240.890625,
+          "peak_mib": 291.875,
+          "max_error": 0.0,
+          "bank_bytes": 20386,
+          "lower": "e92db62deeb0e06beb2ea4c850c73bd53af8a14c3b9013547f94149c1039acc7",
+          "upper": "eef1a4cd8f1e5c173ff87e89af98a952d67640e3a902e2c61ee2bfac2d8b78b1"
+        },
+        {
+          "repetition": 2,
+          "prepare": {
+            "wall_seconds": 19.866476458031684,
+            "cpu_seconds": 15.532592000000001
+          },
+          "apply": {
+            "wall_seconds": 2.78407666599378,
+            "cpu_seconds": 1.9129080000000016
+          },
+          "reload": {
+            "wall_seconds": 0.09851083299145103,
+            "cpu_seconds": 0.085322000000005
+          },
+          "reapply": {
+            "wall_seconds": 2.633333875099197,
+            "cpu_seconds": 1.7335780000000085
+          },
+          "import_and_input_high_water_mib": 240.890625,
+          "peak_mib": 297.078125,
+          "max_error": 0.0,
+          "bank_bytes": 20386,
+          "lower": "e92db62deeb0e06beb2ea4c850c73bd53af8a14c3b9013547f94149c1039acc7",
+          "upper": "eef1a4cd8f1e5c173ff87e89af98a952d67640e3a902e2c61ee2bfac2d8b78b1"
+        }
+      ]
+    }
+  ]
+}

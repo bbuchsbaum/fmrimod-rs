@@ -1,0 +1,46 @@
+{
+  "candidate": "eed1acbc649b33a02dcb4cd526af162734e623b606d885e90ed84fca5b686a1b",
+  "checks": {
+    "block28": {
+      "comparisons": 512,
+      "input": "d485d5deda524282c5ee1f286798c5881c6832ce0507e92e11894fe119244180",
+      "max_error": 2.0872192862952943e-14
+    },
+    "block40": {
+      "comparisons": 512,
+      "input": "95c1b00d51367e96e11a5c5f9105ba17b15effb0fd62874e66e606d3607ddab5",
+      "max_error": 2.964295475749168e-14
+    },
+    "event": {
+      "comparisons": 512,
+      "input": "7001937b53ec47994852b71017991719ee6ce1c151d13fa44f62119ff4c7e7d3",
+      "max_error": 4.5130565951012613e-14
+    },
+    "homogeneous": {
+      "comparisons": 512,
+      "input": "0a9ce0b94365cd4761815738fb4c53b1ac0f732a55be37de4a8bc4a41203b133",
+      "max_error": 1.3766765505351941e-14
+    },
+    "permuted": {
+      "comparisons": 512,
+      "input": "6a55630f502e3c40c8aab6fcc005d60557e7f6dc1ac19209965731a02d67d3a5",
+      "max_error": 2.045585922871851e-14
+    },
+    "slow": {
+      "comparisons": 512,
+      "input": "37db3363013545013806e6951cdf9f2f12061df860f0add01421e5de990a9f4b",
+      "max_error": 2.4064084058750268e-14
+    },
+    "smooth": {
+      "comparisons": 512,
+      "input": "95e5abdcb7a6a1a8fb6085421d9991704e9da2bfe6704cec548bdf8f470190f9",
+      "max_error": 1.7319479184152442e-14
+    }
+  },
+  "files": {
+    "SHARED.md": "05c26ef3d750c5da6207450f5d3a9212b415e17c5528c0cc70cfead733510941",
+    "analyze_shared.py": "2d16ade92384a17263bc8818e2dcc4aefd5a3428d58d0b1b51ff40be40fd10b9",
+    "shared_check.py": "74b776ec124ef3e91942d7602a67b456b6e3c98682c01af7e23d4b8b8f5c0603"
+  },
+  "selector": "931bb8ab5044a3316b4aabe70a0c088264f4f74906eeeb2b156627914fdfac1c"
+}

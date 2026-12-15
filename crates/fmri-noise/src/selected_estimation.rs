@@ -262,7 +262,7 @@ impl SelectedAr1Estimator {
         &self,
         residuals: ArrayView2<'_, f64>,
     ) -> Result<(SelectedArPlan, SelectedAr1Diagnostics)> {
-        let mut diagnostics = self.moments(residuals)?;
+        let mut diagnostics = self.positive_moments(residuals)?;
         let mut phi = Vec::new();
         for g in &diagnostics.corrected_acvf {
             let coefficient = g[1] / g[0];
@@ -286,7 +286,23 @@ impl SelectedAr1Estimator {
         )?;
         Ok((plan, diagnostics))
     }
-    fn moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
+    fn positive_moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
+        let moments = self.moments(residuals)?;
+        if moments.corrected_acvf.iter().any(|g| g[0] <= 0.) {
+            return Err(NoiseError::Invalid(
+                "nonpositive corrected selected variance",
+            ));
+        }
+        Ok(moments)
+    }
+
+    /// Return corrected covariance moments before choosing an AR order. The
+    /// coefficients vector is empty. These estimates can be indefinite, even
+    /// at lag zero. Pool them first, then require positive variance and a
+    /// valid covariance before constructing a stationary transform. Both
+    /// strict selected AR fitters still reject nonpositive variance.
+    /// Residual columns are scaled together by the reported maximum magnitude.
+    pub fn moments(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedAr1Diagnostics> {
         let (n, features) = residuals.dim();
         if n != self.q.nrows() || features == 0 || residuals.iter().any(|v| !v.is_finite()) {
             return Err(NoiseError::Invalid(
@@ -340,10 +356,8 @@ impl SelectedAr1Estimator {
                 .iter()
                 .copied()
                 .collect::<Vec<_>>();
-            if g.iter().any(|v| !v.is_finite()) || g[0] <= 0. {
-                return Err(NoiseError::Invalid(
-                    "nonpositive corrected selected variance",
-                ));
+            if g.iter().any(|v| !v.is_finite()) {
+                return Err(NoiseError::Invalid("nonfinite corrected selected moment"));
             }
             gammas.push(g);
         }
@@ -417,7 +431,7 @@ impl SelectedArEstimator {
     /// Estimate stationary parameters from the selected OLS residuals without
     /// constructing a whitening plan. The final fit may use other rows.
     pub fn estimate(&self, residuals: ArrayView2<'_, f64>) -> Result<SelectedArDiagnostics> {
-        let moments = self.correction.moments(residuals)?;
+        let moments = self.correction.positive_moments(residuals)?;
         let mut coefficients = Vec::new();
         let mut conditions = Vec::new();
         let mut margins = Vec::new();

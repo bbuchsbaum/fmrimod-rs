@@ -6,7 +6,9 @@
 use nalgebra::{linalg::SVD, Dyn};
 use ndarray::{Array1, Array2, ArrayView1, ArrayView2, ArrayViewMut1, ArrayViewMut2};
 mod backend;
+pub mod components;
 mod finite;
+pub mod local_spectrum;
 pub mod output;
 #[cfg(feature = "dataset")]
 pub mod output_dataset;
@@ -729,3 +731,5 @@ pub mod selection;
 pub mod selected_estimation;
 
 pub mod reml;
+pub mod spatial;
+pub mod temporal;

@@ -1,0 +1,858 @@
+{
+  "sources": {
+    "finite.py": "5fb5261749961a0790259e49fcbdfdd849273fe6dd5685cd6096e631bbf29330",
+    "SUPPLEMENT.md": "853d3c4cf1c2161e25c7b50095e70a0b293ec8cb9d6933ebe90099e0c76f5b11",
+    "confirm.py": "e16585ac936fa9854b3a5d664d94a27c00e0c4f15d0c0330c7460287d46b7973",
+    "designs.py": "ced68cc2b99ee62c3c1054c953b56b396f5f7c36ffeb06a4c2eec957e70ec706",
+    "broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+    "diagnose.py": "45b26da347137b15cbff0a46b59835b9f71f6b6c56fc1fc8d8e172adf8e6979a"
+  },
+  "laws": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.4,
+      0.0
+    ],
+    [
+      0.45,
+      0.25
+    ],
+    [
+      0.7,
+      -0.2
+    ],
+    [
+      0.8,
+      0.6
+    ],
+    [
+      0.95,
+      0.0
+    ],
+    [
+      0.99,
+      0.0
+    ],
+    "long",
+    "persistent_white",
+    "long_short",
+    "fractional",
+    "pink",
+    "resp",
+    "alias",
+    "order2",
+    "osc",
+    "alternating",
+    "change",
+    "scale"
+  ],
+  "studies": [
+    {
+      "design": "white",
+      "inputs": [
+        {
+          "label": [
+            0.0,
+            0.0
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            0
+          ],
+          "input_sha256": "fef765df89add25f8a892531ec4d1a797b34729bbf5d7a77b9d71f004f61aaec",
+          "coverage": {
+            "count": 19993,
+            "n": 20000,
+            "rate": 0.99965,
+            "wilson": [
+              0.9992776515467302,
+              0.9998304468224045
+            ]
+          },
+          "full_width": 8.046444078210284,
+          "mean_width": 1.1385431832908213,
+          "relative_to_oracle": 2.5356131143663143,
+          "mean_included": 6.3376,
+          "power": {
+            "count": 856,
+            "n": 20000,
+            "rate": 0.0428,
+            "wilson": [
+              0.040081542924243665,
+              0.045694054845458396
+            ]
+          },
+          "true_mean_level": 0.04831248009992876,
+          "known": {
+            "count": 18979,
+            "n": 20000,
+            "rate": 0.94895,
+            "wilson": [
+              0.9458124892989389,
+              0.9519150815262846
+            ]
+          }
+        },
+        {
+          "label": [
+            0.4,
+            0.0
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            1
+          ],
+          "input_sha256": "14cc0b07cb4489431b49678e60a05268f0f4249ee7dd02efdf9c39b688ab8c8b",
+          "coverage": {
+            "count": 19997,
+            "n": 20000,
+            "rate": 0.99985,
+            "wilson": [
+              0.9995590363727073,
+              0.999948985182005
+            ]
+          },
+          "full_width": 6.304497622559807,
+          "mean_width": 1.4427575168015814,
+          "relative_to_oracle": 2.200470948064543,
+          "mean_included": 9.36905,
+          "power": {
+            "count": 2004,
+            "n": 20000,
+            "rate": 0.1002,
+            "wilson": [
+              0.09611506270296781,
+              0.10443848932749343
+            ]
+          },
+          "true_mean_level": 0.04882162557477055,
+          "known": {
+            "count": 18918,
+            "n": 20000,
+            "rate": 0.9459,
+            "wilson": [
+              0.942678381663012,
+              0.9489503605821539
+            ]
+          }
+        },
+        {
+          "label": [
+            0.95,
+            0.0
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            2
+          ],
+          "input_sha256": "c1e6e93882279842b102acad68efbc930f0cccd460a94e2b9dfee4c0a9e8d246",
+          "coverage": {
+            "count": 19589,
+            "n": 20000,
+            "rate": 0.97945,
+            "wilson": [
+              0.9773897512776896,
+              0.9813261053481118
+            ]
+          },
+          "full_width": 1.9178896842458004,
+          "mean_width": 1.873891467876181,
+          "relative_to_oracle": 1.220595995374594,
+          "mean_included": 2.4268,
+          "power": {
+            "count": 12912,
+            "n": 20000,
+            "rate": 0.6456,
+            "wilson": [
+              0.6389434081434802,
+              0.6522006709569821
+            ]
+          },
+          "true_mean_level": 0.0479523756446323,
+          "known": {
+            "count": 19010,
+            "n": 20000,
+            "rate": 0.9505,
+            "wilson": [
+              0.9474063740576864,
+              0.9534206014557634
+            ]
+          }
+        },
+        {
+          "label": [
+            0.8,
+            0.6
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            3
+          ],
+          "input_sha256": "0c2e074e138d32e4ea88742aa4b45285fcba0522a265ca224ef0bcdafd981056",
+          "coverage": {
+            "count": 19476,
+            "n": 20000,
+            "rate": 0.9738,
+            "wilson": [
+              0.9714936573596342,
+              0.975924369273601
+            ]
+          },
+          "full_width": 2.7690295701289585,
+          "mean_width": 1.4797643314026925,
+          "relative_to_oracle": 1.1745330209398117,
+          "mean_included": 1.9215,
+          "power": {
+            "count": 13515,
+            "n": 20000,
+            "rate": 0.67575,
+            "wilson": [
+              0.6692294529646002,
+              0.6822030463616789
+            ]
+          },
+          "true_mean_level": 0.047738386016355557,
+          "known": {
+            "count": 19041,
+            "n": 20000,
+            "rate": 0.95205,
+            "wilson": [
+              0.9490010734474085,
+              0.9549253067542672
+            ]
+          }
+        },
+        {
+          "label": "long",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            4
+          ],
+          "input_sha256": "d8b2bd76b85e7fb98e8fad228f9110a0f7131cc4f454ab2b0db03fddf81e3f21",
+          "coverage": {
+            "count": 19158,
+            "n": 20000,
+            "rate": 0.9579,
+            "wilson": [
+              0.955027810307529,
+              0.9605963230722904
+            ]
+          },
+          "full_width": 4.534445605996357,
+          "mean_width": 1.3574253420789328,
+          "relative_to_oracle": 1.171926026245694,
+          "mean_included": 6.83695,
+          "power": {
+            "count": 14183,
+            "n": 20000,
+            "rate": 0.70915,
+            "wilson": [
+              0.7028161677893145,
+              0.7154035035284168
+            ]
+          },
+          "true_mean_level": 0.04866787344391428,
+          "known": {
+            "count": 19016,
+            "n": 20000,
+            "rate": 0.9508,
+            "wilson": [
+              0.947714960846226,
+              0.9537118994455901
+            ]
+          }
+        },
+        {
+          "label": "pink",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            5
+          ],
+          "input_sha256": "df105528267e4894f3de2a4e6d22a70e6d47fe2faafa6aa546df58276cd8364a",
+          "coverage": {
+            "count": 19336,
+            "n": 20000,
+            "rate": 0.9668,
+            "wilson": [
+              0.964226013992605,
+              0.9691947011454157
+            ]
+          },
+          "full_width": 5.245184831876945,
+          "mean_width": 1.2066038916799466,
+          "relative_to_oracle": 1.1081206613722665,
+          "mean_included": 8.048,
+          "power": {
+            "count": 14614,
+            "n": 20000,
+            "rate": 0.7307,
+            "wilson": [
+              0.7245083124979568,
+              0.7368030820657565
+            ]
+          },
+          "true_mean_level": 0.048662236686786,
+          "known": {
+            "count": 18931,
+            "n": 20000,
+            "rate": 0.94655,
+            "wilson": [
+              0.9433460653218415,
+              0.9495824272764515
+            ]
+          }
+        },
+        {
+          "label": "long_short",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            6
+          ],
+          "input_sha256": "4121e76ae72865c6eeaa48f626acd6a70848c40ef8e9bd6a531d04d451d5bb66",
+          "coverage": {
+            "count": 19897,
+            "n": 20000,
+            "rate": 0.99485,
+            "wilson": [
+              0.9937585157747342,
+              0.9957514261405391
+            ]
+          },
+          "full_width": 6.5161320367729525,
+          "mean_width": 1.2435115767941596,
+          "relative_to_oracle": 1.4747281817311364,
+          "mean_included": 8.51165,
+          "power": {
+            "count": 9035,
+            "n": 20000,
+            "rate": 0.45175,
+            "wilson": [
+              0.44486274285210464,
+              0.45865578862730944
+            ]
+          },
+          "true_mean_level": 0.048677182155990165,
+          "known": {
+            "count": 19014,
+            "n": 20000,
+            "rate": 0.9507,
+            "wilson": [
+              0.9476120951773014,
+              0.9536148035217259
+            ]
+          }
+        },
+        {
+          "label": [
+            0.965,
+            -0.13
+          ],
+          "listed": false,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            0,
+            7
+          ],
+          "input_sha256": "614b1762c055e052772fbe6cf926ef49ad93aebe24a8d97c891b827a2c99beec",
+          "coverage": {
+            "count": 19722,
+            "n": 20000,
+            "rate": 0.9861,
+            "wilson": [
+              0.98438156300529,
+              0.987631739540965
+            ]
+          },
+          "full_width": 1.8527999068277203,
+          "mean_width": 1.7937319893866102,
+          "relative_to_oracle": 1.2746968969665695,
+          "mean_included": 2.30475,
+          "power": {
+            "count": 12222,
+            "n": 20000,
+            "rate": 0.6111,
+            "wilson": [
+              0.6043229910417499,
+              0.6178343385465835
+            ]
+          }
+        }
+      ],
+      "geometry": [
+        158,
+        3
+      ],
+      "sphere_error": 3.794298208958935e-12
+    },
+    {
+      "design": "respiratory",
+      "inputs": [
+        {
+          "label": "resp",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            1,
+            0
+          ],
+          "input_sha256": "23ba7d8b05c2746292b813b3f109b6a5a459a1d7600b895ab33242a39665974d",
+          "coverage": {
+            "count": 19079,
+            "n": 20000,
+            "rate": 0.95395,
+            "wilson": [
+              0.9509570331401349,
+              0.9567686173245276
+            ]
+          },
+          "full_width": 6.79466965585286,
+          "mean_width": 1.3064472347539082,
+          "relative_to_oracle": 1.0369121139457083,
+          "mean_included": 1.8533,
+          "power": {
+            "count": 15473,
+            "n": 20000,
+            "rate": 0.77365,
+            "wilson": [
+              0.7677982006196836,
+              0.7793966980468102
+            ]
+          },
+          "true_mean_level": 0.04785562272400962,
+          "known": {
+            "count": 18956,
+            "n": 20000,
+            "rate": 0.9478,
+            "wilson": [
+              0.9446304353491216,
+              0.950797577159031
+            ]
+          }
+        },
+        {
+          "label": "pink",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            1,
+            1
+          ],
+          "input_sha256": "a1b8f4c13b8c2afe664877ab681e8bf62ed9a9beed78569cf3928878f32c4737",
+          "coverage": {
+            "count": 19160,
+            "n": 20000,
+            "rate": 0.958,
+            "wilson": [
+              0.9551309508684046,
+              0.9606931441042034
+            ]
+          },
+          "full_width": 4.311794525188161,
+          "mean_width": 1.463112745134933,
+          "relative_to_oracle": 1.0529481997814651,
+          "mean_included": 3.8958,
+          "power": {
+            "count": 15120,
+            "n": 20000,
+            "rate": 0.756,
+            "wilson": [
+              0.7499988512125387,
+              0.7619028263267357
+            ]
+          },
+          "true_mean_level": 0.04828009448525593,
+          "known": {
+            "count": 19024,
+            "n": 20000,
+            "rate": 0.9512,
+            "wilson": [
+              0.948126457813122,
+              0.9541002488498492
+            ]
+          }
+        },
+        {
+          "label": [
+            0.45,
+            0.25
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            1,
+            2
+          ],
+          "input_sha256": "ed72000a9c529d7cfcd2b7b5325a1da197aa2f853c235e6d31615ed76468e2ab",
+          "coverage": {
+            "count": 19231,
+            "n": 20000,
+            "rate": 0.96155,
+            "wilson": [
+              0.9587953320374776,
+              0.9641273994791322
+            ]
+          },
+          "full_width": 5.487717384858355,
+          "mean_width": 1.4446183843907847,
+          "relative_to_oracle": 1.122352468785869,
+          "mean_included": 2.21055,
+          "power": {
+            "count": 14305,
+            "n": 20000,
+            "rate": 0.71525,
+            "wilson": [
+              0.7089546095461998,
+              0.7214627189316472
+            ]
+          },
+          "true_mean_level": 0.04773213570777973,
+          "known": {
+            "count": 19001,
+            "n": 20000,
+            "rate": 0.95005,
+            "wilson": [
+              0.9469435509965595,
+              0.9529835973493407
+            ]
+          }
+        },
+        {
+          "label": [
+            0.95,
+            0.0
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            1,
+            3
+          ],
+          "input_sha256": "fb0c523c0dd7302335915f81f484bea7d0f5d3564c2a9ce4074f575bbd8e9b63",
+          "coverage": {
+            "count": 19456,
+            "n": 20000,
+            "rate": 0.9728,
+            "wilson": [
+              0.9704532025959642,
+              0.9749652081093831
+            ]
+          },
+          "full_width": 2.0803968981864447,
+          "mean_width": 1.906547392047348,
+          "relative_to_oracle": 1.1238775470940492,
+          "mean_included": 2.8465,
+          "power": {
+            "count": 14518,
+            "n": 20000,
+            "rate": 0.7259,
+            "wilson": [
+              0.7196751030240216,
+              0.7320381350858303
+            ]
+          },
+          "true_mean_level": 0.047966365338714664,
+          "known": {
+            "count": 19024,
+            "n": 20000,
+            "rate": 0.9512,
+            "wilson": [
+              0.948126457813122,
+              0.9541002488498492
+            ]
+          }
+        },
+        {
+          "label": [
+            0.765,
+            0.34
+          ],
+          "listed": false,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            1,
+            4
+          ],
+          "input_sha256": "b819674ad1a7087c40aafe7f08aba6e031761ee2f4957fd28680166e6ec150d8",
+          "coverage": {
+            "count": 19955,
+            "n": 20000,
+            "rate": 0.99775,
+            "wilson": [
+              0.99699090398009,
+              0.9983179241260579
+            ]
+          },
+          "full_width": 3.383404588815153,
+          "mean_width": 2.900159586452054,
+          "relative_to_oracle": 1.7277488117917452,
+          "mean_included": 3.68825,
+          "power": {
+            "count": 5954,
+            "n": 20000,
+            "rate": 0.2977,
+            "wilson": [
+              0.2914023362905016,
+              0.30407536149779835
+            ]
+          }
+        }
+      ],
+      "geometry": [
+        306,
+        18
+      ],
+      "sphere_error": 1.0736300737335114e-11
+    },
+    {
+      "design": "oscillatory",
+      "inputs": [
+        {
+          "label": "osc",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            2,
+            0
+          ],
+          "input_sha256": "3deca1b76b1f5d7117fc17fcdbe938ca20a38defe6f6fd5d46bc2d439949f6a9",
+          "coverage": {
+            "count": 19184,
+            "n": 20000,
+            "rate": 0.9592,
+            "wilson": [
+              0.9563689761029651,
+              0.9618546579831085
+            ]
+          },
+          "full_width": 2.2939421613418545,
+          "mean_width": 0.7765908935943955,
+          "relative_to_oracle": 1.0343604535508506,
+          "mean_included": 1.93595,
+          "power": {
+            "count": 15490,
+            "n": 20000,
+            "rate": 0.7745,
+            "wilson": [
+              0.7686557553943463,
+              0.7802388168108523
+            ]
+          },
+          "true_mean_level": 0.047898907777744616,
+          "known": {
+            "count": 19074,
+            "n": 20000,
+            "rate": 0.9537,
+            "wilson": [
+              0.9506995942130669,
+              0.9565261522696238
+            ]
+          }
+        },
+        {
+          "label": "alias",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            2,
+            1
+          ],
+          "input_sha256": "10be15c77290a4eded84d311fc53d1a3e099bbe8c74d8e1c39f3c411a5c51086",
+          "coverage": {
+            "count": 19109,
+            "n": 20000,
+            "rate": 0.95545,
+            "wilson": [
+              0.9525021662925036,
+              0.9582229080639907
+            ]
+          },
+          "full_width": 4.870429582190903,
+          "mean_width": 0.6422508413844809,
+          "relative_to_oracle": 1.0104950588480266,
+          "mean_included": 1.12275,
+          "power": {
+            "count": 15918,
+            "n": 20000,
+            "rate": 0.7959,
+            "wilson": [
+              0.7902576435702792,
+              0.8014287094917182
+            ]
+          },
+          "true_mean_level": 0.04764731392942717,
+          "known": {
+            "count": 19065,
+            "n": 20000,
+            "rate": 0.95325,
+            "wilson": [
+              0.9502362627410397,
+              0.9560896565741015
+            ]
+          }
+        },
+        {
+          "label": "resp",
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            2,
+            2
+          ],
+          "input_sha256": "c95ee24d2888a9bf867e2d8f4d88222fbf4703b1a5e5d4a1d71401ec52394fb3",
+          "coverage": {
+            "count": 19067,
+            "n": 20000,
+            "rate": 0.95335,
+            "wilson": [
+              0.9503392188195184,
+              0.9561866620884115
+            ]
+          },
+          "full_width": 4.191230975464177,
+          "mean_width": 0.6349274131539022,
+          "relative_to_oracle": 1.0225050786618168,
+          "mean_included": 2.32975,
+          "power": {
+            "count": 15728,
+            "n": 20000,
+            "rate": 0.7864,
+            "wilson": [
+              0.7806651866943943,
+              0.792024815052669
+            ]
+          },
+          "true_mean_level": 0.047978890586246055,
+          "known": {
+            "count": 18976,
+            "n": 20000,
+            "rate": 0.9488,
+            "wilson": [
+              0.9456582843028243,
+              0.9517693441332162
+            ]
+          }
+        },
+        {
+          "label": [
+            0.4,
+            0.0
+          ],
+          "listed": true,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            2,
+            3
+          ],
+          "input_sha256": "a16add2edde390f6de28038850dabc807d47ef0fa0d97eab1adc0e94d1307bb3",
+          "coverage": {
+            "count": 19674,
+            "n": 20000,
+            "rate": 0.9837,
+            "wilson": [
+              0.9818499002186484,
+              0.9853643241006761
+            ]
+          },
+          "full_width": 2.8994769993716103,
+          "mean_width": 0.9305756885527938,
+          "relative_to_oracle": 1.277758755323042,
+          "mean_included": 5.69835,
+          "power": {
+            "count": 12084,
+            "n": 20000,
+            "rate": 0.6042,
+            "wilson": [
+              0.5974032386989072,
+              0.6109567409870005
+            ]
+          },
+          "true_mean_level": 0.04832066913269321,
+          "known": {
+            "count": 19016,
+            "n": 20000,
+            "rate": 0.9508,
+            "wilson": [
+              0.947714960846226,
+              0.9537118994455901
+            ]
+          }
+        },
+        {
+          "label": [
+            0.76,
+            -0.41
+          ],
+          "listed": false,
+          "independent_datasets": 20000,
+          "seed": [
+            3602131,
+            2,
+            4
+          ],
+          "input_sha256": "17e92c1103b07a03ff49d2c3324c7a58641ed9ed747ff82c835d5f250f4df2c2",
+          "coverage": {
+            "count": 19404,
+            "n": 20000,
+            "rate": 0.9702,
+            "wilson": [
+              0.9677516774999403,
+              0.9724677317928988
+            ]
+          },
+          "full_width": 2.914752822542231,
+          "mean_width": 0.868757719397542,
+          "relative_to_oracle": 1.1188948623889647,
+          "mean_included": 5.62345,
+          "power": {
+            "count": 14425,
+            "n": 20000,
+            "rate": 0.72125,
+            "wilson": [
+              0.714993788963766,
+              0.7274212350814077
+            ]
+          }
+        }
+      ],
+      "geometry": [
+        340,
+        37
+      ],
+      "sphere_error": 4.988010005035903e-12
+    }
+  ]
+}

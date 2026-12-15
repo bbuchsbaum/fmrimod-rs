@@ -1,0 +1,1610 @@
+{
+  "afni": {
+    "3dAutomask": "f66affeeb99ac19912ec991150106c12c2f324f73bf73db31ba3ffde447e6294",
+    "3dvolreg": "bb932c607346c16ab1a6f247bf4c7c4416f36dcf39b19c254307f6590e12d129"
+  },
+  "pairs": "f193f2bdc7b35e6add2e157ab7919b6cf6d09acb3820cc9be1b81c0a9441c7fc",
+  "records": [
+    {
+      "arrays": {
+        "ids": "b14b3fe54d428b03a85aa1b6eb55e612f54de00a6df96cf72f8540591b1f2334",
+        "mask": "1b6a1f85697174988f41f9d3de6aa323fb7f73aa0de36a6a29663d5b311bc4d0",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "e50e8b986384af6376e796d917e809eb56c175228f2e10b50ac890976380e5a7",
+        "x1": "b9ab04c1e0be6d39df3f4a3f4277282bfbb9188f2e28baac95e1b57a5c3e9057",
+        "x2": "da901ac2f8ea2d89c721b91a911632be6b5642fb75215ff0a741257cab270b8a",
+        "y0": "d0b886f2822620a83e09ae98ce2b3b454dd4e93891eb5485e521b69028485da1",
+        "y1": "f165bd4e512f10d2669d8587dea711e350fc427212b66f3945bcb3b7d96d015d",
+        "y2": "b5477c6f45a1bf22c024bc82841f34b2ad135416e44ad26db8830b4ae51eeffd"
+      },
+      "index": 0,
+      "inputs": [
+        "59de83eccb6e2a14b2ba862269537ab6bf95dff9fe7164bc0a0bd20bb3f83519",
+        "beae0e9419c220165969b72123ffbbb4e11ec01c4a062288ac25484631496228",
+        "3e9f004a28ca37d3be6090ab9a21f5295900cc9f46bde5c5c845276d7deb7d25"
+      ],
+      "middle": 15,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 47241449,
+            "events": "d5b98488bd2d7c9ee3a1ca5b7b570f6c4bfa0065351c1d018fc5f9afac1186a4",
+            "geometry": [
+              64,
+              64,
+              33,
+              300
+            ],
+            "md5": "433b12536427334ded8e10eeb4a62d00",
+            "onset": [
+              0.061,
+              600.409
+            ],
+            "stem": "ds000001/sub-01/func/sub-01_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 9,
+              "control_pumps_demean": 52,
+              "explode_demean": 10,
+              "pumps_demean": 87
+            }
+          },
+          {
+            "bytes": 47282515,
+            "events": "8487a2b89d0501d2c9873b64378332da3ead68ea3fcf3702d33ffcadc9f792af",
+            "geometry": [
+              64,
+              64,
+              33,
+              300
+            ],
+            "md5": "c4070f68e7aa3a06755ba600ed9c3b01",
+            "onset": [
+              0.058,
+              611.332
+            ],
+            "stem": "ds000001/sub-01/func/sub-01_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 12,
+              "control_pumps_demean": 61,
+              "explode_demean": 10,
+              "pumps_demean": 73
+            }
+          },
+          {
+            "bytes": 47347339,
+            "events": "0f1660a3489c7c8d73bca2e0f0e55b78fd22c85fd4a155e475b9c8d9e6118650",
+            "geometry": [
+              64,
+              64,
+              33,
+              300
+            ],
+            "md5": "9b41e65067a1bc229a7db1dab3bd7922",
+            "onset": [
+              0.058,
+              600.624
+            ],
+            "stem": "ds000001/sub-01/func/sub-01_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 12,
+              "control_pumps_demean": 51,
+              "explode_demean": 12,
+              "pumps_demean": 74
+            }
+          }
+        ],
+        "subject": "sub-01"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 1.0,
+      "targets": 512,
+      "voxels": 15242
+    },
+    {
+      "arrays": {
+        "ids": "0858aadba2f26a4e7ecffdd8d7bec25fa143ddf92396ce380cf05224e4b2203b",
+        "mask": "eb20e8f2f6a90666ffb427059eb55ece36df1895da522c2ef9adcccf829d99f8",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "0c2f5ace4ab71a8760b5f5fb7b09a6ff196327d004348b6eadded76081e0143c",
+        "x1": "fb7597372370fe793f1d7eeb6c7cd9a9b54069114da496ffa9bbea0ceea4102b",
+        "x2": "a7365c296f00304d9a0823b2525bf41e057979f0b46458791d8699b83f91fb2c",
+        "y0": "cfc331ad7a58b6ebb11d1f78db0fdb81516d87170a83b74961dc61e337402aa6",
+        "y1": "4426e0155f7fd33aebc3bf839655e86e142ae98d40a19354bc95d7bb27789b73",
+        "y2": "ac03b9b1a749a028ab023aa798663dc8bce43f2f692a3f32218e1fa15ef3478c"
+      },
+      "index": 1,
+      "inputs": [
+        "aa555f9895aa9c5feff8748e3a147b24faa305a2be10bb5b62e99b5426589622",
+        "e0857af463a8b6461f71130f8bb43fe0239fee03e178e6055ad0dfc03fb36681",
+        "a99894fa967d717b3986ac0bde1c51ed77cc1f43bcd1a70ecd9a072fd3a942cc"
+      ],
+      "middle": 15,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 50786740,
+            "events": "71ce381eaee7f1b89b95c5e1625bfd00abbdb2aee15d3734505d26b4141a9768",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "916199b1d21011382fbd22ec27104892",
+            "onset": [
+              0.059,
+              599.359
+            ],
+            "stem": "ds000001/sub-02/func/sub-02_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 11,
+              "control_pumps_demean": 44,
+              "explode_demean": 13,
+              "pumps_demean": 117
+            }
+          },
+          {
+            "bytes": 50719855,
+            "events": "b01d9d14dcaca4bc5d12aba2040bbc950452c0d3b1ad9468db89bc1b948d0f61",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "99f3ed59726a4f5f782f09559e5ab99b",
+            "onset": [
+              0.061,
+              599.06
+            ],
+            "stem": "ds000001/sub-02/func/sub-02_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 6,
+              "control_pumps_demean": 15,
+              "explode_demean": 15,
+              "pumps_demean": 148
+            }
+          },
+          {
+            "bytes": 50733582,
+            "events": "10be7d1df2c597e45da6492dde3ad366cc1bf61fcbec9b5e4ad0ae14360508e2",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "2dd4be026060aac3d9a397011ac7a40e",
+            "onset": [
+              0.06,
+              611.347
+            ],
+            "stem": "ds000001/sub-02/func/sub-02_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 7,
+              "control_pumps_demean": 39,
+              "explode_demean": 15,
+              "pumps_demean": 125
+            }
+          }
+        ],
+        "subject": "sub-02"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 15711
+    },
+    {
+      "arrays": {
+        "ids": "dd4ee97f52561a0cdd3fd5bdb95275bbf935ecd8880d3f68b39c29205dd4ba28",
+        "mask": "5c3d4f650e6ca884b214d79646f3f77f39b99baba291060996d27416ef249a54",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "731f164f183fb0f3e153b96288c8edcee188d31bb79a23feb1ab67265e26882a",
+        "x1": "fe8e9d10cd21e2bdb3343156c0622efd9011d3196555d3b3cd10e0ab191c6caf",
+        "x2": "ac32533185a35dc8a902be205ad5588536a25bd5977ebf16f67bf3f6405048aa",
+        "y0": "4e44dcc389b08c6d19b9b5ca43d66d85f037343a63fe4ae02d82398d3aa17710",
+        "y1": "dcfaba44de73ef8ab399e1b3bf77d3e9485cd470cc2ce32ac77867cd5ba75808",
+        "y2": "dd1e31ad3c7792ce388fef8d22ceedd628032520811b3537a988ebb07a500c3a"
+      },
+      "index": 2,
+      "inputs": [
+        "47ed75225b199c6b21ff7ab1a9906a5634a6dbd5fe09e1638f315edc3e84eec6",
+        "20b7392780ba01beeba57c8d833a05c732288d12dfae469dd330d2a420555662",
+        "3b830945b5fcfcd42f2da68f91398068ab6b1aa2df76735c689fc6a7eb6041e7"
+      ],
+      "middle": 19,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 46171002,
+            "events": "6a7aa7662595e11fa87dfa2d36fec59aa37add71a9543ff5397ab36279806912",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "968e17112fc1a93fe75df10c1c4a143d",
+            "onset": [
+              0.063,
+              599.151
+            ],
+            "stem": "ds000001/sub-03/func/sub-03_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 19,
+              "control_pumps_demean": 60,
+              "explode_demean": 11,
+              "pumps_demean": 60
+            }
+          },
+          {
+            "bytes": 46216265,
+            "events": "5910cddfb61d863f970cb34109f44f13b198a9cf8124088ecb7bc75d5ac0fb57",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "ad9c3558e1e244f5afc4e8c603a92cac",
+            "onset": [
+              0.063,
+              601.488
+            ],
+            "stem": "ds000001/sub-03/func/sub-03_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 16,
+              "control_pumps_demean": 65,
+              "explode_demean": 9,
+              "pumps_demean": 79
+            }
+          },
+          {
+            "bytes": 46216487,
+            "events": "fde3fb58332e2128e9edf5b1a7460dfe65f8eaef14383a3a551b81893a9e6aaf",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "ec7b8fc23a313f1429e941fd94c2d268",
+            "onset": [
+              0.064,
+              621.643
+            ],
+            "stem": "ds000001/sub-03/func/sub-03_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 19,
+              "control_pumps_demean": 55,
+              "explode_demean": 10,
+              "pumps_demean": 91
+            }
+          }
+        ],
+        "subject": "sub-03"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 1.0,
+      "targets": 512,
+      "voxels": 13485
+    },
+    {
+      "arrays": {
+        "ids": "4779d19fcc77998e46fbd1af53e75e15a80d8beb47f36d52b1d393fdf7b0c72a",
+        "mask": "acc265ef98f0442615e42437b2a54f665169d3155f494047d6bd87b78e85e89c",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "8cc528f1aff96fb0eb4c3c84009ef2cbb2ea84ce36b07e27f912adf5d0259548",
+        "x1": "f4b4c4171e52af171520fadbb2f312bb45a6bdc053eb0927b0372522e1ad8f6a",
+        "x2": "4c14394a57dea6b4bd6efe4ddd17d13647acbc61ff960c090208538f9c3d4d56",
+        "y0": "4695836e364c55feb35303962f4ee11aa2f7a963c0008ab0df17021a8385e225",
+        "y1": "c3ed10657b6027da2bcfe67af78b277f0cd7507b13af6ced6626fe4a7ba538c4",
+        "y2": "c88e96571a81a386bb90a4ea8b7c3f1e6cb611931819136d99e0943d6225777f"
+      },
+      "index": 3,
+      "inputs": [
+        "4e2d5a64e94c592abcac9ef3b5c7156c72762b6adf59660ae528b3d2d39d30ab",
+        "e9bef0c2454176d9ddff97634e97142c52fd48a9c53c27d2f314e94309058245",
+        "99a70136b2a05dd190f3f58eb24982ef5100865953f66dbd542289d91a1a089c"
+      ],
+      "middle": 16,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 47671181,
+            "events": "01c5c364245215e94f23242e864dec47739523b57e3986a76ca972b368bbe40c",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "a8c1f9c4f66417a5bfeb19866d65c0bf",
+            "onset": [
+              0.065,
+              605.115
+            ],
+            "stem": "ds000001/sub-04/func/sub-04_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 8,
+              "control_pumps_demean": 41,
+              "explode_demean": 9,
+              "pumps_demean": 108
+            }
+          },
+          {
+            "bytes": 47715158,
+            "events": "e6ae428f268756e7bb6d51ef7fb9af10da8963e325603def891a4d7f2f7d99d1",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "51510b94c6455d1a7df132ab6e712c86",
+            "onset": [
+              0.085,
+              604.105
+            ],
+            "stem": "ds000001/sub-04/func/sub-04_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 5,
+              "control_pumps_demean": 28,
+              "explode_demean": 18,
+              "pumps_demean": 124
+            }
+          },
+          {
+            "bytes": 47761720,
+            "events": "f961fbd81e9b2fe890a9cf8a802b2523dfbad3a27ba39bcd18cb805b126275ce",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "a45ce37ca4e7e79cb37667a9904d5f99",
+            "onset": [
+              0.059,
+              610.881
+            ],
+            "stem": "ds000001/sub-04/func/sub-04_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 6,
+              "control_pumps_demean": 31,
+              "explode_demean": 18,
+              "pumps_demean": 114
+            }
+          }
+        ],
+        "subject": "sub-04"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 13912
+    },
+    {
+      "arrays": {
+        "ids": "99a6b4f11308d8fb37e95c6e050826efbca3a91dc44ad312ad1e0715fdb53a77",
+        "mask": "ff956926adf6f54bf7fc17a9a61774a4d9cfb2f51e4debb51452280513dd30b6",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "95073c7957a988a7c7ce15d0b8f8c8757c6511a2b80a22999fbc38e610ce84c7",
+        "x1": "051a2a040354ffe9f31bd8e9f0a334c2f52591f4788c9bd1afcdde0af8cdd49f",
+        "x2": "5fca056f0165ae23a281af1a5a212010a7ae17945cfcaf4062ee51bfe7f0bf30",
+        "y0": "59c1d3fbb39b0b76c7134a26a4d6c132bf18fe22682bcb210900d09b6e0d01a2",
+        "y1": "1612b2cb7faeaa32343a2c522c9073ea57cd438b4a92f45c26a149d496921f38",
+        "y2": "bdcd729aa6a41b27a10bfda97618374f1dd89f0b08026a8e6cab470fd557f111"
+      },
+      "index": 4,
+      "inputs": [
+        "54ef3ff265f724ef59ba7fe3937d214a6accab621be06fce430db46a920b4f83",
+        "bda2b8b236a9b87a7d590415190c140a662e685abfd81ce5ced9d9c0ee00a32c",
+        "cf3eef934848bdcab3a7457ff873b01ea8d8059eb5dcbb639dcfa760d8e4711d"
+      ],
+      "middle": 17,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 48511275,
+            "events": "08db929e5e9e14448ab6a7492f9cd508d804389e30087191215802cc118c7839",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "78f00eaece6098f7d75ec7fc36cea9da",
+            "onset": [
+              0.058,
+              600.471
+            ],
+            "stem": "ds000001/sub-05/func/sub-05_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 26,
+              "control_pumps_demean": 39,
+              "explode_demean": 5,
+              "pumps_demean": 65
+            }
+          },
+          {
+            "bytes": 48438700,
+            "events": "8640c490e88eb79e18a13d01716b300c52efc920e95ef6eebc0a221dab298a0f",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "e13474a9f5a2b1c1e338301cfbc13367",
+            "onset": [
+              0.061,
+              596.316
+            ],
+            "stem": "ds000001/sub-05/func/sub-05_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 21,
+              "control_pumps_demean": 56,
+              "explode_demean": 4,
+              "pumps_demean": 57
+            }
+          },
+          {
+            "bytes": 48374439,
+            "events": "cd9baa6b9db73ac909e4492d2e214f783d2eff1e85fb9e1df3f58faa79b99608",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "89ae0ff41ed066b60d0e0c47fc36d901",
+            "onset": [
+              0.061,
+              594.535
+            ],
+            "stem": "ds000001/sub-05/func/sub-05_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 16,
+              "control_pumps_demean": 59,
+              "explode_demean": 9,
+              "pumps_demean": 62
+            }
+          }
+        ],
+        "subject": "sub-05"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 1.0,
+      "targets": 512,
+      "voxels": 15287
+    },
+    {
+      "arrays": {
+        "ids": "fbe154907939d41cd71a241df0bc66e03b2364b91bf062194435faf14eefa9d2",
+        "mask": "3a0f0f4bd9f57f80abf2093e3fbb93051d0a673c97ae8e6d67b5aa2586094e62",
+        "spacing": "b8a0891dfeaad2d303dd5896b901a990e80cbe952587d48568bee8165ce74c96",
+        "x0": "5b323d7d56ef80edbe8b4be6c43f49dc630614e9f6975da11fb006059a6e4ce3",
+        "x1": "c2a99617b1e291a92166f74204d949be54a10216308cd53aeda5ce350cb3d37d",
+        "x2": "40baf199eb233599e8e041251c9fdc51c36e48b71227eb6cfe4a1d18c65ac08a",
+        "y0": "adb56d351a42ac61083ca58db726aaf55ac1feede6e59666b1166a261d4e81ae",
+        "y1": "aeee3888f8bdd0671f6646e5f81802f748808e0f8840b48dfa509b4cb6e7f828",
+        "y2": "deffc25b673fb0f712a70450cc368bf8527607966d298a25925615de86b4a142"
+      },
+      "index": 5,
+      "inputs": [
+        "51c34c823ca150bfc53de198f148bc11721471ec7054f20e9ffc8fa176217136",
+        "01981dd4be7f081676b051269b6d435f8fdce113cb3ca30ee2caf87befa995c1",
+        "5ecfbc923c6427d5699c2522dab148d58c60e06afedc9f0ba86eef28ff99636f"
+      ],
+      "middle": 18,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 47770121,
+            "events": "807b42bfa2398b71340970fd47b965d43a538fe49c288f5865372943dae541b0",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "af38539e00e77dd03cb0a5fa2466ac38",
+            "onset": [
+              0.061,
+              608.379
+            ],
+            "stem": "ds000001/sub-06/func/sub-06_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 10,
+              "control_pumps_demean": 66,
+              "explode_demean": 9,
+              "pumps_demean": 92
+            }
+          },
+          {
+            "bytes": 47831294,
+            "events": "a7a36dd8dc25203bfa0add1aec46a349ff5b6e7844acb0c491c6899884c4d7e0",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "a0c9cd9ea3983147b5000dfbc6a86869",
+            "onset": [
+              0.063,
+              601.742
+            ],
+            "stem": "ds000001/sub-06/func/sub-06_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 15,
+              "control_pumps_demean": 40,
+              "explode_demean": 14,
+              "pumps_demean": 118
+            }
+          },
+          {
+            "bytes": 47859496,
+            "events": "611d7372e541ef16f2a4be308294ef4fcf1f54b560a1690d7f159fc636337434",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "33e6fbcb96cda7718843c42a99a61a5e",
+            "onset": [
+              0.063,
+              611.212
+            ],
+            "stem": "ds000001/sub-06/func/sub-06_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 14,
+              "control_pumps_demean": 63,
+              "explode_demean": 11,
+              "pumps_demean": 84
+            }
+          }
+        ],
+        "subject": "sub-06"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 14039
+    },
+    {
+      "arrays": {
+        "ids": "caf01464e5c087a808d25148b7dbebcc584aa9c28b40502bc2fcb168c5050871",
+        "mask": "07e36313774f280b2c808e38c26407e986b59dbbc5a40bbe57d1f5cd1a88b899",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "dccb2e9ad0d4514d5d1e929ce3e922dd07715736776e92682466f75f5902cd07",
+        "x1": "e4278ff94d344ad08de211091f24aa0d8af44194e1f4140bc895f6d1773b5a65",
+        "x2": "bdcf7a5e468260cf09abb168503dedb56a715037dd142f1469bc780d158f9ede",
+        "y0": "1116a539081984d7ddcea83b74f106a5a3ffe12576e4bb051caceedb374fa063",
+        "y1": "eacb71205c01298782d6397a58367c31036de83bea3948e65f8c6ac10228f6f7",
+        "y2": "7a3b9cd3f3cdbdd478aabcbf8e353dc7ab9fdc5f6de52f178cf8f5e15da5dbec"
+      },
+      "index": 6,
+      "inputs": [
+        "38e7ae1f2679c54c40a228b8ff0c78f8206033a9e9d5e328eacccd16a85bad62",
+        "90ed7fba90b6bf611683a9a28bf6c38e9b283f4baa7be0c20581ef3ac36c9b1f",
+        "bd9c01907d2f937094a311bd614ff80311d8c207650410393685696886b73957"
+      ],
+      "middle": 16,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 49114382,
+            "events": "7c33a0259818be4d50989bf445f55ecefe8123688a4187ea7760e24eaa1d89a6",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "9c5caa27967746651e02f7018543e4ea",
+            "onset": [
+              0.07,
+              610.337
+            ],
+            "stem": "ds000001/sub-07/func/sub-07_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 14,
+              "control_pumps_demean": 31,
+              "explode_demean": 10,
+              "pumps_demean": 115
+            }
+          },
+          {
+            "bytes": 49806095,
+            "events": "5f538d3d8208f7353e1a854affb0f5e9df6fb22191648c3610bc2f54041cd167",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "fc242a23e4c89b1a2c431c542d50b948",
+            "onset": [
+              0.064,
+              599.303
+            ],
+            "stem": "ds000001/sub-07/func/sub-07_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 17,
+              "control_pumps_demean": 64,
+              "explode_demean": 11,
+              "pumps_demean": 70
+            }
+          },
+          {
+            "bytes": 49829560,
+            "events": "ef210de44f6978277ce97c2abe83315eb159b954e4ade368ff7a759eb9129ae7",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "2e96cb5974cd2560737e626b2fe41449",
+            "onset": [
+              0.065,
+              606.316
+            ],
+            "stem": "ds000001/sub-07/func/sub-07_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 23,
+              "control_pumps_demean": 55,
+              "explode_demean": 6,
+              "pumps_demean": 76
+            }
+          }
+        ],
+        "subject": "sub-07"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 1.0,
+      "targets": 512,
+      "voxels": 16569
+    },
+    {
+      "arrays": {
+        "ids": "78e6db1dec059a5af48c53972ba0f54958ec9b25eb5d9e59708c81f77afaf244",
+        "mask": "e13e2ad62d104093a683b62ad404aafb638c1cc7b377e228ed9cee2af8c08513",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "2e8dff181409c650fb8a4d7040b454fce64468ad94784ac0e0d79acf8a23564c",
+        "x1": "9a00c6c1d898055fe37c1d5c3c06d8696b89f8831fb9ea6f21224c7443b45476",
+        "x2": "67565666a8d0c4da1d42248f26b5987c24f2c6df6c7a740daa6ace8c33779647",
+        "y0": "5273e0cbff06b6276d7b51f1f11d517fdaaf21877f46f50fa4b6ee4eb615641f",
+        "y1": "0da6d19b90fab83f8cff861421df0f46fd1726dc1c7a505c784a13ab961e27e5",
+        "y2": "765b2b88715a84bec7a2b5e33dc0dce6d73dba332b87b792814a7ba4a7678272"
+      },
+      "index": 7,
+      "inputs": [
+        "3009307a5c710d0bff2d994606be71ee90f910f10c877d85a69dd66a08f40b87",
+        "0e7177d2098ac4588721095aa314e274e4755da520946b10b77a0317c2625815",
+        "278168d35b6679370a7383fd8d6030e5206af7a721be6a8265c98dc3a5420048"
+      ],
+      "middle": 17,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 48357452,
+            "events": "1e1b79d4d68eda825a94615cecb0818e20d91363cd793cf222e1efa1b70f75c4",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "4de6f426305d37574865b91bf6480291",
+            "onset": [
+              0.065,
+              600.407
+            ],
+            "stem": "ds000001/sub-08/func/sub-08_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 18,
+              "control_pumps_demean": 51,
+              "explode_demean": 12,
+              "pumps_demean": 82
+            }
+          },
+          {
+            "bytes": 48421239,
+            "events": "e36fdf93cb2ae09ad9e6e97c85ed0c5164dcf904145875e19f849c015e30072c",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "c026045005e8ee378c5d16753642fd11",
+            "onset": [
+              0.059,
+              602.187
+            ],
+            "stem": "ds000001/sub-08/func/sub-08_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 17,
+              "control_pumps_demean": 46,
+              "explode_demean": 12,
+              "pumps_demean": 91
+            }
+          },
+          {
+            "bytes": 48489199,
+            "events": "40549a5e83400a313708f7312d6cd41b27a2703dda349f4e9edba9e7a7d9b0e8",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "dc596686c5f7df80bd63d15e164cc33d",
+            "onset": [
+              0.059,
+              598.402
+            ],
+            "stem": "ds000001/sub-08/func/sub-08_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 18,
+              "control_pumps_demean": 62,
+              "explode_demean": 10,
+              "pumps_demean": 75
+            }
+          }
+        ],
+        "subject": "sub-08"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 14588
+    },
+    {
+      "arrays": {
+        "ids": "98837e937e70a669dcca46f9133f7f9557c46023752198012a0136f58b761d7c",
+        "mask": "9b57b08a8d135203db86bfdbe9edf8fa1a4ae99ca7acd7a810b00e17bddeedba",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "153d47adc5eeb2f70a22413282ed706889fce2f57201e4f6fab3818e7a0d279e",
+        "x1": "1f1b274c5cfb0c6064c2e4d3d39a404c38c6bc14b5d6287de3ce24210c3d2e31",
+        "x2": "608c737eec315f544a7aa2bc7baf432ccce8bb13c56ef5cc89f5d4d791e6845f",
+        "y0": "fcc8f85ba2c44ed80c0fa75dc17ff745b92fafe4012443548a98c9742d687d48",
+        "y1": "761004983cd4560b3e7346681bde5ee5541f9729f0f3b436db15fa2c9d664102",
+        "y2": "53bd4d69592dfe64b9070c106e9ad2f28d854e52052df55b58a524505d1fed6b"
+      },
+      "index": 8,
+      "inputs": [
+        "eb841d4a14da9a5b0640016b212d6efc9de8051160ff4eb2e60fa16edd0b9adb",
+        "a1a9163bde159dd40994129e685fb39132fbbeb7af6d60ecea4eb3353350dc42",
+        "c173423431d7b37833ec801c99e9e27501c1df73c54c413395d8ed392774bc3e"
+      ],
+      "middle": 17,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 49324307,
+            "events": "421876ab36f927ef3b937a970c1626ee7628bad67d3769f3744008dfff65fff5",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "85f0d3ebf7a7818c603695fb294e589c",
+            "onset": [
+              0.066,
+              615.186
+            ],
+            "stem": "ds000001/sub-09/func/sub-09_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 11,
+              "control_pumps_demean": 46,
+              "explode_demean": 10,
+              "pumps_demean": 105
+            }
+          },
+          {
+            "bytes": 49311072,
+            "events": "795f09325fa778c6d6f6bd8ff54da34c3823d64b3e851537e91d65c361bf1b61",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "9386a023fcf8b5faf464ecda7e5842ca",
+            "onset": [
+              0.059,
+              595.81
+            ],
+            "stem": "ds000001/sub-09/func/sub-09_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 12,
+              "control_pumps_demean": 56,
+              "explode_demean": 11,
+              "pumps_demean": 88
+            }
+          },
+          {
+            "bytes": 49366094,
+            "events": "cd273f43c65b0fdc534851570ea7ab693d77973e79e90a26ced318dca37c570c",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "b18d123de0a01bd3b97180b414b5f47c",
+            "onset": [
+              0.065,
+              599.279
+            ],
+            "stem": "ds000001/sub-09/func/sub-09_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 14,
+              "control_pumps_demean": 53,
+              "explode_demean": 13,
+              "pumps_demean": 78
+            }
+          }
+        ],
+        "subject": "sub-09"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 15660
+    },
+    {
+      "arrays": {
+        "ids": "0925ca6ba2c160ccafc7ecbeadcb745e2b63a96e477efb820bd826065a1873f8",
+        "mask": "05a1e24bc67d999866091d45c114910b8e51e4c138e5dd8dd4c3e551f1e01e61",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "d00285079f47fa865fa22b58eb5b8c3e98dd12e3fed97de64a01a1b16da0e911",
+        "x1": "8ba5380c43875aa81ad9937682d85195e493f4538e9231916f73652e5517e49c",
+        "x2": "c48901eaab020e50231879df751ed84ae327766a2ea9b864c4031c43bb931064",
+        "y0": "5b8a23054e4f02b8511b56ddea1a4f5319dd995a3f556d216f2f283796f9cfda",
+        "y1": "66fa153db2ff8ef3eebfcebc67c9ae31d747346e21aea9d188f7a6ff4abf0c34",
+        "y2": "5e6035435b7c73c50e5e3f35dab3386e0562eb646071aad54ca4fe4ab90f18cc"
+      },
+      "index": 9,
+      "inputs": [
+        "1cc02b48d888237beee8096f828253ea6a6df94afeeda07111dc7da01a0fed55",
+        "2f45eb8e403bed6d606b76f7fed3a3871d2f59d926c8665a9697f11df56dcc3e",
+        "f1f62c2a74eb727228d346d7f4c339fbea4ee90d99b8e797139e51d00a9d4a8d"
+      ],
+      "middle": 17,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 48696943,
+            "events": "50c516360f04498415b97ed30e77d8745faf483ffe15c81c12d08041cce461c9",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "07c770ddbf615875279c586ec6aacdb6",
+            "onset": [
+              0.065,
+              604.882
+            ],
+            "stem": "ds000001/sub-10/func/sub-10_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 12,
+              "control_pumps_demean": 52,
+              "explode_demean": 15,
+              "pumps_demean": 96
+            }
+          },
+          {
+            "bytes": 48666029,
+            "events": "bcae499dce8a8e9581fb3ac93c007cd2490ee386434e0a70bbeadd2832bf2ebf",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "0196f0accb0a018c8b849d2b5e9abbe0",
+            "onset": [
+              0.065,
+              599.134
+            ],
+            "stem": "ds000001/sub-10/func/sub-10_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 20,
+              "control_pumps_demean": 43,
+              "explode_demean": 7,
+              "pumps_demean": 103
+            }
+          },
+          {
+            "bytes": 48603988,
+            "events": "d755a0dfce0a5117466d42f5c611045d57e4fb247b5c252efe19c18c3a24d4e3",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "747c1a65cad278d64684d9aa4a98b4df",
+            "onset": [
+              0.063,
+              599.463
+            ],
+            "stem": "ds000001/sub-10/func/sub-10_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 17,
+              "control_pumps_demean": 73,
+              "explode_demean": 7,
+              "pumps_demean": 76
+            }
+          }
+        ],
+        "subject": "sub-10"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.9307639375329018,
+      "targets": 512,
+      "voxels": 15047
+    },
+    {
+      "arrays": {
+        "ids": "4e5858fd2f5c5974d0407a38a8979ee48e6ce0f6a38a376e478bd8d82110ea93",
+        "mask": "0a6694cb820e5a9a93e4191d55a5ad9008fa9f4c5af57419731aefabdffa237f",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "b8376cc83e9908cafe6fc8ea79c29c94be91bcd5e62beb8cdb91cc75c4daf7bb",
+        "x1": "09b26c36c5209672b61a85ce52a914612cea786a3e8b69630e400f1007236fca",
+        "x2": "1ca3729b5983a13f9f5006ae121f05a29031fe4424dffdcc98b9df8db21a3f19",
+        "y0": "b20c901015fe992b53b25a44f06b7cd5beb872df0be19361584ca45c6f1ecadf",
+        "y1": "ac4a2fb8414e7166558c5a30929b539924c2e1d4b1192df95c269f2570bf954d",
+        "y2": "33fff0afc26844d1cb47ff16c8319beb2c282f69425081175c8f7e239058ea56"
+      },
+      "index": 10,
+      "inputs": [
+        "cb9917e16583e79aa68ffd812efcf4dea40f9762870c44f120ba013701bf73bd",
+        "e0fc37a8e4c345f636ac7f9fc290ce62c59310866d3438682ea9b01370537cf9",
+        "1ba6ab87e4ab6101835ddbdc6ddff28506e90bf6e1ffdea632a0f199c95a26ef"
+      ],
+      "middle": 17,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 49249082,
+            "events": "4c503205e53ddec878893c5d6e7d07404c77b4ed75d3cf5c38be49f3438e865e",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "c54cbd95d3c0c81c473a7da9a3eff13e",
+            "onset": [
+              0.064,
+              597.096
+            ],
+            "stem": "ds000001/sub-11/func/sub-11_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 7,
+              "control_pumps_demean": 48,
+              "explode_demean": 10,
+              "pumps_demean": 85
+            }
+          },
+          {
+            "bytes": 49316623,
+            "events": "b7b7a7efd93da2297658ae9ea45629081b5a630e75f51b4ed8d8df9107f23c22",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "7152f448fe4d7115e72eb43e7e2c051f",
+            "onset": [
+              0.068,
+              594.676
+            ],
+            "stem": "ds000001/sub-11/func/sub-11_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 15,
+              "control_pumps_demean": 44,
+              "explode_demean": 12,
+              "pumps_demean": 82
+            }
+          },
+          {
+            "bytes": 49313427,
+            "events": "118ca03e8a820c2bfe2ee30412f84f98989ade4e48c0821c16a67d28908601f9",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "40c967884125876211adfaee53f09f9e",
+            "onset": [
+              0.06,
+              611.05
+            ],
+            "stem": "ds000001/sub-11/func/sub-11_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 16,
+              "control_pumps_demean": 79,
+              "explode_demean": 5,
+              "pumps_demean": 68
+            }
+          }
+        ],
+        "subject": "sub-11"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 15834
+    },
+    {
+      "arrays": {
+        "ids": "6a0c65c8470c5f2e232169e38d0f4bb79b2fd5bc6b9c1024fa2ebad398372570",
+        "mask": "4c2f164790e4228e11794fc9b7d5d959cbc7536dd7cf15cfb1799d0743d16247",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "dd7eb041144d8f031060650459239daf1bbda3f25cb50c5eaae5b124663f4066",
+        "x1": "c462d656120cf389dc7ca5e831e67607bfd5d44c329876e0f63fc219407e18a8",
+        "x2": "54e184e5c23242dfdc12c3600f47e0fb81c7a1462ef48b058b89d416b7883837",
+        "y0": "0cebf18d86a4fa393614087b491aa51970c04a8d5896e1234f56a4f391004dc4",
+        "y1": "1869977f29170ee0fd81a33876d1cdab829e429534783771e00221ce8d1aa64d",
+        "y2": "44c087c917cbe543948e982cd864b6566ad93bd8e8711feaeed6c967e630a906"
+      },
+      "index": 11,
+      "inputs": [
+        "cbc55dfa3d5fea3ad316411098d5309f5d43be31be7b550e375b7f5d80475c2d",
+        "d9171caf12a029676e838bfb9f0d6da39f8436aa2994eaccb4933e412c22b02d",
+        "2c75992c792025ab23c3927cb6ff455796bdefce89d5a4a19797c3561f1e5f59"
+      ],
+      "middle": 16,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 49280086,
+            "events": "7a73323392b44feafd68531f33ac30035c0091204d5b7cd8e5d0a0bf56b20dc1",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "3c325382c8abe9346ce586fd6b4eaa2b",
+            "onset": [
+              0.063,
+              597.193
+            ],
+            "stem": "ds000001/sub-12/func/sub-12_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 13,
+              "control_pumps_demean": 30,
+              "explode_demean": 9,
+              "pumps_demean": 97
+            }
+          },
+          {
+            "bytes": 49218549,
+            "events": "8bf655cf09a473ac530233df61f5a8df4345a48a8b582855602fb6595eb5d1f2",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "55b76cbb0bec00c95063e12c6adc5564",
+            "onset": [
+              0.06,
+              586.406
+            ],
+            "stem": "ds000001/sub-12/func/sub-12_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 10,
+              "control_pumps_demean": 42,
+              "explode_demean": 9,
+              "pumps_demean": 95
+            }
+          },
+          {
+            "bytes": 49217174,
+            "events": "b17a33c149deaea18824c1e0f4660f08c46f617bc19d68097166e7cf3c126bac",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "479c3dcb9aa3f0906f405a1b471fbb0e",
+            "onset": [
+              0.062,
+              617.929
+            ],
+            "stem": "ds000001/sub-12/func/sub-12_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 7,
+              "control_pumps_demean": 52,
+              "explode_demean": 8,
+              "pumps_demean": 81
+            }
+          }
+        ],
+        "subject": "sub-12"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 14227
+    },
+    {
+      "arrays": {
+        "ids": "e9c5aebd334ca9136b0ec567fdba5059da07eb3999015c27d75e9d9172ca973f",
+        "mask": "26f81f1af03e451ec90d3a1384afffb452e2953d94e3b05428c74bdafe16babb",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "7b356f6fc187c4573682d16b8f6c59d18012e56269a81b9698c48f736ff92d79",
+        "x1": "ab706a4a2c159b19396f2f5eb35e9cee0c05bc7fdaef9220969b7c590d2e5c4a",
+        "x2": "c54e29513c8e556325fde92efa4a2156206cfaee161340cdd3c817e3c90bc7b5",
+        "y0": "ffe3a20c92ac89c1db209cb647462bca1a7654f4439c2e87029d922849490d30",
+        "y1": "dcb3a45ffbf75a7b32c48844a2b350958bfe1cfbc1131e0c2b96fbc1ca696582",
+        "y2": "afec9a05cf73dd7335cff2d7f418d84ed3beacbc36387fd6abcc2cc50ccabafb"
+      },
+      "index": 12,
+      "inputs": [
+        "7e5c7a8cfc8c71ddb1a35828451aaeac8cff75085345a9910c70d0788d71c41f",
+        "c7844f6fc115b9f5ed250935ce2d9b81b1d14609df951e60b6fbe03953dbfc06",
+        "2512f288ebf22e4a45eef4abed5f1e39867399ac0abff4e29b36d6f1c07b8421"
+      ],
+      "middle": 15,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 45724317,
+            "events": "53610b32580dad18cd3d02277ea699eb661d5cac9698fbbbb7669befd66c9958",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "5e582556053f918a8d4616a5137efa0a",
+            "onset": [
+              0.064,
+              599.57
+            ],
+            "stem": "ds000001/sub-13/func/sub-13_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 11,
+              "control_pumps_demean": 35,
+              "explode_demean": 12,
+              "pumps_demean": 93
+            }
+          },
+          {
+            "bytes": 45783814,
+            "events": "eba88c5a11e4d46280e131d3a6e2a567fcf38453b633e2b2c6cfcca4de4ea761",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "a79c5bde6c54138fbc49377c444e0b54",
+            "onset": [
+              0.064,
+              607.087
+            ],
+            "stem": "ds000001/sub-13/func/sub-13_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 15,
+              "control_pumps_demean": 73,
+              "explode_demean": 8,
+              "pumps_demean": 76
+            }
+          },
+          {
+            "bytes": 45818355,
+            "events": "e59b2983a4502f54373ad19003db6f3f7461530ed3951751630ccf681d8e31a5",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "00d64910de54e22d9e101f7879f56507",
+            "onset": [
+              0.065,
+              600.683
+            ],
+            "stem": "ds000001/sub-13/func/sub-13_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 15,
+              "control_pumps_demean": 59,
+              "explode_demean": 8,
+              "pumps_demean": 80
+            }
+          }
+        ],
+        "subject": "sub-13"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 12638
+    },
+    {
+      "arrays": {
+        "ids": "63428d78813dbc36223293c6d44fde4aa347bd55de7c2563ccfcf7ab533d5739",
+        "mask": "465607a9cf9bb2496707274581c9a7819e8d557c95b7678477e53ca9dc0d6c7b",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "b5248ccf8a696e75bde7a399df75516cca4f88e2cc3eeb01eb45da3bbddf0dbf",
+        "x1": "85fd5bdc3c494eade76f624742bb77ce677b05057bde61a53d75ebd7aaa3cd22",
+        "x2": "b330aeb25074fdb878996a42bf86606e884df89b8d8020c2524bdcbe4ec869f0",
+        "y0": "b4aa87d4bcddc0b557327137a68c4d5b81ae480727d64e4973bd351704b24b9b",
+        "y1": "2059ee8776debfc7a08f0293cb9dbf7696b6a8645626db7ac99e32f7bce5fd7f",
+        "y2": "d7a31ac5dedf43b79713f3a71195506affb4b755d816cab78fdfd5a073037f44"
+      },
+      "index": 13,
+      "inputs": [
+        "c7cbb37793b853cf93a1e0c0e87a27286322c5f2ef11645d660e283fd3ab0264",
+        "25a78d4063cd36ca0cdd617a86cd44dd007c7e3a0166e8aaae685e1f5f3bc3a2",
+        "f2f817c6a2ec19b99c54534598d932a69b24d50dc39fed776ef8501ea6b242b5"
+      ],
+      "middle": 17,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 47601887,
+            "events": "3db22f259f2c0b9aa0fd177314c7a5127285a241cdcd5d7fe3d36691c5ec8895",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "a21e388cdb2476a028c8974b15861b0f",
+            "onset": [
+              0.064,
+              616.695
+            ],
+            "stem": "ds000001/sub-14/func/sub-14_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 11,
+              "control_pumps_demean": 60,
+              "explode_demean": 11,
+              "pumps_demean": 86
+            }
+          },
+          {
+            "bytes": 47683998,
+            "events": "c760350756cbdce4c0cf6c07777a24ed33a2fdf36dc9f333ac88f887140c02f4",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "0429d2080e66ee11405f36be18db1105",
+            "onset": [
+              0.063,
+              599.444
+            ],
+            "stem": "ds000001/sub-14/func/sub-14_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 16,
+              "control_pumps_demean": 42,
+              "explode_demean": 14,
+              "pumps_demean": 101
+            }
+          },
+          {
+            "bytes": 47768826,
+            "events": "ecbc250729284f60b63b839c6714dc3841b5f59d8f3856a572ddd4c8fe318b2d",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "e138e5b1224c277e8eafa7cb06671e7e",
+            "onset": [
+              0.061,
+              596.203
+            ],
+            "stem": "ds000001/sub-14/func/sub-14_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 20,
+              "control_pumps_demean": 37,
+              "explode_demean": 9,
+              "pumps_demean": 96
+            }
+          }
+        ],
+        "subject": "sub-14"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 1.0,
+      "targets": 512,
+      "voxels": 13149
+    },
+    {
+      "arrays": {
+        "ids": "cad6f987afae76c2f98de40193ce63dfc959f58e2c7b89e4c3e808472014cfa1",
+        "mask": "b2f66a0eb6ec7aaaeb7e3a9079a771dc7950075804683eb05aa0a3f7b2f5e279",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "e1344c18fcd6f69fb988a497086a21a4ab42c01cc0b5443c9477268f9809e497",
+        "x1": "029ccb42801e9bf6e8b0765ab0fa043f0df316d9a671d7406dc325576ca9cc4d",
+        "x2": "763d6fba1db4ac73426fd613e8960e1884aea98a7180b56b484c930cbe5d7293",
+        "y0": "bcd420f5fbea5289ad45a532ab307046011cfd4c6a78751f5232563be7a561e1",
+        "y1": "e034acd3c895343c4750753a6a111f6973ca59dbebec9e0d97ec6b991f25f802",
+        "y2": "4838ad7b55ba1d0b2348653ec13c6085876e0271377081a23a3fc109bc5dfc37"
+      },
+      "index": 14,
+      "inputs": [
+        "be01b5859c084b25bd3ae14a55e4ea5046250eb8fd645d8b75ba2cdffe7604d4",
+        "c3183dd379033b8d914ea6bef94191238b97f2356730cd41fc2c64a30c6e64f2",
+        "a0d7c088b2758a0d864d6e32f0129c50c9538206a75e27c606a82af166fd719f"
+      ],
+      "middle": 16,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 46563498,
+            "events": "5ee4b596480dc40fb1b8924cf14dd8f1aec45ca184656eea55b09082f4ed485a",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "fb5ea0330ecbb010f2122f9e120f7aec",
+            "onset": [
+              0.058,
+              591.95
+            ],
+            "stem": "ds000001/sub-15/func/sub-15_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 15,
+              "control_pumps_demean": 47,
+              "explode_demean": 13,
+              "pumps_demean": 74
+            }
+          },
+          {
+            "bytes": 46576433,
+            "events": "d690aa6317df1d3fa2867ebf5633cebed532211743237710397c540a40c13876",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "a788f548e9c47b72fadc2cef481dd5ba",
+            "onset": [
+              0.064,
+              594.35
+            ],
+            "stem": "ds000001/sub-15/func/sub-15_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 17,
+              "control_pumps_demean": 49,
+              "explode_demean": 7,
+              "pumps_demean": 54
+            }
+          },
+          {
+            "bytes": 46604047,
+            "events": "f60f777bcc5cc2c50dcfad69d1fd84c9c29021f679b3dd54dd0e7601d61f34b4",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "53fc40e83979bf8068a792bc7b5a77cd",
+            "onset": [
+              0.064,
+              606.802
+            ],
+            "stem": "ds000001/sub-15/func/sub-15_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 28,
+              "control_pumps_demean": 25,
+              "explode_demean": 2,
+              "pumps_demean": 80
+            }
+          }
+        ],
+        "subject": "sub-15"
+      },
+      "ranks": [
+        24,
+        24,
+        23
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 1.0,
+      "targets": 512,
+      "voxels": 13305
+    },
+    {
+      "arrays": {
+        "ids": "4499d2344b568db6351c29451e1869be9f5e3276c920b98fe6d4f2ed7e833b93",
+        "mask": "8a33a45d7564813078ffa95cd60e233ae5f874acc3a8fb984ed4a3729eb26e29",
+        "spacing": "4708c006ced7767cfed434a52186f2e059a0168d7d8d56dec941aba65720f71d",
+        "x0": "c6132f7048d955feeb00803ad70a1f4749510ff0fa037e084238e0f51d68a6b3",
+        "x1": "417f3a7affda2453095b56b30659848de17dbd9dcde64eb6519ef27b4f101a2d",
+        "x2": "f50651739e5e04e2982cf2b67a44e9631bff1e847232f851cebc7920f5fe83ed",
+        "y0": "e0c6739ca2d3708ce0bf4827122b2d8df5b80b6bd8fad82845dbf733dbf9ebcc",
+        "y1": "2eacebde3328fbf378fcf59951cacc13331088f513dcdfec2a87a4e739e6ddda",
+        "y2": "2a8a31f9c2baab0cd29e60f987097ed7427251a55e3f6b168fa1c43d97b3c6e6"
+      },
+      "index": 15,
+      "inputs": [
+        "bf3052900e961bb9fdf73791c436d0497ec4c3577f86c8e06fb4dab28df8ecdc",
+        "893126c8c4cbc50885678bfe68c5044723d6716a8c304c66e174f34e4ea037a5",
+        "6e9ab5c42ea711a618888ceaf5f4289617950f7935910e529a66df4043a974da"
+      ],
+      "middle": 16,
+      "pair": {
+        "runs": [
+          {
+            "bytes": 50489238,
+            "events": "66e8e2a8bccc431eea9d0cf24790ee81f51236a44f554e6c92139c2821a5cbce",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "74cc94c18ee473ad8fb817a4d90ba0ea",
+            "onset": [
+              0.053,
+              604.086
+            ],
+            "stem": "ds000001/sub-16/func/sub-16_task-balloonanalogrisktask_run-01",
+            "trial_types": {
+              "cash_demean": 7,
+              "control_pumps_demean": 52,
+              "explode_demean": 8,
+              "pumps_demean": 54
+            }
+          },
+          {
+            "bytes": 50486081,
+            "events": "5aa99d130f861639e12133052c9daad8be06602b11e402130ac3b40666e15b0a",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "8a0b12aab3834ea8e4e3c8741041327f",
+            "onset": [
+              0.058,
+              598.284
+            ],
+            "stem": "ds000001/sub-16/func/sub-16_task-balloonanalogrisktask_run-02",
+            "trial_types": {
+              "cash_demean": 11,
+              "control_pumps_demean": 34,
+              "explode_demean": 8,
+              "pumps_demean": 88
+            }
+          },
+          {
+            "bytes": 50487612,
+            "events": "9b8fbd48711d8796d0e8e51cc992bb06b722e8226ecd9b6a1580305168b8a0b0",
+            "geometry": [
+              64,
+              64,
+              34,
+              300
+            ],
+            "md5": "46f8262d488c9a70e92a5c93b594997d",
+            "onset": [
+              0.063,
+              596.187
+            ],
+            "stem": "ds000001/sub-16/func/sub-16_task-balloonanalogrisktask_run-03",
+            "trial_types": {
+              "cash_demean": 11,
+              "control_pumps_demean": 54,
+              "explode_demean": 9,
+              "pumps_demean": 83
+            }
+          }
+        ],
+        "subject": "sub-16"
+      },
+      "ranks": [
+        24,
+        24,
+        24
+      ],
+      "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13",
+      "shift": 0.0,
+      "targets": 512,
+      "voxels": 15485
+    }
+  ],
+  "script": "4c7747a8bd08f650008911d84c8af48fc2c59054c47ea7b54a4c680ae8424b13"
+}

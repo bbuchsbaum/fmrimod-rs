@@ -1,0 +1,25 @@
+# Direct rank tests on an entire finite assignment space, without
+# analytic roots. Nuisance residualization by base R QR.
+.libPaths(.Library, include.site = FALSE)
+stopifnot(length(.libPaths())==1L,as.character(getRversion())=='4.5.1')
+args <- commandArgs(trailingOnly=TRUE)
+root <- args[1L]
+n <- as.integer(args[2L])
+p <- as.integer(args[3L])
+m <- as.integer(args[4L])
+v <- as.integer(args[5L])
+con <- file(file.path(root,'input.bin'),'rb')
+take <- function(k) matrix(readBin(con,'double',n*k,endian='little'),n,k,byrow=TRUE)
+q <- qr(take(p))
+design <- take(m)
+responses <- take(v)
+close(con)
+x <- qr.resid(q,design)
+u <- sweep(x,2,sqrt(colSums(x^2)),'/')
+out <- lapply(seq.int(-4,8)/4,function(b) {
+  y <- qr.resid(q,responses-b*design[,1L])
+  scores <- abs(crossprod(u,y))
+  colMeans(sweep(scores,2,scores[1L,],'-')>=-1e-10)
+})
+writeBin(as.double(t(do.call(rbind,out))),file.path(root,'ranks.bin'),endian='little')
+cat(R.version.string,sessionInfo()$BLAS,sessionInfo()$LAPACK,normalizePath(.Library),sep='\n')

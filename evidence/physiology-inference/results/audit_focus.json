@@ -1,0 +1,13 @@
+{
+  "panel": "focus",
+  "input": "62ab31b1e536506cc1ae20a12ab067c1d5c2d27d81a5b6e9cd8ff8e813777fac",
+  "auditor": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "max_unit_sd_difference": 1.1934897514720433e-15,
+  "counts": {
+    "cells": 52,
+    "independent_datasets": 2080000,
+    "known_failed": 0,
+    "comparisons": 364,
+    "failed_fits": 0
+  }
+}

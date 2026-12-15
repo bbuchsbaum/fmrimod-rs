@@ -1,0 +1,28 @@
+{
+  "draws": 12000000,
+  "seed": [
+    4620030,
+    0
+  ],
+  "shift": 2.8,
+  "k": 3.82,
+  "df": 155,
+  "checks": {
+    "null_log_error": 1.8118839761882555e-13,
+    "alternative_log_error": 2.3092638912203256e-14
+  },
+  "mean": 0.5036588553096527,
+  "mean_square": 0.408772015500804,
+  "dual_estimate": 0.6946588553096527,
+  "margin": 0.0005364915065723368,
+  "upper_999": 0.695195346816225,
+  "known_power": 0.7946468436064019,
+  "minimum_power": 0.6946468436064019,
+  "sources": {
+    "bound.py": "16bfb19053798cf0a8527a33940610427e8d9725646b38b8e2b6924681d37ff6",
+    "POWER.md": "f48b5c4a1e55252557e481f62d61e5f07f97b160addd8601cf8d1796dabf52d8",
+    "physical.py": "ee9a88570e9943ccfb7626e20f67d3195172653a04da66d75e7233af80d660e3",
+    "../ordinary-inference/designs.py": "ced68cc2b99ee62c3c1054c953b56b396f5f7c36ffeb06a4c2eec957e70ec706",
+    "../afni-reml/calibrated/study.py": "a3f53f0ba8448013d71410bb340439bfa2b06cc4ba7824f46a3882b88e7025c8"
+  }
+}

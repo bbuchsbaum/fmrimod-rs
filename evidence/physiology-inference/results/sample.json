@@ -1,0 +1,1322 @@
+{
+  "study": "ds003592/",
+  "count": 301,
+  "skipped": [
+    {
+      "subject": "sub-248",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-263",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-249",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-71",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-296",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-287",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-255",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-280",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-257",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-239",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-259",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-292",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-247",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-243",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-29",
+      "missing": [
+        "image"
+      ]
+    },
+    {
+      "subject": "sub-254",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-281",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    },
+    {
+      "subject": "sub-298",
+      "missing": [
+        "phys1",
+        "meta1",
+        "phys2",
+        "meta2"
+      ]
+    }
+  ],
+  "chosen": [
+    {
+      "subject": "sub-220",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-220/ses-1/func/sub-220_ses-1_task-rest_physio.tsv.gz",
+          "size": 88089,
+          "sha256": "29c691953d2662471fbe01e7270ff6a2e73b5cd7215f795228ce3a10dfb7d9df"
+        },
+        "meta1": {
+          "name": "ds003592/sub-220/ses-1/func/sub-220_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-220/ses-2/func/sub-220_ses-2_task-rest_physio.tsv.gz",
+          "size": 86754,
+          "sha256": "4a0fc4c176af14f2dd649f034dff4a7ea5f5e8406ab45d03a48c49a2dff1d433"
+        },
+        "meta2": {
+          "name": "ds003592/sub-220/ses-2/func/sub-220_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-220/ses-2/func/sub-220_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 63975177
+        },
+        "bold": {
+          "name": "ds003592/sub-220/ses-2/func/sub-220_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-184",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-184/ses-1/func/sub-184_ses-1_task-rest_physio.tsv.gz",
+          "size": 78562,
+          "sha256": "41b13244c3c58901e102cd9c14a1170676d45711efc48315aa4a1c8458d7ba41"
+        },
+        "meta1": {
+          "name": "ds003592/sub-184/ses-1/func/sub-184_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-184/ses-2/func/sub-184_ses-2_task-rest_physio.tsv.gz",
+          "size": 78147,
+          "sha256": "414fd810e28ecf7629c64f554f1deaaedd34be40e1d4820e38e898ee2a912c9e"
+        },
+        "meta2": {
+          "name": "ds003592/sub-184/ses-2/func/sub-184_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-184/ses-2/func/sub-184_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 63499289
+        },
+        "bold": {
+          "name": "ds003592/sub-184/ses-2/func/sub-184_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-73",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-73/ses-1/func/sub-73_ses-1_task-rest_physio.tsv.gz",
+          "size": 98107,
+          "sha256": "7146408599caedbb0c89fd909dcdbfbca76f768b1bddb24b62f01375dcaefa80"
+        },
+        "meta1": {
+          "name": "ds003592/sub-73/ses-1/func/sub-73_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-73/ses-2/func/sub-73_ses-2_task-rest_physio.tsv.gz",
+          "size": 98555,
+          "sha256": "449015c68462715ecc46bafde41438f5ff8931eec234cc42ec919bd2791b23e2"
+        },
+        "meta2": {
+          "name": "ds003592/sub-73/ses-2/func/sub-73_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-73/ses-2/func/sub-73_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 63954099
+        },
+        "bold": {
+          "name": "ds003592/sub-73/ses-2/func/sub-73_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-197",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-197/ses-1/func/sub-197_ses-1_task-rest_physio.tsv.gz",
+          "size": 83728,
+          "sha256": "ee2e19993997beb2f34b07b98e6ad10a70eb5fe2a13d58ea94a481dda93e8ad1"
+        },
+        "meta1": {
+          "name": "ds003592/sub-197/ses-1/func/sub-197_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-197/ses-2/func/sub-197_ses-2_task-rest_physio.tsv.gz",
+          "size": 84750,
+          "sha256": "11ec05abca977f2b8e2ced370e2c3098e7be2711853effe2d1784e930b671404"
+        },
+        "meta2": {
+          "name": "ds003592/sub-197/ses-2/func/sub-197_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-197/ses-2/func/sub-197_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 65712910
+        },
+        "bold": {
+          "name": "ds003592/sub-197/ses-2/func/sub-197_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-199",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-199/ses-1/func/sub-199_ses-1_task-rest_physio.tsv.gz",
+          "size": 81027,
+          "sha256": "52cbecd1b19ed5864751bf13a876323dcf54a78dd8874792bd169bbb31cd1bd6"
+        },
+        "meta1": {
+          "name": "ds003592/sub-199/ses-1/func/sub-199_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-199/ses-2/func/sub-199_ses-2_task-rest_physio.tsv.gz",
+          "size": 82767,
+          "sha256": "41f424243897f40fea9f701b0ecd5da43d102800b7418593ecdf25799e86f2db"
+        },
+        "meta2": {
+          "name": "ds003592/sub-199/ses-2/func/sub-199_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-199/ses-2/func/sub-199_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 64889809
+        },
+        "bold": {
+          "name": "ds003592/sub-199/ses-2/func/sub-199_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-78",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-78/ses-1/func/sub-78_ses-1_task-rest_physio.tsv.gz",
+          "size": 88138,
+          "sha256": "a228f85b421bfa28bcab13940157e5ff1b95a8be399d9054a6e0a539f176644e"
+        },
+        "meta1": {
+          "name": "ds003592/sub-78/ses-1/func/sub-78_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-78/ses-2/func/sub-78_ses-2_task-rest_physio.tsv.gz",
+          "size": 85159,
+          "sha256": "1b541ee73360d2b88eb15aad68e4561f60ffcb24b9a9d87e4e2df6b2fb4db670"
+        },
+        "meta2": {
+          "name": "ds003592/sub-78/ses-2/func/sub-78_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-78/ses-2/func/sub-78_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 64155388
+        },
+        "bold": {
+          "name": "ds003592/sub-78/ses-2/func/sub-78_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-101",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-101/ses-1/func/sub-101_ses-1_task-rest_physio.tsv.gz",
+          "size": 93958,
+          "sha256": "08ae63945bd362f32f3e9ebe1d50ef46b6c08cf41e0632f1104a4b4ee5aa3f02"
+        },
+        "meta1": {
+          "name": "ds003592/sub-101/ses-1/func/sub-101_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-101/ses-2/func/sub-101_ses-2_task-rest_physio.tsv.gz",
+          "size": 94859,
+          "sha256": "30cddac7c9ab3bf039bcd090c257d05456db5882c95fb559e8cf7a6a8b277dae"
+        },
+        "meta2": {
+          "name": "ds003592/sub-101/ses-2/func/sub-101_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-101/ses-2/func/sub-101_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 64840318
+        },
+        "bold": {
+          "name": "ds003592/sub-101/ses-2/func/sub-101_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-24",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-24/ses-1/func/sub-24_ses-1_task-rest_physio.tsv.gz",
+          "size": 74317,
+          "sha256": "544d9dbbd96a2b9310fc4fbf9a5fc46032f150ebd273557fc58a9b3db19f59da"
+        },
+        "meta1": {
+          "name": "ds003592/sub-24/ses-1/func/sub-24_ses-1_task-rest_physio.json",
+          "size": 87,
+          "sha256": "687c06b172e56acf90781241c40848989d696bd55b5a226fdceee682dc5ce2ff"
+        },
+        "phys2": {
+          "name": "ds003592/sub-24/ses-2/func/sub-24_ses-2_task-rest_physio.tsv.gz",
+          "size": 64161,
+          "sha256": "3d1b928937da2cdcd7d606b0882cce25b000b137459616697bbe2b50b285ecd5"
+        },
+        "meta2": {
+          "name": "ds003592/sub-24/ses-2/func/sub-24_ses-2_task-rest_physio.json",
+          "size": 87,
+          "sha256": "687c06b172e56acf90781241c40848989d696bd55b5a226fdceee682dc5ce2ff"
+        },
+        "image": {
+          "name": "ds003592/sub-24/ses-2/func/sub-24_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 61700609
+        },
+        "bold": {
+          "name": "ds003592/sub-24/ses-2/func/sub-24_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-102",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-102/ses-1/func/sub-102_ses-1_task-rest_physio.tsv.gz",
+          "size": 93283,
+          "sha256": "600e0b89d7a490c89a87d5a6660a39eafcee03c4162087c18b89437264518da8"
+        },
+        "meta1": {
+          "name": "ds003592/sub-102/ses-1/func/sub-102_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-102/ses-2/func/sub-102_ses-2_task-rest_physio.tsv.gz",
+          "size": 91650,
+          "sha256": "295d0d825804fd0cbd56bc48bd657c00676acc76ac62c4e4e0767bc89768d52c"
+        },
+        "meta2": {
+          "name": "ds003592/sub-102/ses-2/func/sub-102_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-102/ses-2/func/sub-102_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 65819259
+        },
+        "bold": {
+          "name": "ds003592/sub-102/ses-2/func/sub-102_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-169",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-169/ses-1/func/sub-169_ses-1_task-rest_physio.tsv.gz",
+          "size": 95465,
+          "sha256": "f87479bfcec1299a6b223d6d90dfcf52de19683e0c4b6adba5316a706f410810"
+        },
+        "meta1": {
+          "name": "ds003592/sub-169/ses-1/func/sub-169_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-169/ses-2/func/sub-169_ses-2_task-rest_physio.tsv.gz",
+          "size": 93825,
+          "sha256": "d4df39857b10e340867f4f0e8d17494c6883b8238847009373a3c34768fff9e3"
+        },
+        "meta2": {
+          "name": "ds003592/sub-169/ses-2/func/sub-169_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-169/ses-2/func/sub-169_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 62351445
+        },
+        "bold": {
+          "name": "ds003592/sub-169/ses-2/func/sub-169_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-69",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-69/ses-1/func/sub-69_ses-1_task-rest_physio.tsv.gz",
+          "size": 94768,
+          "sha256": "9d2d313ff69e330879aa8a5fcf17e6bb8277714bc69183ac09149d15f25bdf47"
+        },
+        "meta1": {
+          "name": "ds003592/sub-69/ses-1/func/sub-69_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-69/ses-2/func/sub-69_ses-2_task-rest_physio.tsv.gz",
+          "size": 95440,
+          "sha256": "4590f86b1f5cd5812fd03ecb72f1a2ccf581c085b18e37aa1509cfe0fba7e692"
+        },
+        "meta2": {
+          "name": "ds003592/sub-69/ses-2/func/sub-69_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-69/ses-2/func/sub-69_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 66510476
+        },
+        "bold": {
+          "name": "ds003592/sub-69/ses-2/func/sub-69_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-103",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-103/ses-1/func/sub-103_ses-1_task-rest_physio.tsv.gz",
+          "size": 91964,
+          "sha256": "9eddf863f1627b4d79043bff66cd511bbdaf44925babdc208b307a077f90c2b5"
+        },
+        "meta1": {
+          "name": "ds003592/sub-103/ses-1/func/sub-103_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-103/ses-2/func/sub-103_ses-2_task-rest_physio.tsv.gz",
+          "size": 89557,
+          "sha256": "62fc6e62f0fadf1112eb6cfd20109b83fc1b177b71cb94f2b51fcdd0c2276a48"
+        },
+        "meta2": {
+          "name": "ds003592/sub-103/ses-2/func/sub-103_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-103/ses-2/func/sub-103_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 65626953
+        },
+        "bold": {
+          "name": "ds003592/sub-103/ses-2/func/sub-103_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-211",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-211/ses-1/func/sub-211_ses-1_task-rest_physio.tsv.gz",
+          "size": 93640,
+          "sha256": "bebb5fdf956a0dcc4d703eb53b9b03f923da5829f193722d3c3fe069a34cf205"
+        },
+        "meta1": {
+          "name": "ds003592/sub-211/ses-1/func/sub-211_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-211/ses-2/func/sub-211_ses-2_task-rest_physio.tsv.gz",
+          "size": 91112,
+          "sha256": "77cdade23ed13b7c0f2e131c6c0c0d6ffa720bb8a7bde1a12f996e39dc20d78a"
+        },
+        "meta2": {
+          "name": "ds003592/sub-211/ses-2/func/sub-211_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-211/ses-2/func/sub-211_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 67030737
+        },
+        "bold": {
+          "name": "ds003592/sub-211/ses-2/func/sub-211_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-157",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-157/ses-1/func/sub-157_ses-1_task-rest_physio.tsv.gz",
+          "size": 88485,
+          "sha256": "ab3d182f6e075be49492cc2fdc62d190bf2413b17343ea242e91788c272af446"
+        },
+        "meta1": {
+          "name": "ds003592/sub-157/ses-1/func/sub-157_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-157/ses-2/func/sub-157_ses-2_task-rest_physio.tsv.gz",
+          "size": 89013,
+          "sha256": "ab25832d7c6a3f4f7e5317fdbd2e94571f3c16d9ffaff99fa97953a32d326a15"
+        },
+        "meta2": {
+          "name": "ds003592/sub-157/ses-2/func/sub-157_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-157/ses-2/func/sub-157_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 63810610
+        },
+        "bold": {
+          "name": "ds003592/sub-157/ses-2/func/sub-157_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-77",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-77/ses-1/func/sub-77_ses-1_task-rest_physio.tsv.gz",
+          "size": 96938,
+          "sha256": "865319edeed940ec1e609088442d80fc4f841ae787abf2941ecf99ea50c43702"
+        },
+        "meta1": {
+          "name": "ds003592/sub-77/ses-1/func/sub-77_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-77/ses-2/func/sub-77_ses-2_task-rest_physio.tsv.gz",
+          "size": 94618,
+          "sha256": "b5aff47e649395bed34526c64ecfd81f2d5cccc68e0fc35f766a80b197f09706"
+        },
+        "meta2": {
+          "name": "ds003592/sub-77/ses-2/func/sub-77_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-77/ses-2/func/sub-77_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 63995407
+        },
+        "bold": {
+          "name": "ds003592/sub-77/ses-2/func/sub-77_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-153",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-153/ses-1/func/sub-153_ses-1_task-rest_physio.tsv.gz",
+          "size": 96049,
+          "sha256": "025757c134712a6cef5df2927ba2fb9a5f8338bacb0981b9180ae7c6affeaea3"
+        },
+        "meta1": {
+          "name": "ds003592/sub-153/ses-1/func/sub-153_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-153/ses-2/func/sub-153_ses-2_task-rest_physio.tsv.gz",
+          "size": 96088,
+          "sha256": "c49dbdc41feba55a25e229a7be199813aecabcc28116f9d1cc84e9ab3370abd7"
+        },
+        "meta2": {
+          "name": "ds003592/sub-153/ses-2/func/sub-153_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-153/ses-2/func/sub-153_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 66099760
+        },
+        "bold": {
+          "name": "ds003592/sub-153/ses-2/func/sub-153_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-232",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-232/ses-1/func/sub-232_ses-1_task-rest_physio.tsv.gz",
+          "size": 90192,
+          "sha256": "83bdb242b1820ae4f5dba798411cc46a637b21348fa20433578234c4db090675"
+        },
+        "meta1": {
+          "name": "ds003592/sub-232/ses-1/func/sub-232_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-232/ses-2/func/sub-232_ses-2_task-rest_physio.tsv.gz",
+          "size": 90530,
+          "sha256": "9cd8fbd7862977b5af011acd73003dc0e0758a4f166b1915aeb41cb1279b9460"
+        },
+        "meta2": {
+          "name": "ds003592/sub-232/ses-2/func/sub-232_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-232/ses-2/func/sub-232_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 65557438
+        },
+        "bold": {
+          "name": "ds003592/sub-232/ses-2/func/sub-232_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-53",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-53/ses-1/func/sub-53_ses-1_task-rest_physio.tsv.gz",
+          "size": 81603,
+          "sha256": "315862e507e91d11a513753f7a4cf6791afe7bf82b2f2adca91ed728ede1fa17"
+        },
+        "meta1": {
+          "name": "ds003592/sub-53/ses-1/func/sub-53_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-53/ses-2/func/sub-53_ses-2_task-rest_physio.tsv.gz",
+          "size": 83009,
+          "sha256": "ac55fcd3622e4e79a2ac7459c3a99c1441f5de2f58d77f2ffb7520729e93cd84"
+        },
+        "meta2": {
+          "name": "ds003592/sub-53/ses-2/func/sub-53_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-53/ses-2/func/sub-53_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 62203515
+        },
+        "bold": {
+          "name": "ds003592/sub-53/ses-2/func/sub-53_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-56",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-56/ses-1/func/sub-56_ses-1_task-rest_physio.tsv.gz",
+          "size": 78949,
+          "sha256": "f36246c03a049bbc720189d586c77f479e16b240c54b9188caf21a413c8a309b"
+        },
+        "meta1": {
+          "name": "ds003592/sub-56/ses-1/func/sub-56_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-56/ses-2/func/sub-56_ses-2_task-rest_physio.tsv.gz",
+          "size": 78201,
+          "sha256": "8af62759ba182944836daa977cc44467e424d8889621cb4b7a9657355fe84c99"
+        },
+        "meta2": {
+          "name": "ds003592/sub-56/ses-2/func/sub-56_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-56/ses-2/func/sub-56_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 61032791
+        },
+        "bold": {
+          "name": "ds003592/sub-56/ses-2/func/sub-56_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-74",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-74/ses-1/func/sub-74_ses-1_task-rest_physio.tsv.gz",
+          "size": 81194,
+          "sha256": "07705083192115ee43b3625c3b20bb6e8695ca2678a4dc6b0a4c0920c552082f"
+        },
+        "meta1": {
+          "name": "ds003592/sub-74/ses-1/func/sub-74_ses-1_task-rest_physio.json",
+          "size": 87,
+          "sha256": "687c06b172e56acf90781241c40848989d696bd55b5a226fdceee682dc5ce2ff"
+        },
+        "phys2": {
+          "name": "ds003592/sub-74/ses-2/func/sub-74_ses-2_task-rest_physio.tsv.gz",
+          "size": 113968,
+          "sha256": "dd3e1dbf395f06e976633331f1464290038c5c5c9344acad51e530d88e5eea89"
+        },
+        "meta2": {
+          "name": "ds003592/sub-74/ses-2/func/sub-74_ses-2_task-rest_physio.json",
+          "size": 87,
+          "sha256": "687c06b172e56acf90781241c40848989d696bd55b5a226fdceee682dc5ce2ff"
+        },
+        "image": {
+          "name": "ds003592/sub-74/ses-2/func/sub-74_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 58693390
+        },
+        "bold": {
+          "name": "ds003592/sub-74/ses-2/func/sub-74_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-64",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-64/ses-1/func/sub-64_ses-1_task-rest_physio.tsv.gz",
+          "size": 89529,
+          "sha256": "d77385a4e0f8bd56cd2a0eeccccb0e1f29cf93c640a7639bc5acd1aedac4a555"
+        },
+        "meta1": {
+          "name": "ds003592/sub-64/ses-1/func/sub-64_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-64/ses-2/func/sub-64_ses-2_task-rest_physio.tsv.gz",
+          "size": 92660,
+          "sha256": "fc5896f5d2c83be86c372c4fc7ed5d9c2090d29fea8cac1475393bf8d7e0dde2"
+        },
+        "meta2": {
+          "name": "ds003592/sub-64/ses-2/func/sub-64_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-64/ses-2/func/sub-64_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 64175538
+        },
+        "bold": {
+          "name": "ds003592/sub-64/ses-2/func/sub-64_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-187",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-187/ses-1/func/sub-187_ses-1_task-rest_physio.tsv.gz",
+          "size": 92901,
+          "sha256": "38f9a9e77910f526b4ea33d16ff872a81f0f554d1191837809d5a3bd1267d395"
+        },
+        "meta1": {
+          "name": "ds003592/sub-187/ses-1/func/sub-187_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-187/ses-2/func/sub-187_ses-2_task-rest_physio.tsv.gz",
+          "size": 93044,
+          "sha256": "0f7101f1448abe8cff165de29561a6b7640dd59366cf02771a0682f803b92b86"
+        },
+        "meta2": {
+          "name": "ds003592/sub-187/ses-2/func/sub-187_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-187/ses-2/func/sub-187_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 60869508
+        },
+        "bold": {
+          "name": "ds003592/sub-187/ses-2/func/sub-187_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-122",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-122/ses-1/func/sub-122_ses-1_task-rest_physio.tsv.gz",
+          "size": 85466,
+          "sha256": "776560ae5065b27d9e23510f26ab406b29f60c892ac47d1fe4ec69c853f4c3a2"
+        },
+        "meta1": {
+          "name": "ds003592/sub-122/ses-1/func/sub-122_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-122/ses-2/func/sub-122_ses-2_task-rest_physio.tsv.gz",
+          "size": 88091,
+          "sha256": "9c1e60842abe4eb1d12e3560b3857c3224cf4bd18c2565a3b44d38ef840987da"
+        },
+        "meta2": {
+          "name": "ds003592/sub-122/ses-2/func/sub-122_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-122/ses-2/func/sub-122_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 64108612
+        },
+        "bold": {
+          "name": "ds003592/sub-122/ses-2/func/sub-122_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-49",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-49/ses-1/func/sub-49_ses-1_task-rest_physio.tsv.gz",
+          "size": 89438,
+          "sha256": "c7794099c16b91e55f4fb597df7071c1b2b89a5a0a354fdc5ecde875bb57ac40"
+        },
+        "meta1": {
+          "name": "ds003592/sub-49/ses-1/func/sub-49_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-49/ses-2/func/sub-49_ses-2_task-rest_physio.tsv.gz",
+          "size": 89311,
+          "sha256": "e98e545e78f8d7785e208bbfa4d0808309b5c63e5e5504b663edaaa227ebc0d4"
+        },
+        "meta2": {
+          "name": "ds003592/sub-49/ses-2/func/sub-49_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-49/ses-2/func/sub-49_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 66289092
+        },
+        "bold": {
+          "name": "ds003592/sub-49/ses-2/func/sub-49_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-193",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-193/ses-1/func/sub-193_ses-1_task-rest_physio.tsv.gz",
+          "size": 94008,
+          "sha256": "b08744ac72b42183fefd7cf34408c145b6c7d7453d6b7cc051822adef0adc795"
+        },
+        "meta1": {
+          "name": "ds003592/sub-193/ses-1/func/sub-193_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-193/ses-2/func/sub-193_ses-2_task-rest_physio.tsv.gz",
+          "size": 93314,
+          "sha256": "d8d32d1e9a32eaf7ddba1330663cfdc676653beb93006b4c94df7d514f145c4c"
+        },
+        "meta2": {
+          "name": "ds003592/sub-193/ses-2/func/sub-193_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-193/ses-2/func/sub-193_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 66769784
+        },
+        "bold": {
+          "name": "ds003592/sub-193/ses-2/func/sub-193_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-04",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-04/ses-1/func/sub-04_ses-1_task-rest_physio.tsv.gz",
+          "size": 99090,
+          "sha256": "bcfade4ba90c8dda2cd74469429e248c3cb2101984058b0f111e03e2ba6918be"
+        },
+        "meta1": {
+          "name": "ds003592/sub-04/ses-1/func/sub-04_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-04/ses-2/func/sub-04_ses-2_task-rest_physio.tsv.gz",
+          "size": 97955,
+          "sha256": "9c2fbda73bdbc921693f8629d5d25cab8d35657017d117363c94b8203a369c4f"
+        },
+        "meta2": {
+          "name": "ds003592/sub-04/ses-2/func/sub-04_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-04/ses-2/func/sub-04_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 66781023
+        },
+        "bold": {
+          "name": "ds003592/sub-04/ses-2/func/sub-04_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-54",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-54/ses-1/func/sub-54_ses-1_task-rest_physio.tsv.gz",
+          "size": 92333,
+          "sha256": "f7ef217f3526597ffe76116e60664f93fb396226c26395c9882ac86b8570bab2"
+        },
+        "meta1": {
+          "name": "ds003592/sub-54/ses-1/func/sub-54_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-54/ses-2/func/sub-54_ses-2_task-rest_physio.tsv.gz",
+          "size": 92329,
+          "sha256": "711ed943f2941da79d57878d421319ef1039be51c45977d6e610bb67d5bb757d"
+        },
+        "meta2": {
+          "name": "ds003592/sub-54/ses-2/func/sub-54_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-54/ses-2/func/sub-54_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 62045624
+        },
+        "bold": {
+          "name": "ds003592/sub-54/ses-2/func/sub-54_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-216",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-216/ses-1/func/sub-216_ses-1_task-rest_physio.tsv.gz",
+          "size": 92736,
+          "sha256": "4b9dc5c0934ba5c798a99a9f5a59333eabefb946d7a3da9d3b5edfc8bc6738f1"
+        },
+        "meta1": {
+          "name": "ds003592/sub-216/ses-1/func/sub-216_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-216/ses-2/func/sub-216_ses-2_task-rest_physio.tsv.gz",
+          "size": 94218,
+          "sha256": "298b05cb9f0fecbc6351470464d7c98c57b6b972ef15efdacddad1833cb69c22"
+        },
+        "meta2": {
+          "name": "ds003592/sub-216/ses-2/func/sub-216_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-216/ses-2/func/sub-216_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 66125791
+        },
+        "bold": {
+          "name": "ds003592/sub-216/ses-2/func/sub-216_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-120",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-120/ses-1/func/sub-120_ses-1_task-rest_physio.tsv.gz",
+          "size": 81304,
+          "sha256": "02c19f129a3d369559330e424d103cace95379a7f5bef407538629d41dd15c43"
+        },
+        "meta1": {
+          "name": "ds003592/sub-120/ses-1/func/sub-120_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-120/ses-2/func/sub-120_ses-2_task-rest_physio.tsv.gz",
+          "size": 77940,
+          "sha256": "44ba9505209019dfd4c0200c02da2b32aa15199066de924ae167dd083979228c"
+        },
+        "meta2": {
+          "name": "ds003592/sub-120/ses-2/func/sub-120_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-120/ses-2/func/sub-120_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 64293959
+        },
+        "bold": {
+          "name": "ds003592/sub-120/ses-2/func/sub-120_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-174",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-174/ses-1/func/sub-174_ses-1_task-rest_physio.tsv.gz",
+          "size": 98933,
+          "sha256": "344e657a73314ab11fd916cb5998dfff070fa104b694e2fb39a05761506f737e"
+        },
+        "meta1": {
+          "name": "ds003592/sub-174/ses-1/func/sub-174_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-174/ses-2/func/sub-174_ses-2_task-rest_physio.tsv.gz",
+          "size": 98437,
+          "sha256": "aa066e0d45d866ccccfa5565a9fe410d295d32ef3627dcb9fbf767f808cfaa29"
+        },
+        "meta2": {
+          "name": "ds003592/sub-174/ses-2/func/sub-174_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-174/ses-2/func/sub-174_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 65745420
+        },
+        "bold": {
+          "name": "ds003592/sub-174/ses-2/func/sub-174_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-118",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-118/ses-1/func/sub-118_ses-1_task-rest_physio.tsv.gz",
+          "size": 82397,
+          "sha256": "2b209d8997b19a38bc10e66add7483d80a9e1ec810743425ecd8effa07b5f2a6"
+        },
+        "meta1": {
+          "name": "ds003592/sub-118/ses-1/func/sub-118_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-118/ses-2/func/sub-118_ses-2_task-rest_physio.tsv.gz",
+          "size": 57503,
+          "sha256": "da39e1df83fe897ed41b660b1b4f8e8dbaaceb01ab659256fe105f2513dd8e2e"
+        },
+        "meta2": {
+          "name": "ds003592/sub-118/ses-2/func/sub-118_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-118/ses-2/func/sub-118_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 65590911
+        },
+        "bold": {
+          "name": "ds003592/sub-118/ses-2/func/sub-118_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    },
+    {
+      "subject": "sub-62",
+      "missing": [],
+      "files": {
+        "phys1": {
+          "name": "ds003592/sub-62/ses-1/func/sub-62_ses-1_task-rest_physio.tsv.gz",
+          "size": 91736,
+          "sha256": "3e4ad6e926f7d229e65433c532a1aab9367becf60a755553bc735466348ac062"
+        },
+        "meta1": {
+          "name": "ds003592/sub-62/ses-1/func/sub-62_ses-1_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "phys2": {
+          "name": "ds003592/sub-62/ses-2/func/sub-62_ses-2_task-rest_physio.tsv.gz",
+          "size": 91544,
+          "sha256": "08e717aa771406716f9afd45245dd94824484e26dfae5bf8ea21e123df7e9d96"
+        },
+        "meta2": {
+          "name": "ds003592/sub-62/ses-2/func/sub-62_ses-2_task-rest_physio.json",
+          "size": 88,
+          "sha256": "aa99182d936a5c55b511bfe842be9df89132aceb3356bc43c7d1c97e82b6e431"
+        },
+        "image": {
+          "name": "ds003592/sub-62/ses-2/func/sub-62_ses-2_task-rest_echo-2_bold.nii.gz",
+          "size": 68222336
+        },
+        "bold": {
+          "name": "ds003592/sub-62/ses-2/func/sub-62_ses-2_task-rest_echo-2_bold.json",
+          "size": 624,
+          "sha256": "87d4227078ac8bf0776373bd6dbcf668af657a943400d643631962d7728685e3"
+        }
+      }
+    }
+  ],
+  "script": "140c7a231e03f4c9004356ab8b07b94756bea373a96ebe1f4f0a60c5c18af2c4",
+  "tr": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+  ]
+}

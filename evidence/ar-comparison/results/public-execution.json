@@ -1,0 +1,5942 @@
+[
+  {
+    "AFNI_s": 41.26439520902932,
+    "AR-full": {
+      "df": 180.9999999989397,
+      "selected": 17723
+    },
+    "FAST-full": {
+      "df": 180.99999999755963,
+      "selected": 17723
+    },
+    "FILM_s": 38.98422491597012,
+    "SPM-AR_s": 10.6009794161655,
+    "SPM-FAST_s": 15.201639750041068,
+    "afni_design_error": 2.703608297238702e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "8a8ab7e5e595e0970fff67aaa342e25978b2a905bc8b1fd5fff0b49230e77c76",
+    "index": 0,
+    "interval_hash": "a54bb35e3fbad3ab82b8d301cde687393a14ae1a64b8f66deb2231bc29a91486",
+    "loss_hash": "54ea66c768e46c808bfa6c081d6353688665bc07d53d0c7fad43f53b06d530a9",
+    "pair_id": "ds003673-sub-pa1700",
+    "period": 28.0,
+    "prediction_hash": "f9ef77a838d50a34829c9345b0ead633547fcb36a9dfd9adec3092c4ed1b7749",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.701104,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.443682167
+          },
+          "REML": {
+            "diagnostic": 19562,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.144716833
+          },
+          "REML-wide": {
+            "diagnostic": 32993,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.081631417
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.307402958
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.355655416
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.724128667
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.767440083
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.551741375
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.177384875
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.704089125
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 25.056399167049676,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 36330,
+    "targets": 512,
+    "tr": 1,
+    "train": "0ad4cfcf0af632d9ecbeb8fd314b767f0385e998091e4f35d1edd8670bf6dc14",
+    "x": "03dfbb33b2bf920d89eb34dcb521022e05f6a4d7d83b3066a0dde4568b0ad69c",
+    "x2": "e8dad08e4b44a27e8aa14652767375cc317fe7dc9579d5900354bb374fc2080f"
+  },
+  {
+    "AFNI_s": 49.71043304121122,
+    "AR-full": {
+      "df": 180.99999999981864,
+      "selected": 11071
+    },
+    "FAST-full": {
+      "df": 180.99999999792905,
+      "selected": 11071
+    },
+    "FILM_s": 51.71537850005552,
+    "SPM-AR_s": 13.957854584092274,
+    "SPM-FAST_s": 21.41803670907393,
+    "afni_design_error": 2.8838288068655515e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "e4e1a8ca5555193103c0fa790987dca6aa3ce8994995bb4a732d2b7b8964b4e5",
+    "index": 1,
+    "interval_hash": "d030a2dce34154e3d572d58003243762ccb5bad7ce1058020e73f80d6bce5442",
+    "loss_hash": "6948810d4779f4256d51246747f9020138488bc8ee630dc347c1fea933b9bd59",
+    "pair_id": "ds003673-sub-pa1766",
+    "period": 28.0,
+    "prediction_hash": "42e643b98508af421d782282ce73b7efd33df54f68c5276e1039ba19c48d56cd",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.076045791,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.288632
+          },
+          "REML": {
+            "diagnostic": 19296,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.044240625
+          },
+          "REML-wide": {
+            "diagnostic": 33588,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.044259125
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.730660583
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.655138625
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.51468975
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.539181208
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.663724667
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.933420458
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.528560375
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 29.64607625012286,
+    "shift": 1.0,
+    "study": "ds003673",
+    "support": 49113,
+    "targets": 512,
+    "tr": 1,
+    "train": "ae189238bf676793c0525c89a6567a93ffaf56b7ac681d0b9e7a683ff0721816",
+    "x": "51eb8cd3f1c261f6528b48f27366bb4fb049b309171a0fb9b0f75514a24ab5b0",
+    "x2": "2b14a0c112004139f953152f61d8e32b8607db88944b0ec4b148f7869ee758bc"
+  },
+  {
+    "AFNI_s": 51.4487452080939,
+    "AR-full": {
+      "df": 180.99999999943952,
+      "selected": 12153
+    },
+    "FAST-full": {
+      "df": 180.999999998089,
+      "selected": 12153
+    },
+    "FILM_s": 55.96116341720335,
+    "SPM-AR_s": 13.960326874861494,
+    "SPM-FAST_s": 19.303889457834885,
+    "afni_design_error": 2.6887661919161587e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "c93779b2ee3a7ae9ed8770a1aa5524853dc1d93c85778ac6036dba77c4495293",
+    "index": 2,
+    "interval_hash": "de01ef21b4bc68687ef8fd86255b1de0e8ffffa2d01f791b9dac963abc1c7edb",
+    "loss_hash": "c7757c07b65fc361c4bb99e7295afcba68a6dd4f50d54419aa3c39643ee667f3",
+    "pair_id": "ds003673-sub-pa2220",
+    "period": 28.0,
+    "prediction_hash": "b544f840aaaedfe0304e40a097bc3634fa064d4b3e469df2af22c5e4727bee80",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.843801958,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.498225459
+          },
+          "REML": {
+            "diagnostic": 19768,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.076886917
+          },
+          "REML-wide": {
+            "diagnostic": 33871,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.039467292
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.82181525
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.974326959
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.786961625
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.560581125
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.690164083
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.091157584
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.629589542
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.6288240829017,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 40231,
+    "targets": 512,
+    "tr": 1,
+    "train": "6617b78f9c2c7f6ab96a896db6d91bdafe3ad0f7a70be3081b2f2f8e6f81391f",
+    "x": "f74dd4afe14d71a3c25b92511e6873762957adbc9fa6a04e91bf5559b4b90f4e",
+    "x2": "ac5160396e938a4288c151d7456a08932b342349267be738c6e9d7f7c22b11ee"
+  },
+  {
+    "AFNI_s": 50.96343137486838,
+    "AR-full": {
+      "df": 180.99999999989603,
+      "selected": 6962
+    },
+    "FAST-full": {
+      "df": 180.99999999541845,
+      "selected": 6962
+    },
+    "FILM_s": 46.669014791958034,
+    "SPM-AR_s": 14.221968249883503,
+    "SPM-FAST_s": 19.965186417102814,
+    "afni_design_error": 1.7614786518294068e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "8129330164bc2ad2e09838708fcf192789a0081da803add34f68e4bebc13a485",
+    "index": 3,
+    "interval_hash": "be4427c7c58be9979501db67f88f67e0680e523c4bca8bfbac19f26d83aed051",
+    "loss_hash": "5aefd6a36e82f3dc2ae62429d827ce0921756dd785037de7b0fd828d9b34025a",
+    "pair_id": "ds003673-sub-pa1560",
+    "period": 28.0,
+    "prediction_hash": "f89662406f6c92498b1fc5cfbd9d9bc7f01d088d4f274e8ec71cbad54a2c158b",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.715321458,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.398959125
+          },
+          "REML": {
+            "diagnostic": 19389,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.029059416
+          },
+          "REML-wide": {
+            "diagnostic": 34502,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.048663833
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.017418416
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.148103042
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.779387042
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.505787291
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.742048833
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.23024375
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.822445916
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.318460915936157,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 38480,
+    "targets": 512,
+    "tr": 1,
+    "train": "2c548c4895953b1b22bc56198fa102dad1d1b683ae828efbb00c5b2bdba62f00",
+    "x": "5d33bdd5300b094bf3b02b445dc692cdba281fcf610972f5b960327a128a010b",
+    "x2": "3f430efc264a66c8590f6c5cadb5f81b2cee72581ac43977c65aae3e6e571f42"
+  },
+  {
+    "AFNI_s": 52.45474145794287,
+    "AR-full": {
+      "df": 180.99999999997954,
+      "selected": 7124
+    },
+    "FAST-full": {
+      "df": 180.9999999971599,
+      "selected": 7124
+    },
+    "FILM_s": 57.32961850007996,
+    "SPM-AR_s": 14.419159542070702,
+    "SPM-FAST_s": 24.002276667160913,
+    "afni_design_error": 1.3903472551035634e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "0893f1a4f293def4b2c3d78e0ee8742dc502b528879f41247cd8b7a7e960dcea",
+    "index": 4,
+    "interval_hash": "e53074ce5ad67c7fdba484bc6ce76685b10766a2faca228d82455fbbad3b2aa1",
+    "loss_hash": "7b9d877932d607ae44e989de322d460105198df3d78e6c262596ff6a3a7968be",
+    "pair_id": "ds003673-sub-pa1416",
+    "period": 28.0,
+    "prediction_hash": "c6ae40ff218156919353eb214ccb5e8eb87a92153f45c429e43e1765362da7aa",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.24503875,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 2,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.290870791
+          },
+          "REML": {
+            "diagnostic": 19668,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.030980166
+          },
+          "REML-wide": {
+            "diagnostic": 34792,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.043991041
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 9.777720583
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.213832791
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.547739208
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.716113375
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.952207458
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.350551459
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.73556025
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 31.322357167024165,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 43245,
+    "targets": 512,
+    "tr": 1,
+    "train": "b664714ff3cd6a26def448ae3e42a5b848531623d4002602aa8424d184cfb8ff",
+    "x": "5c633d115f5d00c6820ac53b1f8e3747046b12e71e23af11984d2d796857d5d8",
+    "x2": "55481e3ea7a3c44842aeb268964505cf9ee1779d7bcad9e0d7e3634587b51937"
+  },
+  {
+    "AFNI_s": 46.62245183298364,
+    "AR-full": {
+      "df": 180.99999999996768,
+      "selected": 13694
+    },
+    "FAST-full": {
+      "df": 180.99999999841944,
+      "selected": 13694
+    },
+    "FILM_s": 42.81987916701473,
+    "SPM-AR_s": 14.18090849998407,
+    "SPM-FAST_s": 21.971904708072543,
+    "afni_design_error": 2.3030549245461884e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "41825b6c8285dc65eb31b329325dc04b054d018af36015fc73b94c5d41e50c43",
+    "index": 5,
+    "interval_hash": "de54bc2dca303a4f2160df7b0a44bd56b0b0290980b8a57eaa03c16c25160bee",
+    "loss_hash": "9af2f7f412ef507f9d7787dd87946a823090315ef04f69fb7748ee000dd771bf",
+    "pair_id": "ds003673-sub-pa1811",
+    "period": 28.0,
+    "prediction_hash": "d3b4ee95c194164ffc25d51c78df1ab84f136b3e14cb556aa28c4eb5385b9278",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.830361084,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.152249416
+          },
+          "REML": {
+            "diagnostic": 19603,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.0292355
+          },
+          "REML-wide": {
+            "diagnostic": 33178,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.055972167
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.059765958
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.7461645
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.434139709
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.31511925
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.80781425
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.110461916
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.364179833
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 25.32280750013888,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 37684,
+    "targets": 512,
+    "tr": 1,
+    "train": "87db1540e077e36b5df85057b4c8a3008992d072b4a32b315c703be071783480",
+    "x": "d7cf1af069e6ae4088b607b28f2f57ee4dd36d54a6f16343068d20b32bf1414d",
+    "x2": "35bd2952d2a573859e88d06474b26c0fbb7944ec262a3fb757356b2b6978e313"
+  },
+  {
+    "AFNI_s": 47.60118312505074,
+    "AR-full": {
+      "df": 180.9999999997243,
+      "selected": 7243
+    },
+    "FAST-full": {
+      "df": 180.99999999691053,
+      "selected": 7243
+    },
+    "FILM_s": 45.01483041723259,
+    "SPM-AR_s": 11.820253416895866,
+    "SPM-FAST_s": 17.46179808396846,
+    "afni_design_error": 2.2317933012772073e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "cb62c44d2cc60b524a524303bd759ca72ac22ec2c31ada791a866da164bd5f83",
+    "index": 6,
+    "interval_hash": "90fae0c5d59e815fdeabe8a99a0ee14c106d65ce20229eb653ff71e4d105bb6d",
+    "loss_hash": "a85131a479b3aa5b2d908116fc10c067c3042d0008ed804b87cb9c494575d037",
+    "pair_id": "ds003673-sub-pa2226",
+    "period": 28.0,
+    "prediction_hash": "92952a6d71f10b2c1ddf8e350d3d27c13ddc22c72fe1b5599a34e0109f8c1483",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.636188458,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.24433025
+          },
+          "REML": {
+            "diagnostic": 19476,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.034320875
+          },
+          "REML-wide": {
+            "diagnostic": 35057,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.036138083
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.559773083
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.298193083
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.500387084
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.41216775
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.401289333
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.289080958
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.426118916
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 22.310073167085648,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 38086,
+    "targets": 512,
+    "tr": 1,
+    "train": "839d55edda3fb199faf36a5961c65f4db382fd72e534f808be957ef5c5971c95",
+    "x": "7d263986afbe967eb729e9a2a92b7fbfb4aad743998bec01e4a4682427218d5f",
+    "x2": "0e37e38807508d5d77e0914099c29219d6f98a8a8e624db010292d442403bffa"
+  },
+  {
+    "AFNI_s": 40.8193896249868,
+    "AR-full": {
+      "df": 180.99999999878005,
+      "selected": 18484
+    },
+    "FAST-full": {
+      "df": 180.99999999790296,
+      "selected": 18484
+    },
+    "FILM_s": 41.157982958015054,
+    "SPM-AR_s": 11.240735958097503,
+    "SPM-FAST_s": 17.359302583849058,
+    "afni_design_error": 3.004451434307498e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "9582985ff3237157dabd2358b5989e1bbb8b36703f640d3fc59524a1f383afe1",
+    "index": 7,
+    "interval_hash": "d300b430780f3cb5b1980d6c36475b7eac56dec93b9d25d70e48577c60081946",
+    "loss_hash": "1270c2eeb8d007fd1c53fedcb82b747a77026db357886c2b2bef8181184ebdfc",
+    "pair_id": "ds003673-sub-pa2216",
+    "period": 28.0,
+    "prediction_hash": "59499c1eb02ca1a395320af596a14ee11c01f384d6f53e6d309e7462c1df8fb9",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.949221792,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 7,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.257237791
+          },
+          "REML": {
+            "diagnostic": 19780,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.053352333
+          },
+          "REML-wide": {
+            "diagnostic": 34215,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.065364875
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.7720455
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.786718416
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.675164541
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.837710167
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.367158625
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.601555083
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.766144625
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.66875383281149,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 39207,
+    "targets": 512,
+    "tr": 1,
+    "train": "031ccf41e1d16bf4ecc39e81da9698fe1c7e504ce8237edf5bf4239d1ff0c103",
+    "x": "af26a21a0a479966cd9d9a3bc066ef41331c133e13c3017cd4ce12efc25de637",
+    "x2": "766f891b0cb122d807d4223b1e433ceb95d86200b26e80259ce10c1c620908ab"
+  },
+  {
+    "AFNI_s": 51.38664925005287,
+    "AR-full": {
+      "df": 180.9999999995838,
+      "selected": 9745
+    },
+    "FAST-full": {
+      "df": 180.99999999934101,
+      "selected": 9745
+    },
+    "FILM_s": 53.42486779205501,
+    "SPM-AR_s": 12.57100462494418,
+    "SPM-FAST_s": 19.932903582928702,
+    "afni_design_error": 4.662362265150932e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "fa75acbc7855010b9c4e9eb30304b7782b125f7e257c78ed5efe8c26f9338121",
+    "index": 8,
+    "interval_hash": "6169799120087074e3897c6c4d9839e3b8e2671689122b4bf30c723320f78498",
+    "loss_hash": "b28f07adfe0ee6a86c01e7b3f6c6d464d62ab24bf3097fb33c99882c64c6cd71",
+    "pair_id": "ds003673-sub-pa1582",
+    "period": 28.0,
+    "prediction_hash": "1e0495af5938e7cea6d8c23c16fa81265934887e3b099a162e0c11159a9ec986",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.519549875,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.232486041
+          },
+          "REML": {
+            "diagnostic": 19779,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.050573042
+          },
+          "REML-wide": {
+            "diagnostic": 35399,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.039287458
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.76863675
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.099830125
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.341879458
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.4555915
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.682275417
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.391719375
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.429180792
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 24.02205116697587,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 37327,
+    "targets": 512,
+    "tr": 1,
+    "train": "b3f9869a6b05f9b50b84cbb732ce41f0aa7a5734edec74a131e87542cd83e114",
+    "x": "7f753e93a71867c032ee5c29436397df89f7f9935f71c52054a55106d7fc249a",
+    "x2": "1c54bbd966d571191d6e20c5080dce000cd833a3fad034d19e45f20027b3bc9f"
+  },
+  {
+    "AFNI_s": 50.25749058299698,
+    "AR-full": {
+      "df": 180.999999998996,
+      "selected": 11663
+    },
+    "FAST-full": {
+      "df": 180.9999999969356,
+      "selected": 11663
+    },
+    "FILM_s": 46.57022720808163,
+    "SPM-AR_s": 13.24094425002113,
+    "SPM-FAST_s": 19.420635625021532,
+    "afni_design_error": 1.270310012735365e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "45e5f327ca66ba5579cc7bb64f2d51860f65f2bcf3014cdfcf5f843a537f0c23",
+    "index": 9,
+    "interval_hash": "88c8dbcb04551b3896f7b168f6732ddab1d786cfff7b48d0fe89bf09782309b2",
+    "loss_hash": "8e396e878be3cb85e3f9447fe1a4efc4feb75cb4d676e3c72540ac6f5849a694",
+    "pair_id": "ds003673-sub-pa2213",
+    "period": 28.0,
+    "prediction_hash": "27f8ac4b2728e7239ccf73ef075f11c61b8209150246a00101fff218351792ec",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.025088625,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.188322667
+          },
+          "REML": {
+            "diagnostic": 19559,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.020485833
+          },
+          "REML-wide": {
+            "diagnostic": 34199,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.071221916
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.731148458
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.937996416
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.646018291
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.671301958
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.692070583
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.821509958
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.888649417
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 30.593305042013526,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 43145,
+    "targets": 512,
+    "tr": 1,
+    "train": "828e1c52061dff434281590405ba69d84ffcc46eacdfb05345c37ac098f2179f",
+    "x": "2fa18ea91ad10dda8342847f94cb9ee6d247cea94b69ab56e22447937fad42ba",
+    "x2": "59a256f04dadd42929572b1ea63736bbc6535784aafb9c1ec0d475ceb708fd28"
+  },
+  {
+    "AFNI_s": 41.89637566683814,
+    "AR-full": {
+      "df": 180.99999999995543,
+      "selected": 15693
+    },
+    "FAST-full": {
+      "df": 180.99999999740768,
+      "selected": 15693
+    },
+    "FILM_s": 38.02782224980183,
+    "SPM-AR_s": 11.739012541947886,
+    "SPM-FAST_s": 16.874638499924913,
+    "afni_design_error": 2.452305754019335e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "8a6ffbfc7fd9313d3fe6627d6a598aceef2954d133a9f01c959a18bca4221c11",
+    "index": 10,
+    "interval_hash": "0322aac7bf2b2938c5bae32a262218a627825e54a2c48248c4c332be2a0f414e",
+    "loss_hash": "ab6f42a1839e27de45c2ad6eeb29ee540b9f2cfc1184c2490346ad944c6362d0",
+    "pair_id": "ds003673-sub-pa1834",
+    "period": 28.0,
+    "prediction_hash": "7ebfabba0e2d65a1072d4e55e74ace0d8ec18754728e76c75300c2ef9a33374c",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.415898625,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.181516417
+          },
+          "REML": {
+            "diagnostic": 19623,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.047450167
+          },
+          "REML-wide": {
+            "diagnostic": 33725,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.037550958
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.058555334
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.753036541
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.296767416
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.35245275
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.608117625
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.546165375
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.38655975
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 22.134317707968876,
+    "shift": 1.0,
+    "study": "ds003673",
+    "support": 36898,
+    "targets": 512,
+    "tr": 1,
+    "train": "dee66715ba5e472784ed8dd08b3c46468b0ccfe0199b906341db2df788e083e9",
+    "x": "93eeb22a5e2e6a9b41bc12dca1cd65d0d6882477bde6ca12e2d33016381bade8",
+    "x2": "1a8aa29527052bad2f3aaaa7ddb7eed7a6742dc86f212de726c098c37d9f3dd3"
+  },
+  {
+    "AFNI_s": 40.94415154191665,
+    "AR-full": {
+      "df": 180.99999999874296,
+      "selected": 19450
+    },
+    "FAST-full": {
+      "df": 180.9999999986549,
+      "selected": 19450
+    },
+    "FILM_s": 42.70079787494615,
+    "SPM-AR_s": 11.318134083878249,
+    "SPM-FAST_s": 19.50249533285387,
+    "afni_design_error": 5.248101633270608e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "7ef4c85e57b19e90525bba27129f9705a0201a2c1ec4c6b0ae5857ee9d60bb45",
+    "index": 11,
+    "interval_hash": "effd6497daa47c2fb27ea59c419f5d87a87ddf35fe2b44df86041171fd0dedae",
+    "loss_hash": "823701f2af9cb43511fb9001913cb7d94a486af9cbb238f0039c3b0af8bbda53",
+    "pair_id": "ds003673-sub-pa1859",
+    "period": 28.0,
+    "prediction_hash": "fd20a59dafa8148961522ebbc1450e1e26885d0e224897a2414db31491077e1c",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.601975875,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 6,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.590973916
+          },
+          "REML": {
+            "diagnostic": 19513,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.031088084
+          },
+          "REML-wide": {
+            "diagnostic": 33679,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.084632042
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.795806333
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.605514375
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.467624
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.396336083
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.750772666
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.247872667
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.480501333
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 22.445434999885038,
+    "shift": 1.0,
+    "study": "ds003673",
+    "support": 39814,
+    "targets": 512,
+    "tr": 1,
+    "train": "f66d98c48d2589fa58aec608d2d9c9b08b7382a601cd92e01e576c2548bd6a54",
+    "x": "3bf66c1ab3f5cc0e22f4b37598e65b5b615f1037d1ec47b9a5fc68ca316db4e2",
+    "x2": "2d0ce1fcbca64f44b0dfa5511f3469c1af377d79f61b87bf74f6fafd521ea74d"
+  },
+  {
+    "AFNI_s": 46.5790863330476,
+    "AR-full": {
+      "df": 180.9999999994621,
+      "selected": 17010
+    },
+    "FAST-full": {
+      "df": 180.9999999981877,
+      "selected": 17010
+    },
+    "FILM_s": 44.711428167065606,
+    "SPM-AR_s": 13.82121800002642,
+    "SPM-FAST_s": 20.04626633389853,
+    "afni_design_error": 2.621822767778781e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "3551833e5ebfa99902ba7a1844670a825b3bbe99464482290eb35d04421da76d",
+    "index": 12,
+    "interval_hash": "d61d3caf22ff90ee8a881ac0fad2e7a9bf67c45cff959429c247bfe575a57cc4",
+    "loss_hash": "fa8276c770d19b7b0e072e22c4fd964f3c87fa30c5671105c181c3f9b4a90241",
+    "pair_id": "ds003673-sub-pa1940",
+    "period": 28.0,
+    "prediction_hash": "d00f076a3a078408123bdcef38c0f3418e2426cfd2a9024939334c7c67dfdbcb",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.764146084,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.57705225
+          },
+          "REML": {
+            "diagnostic": 19806,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.035328042
+          },
+          "REML-wide": {
+            "diagnostic": 33840,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.064421125
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.92359425
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.713933
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.613221125
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.704124375
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.752355667
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.9950831669999998
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.8271995
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 29.877177209127694,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 41576,
+    "targets": 512,
+    "tr": 1,
+    "train": "5cc1e6bdad750aac1dc584de394b01e9de7adb463a03ce26411e800361b0a33e",
+    "x": "35c46ac72ed8c806e4a053d431114840934c1a763363d2d583534887bb7da3fc",
+    "x2": "c573f48527ee863eccf8ff93dda86ee77c050ac70b44536461fb7b0d6057f591"
+  },
+  {
+    "AFNI_s": 44.22686449997127,
+    "AR-full": {
+      "df": 180.99999999997067,
+      "selected": 5584
+    },
+    "FAST-full": {
+      "df": 180.99999999999991,
+      "selected": 5584
+    },
+    "FILM_s": 46.58606966701336,
+    "SPM-AR_s": 15.54811470885761,
+    "SPM-FAST_s": 23.036505999974906,
+    "afni_design_error": 2.307884536811855e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "83d415f0f33c36c2aef2d7ba2293c3db7eb9b0de7c9e42f01b2577cc972052ab",
+    "index": 13,
+    "interval_hash": "c9adbf9703f71d0e393c61f615cc7d3f3371ae280456b0d1f4a89dd3419c91c4",
+    "loss_hash": "85a1a653fab0dea0b08c48b92791f005998f6133a2d600845d7ef3965369bd75",
+    "pair_id": "ds003673-sub-pa2106",
+    "period": 28.0,
+    "prediction_hash": "c4bb9c31e48562ee962a24c1c0195f4be75807df1df7234c5bac68f2444d2830",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.775972416,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.478253875
+          },
+          "REML": {
+            "diagnostic": 19416,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.04656775
+          },
+          "REML-wide": {
+            "diagnostic": 34825,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.03476675
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.70030975
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 9.402814125
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.55588025
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.6273805
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.4736335
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.852154708
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.819919625
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 29.762968249851838,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 40841,
+    "targets": 512,
+    "tr": 1,
+    "train": "7c3f8c2978f96ff1e6fe612fcb110c33ef13e98488b926e9869d6b7711b0421d",
+    "x": "403a84a6888a3d3feb95ce93c7df669ac013f636a3598486cebe09eeec957f32",
+    "x2": "220af02374c86d6449b32f8f5a729d7c57f834be02fbebe41facc4357cf92e5e"
+  },
+  {
+    "AFNI_s": 39.68580575007945,
+    "AR-full": {
+      "df": 180.99999999993446,
+      "selected": 17706
+    },
+    "FAST-full": {
+      "df": 180.99999999662072,
+      "selected": 17706
+    },
+    "FILM_s": 39.51476687495597,
+    "SPM-AR_s": 9.478607583092526,
+    "SPM-FAST_s": 17.469366166042164,
+    "afni_design_error": 2.7898833510064946e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "6c7afee48c42025c0b73dca581b4676d3e328f78ca79a920acd1b309854fe0b8",
+    "index": 14,
+    "interval_hash": "77e30ad0a02e0023ec9f2919c03dbdba6cc2e9c36b3fe3b5161f354dbd6e1420",
+    "loss_hash": "592a08d3f2a307bc3618f32c7cb9d2eef1c7b06c8de60b8b0ddf40b765c39170",
+    "pair_id": "ds003673-sub-pa2079",
+    "period": 28.0,
+    "prediction_hash": "a2182628b15dd275403a433e8c72024483fa74dfd286b13736d29cbf503362a6",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.894292916,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.457946167
+          },
+          "REML": {
+            "diagnostic": 19701,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.055938375
+          },
+          "REML-wide": {
+            "diagnostic": 34116,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.091963958
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.403348209
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.141066667
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.650706167
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.640580417
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.788006958
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.798234541
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.395322958
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.102490208111703,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 37214,
+    "targets": 512,
+    "tr": 1,
+    "train": "80c66001645faacf21086ff12b2df115836362d8073e9069c084014dfe52c3a1",
+    "x": "ab70a1b198ada673a7c45a9a2fabcba35313408d06aaabc3f4cf4956686a0406",
+    "x2": "0089cfe70b5153518150a591787b9eb778fda0f0d74b7b7967a89741cb744079"
+  },
+  {
+    "AFNI_s": 43.509886749787256,
+    "AR-full": {
+      "df": 180.9999999999263,
+      "selected": 4708
+    },
+    "FAST-full": {
+      "df": 180.99999999539594,
+      "selected": 4708
+    },
+    "FILM_s": 39.330071249976754,
+    "SPM-AR_s": 12.163503082934767,
+    "SPM-FAST_s": 17.07365904119797,
+    "afni_design_error": 1.4073752829801833e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "98c11643355e65a0bab196b980035d056e813c924e039cee7970cb9c8675a747",
+    "index": 15,
+    "interval_hash": "d81bc30d866c0c7c2b63dbd901b48102a6065fcd2fc42a8ed4a63c8de84a5500",
+    "loss_hash": "e4db6d2015f4d291f09aa04c545fb5b8f7a2923ad4e3d6995c9fce0fbc44f04a",
+    "pair_id": "ds003673-sub-pa2196",
+    "period": 28.0,
+    "prediction_hash": "511e40c5f0d1999f4f316a67e3d356db24440268f760e0d3ad4e31af4646edbd",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.833453041,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.186343459
+          },
+          "REML": {
+            "diagnostic": 19409,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.026281875
+          },
+          "REML-wide": {
+            "diagnostic": 34777,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.052504166
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.720052666
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.466731708
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.576210916
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.503559083
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.904247792
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.030431041
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.772430708
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.53572408412583,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 38018,
+    "targets": 512,
+    "tr": 1,
+    "train": "423fca25b643112c4f8fbfc2c6437decd9facbfb3a2e7bb1c9c8b2444385d055",
+    "x": "ea7668772f2da891ed0ff9472c89d2ad4ca0ecab7c2491282b52d7d76d2bf7b4",
+    "x2": "5fd0a8490749018b7cc68e2e6c7622b7c27729dc3769d3cc136e56402b7ade33"
+  },
+  {
+    "AFNI_s": 39.87626254186034,
+    "AR-full": {
+      "df": 180.99999999998965,
+      "selected": 9240
+    },
+    "FAST-full": {
+      "df": 180.99999999666858,
+      "selected": 9240
+    },
+    "FILM_s": 39.35357908299193,
+    "SPM-AR_s": 13.77321754116565,
+    "SPM-FAST_s": 20.37304283399135,
+    "afni_design_error": 2.0368211872678899e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "65ead05b642615d6fa9d12b1a9fa3f2e8f408774c3dd449f85489c4d6fc7bcbc",
+    "index": 16,
+    "interval_hash": "0b253cb31907a920cb6eeb77a7b026114786ab4ee8e2fd3e9a16f5db276da26a",
+    "loss_hash": "1d0dea4bf68052433d245f69107ec61c266d9d442a87bfbd522ed6011217b17e",
+    "pair_id": "ds003673-sub-pa2221",
+    "period": 28.0,
+    "prediction_hash": "92c76ee1f38d286defcfcbfe0fa031288ec014148234245970b7ce38cf280e03",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.488533875,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.395260333
+          },
+          "REML": {
+            "diagnostic": 19431,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.047871958
+          },
+          "REML-wide": {
+            "diagnostic": 34388,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.052382458
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.960160875
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.087219416
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.442032625
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.67759925
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.663707125
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.551817458
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.559268
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 23.456659541931003,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 36317,
+    "targets": 512,
+    "tr": 1,
+    "train": "987df5e64c92d408b2f9105157b319b9e14e3275fc6ec33dac8247f629a54964",
+    "x": "e7f11038008fce1514822c0a47c1f3d16a43d6812351fa13bf140acccf58347d",
+    "x2": "c6a947305641c073861ce5f05400d1a3c12982eee796d8033e08fc0c2a80bcb7"
+  },
+  {
+    "AFNI_s": 48.0160632499028,
+    "AR-full": {
+      "df": 180.99999999995597,
+      "selected": 9240
+    },
+    "FAST-full": {
+      "df": 180.99999999803708,
+      "selected": 9240
+    },
+    "FILM_s": 47.15199654200114,
+    "SPM-AR_s": 14.17031304189004,
+    "SPM-FAST_s": 18.39307808293961,
+    "afni_design_error": 1.6937649816028966e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "8b9701aceaf78ac9bf802220579a783d772959c655f59ec165f212b9104034fe",
+    "index": 17,
+    "interval_hash": "57c81cd9e9a6652d906c30a4c0a90d4173c9b9d700d0bb490567fb3b69f11b1a",
+    "loss_hash": "d6070e695bbf08e06b4533bada2d747ebd88e0f7e9a3faf7df527cde37d99cfb",
+    "pair_id": "ds003673-sub-pa2100",
+    "period": 28.0,
+    "prediction_hash": "5b66c2ef4303c4d5917ffab39b6b57158e1a8ac94e3bf81f2c26144a7944ebdc",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.673513625,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.447202375
+          },
+          "REML": {
+            "diagnostic": 19734,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.021166
+          },
+          "REML-wide": {
+            "diagnostic": 35191,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.051740875
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.555571875
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.857210125
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.495612125
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.602241792
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.760875
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.271556791
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.396685958
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 25.603448583045974,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 37749,
+    "targets": 512,
+    "tr": 1,
+    "train": "5a8874511a350cb90a367fae4a1c11499f2c18784a9c3f48f4d641006fed1c5a",
+    "x": "ad1eac3f8c64666c1d51589d723cee29b75406391e97aa77e6a44d71c8829eea",
+    "x2": "601b0f0e23682e6f29ddae80845e026c51ee74895b285555088623918e0610ad"
+  },
+  {
+    "AFNI_s": 55.695719209033996,
+    "AR-full": {
+      "df": 180.99999999895442,
+      "selected": 23001
+    },
+    "FAST-full": {
+      "df": 180.99999999703837,
+      "selected": 23001
+    },
+    "FILM_s": 57.02379170781933,
+    "SPM-AR_s": 14.863685374846682,
+    "SPM-FAST_s": 22.01226649992168,
+    "afni_design_error": 3.17635534763383e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "7401fb8a90f35c7c7e2532c8c58fb7f65b8bc86eb9c77635cb3573ca439016d0",
+    "index": 18,
+    "interval_hash": "0c291a5dd062df8257f3a4161084428089d45ab6907e8c9d1ceb207e83763614",
+    "loss_hash": "c010188152d6114f8e66d5a5897485b356560d0475d8a4e161281464c99b7ee1",
+    "pair_id": "ds003673-sub-pa1393",
+    "period": 28.0,
+    "prediction_hash": "caa790b2e40de8915cba91085cd6756ca6ac9a4346c26cfe7d59f4d7403a6bd3",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.375185,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.249161833
+          },
+          "REML": {
+            "diagnostic": 19611,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.052470625
+          },
+          "REML-wide": {
+            "diagnostic": 33792,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.057578208
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.198650625
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.462688333
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.499698667
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.469506083
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 5.086302625
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.838239167
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.679496791
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 25.478348708013073,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 44463,
+    "targets": 512,
+    "tr": 1,
+    "train": "9fc48626a2d7bb3273a8eae0fab5ec48ee25174904843f154238f81894194bee",
+    "x": "7ef1bc0d73b6a10668a039e10b95b4bb2da94f5fe3ff9602748ba7fc2d596fb8",
+    "x2": "7d90fe64555b8e93472293c9b8c29b7ac9e76b7feb78e47ba7a8c245b43cdbc9"
+  },
+  {
+    "AFNI_s": 40.82987020816654,
+    "AR-full": {
+      "df": 180.99999999999002,
+      "selected": 4474
+    },
+    "FAST-full": {
+      "df": 181.00000000000034,
+      "selected": 4474
+    },
+    "FILM_s": 43.81376004195772,
+    "SPM-AR_s": 13.423023249953985,
+    "SPM-FAST_s": 22.83102283300832,
+    "afni_design_error": 2.3559936002115478e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "721ad1d3f0e9d5622411038bdfb6fdd6a0288da52d72dc4100023fd1428a69bc",
+    "index": 19,
+    "interval_hash": "2e462f1bff299e1eed018aa8fa013e726dceef54b196374f9c48376969a83e0c",
+    "loss_hash": "a52d703a5acd69c190b5b5c0b6265866cbeeee7403cd94af27ffb960dcb35c6b",
+    "pair_id": "ds003673-sub-pa1792",
+    "period": 28.0,
+    "prediction_hash": "a7462a3e4ba3b0c38d87b34438dd0886effb82e0b28bf86d72343186104df26b",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.768194917,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.197111
+          },
+          "REML": {
+            "diagnostic": 19768,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.205176417
+          },
+          "REML-wide": {
+            "diagnostic": 35043,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.061430417
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.738182708
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.408483292
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.64536425
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.687386
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.636919458
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.150642666
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.712434
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 30.90724108298309,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 38919,
+    "targets": 512,
+    "tr": 1,
+    "train": "86c5104a158715bb03f7e7cc726844a1577f04829ea9b49aa220583b048844b7",
+    "x": "f1b2e71d9951fe6fc0c78d2dd83a47a1df9ec4a66084a07b3c89408dff7a6390",
+    "x2": "43f4897e16bf1bffc396e94324e01c7b194b8a5b5118eb2f4350fe075f0de489"
+  },
+  {
+    "AFNI_s": 56.50404112506658,
+    "AR-full": {
+      "df": 180.9999999992528,
+      "selected": 9341
+    },
+    "FAST-full": {
+      "df": 180.9999999974312,
+      "selected": 9341
+    },
+    "FILM_s": 56.33467808295973,
+    "SPM-AR_s": 14.207595292013139,
+    "SPM-FAST_s": 18.983048959169537,
+    "afni_design_error": 1.9084508107169995e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "71da47ae71e0fd30c3f7634ef30ddc752a4f6720302e3692caf53f4cc0321ce0",
+    "index": 20,
+    "interval_hash": "a32dfb970c619c110d9fc94757cd61cbe1c69801ef27292ff8d9416a3708a50b",
+    "loss_hash": "a52bd3fd46516923b5c3d3367e185263bad7a15ac27617de19f80cf4cac51320",
+    "pair_id": "ds003673-sub-pa1674",
+    "period": 28.0,
+    "prediction_hash": "a87020e94da7652aea0197efebe9c86e944a15f4a08bd477e6616dd25050fd78",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.7544025,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.784767958
+          },
+          "REML": {
+            "diagnostic": 19661,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.236264708
+          },
+          "REML-wide": {
+            "diagnostic": 34712,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.040244208
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.266728584
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.89004025
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.696111917
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.426971084
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.244204833
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.841011209
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.687024
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.51301904208958,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 42312,
+    "targets": 512,
+    "tr": 1,
+    "train": "b13db5f364c589ed85457323a24baf2b91718cad9b3018320bc0065a5dd2d43c",
+    "x": "7b7aa52fc78b7d49d210cdf8a4bf7470cb8844850126c27441531473c4dff0ec",
+    "x2": "a5b439db99385cdb55ff8d05aae0f3f0fe459fe9dcb636aaf449be1a73d0d63b"
+  },
+  {
+    "AFNI_s": 49.64620004198514,
+    "AR-full": {
+      "df": 180.99999999916392,
+      "selected": 8594
+    },
+    "FAST-full": {
+      "df": 180.9999999969121,
+      "selected": 8594
+    },
+    "FILM_s": 51.223625499987975,
+    "SPM-AR_s": 13.373214875115082,
+    "SPM-FAST_s": 18.960773625178263,
+    "afni_design_error": 1.4742484344409945e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "d1a294947db926040f6530443df3438cbab74df65c2e5be1c14b86ee8bb1084a",
+    "index": 21,
+    "interval_hash": "dbd1d8c595d9ffd118c8fdbf3492ba1c38f05f79d537a9628cd68311f827d61d",
+    "loss_hash": "ca8fdb744bfe746d20070e4904e46847f214617d9233c2e105418bbe0ff019a9",
+    "pair_id": "ds003673-sub-pa1372",
+    "period": 28.0,
+    "prediction_hash": "b68c617d1234b6ff0fcb3566f1ddfce598708f71252413ffc9e5574cbb03816a",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.898634458,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.418940583
+          },
+          "REML": {
+            "diagnostic": 19594,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.022777125
+          },
+          "REML-wide": {
+            "diagnostic": 33767,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.032520958
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.003649792
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.154605083
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.497151042
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.665152583
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.710209042
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.915238875
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.534790375
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 25.381695582997054,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 37465,
+    "targets": 512,
+    "tr": 1,
+    "train": "d625719457f002f796c541ee7ff0193c43b2534d032a73e958a0602df321847c",
+    "x": "6287cd809fe2990c17128640b1296f6ee863877acd460ea08675daea11eb3ab7",
+    "x2": "d61779a74c3f7f43a6eb6690d23398eb16a95942a6cb8e629685e4e5095ae3c9"
+  },
+  {
+    "AFNI_s": 52.95219908305444,
+    "AR-full": {
+      "df": 180.99999999868552,
+      "selected": 8017
+    },
+    "FAST-full": {
+      "df": 180.99999999702771,
+      "selected": 8017
+    },
+    "FILM_s": 54.70725054200739,
+    "SPM-AR_s": 15.318859624909237,
+    "SPM-FAST_s": 22.52906429115683,
+    "afni_design_error": 2.6898856786417014e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "423d0f032e0312dbb8dd9964bb9fed3f95455495f97b9307fc729230407e5744",
+    "index": 22,
+    "interval_hash": "26f7a39615be55ff820aab9a1d3804c4b4b939165a26fa53c6421f7781a7e347",
+    "loss_hash": "0bc02b9fd9a800cd1b62cdd8b23c9bb97f695497e79ddb9090d09ec8a94a02e6",
+    "pair_id": "ds003673-sub-pa1604",
+    "period": 28.0,
+    "prediction_hash": "c5aec60e674099701c15c30fc6f66cfbf72c68fdfacfa9ebeefe48b91958e58a",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.0004425,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.342606833
+          },
+          "REML": {
+            "diagnostic": 19464,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.079063708
+          },
+          "REML-wide": {
+            "diagnostic": 34410,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.034040416
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 10.407817458
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 9.244366667
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.674321166
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.775347959
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.523106458
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.732794042
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.522805542
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 34.71732008410618,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 42063,
+    "targets": 512,
+    "tr": 1,
+    "train": "873c4c78f91a0f1772e3b8d3396edaa4c636f172901db9b4d19fbfa341041024",
+    "x": "c129fcf694463d6f5c61076c821f668002888943882f460b66fa9acff6508b8e",
+    "x2": "451e4aa3f6e1560479fa0f1fa6d6672bc956f95b3563c220adc17ea2218770d4"
+  },
+  {
+    "AFNI_s": 46.33122295886278,
+    "AR-full": {
+      "df": 180.9999999993292,
+      "selected": 10467
+    },
+    "FAST-full": {
+      "df": 180.9999999996443,
+      "selected": 10467
+    },
+    "FILM_s": 48.83122149994597,
+    "SPM-AR_s": 14.455405666027218,
+    "SPM-FAST_s": 24.06721824989654,
+    "afni_design_error": 2.548575928074115e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "b7fc4fd0c2205c02b85f92ce694e13f9a15cfddc0a2a2d18954a6635de14f1f9",
+    "index": 23,
+    "interval_hash": "0a74670d6f6775da9b0df0727b7d978196c90d3478d18f9bfc9a9a948e6f8172",
+    "loss_hash": "b5d6232e2acd6ea0e2454736a4171437898544ea97d817f111eef9f3e92f1862",
+    "pair_id": "ds003673-sub-pa1913",
+    "period": 28.0,
+    "prediction_hash": "5cba8286f3bbc900c82925835b19d23acb957a797a4a1249f3d5d14ed8d2c5b8",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.919015,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.223231875
+          },
+          "REML": {
+            "diagnostic": 19573,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.022102167
+          },
+          "REML-wide": {
+            "diagnostic": 34092,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.041890417
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 9.141212875
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 10.146575625
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.817091625
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.564230833
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.729114125
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.79173025
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.779634291
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 31.922671541804448,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 36299,
+    "targets": 512,
+    "tr": 1,
+    "train": "60e3a420a8728a49ed55e2654444c2eb8be52a7765e8d837097777d6e5f8864c",
+    "x": "dc0a46eb41817d2cc254cf391d761a03cd1cd92013f47c6199d55e20bfda654d",
+    "x2": "f82ab4422f9517ceb8a4ab565d05b279db1e82e05b0f3613ed974e5b533b33d1"
+  },
+  {
+    "AFNI_s": 56.25241416692734,
+    "AR-full": {
+      "df": 180.99999999991343,
+      "selected": 5843
+    },
+    "FAST-full": {
+      "df": 180.99999999690093,
+      "selected": 5843
+    },
+    "FILM_s": 58.24607083387673,
+    "SPM-AR_s": 17.18145687505603,
+    "SPM-FAST_s": 23.058758875122294,
+    "afni_design_error": 3.064524862761431e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "3a356bff7f01294f044c9e7b215978c49537faeeebe463028715fb17655f5f82",
+    "index": 24,
+    "interval_hash": "20b18bc0b152cd55b2dd7ae4c6742644e363f15bea7e272642f4e7e3a6b1cb59",
+    "loss_hash": "2728f69785c84fb6274b2d8a5c168ec0a532abf8032e56b8b069743addca1cb1",
+    "pair_id": "ds003673-sub-pa1978",
+    "period": 28.0,
+    "prediction_hash": "1d2a3ef35fd090e5fcbdd17ff4bbb27e9b8b4515b6b80aead841317cca2bdd50",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.10917825,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.393661917
+          },
+          "REML": {
+            "diagnostic": 19924,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.04147875
+          },
+          "REML-wide": {
+            "diagnostic": 34842,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.035845542
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.828611958
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.808693875
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.36079375
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.753463166
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.673313125
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.627579375
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.444412917
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 28.62557745911181,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 39799,
+    "targets": 512,
+    "tr": 1,
+    "train": "40ada86d995d2f05f355f00e737badf4caaa69901f927ebe7075da9bdd24a8ac",
+    "x": "97ad4f7b590d808bd60848aebdc6f6f007329975e956554b1034d45ec3315716",
+    "x2": "db184d14f49a82d3a05a25563baeb787ea631d8a580da92436e54350cd4a7ce3"
+  },
+  {
+    "AFNI_s": 54.34637641697191,
+    "AR-full": {
+      "df": 180.99999999991232,
+      "selected": 12759
+    },
+    "FAST-full": {
+      "df": 180.99999999845664,
+      "selected": 12759
+    },
+    "FILM_s": 58.5688699579332,
+    "SPM-AR_s": 18.808164834044874,
+    "SPM-FAST_s": 25.39327104203403,
+    "afni_design_error": 3.585041601361638e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "eb042fbe2651b09beadc7f71197bcc39b9b8a662862123ea8e9cbbda30084b5b",
+    "index": 25,
+    "interval_hash": "4f7933e8003e811982d7217e6c96326570bbcc5eff1b7a4a6ee33bacb1106d2f",
+    "loss_hash": "8f54d4e4afe69f79e34985672b7b27f19a39af84f24d2658e4be95d0a32851ef",
+    "pair_id": "ds003673-sub-pa1841",
+    "period": 28.0,
+    "prediction_hash": "3b9cedd13219468023de1727a2416337e742e7f4114f9d99e6a4789d1d5fdbd9",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.998400625,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.270296875
+          },
+          "REML": {
+            "diagnostic": 19452,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.041962542
+          },
+          "REML-wide": {
+            "diagnostic": 33798,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.039169667
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.085666208
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 8.678629125
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.656212459
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.714418375
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.852737167
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.7122986669999998
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.653603583
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 29.286168165970594,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 40470,
+    "targets": 512,
+    "tr": 1,
+    "train": "b31ee97b9364920a43070c8af7fe2561bb5d9a2a35421750bd74966b72522eeb",
+    "x": "0ae5da174532ffffd422c772bf55e31495de7bbb02483ab87e7f18ffa49e58ed",
+    "x2": "057174849c080ecac05fc2bce9f995e195d159be6b190b04ad1f05243f6a2466"
+  },
+  {
+    "AFNI_s": 62.103858625050634,
+    "AR-full": {
+      "df": 180.99999999998712,
+      "selected": 13400
+    },
+    "FAST-full": {
+      "df": 180.99999999760283,
+      "selected": 13400
+    },
+    "FILM_s": 60.92996258288622,
+    "SPM-AR_s": 16.74888650001958,
+    "SPM-FAST_s": 25.657401958014816,
+    "afni_design_error": 2.5271466030929446e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 181.0,
+    "film_lags": 12,
+    "ids": "ec47e179fbf5c3ec35aedb1a10bb31840859d5b9ae3ae322ef501d4ba502d7d3",
+    "index": 26,
+    "interval_hash": "5fe385dba33b4c5d6b99310812a0cfb42b47fedf8d460e0de8e0a43a9686f2d5",
+    "loss_hash": "9473c23035d519cb21ca2a86bc5484c80d64904ee76facd823c0b8cdf3359390",
+    "pair_id": "ds003673-sub-pa1387",
+    "period": 28.0,
+    "prediction_hash": "6356d2a67fa273f986298fef32c37eb3b6ec0a3acca20d01adb5b1b323963546",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 1.224110125,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.208780458
+          },
+          "REML": {
+            "diagnostic": 19834,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.020107208
+          },
+          "REML-wide": {
+            "diagnostic": 34939,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.051476625
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.078705042
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 7.952408042
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.410617209
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.416794833
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 6.636668084
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.106997959
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.460897625
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 27.09510058304295,
+    "shift": 0.0,
+    "study": "ds003673",
+    "support": 38928,
+    "targets": 512,
+    "tr": 1,
+    "train": "dd172cb5f4b8322e7b2edf49b64e2f40b24d6ace1b7a3613060ebd28bbe5091b",
+    "x": "61348cce3ed28245b35753a2f60cf055ef76df58849540be1dfb3d626bb21ee7",
+    "x2": "1e8ceed17e9f10e78fe9b9222d9ab3d6c710cb883ba10a95703fe2b12bcbd0a0"
+  },
+  {
+    "AFNI_s": 34.43071112502366,
+    "AR-full": {
+      "df": 174.99999999971305,
+      "selected": 18488
+    },
+    "FAST-full": {
+      "df": 174.99999999806226,
+      "selected": 18488
+    },
+    "FILM_s": 31.176088208099827,
+    "SPM-AR_s": 13.09594391589053,
+    "SPM-FAST_s": 14.487369583919644,
+    "afni_design_error": 2.2590243631270823e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "d11be675a4da75e12fe5143bc73bc1f40cf9536bfa27166d43c0fe8a2b4ec254",
+    "index": 27,
+    "interval_hash": "c2019e34332f1e963e64f88746a3501cd7699936a245ed429a622941d9065a9d",
+    "loss_hash": "7d7edda3df4aa85dce00f8911f97a88a067661127d4e265a5b780ccc29080a12",
+    "pair_id": "ds003592-sub-47",
+    "period": 40.0,
+    "prediction_hash": "8be02e815b9f9f9b9f8b45a13c5d687401c715338715bd35c8e160b86fa0b832",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.295741125,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.117808625
+          },
+          "REML": {
+            "diagnostic": 20577,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.04875875
+          },
+          "REML-wide": {
+            "diagnostic": 33782,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.057311958
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.023559709
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.855691875
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.379056625
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.314621084
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.188990167
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.674106292
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.327934583
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 16.44913816684857,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 18695,
+    "targets": 512,
+    "tr": 3,
+    "train": "25de711267759b62f02d3a79f4c41f189637d2dcc2223c800548b5bd1a0b3077",
+    "x": "d64fefca8e288302b96f5721476744bb77282b62507fc64cffe0d25c71f96e54",
+    "x2": "49c81c46ca4759afc4af2514200e24de79690d97eb3d42f55cbea5d1b54d1b94"
+  },
+  {
+    "AFNI_s": 25.70934920804575,
+    "AR-full": {
+      "df": 174.9999999998699,
+      "selected": 14198
+    },
+    "FAST-full": {
+      "df": 174.99999999799303,
+      "selected": 14198
+    },
+    "FILM_s": 9.667249583872035,
+    "SPM-AR_s": 12.055325499968603,
+    "SPM-FAST_s": 15.044222999829799,
+    "afni_design_error": 1.9821008567788567e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "6a0ef4bf684e1e08e3ceca0ed6767549dc9310bce316f36616ae0d748d07fe44",
+    "index": 28,
+    "interval_hash": "30aa6a0fc7cc17b2a24586568e3540707d3dfe8cf92c86488e104d73bd94f32f",
+    "loss_hash": "e8897ca401245a3ec71e2075abd13255de20fbb807c38856ed63fcdaa86c032b",
+    "pair_id": "ds003592-sub-299",
+    "period": 40.0,
+    "prediction_hash": "f32fa1af065a38cb2316dd0a226668c9b97eca925273fa5a6a54cc5bacd75a81",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.124404125,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.139997792
+          },
+          "REML": {
+            "diagnostic": 19539,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.025585417
+          },
+          "REML-wide": {
+            "diagnostic": 33142,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.051205833
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.4114748329999998
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.648916334
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.257927417
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.695425666
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.493699375
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.860070917
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.256834333
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 15.695928541943431,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 14786,
+    "targets": 512,
+    "tr": 3,
+    "train": "098b9d206b33c1c2d8e4869d388ae4f78b5fc103710037f7f03e8117164d556a",
+    "x": "5bfd99dbac8cb374fb7675f1d13f9858ed1603bb30ee4d050e4479cf5143d029",
+    "x2": "590551496f51f46aecd0a04ae8e6c7932085f9c5dfb73bc8d5466d8e479e47b3"
+  },
+  {
+    "AFNI_s": 29.653386374935508,
+    "AR-full": {
+      "df": 174.99999999995615,
+      "selected": 17853
+    },
+    "FAST-full": {
+      "df": 174.9999999978464,
+      "selected": 17853
+    },
+    "FILM_s": 23.801352166803554,
+    "SPM-AR_s": 6.595148708904162,
+    "SPM-FAST_s": 9.344693374820054,
+    "afni_design_error": 2.573017685580936e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "95b4dc9265d4385b7397ef859d00a543718fdfd07965847965e2528d01bcbc52",
+    "index": 29,
+    "interval_hash": "f55d84909f707795ffc06893d121a9b72e65c6ad30de191de98a1aafb88780c3",
+    "loss_hash": "453701cf5c04fc8b6f6ed98a36a33ff3b91218ea1c88651e01fdd722e98a0805",
+    "pair_id": "ds003592-sub-195",
+    "period": 40.0,
+    "prediction_hash": "2b5630d96581172c27494c390686ec665fc3eb56bc42d61441a55323cd110281",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.114545125,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 6,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.46769925
+          },
+          "REML": {
+            "diagnostic": 20496,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.057022875
+          },
+          "REML-wide": {
+            "diagnostic": 33950,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.071479709
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.418207916
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.192681916
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.496722667
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.668899666
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.289451
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.441699792
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.426329458
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 15.2430475410074,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 18563,
+    "targets": 512,
+    "tr": 3,
+    "train": "ce4ff59b2bfde61a476bb1626f1ed6d3f66d6f2c376e6f21f7f235a92cfc8fe8",
+    "x": "2eeeb5f35f11625975719798a4b2d0ebc4d5f507ee8c8bf11ae0fcf45e1a7c09",
+    "x2": "8b91ff98012fe4036aab026e3c6f8170ec1bfa44ed2990242a354841842cf871"
+  },
+  {
+    "AFNI_s": 25.181172124808654,
+    "AR-full": {
+      "df": 174.99999999974628,
+      "selected": 15216
+    },
+    "FAST-full": {
+      "df": 174.99999999922218,
+      "selected": 15216
+    },
+    "FILM_s": 22.170506000053138,
+    "SPM-AR_s": 8.19686199980788,
+    "SPM-FAST_s": 6.9863867501262575,
+    "afni_design_error": 2.825598652833605e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "98a6fc8faf4e9efc2f273df7bcb3649dc3577e2c83d92d1ba795e33d5ae5ec6f",
+    "index": 30,
+    "interval_hash": "bed6942371da444c740a634bba69ac74022daa9386054db6aa21ebabc8e90d43",
+    "loss_hash": "758317e9cada97798b8ea87eef15dfe89f0a37caad801d066c14391486599e91",
+    "pair_id": "ds003592-sub-31",
+    "period": 40.0,
+    "prediction_hash": "94edb1d26b1ff5b05851c4e32a81ed50d316abb1b563f9aa3201a80ce304aa74",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.236321667,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.280741833
+          },
+          "REML": {
+            "diagnostic": 20105,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.023276542
+          },
+          "REML-wide": {
+            "diagnostic": 35000,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.036472083
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.657412042
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.383588583
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.749584292
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.716454875
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.049077084
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.212049
+          },
+          "voxel-AR6": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.677605208
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 14.652644250076264,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 16271,
+    "targets": 512,
+    "tr": 3,
+    "train": "4d1f421de99f150e3364ac536df418e952cff42e79d0bd7aec6f26e269f59a5e",
+    "x": "9d07d5fa1311e4225f1f75353cc88d73d8e49bc82f2d361c8b896da0730b32fd",
+    "x2": "22b95d6f41a67e90919db4ffefe176ffe79b6043963302f0c3277f3d6297a2a4"
+  },
+  {
+    "AFNI_s": 26.247266583843157,
+    "AR-full": {
+      "df": 174.9999999999675,
+      "selected": 14773
+    },
+    "FAST-full": {
+      "df": 174.99999999894533,
+      "selected": 14773
+    },
+    "FILM_s": 20.700779207982123,
+    "SPM-AR_s": 10.341833875048906,
+    "SPM-FAST_s": 12.838864042190835,
+    "afni_design_error": 2.693915623908083e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "e264ae4dfd02e7c935fd831f14613cd48bb06de3d946153b2f7cb8542799c79b",
+    "index": 31,
+    "interval_hash": "e2f7483ec17f5bf7974ce972be4341e041bb1d8db0cdaacc869a3d860f01ae00",
+    "loss_hash": "7e4b115367a3fa1cce9344047011ab0f16ae0ea20571f95eb176206e195744b1",
+    "pair_id": "ds003592-sub-67",
+    "period": 40.0,
+    "prediction_hash": "e45c62f96e8c75f7f99b00f7bcd7b3adc42632b619cf76535de6a0c550173702",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.21620375,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 7,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.436485583
+          },
+          "REML": {
+            "diagnostic": 20448,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.091128833
+          },
+          "REML-wide": {
+            "diagnostic": 33779,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.037089333
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.251246417
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.303579709
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.639281958
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.640855833
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.069042666
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.9227535
+          },
+          "voxel-AR6": {
+            "diagnostic": 2,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.5505725
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 14.786699458025396,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 15133,
+    "targets": 512,
+    "tr": 3,
+    "train": "86c6988f787a0f65686f1bbfda1691620a84cd28d45bbfcf523365932dafcef4",
+    "x": "7d7ae535f4c45a1d9afd01fcd08d5286672ebfd97c780750fceddf8902df4d63",
+    "x2": "ab0882f2c098f45649121a84b12bdd2b86027dbecb779f3f0089e0f57272a70b"
+  },
+  {
+    "AFNI_s": 25.344550917157903,
+    "AR-full": {
+      "df": 174.99999999995805,
+      "selected": 15124
+    },
+    "FAST-full": {
+      "df": 174.99999999826392,
+      "selected": 15124
+    },
+    "FILM_s": 20.692871833918616,
+    "SPM-AR_s": 11.008467041887343,
+    "SPM-FAST_s": 12.17824516701512,
+    "afni_design_error": 3.038707676594754e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "e81ef1379bb6cb40eebe55b2d854872798da2f1c53a8bce445f0409e4f0ba774",
+    "index": 32,
+    "interval_hash": "39b4835c8e59b34956c6fbc3f1e6284f67431a2974f3b8333959c2f14ee3d5c0",
+    "loss_hash": "caa2d32b69e7e0a99c81e9cf0268243c45cc263e0e915e6ebaa363b46164d0bc",
+    "pair_id": "ds003592-sub-107",
+    "period": 40.0,
+    "prediction_hash": "8964e126d7af56218277ba310cb8992c2434b8f83ae40a4161cb0ee930b49b99",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.09162825,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.177833042
+          },
+          "REML": {
+            "diagnostic": 20044,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.021889833
+          },
+          "REML-wide": {
+            "diagnostic": 33223,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.051792916
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.398197208
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.678038792
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.230928292
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.376058875
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.204593042
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.243490542
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.384917875
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 14.298947791103274,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 15444,
+    "targets": 512,
+    "tr": 3,
+    "train": "10ed3d8a9a145813b56629cc716d07d3fb4fd48500b369592360590063424f9a",
+    "x": "cad6b238248163fd7913ef4f9c2f7a8bc94c0aa111876052e44076a7572aef3f",
+    "x2": "1f4acd7d6a5cff91250e66ec43a31dc7811b479a375f574bd0bd8ce20d03331b"
+  },
+  {
+    "AFNI_s": 31.46576724993065,
+    "AR-full": {
+      "df": 174.99999999987233,
+      "selected": 19154
+    },
+    "FAST-full": {
+      "df": 174.99999999791348,
+      "selected": 19154
+    },
+    "FILM_s": 27.118579166941345,
+    "SPM-AR_s": 10.863894084002823,
+    "SPM-FAST_s": 14.419610207900405,
+    "afni_design_error": 1.971043701587405e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "2fe7d831ebcbe89a665c91df0f7f0e69ce21e249e6c48781bbab409e95e2451b",
+    "index": 33,
+    "interval_hash": "cae5df705dabd55cb234a3a0d0ad370c5d995b2525f31d77515fbafc141018fb",
+    "loss_hash": "b3a65f645829fcd6cf24ccd99eb3430dca642d90ba2ec57e3ef3ccdac5049bc1",
+    "pair_id": "ds003592-sub-208",
+    "period": 40.0,
+    "prediction_hash": "fae9d5a26448cbe16990030e1a012e7896debfa54584de9e76f49a15a2ed6a07",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.137949041,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 7,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.200166083
+          },
+          "REML": {
+            "diagnostic": 20716,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.074958792
+          },
+          "REML-wide": {
+            "diagnostic": 34242,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.045250667
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.216102
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.552194833
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.300540792
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.314884625
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.620645042
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.5326195
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.506492417
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 14.784095957875252,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 19532,
+    "targets": 512,
+    "tr": 3,
+    "train": "29751471ceecb4100b3a9a5fc2d7dff30f01b0e814dc4f2f1c0c72017606ffc8",
+    "x": "6247c953dfc3d191a470e93aae1e91e92e0b56836022ceae9cf4d412734c89f0",
+    "x2": "a0555f91f1c7885acc77ba615a389ac1ea30994dfaf04f6f28bc551892ed7314"
+  },
+  {
+    "AFNI_s": 26.891302374890074,
+    "AR-full": {
+      "df": 174.99999999965425,
+      "selected": 15570
+    },
+    "FAST-full": {
+      "df": 174.99999999858508,
+      "selected": 15570
+    },
+    "FILM_s": 23.23481033416465,
+    "SPM-AR_s": 11.196561166085303,
+    "SPM-FAST_s": 11.606687459163368,
+    "afni_design_error": 2.0721053761718622e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "146b7b26eded29e0a776dbc4f1d0b6c2df937ee71cc9a58ed460360ea923638a",
+    "index": 34,
+    "interval_hash": "4c91d90ecc3e6cb654b05f086be0e2bd0743514d1f44d69b96474f98ccfc22fc",
+    "loss_hash": "33554868f5664a846f6c0fba7e65986b4eea4ebf84e2e900f87ae1b26044f2a2",
+    "pair_id": "ds003592-sub-63",
+    "period": 40.0,
+    "prediction_hash": "5dab6bcad4cab84fdb4e72fb3fb136bc0e3140880ed6c7259327658f5d709923",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.090933875,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.224804208
+          },
+          "REML": {
+            "diagnostic": 21875,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.025279709
+          },
+          "REML-wide": {
+            "diagnostic": 35587,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.089700833
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.816752833
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.6341544580000003
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.283908541
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.287154917
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.329445833
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.490266042
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.405046541
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 13.038792958017439,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 15714,
+    "targets": 512,
+    "tr": 3,
+    "train": "57547ae9a1e6bbb98adce05e46b6a8b83e8047ba3606ec9703320d5084e74988",
+    "x": "a3d7c37b2e27f3b709e66ec9ae4a71ec14bba16893bd02c7d4662706a4bbad29",
+    "x2": "8454c3cf2291350642642fb3c276e9ea20f89e6a4ee0e65095446c463ccc0b19"
+  },
+  {
+    "AFNI_s": 30.209636874962598,
+    "AR-full": {
+      "df": 174.99999999993065,
+      "selected": 18436
+    },
+    "FAST-full": {
+      "df": 174.99999999800107,
+      "selected": 18436
+    },
+    "FILM_s": 22.746693958994,
+    "SPM-AR_s": 10.646540957968682,
+    "SPM-FAST_s": 12.427156042074785,
+    "afni_design_error": 2.2234399210674383e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "9d5ed03e21068e34c2be407fa52f7b9566bc467a235353355d65ef1a3ab62ff3",
+    "index": 35,
+    "interval_hash": "03fb5b6830caf0a54d53cb07220cf5fc1cd095fe33b438b023277fb3916ffa11",
+    "loss_hash": "dbf35643db9c56f1f79b1b3e45e0d447837a8583f83052dcdfb544974ef5371e",
+    "pair_id": "ds003592-sub-177",
+    "period": 40.0,
+    "prediction_hash": "7eddfb9b90c515547027a868f007a775e19efd764993fb4eec289046d822ffe6",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.203063125,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 7,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.192183959
+          },
+          "REML": {
+            "diagnostic": 22056,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.023782917
+          },
+          "REML-wide": {
+            "diagnostic": 35523,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.040736042
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.80294475
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.533152458
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.2465925
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.226626166
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.248836875
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.791604334
+          },
+          "voxel-AR6": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.221425
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 14.172383208060637,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 18519,
+    "targets": 512,
+    "tr": 3,
+    "train": "66a5562b733b7e78cae47976a731bf47bf3e880dfde99cc30b93d2e48e4a5903",
+    "x": "ef9a93917b40bff7b904d878cb1244d258a78fc0679751776cdd2aba49c5d148",
+    "x2": "57c3395fe6583ac6bf73687ffbbd23f711abefa2b844a3e0e8d97eb56a58c386"
+  },
+  {
+    "AFNI_s": 22.19736895803362,
+    "AR-full": {
+      "df": 174.9999999989037,
+      "selected": 14667
+    },
+    "FAST-full": {
+      "df": 174.99999999653673,
+      "selected": 14667
+    },
+    "FILM_s": 18.27114758407697,
+    "SPM-AR_s": 10.559756082948297,
+    "SPM-FAST_s": 11.436216708971187,
+    "afni_design_error": 4.098797550255995e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "9c6396c0066f15afa6c110ebd756992919a55bf1a19c38d4a8180e5670959015",
+    "index": 36,
+    "interval_hash": "7e7300d5eb545935de440c6db762b11ca5fb4f47ddc397521d816abbf2a79b0f",
+    "loss_hash": "52769214f87d0b458985ab398a356a1619dc8bb674969f03947ddba4c4247a12",
+    "pair_id": "ds003592-sub-86",
+    "period": 40.0,
+    "prediction_hash": "b6b43e593c1790e14e3b0989186710e9c15db86eee006d619f1465db752b5098",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.095857875,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.09972025
+          },
+          "REML": {
+            "diagnostic": 19884,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.022770125
+          },
+          "REML-wide": {
+            "diagnostic": 32600,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.04348925
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.9527368750000003
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.7706197919999997
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.192727209
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.231931958
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.776881542
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.437744875
+          },
+          "voxel-AR6": {
+            "diagnostic": 2,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.289024583
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.394436416914687,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 15391,
+    "targets": 512,
+    "tr": 3,
+    "train": "2d707486e96a8daf116ce0a0c027a669c49d907f05d16a82cf4a356cf411af6e",
+    "x": "c0bc9afe279b6e41a8b586e87201dba408faf3ad1a3dbb0de549a2923ebc23db",
+    "x2": "71c628c1ff04b182b197f9b1cf7a9a8bf5720ae24d00efd4f9e8217344319443"
+  },
+  {
+    "AFNI_s": 20.49675791617483,
+    "AR-full": {
+      "df": 174.9999999994008,
+      "selected": 12788
+    },
+    "FAST-full": {
+      "df": 174.99999999908667,
+      "selected": 12788
+    },
+    "FILM_s": 7.710346332984045,
+    "SPM-AR_s": 9.446672499878332,
+    "SPM-FAST_s": 11.342885792022571,
+    "afni_design_error": 2.4096718265198547e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "773a1cf116c6f81eac84705485d0c7999576e2ab1d3c5b66fd04f58325e9484f",
+    "index": 37,
+    "interval_hash": "3951516d9fc6516a4e8a6fd7961bb7b5dc9be4d26dc8291ddadb61888b651bd7",
+    "loss_hash": "9120871f73a5b5d20748f0ffb4d12dc89321db6e30ba675a6aaa5456ce905c07",
+    "pair_id": "ds003592-sub-266",
+    "period": 40.0,
+    "prediction_hash": "fce167dd60d24b057372c370919a098eb01b9e02ab60959f382c14223592cee9",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.114193041,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 7,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.429317084
+          },
+          "REML": {
+            "diagnostic": 21245,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.054923708
+          },
+          "REML-wide": {
+            "diagnostic": 34620,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.038943166
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.794633542
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.733445375
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.263061375
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.363585167
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.345935083
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.161651583
+          },
+          "voxel-AR6": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.241273917
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.078716333024204,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 13570,
+    "targets": 512,
+    "tr": 3,
+    "train": "a595ab95cadf227fe748fcbbc01be6b6bb970181c06d3ab7749835140f276d3f",
+    "x": "b42d7b7401a25ef5b9b56a0a118ab8203f5a07d39d3444ddb82bad4bd12b11a6",
+    "x2": "9f1e8a22bf733f91b66866e1ecacb4a66e071563dfe3fb65c0411c252bf51aaf"
+  },
+  {
+    "AFNI_s": 23.85030229203403,
+    "AR-full": {
+      "df": 174.99999999990368,
+      "selected": 14995
+    },
+    "FAST-full": {
+      "df": 174.9999999983547,
+      "selected": 14995
+    },
+    "FILM_s": 20.75438208389096,
+    "SPM-AR_s": 8.949575416976586,
+    "SPM-FAST_s": 10.137526958016679,
+    "afni_design_error": 2.689948059853009e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "eb8077df727e4e65704fadcc130788e7eb7d47a745642af414a046f59c3fe8bb",
+    "index": 38,
+    "interval_hash": "7a462a68b258a873f4449aaa0a2bed7aa3c071c289aff4ef76335c2bd18ead82",
+    "loss_hash": "e4ff21ec6570d09eedbeb13c579c95f8ec72cc283c5d0a81e82b628d3ce91b0f",
+    "pair_id": "ds003592-sub-139",
+    "period": 40.0,
+    "prediction_hash": "6f9eead4e463da449545a28f2c73d72f6a92f84ca351d4cfeb9a929bf0681350",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.142918583,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.094491333
+          },
+          "REML": {
+            "diagnostic": 20127,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.053476458
+          },
+          "REML-wide": {
+            "diagnostic": 35129,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.09309875
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.759641208
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.504673458
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.487675625
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.406623666
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.067125125
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.329152084
+          },
+          "voxel-AR6": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.248168084
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 12.58072170894593,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 15824,
+    "targets": 512,
+    "tr": 3,
+    "train": "257bb0724c04fb76690511ef8dc2db1a30b195f3d2969637e5302f669ed99746",
+    "x": "acb53536daa91cd406baa9334998e494c28242a0e4c1848d4918d5edc803252e",
+    "x2": "30ebbc848b388430e52b6009e91782b9a3696dc42163642b4087c2390d1f31ae"
+  },
+  {
+    "AFNI_s": 20.51008808403276,
+    "AR-full": {
+      "df": 174.99999999962932,
+      "selected": 13395
+    },
+    "FAST-full": {
+      "df": 174.999999998393,
+      "selected": 13395
+    },
+    "FILM_s": 17.599295291816816,
+    "SPM-AR_s": 8.862586834002286,
+    "SPM-FAST_s": 10.331940083066002,
+    "afni_design_error": 2.700005365952052e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "8770cdda1f57afcc2d46a53bfd2ea35d6ec0dc7e201ed5a4dacf636dc4de4d93",
+    "index": 39,
+    "interval_hash": "ff15b4c3972d0e9e8edb122ad2c591aa12a4d660002376156b1684ad678002cb",
+    "loss_hash": "550adf5e46d4906d325b53db9a8dfc339a742f7ce168e92c849f001b2371cf86",
+    "pair_id": "ds003592-sub-186",
+    "period": 40.0,
+    "prediction_hash": "63082528e79962ed61963dea73f3c0a85f24114b719efad60fcb4369a06d50a5",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.169680125,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.150910416
+          },
+          "REML": {
+            "diagnostic": 20110,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.040762125
+          },
+          "REML-wide": {
+            "diagnostic": 35982,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.060852583
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.355973208
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.919439375
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.339380084
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.242017916
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.721473
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.183048666
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.364307209
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.941231874981895,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 14425,
+    "targets": 512,
+    "tr": 3,
+    "train": "84518ca5251a19528fd1b3ab1fd2c84c3189e95ed7f8769fa250440f7b997430",
+    "x": "eb3ee45fb6a08ed2c746b9fbc42c1ac3e884e428acd5a9805cd4f3a66120f458",
+    "x2": "11ca1777b0ce77714d5c7af7764dab34c5c7bd9b3df6ec48dc141a69deda3e93"
+  },
+  {
+    "AFNI_s": 20.998112333007157,
+    "AR-full": {
+      "df": 174.99999999997522,
+      "selected": 14361
+    },
+    "FAST-full": {
+      "df": 174.99999999835632,
+      "selected": 14361
+    },
+    "FILM_s": 18.383446166990325,
+    "SPM-AR_s": 9.24944404186681,
+    "SPM-FAST_s": 10.5431061249692,
+    "afni_design_error": 2.5558518057522406e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "1e03bc6ba7eb872e222b659e1ff3e9cc2502627a7c8462c279ce381744579721",
+    "index": 40,
+    "interval_hash": "bee08df1d68b95c9a6e91903fe3e0e227deca33c39ce093ce5618f9a976fff32",
+    "loss_hash": "31e56d2355ff1ceb024b7b37417bc45a838722ca0a610725fb6ec77356725cb8",
+    "pair_id": "ds003592-sub-129",
+    "period": 40.0,
+    "prediction_hash": "22cc0292fe4ac2fffa96b0eb61758235dfb92b9aa2adaced27ccb58722ee91a6",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.156320583,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.309352
+          },
+          "REML": {
+            "diagnostic": 20809,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.024261
+          },
+          "REML-wide": {
+            "diagnostic": 35875,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.040787167
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.70290375
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.900348084
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.724268625
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.784797709
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.9237965
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.8466974170000001
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.215848458
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 14.265351334121078,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 14897,
+    "targets": 512,
+    "tr": 3,
+    "train": "8538936a542705d476a72656aada710bc74116e60b04340fb5b22adfe6c55ded",
+    "x": "c8c0e24e32b885e76cc4278ac7ea2b30a4846f0ab76bb164fa1b10333384214e",
+    "x2": "13525551681d6e51e5e7dde6bfc7f20b9b65db9c7281c3c67b91f2b5c7272d22"
+  },
+  {
+    "AFNI_s": 27.216201791074127,
+    "AR-full": {
+      "df": 174.99999999903304,
+      "selected": 17179
+    },
+    "FAST-full": {
+      "df": 174.9999999983595,
+      "selected": 17179
+    },
+    "FILM_s": 21.355295041110367,
+    "SPM-AR_s": 9.596359916962683,
+    "SPM-FAST_s": 11.671126625034958,
+    "afni_design_error": 2.7348430098328436e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "590532796b308dc5674172114aa1eff214d76072334af97c44ec78b91e9d4ebd",
+    "index": 41,
+    "interval_hash": "5f1f5bfe96dfe8ac6c60c5f85b31d6df3105ccf7594349ddc98a046b62a75ecc",
+    "loss_hash": "6f505653d0003aba3a16c188ddeaf17aa3e9200881edaa54943c222228d98761",
+    "pair_id": "ds003592-sub-25",
+    "period": 40.0,
+    "prediction_hash": "7ba7c5071e5aebe5c5134e0f77c797013e97b8c5e36f1ccc2a2d6b19033640ac",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.107632833,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 3,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.137783917
+          },
+          "REML": {
+            "diagnostic": 20355,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.029046125
+          },
+          "REML-wide": {
+            "diagnostic": 34453,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.048840958
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.951614042
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.918118458
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.23435
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.230445791
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.587882334
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.328434084
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.32010975
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 12.285814082948491,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 17834,
+    "targets": 512,
+    "tr": 3,
+    "train": "916a52f45c7ebc99600a90249a22a75065b601fe71760c69ee0aefd10ef4f262",
+    "x": "6f4f079515e7c3659421b09f224985571707212bb6af5c541ce11d33bf3d553c",
+    "x2": "84d69b5da7be38d8780ebd39ceb17a791745bc9e65295227f8f448d31a75415a"
+  },
+  {
+    "AFNI_s": 25.206785917049274,
+    "AR-full": {
+      "df": 174.99999999975145,
+      "selected": 15986
+    },
+    "FAST-full": {
+      "df": 174.99999999822336,
+      "selected": 15986
+    },
+    "FILM_s": 18.874994667014107,
+    "SPM-AR_s": 9.01200870797038,
+    "SPM-FAST_s": 10.289268207969144,
+    "afni_design_error": 1.8714155047838688e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "fff39e9caf9e41c5fbea46e18cb602d3e3a7463e7b7c279b123258b4e8abc2a7",
+    "index": 42,
+    "interval_hash": "8ef2369ac30cc6e64f13a073af22fbd6287fe920cf4dfc353c3005bcb1fbdef8",
+    "loss_hash": "4e8df82e10130723edfbe4adf971da9ed0b987b7391ca2e33254fc249bb36d56",
+    "pair_id": "ds003592-sub-83",
+    "period": 40.0,
+    "prediction_hash": "2b07ba586c4ebc4e5ff305c75af95ae581ed1079305d4fafe5080833032825fe",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.115229583,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.196170541
+          },
+          "REML": {
+            "diagnostic": 21285,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.031009875
+          },
+          "REML-wide": {
+            "diagnostic": 35886,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.05222375
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.460947666
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.01492975
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.4383695
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.416216125
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.5183675
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.540917667
+          },
+          "voxel-AR6": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.415597208
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 13.717859874945134,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 16673,
+    "targets": 512,
+    "tr": 3,
+    "train": "cb156583ed7729b38678e0af57e4d18d410745a73f9c2bbc32343d74943c95d9",
+    "x": "a7bd0440dfd775ce59f63aa0ca0e9961dde3644fa0af7beaac1d5faab4996baf",
+    "x2": "3cae7369ba1ae43ac64e8dd04100d747e2cff8494e012614ce0237f32ddb5e73"
+  },
+  {
+    "AFNI_s": 28.59619729197584,
+    "AR-full": {
+      "df": 174.99999999888087,
+      "selected": 19436
+    },
+    "FAST-full": {
+      "df": 174.99999999841273,
+      "selected": 19436
+    },
+    "FILM_s": 24.04135304200463,
+    "SPM-AR_s": 11.619661457836628,
+    "SPM-FAST_s": 17.226683874847367,
+    "afni_design_error": 2.199190047846855e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "32443a5ea2dac9d2b52afc4caeef8c79431cec0a2d6306470cfd57d231b98975",
+    "index": 43,
+    "interval_hash": "5f7a61a33abe7d4625c55b33c7400d4838143ace4ea5acb448e119df349b3431",
+    "loss_hash": "ce45c67fb50be9d101d860156b130a3c04ca8db716788db48ee34e5a768ac98f",
+    "pair_id": "ds003592-sub-231",
+    "period": 40.0,
+    "prediction_hash": "fc4f90c668eeab9109d3e904c0587a4fcaced10a6a78ef9efad6da2da21f15f1",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.215713208,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.208028709
+          },
+          "REML": {
+            "diagnostic": 20615,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.043907917
+          },
+          "REML-wide": {
+            "diagnostic": 35213,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.044852125
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.959717958
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.4153165420000002
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.63139475
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.59609
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.631441334
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.134455416
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.304997875
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 12.624271833105013,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 20072,
+    "targets": 512,
+    "tr": 3,
+    "train": "839cd4feda613c82b05593e68bf39599d95e38e83dfa8033554cf08d8ce2ac47",
+    "x": "bf57a1e8579e594081ca90eced5e5b0794bcf53cb2380375e7f75555278bfcd0",
+    "x2": "6ddfaef4d3461baaa7373ff35322315e5a852e9455da0fc20ce07893c909e282"
+  },
+  {
+    "AFNI_s": 24.567016375018284,
+    "AR-full": {
+      "df": 174.99999999999955,
+      "selected": 16574
+    },
+    "FAST-full": {
+      "df": 174.99999999863664,
+      "selected": 16574
+    },
+    "FILM_s": 24.177341625094414,
+    "SPM-AR_s": 8.78416237491183,
+    "SPM-FAST_s": 13.725790958153084,
+    "afni_design_error": 2.399820067111591e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "c098312f736665ce2b9a27ff0d424e7533d17c09aeeda54c16f8d01e5e84bf8c",
+    "index": 44,
+    "interval_hash": "e06c09d516fb18de63b0ca0ce8a4c16497a9a0a2944b0feec97b2e22b687e0b7",
+    "loss_hash": "eeee60de2b32fbb43b644fb8d00b7502048f750d717f2bc3b518af3505a1e965",
+    "pair_id": "ds003592-sub-108",
+    "period": 40.0,
+    "prediction_hash": "624b64fe5cf4ef69ca9d70c1f104a11a166a1827c530fdb8482d947b80f876ad",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.104199666,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.311222625
+          },
+          "REML": {
+            "diagnostic": 20128,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.036406
+          },
+          "REML-wide": {
+            "diagnostic": 33096,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.038887917
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.3769213750000002
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.504809333
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.213845834
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.487436375
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.900305542
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.976354333
+          },
+          "voxel-AR6": {
+            "diagnostic": 2,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.323521375
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.679509249981493,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 16901,
+    "targets": 512,
+    "tr": 3,
+    "train": "6e0545f5e910c5c2f2aa2215599d4c6294794fd3e289444f49f90e11d84e50d0",
+    "x": "cbd14254f507ee6b2057f74b2021bade130edc229226722c2e7b1d83de220c62",
+    "x2": "758b2cc0c13d7ef69357d80af8014153bbfe7e904ede928b0a16bc7118cd6c72"
+  },
+  {
+    "AFNI_s": 21.44676541700028,
+    "AR-full": {
+      "df": 174.99999999997058,
+      "selected": 14750
+    },
+    "FAST-full": {
+      "df": 174.99999999815313,
+      "selected": 14750
+    },
+    "FILM_s": 15.848236541962251,
+    "SPM-AR_s": 9.209400749998167,
+    "SPM-FAST_s": 11.463373000035062,
+    "afni_design_error": 3.2653559967066315e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "aad96d3f7e824e52849994e0c471903cec037e29e8ab271822f2cb9965bf5696",
+    "index": 45,
+    "interval_hash": "23ba8f1598a0d19881d459e04a0c060e379f439ccb3002257785562ab18080b1",
+    "loss_hash": "303d93544687b657cf3224201f0e3b81e20d3fd21cde5721798d3d7091806a42",
+    "pair_id": "ds003592-sub-181",
+    "period": 40.0,
+    "prediction_hash": "af32e3205a9a8827b49ded3a68d6dacf3d1c06c643e91f0c24b28837a86ecc9b",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.097486791,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 6,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.125301125
+          },
+          "REML": {
+            "diagnostic": 20320,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.02507775
+          },
+          "REML-wide": {
+            "diagnostic": 34420,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.04312725
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.111858083
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.8815180419999997
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.267528709
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.250025458
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.106820042
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.086404292
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.209714875
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.684085167013109,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 15093,
+    "targets": 512,
+    "tr": 3,
+    "train": "b1c217512ef2b18d9c10646bafe273d4465ca88330995c4c9b21966823e3b310",
+    "x": "2a7b14e56790b8176ccc4ec8dff5c8f6e6f7633e9a32abc07d28a92dfcf8a921",
+    "x2": "d4e1cf960f7f933d28ba1e9c81312e356bf54b751f70b51ef20c2e971970b602"
+  },
+  {
+    "AFNI_s": 24.717485500033945,
+    "AR-full": {
+      "df": 174.99999999998545,
+      "selected": 17542
+    },
+    "FAST-full": {
+      "df": 174.99999999873714,
+      "selected": 17542
+    },
+    "FILM_s": 21.797828332986683,
+    "SPM-AR_s": 11.210781208006665,
+    "SPM-FAST_s": 12.228402083972469,
+    "afni_design_error": 1.8646240351749555e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "2b9e72530e5ee7c27d21cdcfadfb07faec6cdff7d30fb88c150fe392615ac07d",
+    "index": 46,
+    "interval_hash": "aa0278db2db2c77c4f2e17e97558a47970c00b4b089a3dd39f365f28d82dcb32",
+    "loss_hash": "740516ff31565931bf7c7a9c8449d3982d729146dcc6b27e5dc207d0ec1904d5",
+    "pair_id": "ds003592-sub-230",
+    "period": 40.0,
+    "prediction_hash": "f5c460e7f465ffb00fd063ff30ee0830378e83cf6c87e2edfce57425c0e0a217",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.278076042,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.262543
+          },
+          "REML": {
+            "diagnostic": 20979,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.023629041
+          },
+          "REML-wide": {
+            "diagnostic": 35865,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.0398215
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.386175
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.813668625
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.380152375
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.689570792
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.140537083
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.898143459
+          },
+          "voxel-AR6": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.293754833
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 12.733863624976948,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 18634,
+    "targets": 512,
+    "tr": 3,
+    "train": "e60dfae65290e2b9619744db0f11c680d95683323845cd1fb9f14b218d1ef2a3",
+    "x": "ea3c31a551e950959bc938cf313eddb10f6a009f3915ca1a87edd167518e95bf",
+    "x2": "cf08cf2f0e6ec6ea0ddc9fb814ed6a4153d456eea7e40452c19a1f31a72e6e1b"
+  },
+  {
+    "AFNI_s": 24.141921458067372,
+    "AR-full": {
+      "df": 174.99999999999545,
+      "selected": 14889
+    },
+    "FAST-full": {
+      "df": 174.99999999801386,
+      "selected": 14889
+    },
+    "FILM_s": 18.774973375024274,
+    "SPM-AR_s": 9.234317790949717,
+    "SPM-FAST_s": 10.49473883304745,
+    "afni_design_error": 2.5980456075380687e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "789c36bd10c8b08ee0730481064c736719b88b18147b45b9ea03d3c28cf599e9",
+    "index": 47,
+    "interval_hash": "f2f09eae81b42e21bb8e0e4487a9256cd1d0d1a5ed25c998fb041882a526ef5e",
+    "loss_hash": "9cfc4476e062dec53339a7ac5366bab00ead3b722a6ad909b3b72a3f5808bb11",
+    "pair_id": "ds003592-sub-175",
+    "period": 40.0,
+    "prediction_hash": "a001632fe63d4c6659cfcd3391b557e268ab27146549b38896661c14d4f32002",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.0976945,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.09199175
+          },
+          "REML": {
+            "diagnostic": 20578,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.02342375
+          },
+          "REML-wide": {
+            "diagnostic": 34434,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.038091542
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.365995708
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.7239682910000003
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.269302208
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.262309291
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.1865930000000002
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.133979208
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.231387625
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.628790625138208,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 16066,
+    "targets": 512,
+    "tr": 3,
+    "train": "844cf8e92267c14690bf5281ab770e3be79ebd30a1c0122aeb612d0c2b2ddeeb",
+    "x": "5e83206b0e5dea95928cb8d4de5e4ebfdf94cf4d0e1b06e00b178d32411c3a03",
+    "x2": "37b715a997d68361e9c214ad65d95172f15e7d8858d054d26ed6f9a87207e114"
+  },
+  {
+    "AFNI_s": 24.591034166980535,
+    "AR-full": {
+      "df": 174.99999999938666,
+      "selected": 15238
+    },
+    "FAST-full": {
+      "df": 174.99999999862519,
+      "selected": 15238
+    },
+    "FILM_s": 18.40326891699806,
+    "SPM-AR_s": 8.120513709029183,
+    "SPM-FAST_s": 10.828724458115175,
+    "afni_design_error": 1.1669751698306641e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "23dc9e8378753844870bec4e5b52e6d1eb0bf690b9a4a657abdcbc364b447c2c",
+    "index": 48,
+    "interval_hash": "cea2c15e89a5914ad9296c2d124d3cc0af9f7bd94bac6360745c5f5c5f32047d",
+    "loss_hash": "de01455878b096b69bb4484ea08a9ea6dbce816521cc4be4d4d88a72f6ffa314",
+    "pair_id": "ds003592-sub-42",
+    "period": 40.0,
+    "prediction_hash": "73549154276007cae7dfe94ec8524ab75d6a380289653c7f8876a94b10a819ac",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.111361792,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 6,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.129449042
+          },
+          "REML": {
+            "diagnostic": 21571,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.09377725
+          },
+          "REML-wide": {
+            "diagnostic": 35949,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.064617458
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.672921667
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.615745541
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.286741041
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.354445583
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.810613709
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.300961
+          },
+          "voxel-AR6": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.314675709
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 13.295604374958202,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 16705,
+    "targets": 512,
+    "tr": 3,
+    "train": "f4b1ad525311acbeb18a526d7903ab1942e24bcec288f46ae6814d741d75c225",
+    "x": "9b3d0de8da0740229704966ed600e8fd4b096753ada752e109a73a0485bca14b",
+    "x2": "cf53b96a0f1d87b7b0c423b2b1aa78c1fc070460d3b33afffc21112a911f39d1"
+  },
+  {
+    "AFNI_s": 21.777006540913135,
+    "AR-full": {
+      "df": 174.9999999994115,
+      "selected": 14002
+    },
+    "FAST-full": {
+      "df": 174.99999999859259,
+      "selected": 14002
+    },
+    "FILM_s": 7.583208249881864,
+    "SPM-AR_s": 8.682429374894127,
+    "SPM-FAST_s": 9.259906999999657,
+    "afni_design_error": 2.772793297189935e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "2c4f2c1a03a127a8ca7218e1a4c792da6922b6d9096f4bfa91769d5bc547d59c",
+    "index": 49,
+    "interval_hash": "9b0079d4d70048bd17437126c2e209221249255c9330962c94d849d0be9625de",
+    "loss_hash": "18838fcf8a591d3574939ca48a8112c6a1bff3ae61a68e5888602e779ae573f5",
+    "pair_id": "ds003592-sub-273",
+    "period": 40.0,
+    "prediction_hash": "8de94844592bd42df760d5ef0c1dfe0c9023c1448afec09d2ca7b43991f0dc09",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.102457083,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 8,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.1248595
+          },
+          "REML": {
+            "diagnostic": 21497,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.023809583
+          },
+          "REML-wide": {
+            "diagnostic": 35903,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.038871416
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.872566709
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.249688333
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.253558208
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.204390875
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.790316584
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.12833225
+          },
+          "voxel-AR6": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.211212209
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 10.396675209049135,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 14126,
+    "targets": 512,
+    "tr": 3,
+    "train": "2fefcefb9406615897a4c527e025d649bd311c75b6cfb6819e59e4c38f1acdb9",
+    "x": "7a4e46c24ed3f3223712a0174570de4be47b1753fdcb1bd05a71a97a1187f905",
+    "x2": "958667c2fa901c58b6d0f4aebedf25a81b2bb4959e11d0fb63954cd03c587454"
+  },
+  {
+    "AFNI_s": 21.028011458925903,
+    "AR-full": {
+      "df": 174.99999999997883,
+      "selected": 15000
+    },
+    "FAST-full": {
+      "df": 174.999999998524,
+      "selected": 15000
+    },
+    "FILM_s": 16.976121708052233,
+    "SPM-AR_s": 8.348877208074555,
+    "SPM-FAST_s": 9.744865209097043,
+    "afni_design_error": 2.992857717210029e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "a9e2cf9cbe54ae153a56ee8293cfcb3dc8ae239246a126dfbf5797222ab65666",
+    "index": 50,
+    "interval_hash": "f976b9bb4e62c960fcb46058a7980e9f428ef2fa3c067952474d510fbf6e4748",
+    "loss_hash": "d9e8e67a42954229254c7573dfffefdf3f0659242124af5d4490ffd1f2656564",
+    "pair_id": "ds003592-sub-142",
+    "period": 40.0,
+    "prediction_hash": "61091587e47305a71b87c9c219fe427784af3ffabfb2dbc320f6560b60c6a865",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.112260083,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 4,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.113715916
+          },
+          "REML": {
+            "diagnostic": 20191,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.040459917
+          },
+          "REML-wide": {
+            "diagnostic": 36012,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.044838333
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.825548209
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.091236042
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.24872
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.225517042
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.677883666
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.360887166
+          },
+          "voxel-AR6": {
+            "diagnostic": 2,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.239532625
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.359773417003453,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 15655,
+    "targets": 512,
+    "tr": 3,
+    "train": "a29ebeb9c2a593df8ffbc801bd5621c7748b0951e7019988ded5b86cac7909d1",
+    "x": "9a9307af6e885ca948a916d340b22cde8402f5f046d99bd8af37ec395653c74a",
+    "x2": "1920b9e5ce38716922aeca55913de07f4281903e4e5f397ab5b2271249a03691"
+  },
+  {
+    "AFNI_s": 18.421282374998555,
+    "AR-full": {
+      "df": 174.99999999994802,
+      "selected": 13059
+    },
+    "FAST-full": {
+      "df": 174.99999999773698,
+      "selected": 13059
+    },
+    "FILM_s": 16.808397040935233,
+    "SPM-AR_s": 8.304746040841565,
+    "SPM-FAST_s": 8.126969540957361,
+    "afni_design_error": 2.1928730897791127e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "fe652623d6055a2e831d8e34877e3aea73d1db1f8f5d6b563dc6afc5bba42c50",
+    "index": 51,
+    "interval_hash": "ec00f01241b6c46b39de522aadd00309917a073e829ea6eaf3065267a35bcda2",
+    "loss_hash": "4d251880b0c076eed69c11fcdbd336386d9a5c7cd6b37f1f2d38451ab115a48a",
+    "pair_id": "ds003592-sub-43",
+    "period": 40.0,
+    "prediction_hash": "e7ffd017b8cdc3e6d160e2bbdcd3a73375b395424dbeda76d4f5154e7ac11623",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.088878333,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 5,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.354862292
+          },
+          "REML": {
+            "diagnostic": 20481,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.024179125
+          },
+          "REML-wide": {
+            "diagnostic": 35582,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.039634458
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.533423458
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.693981875
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.21822725
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.271350792
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.44820925
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.088628833
+          },
+          "voxel-AR6": {
+            "diagnostic": 2,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.266035291
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 11.391680541913956,
+    "shift": 0.0,
+    "study": "ds003592",
+    "support": 14372,
+    "targets": 512,
+    "tr": 3,
+    "train": "c13ef0b1cfa2700a86ee8904c3274000e66b09a7c1fb26966df66c0ddeffcb8d",
+    "x": "99999391521bc4cc78c740dcb90afaa65b10b7fe2edc26a1b8bae2a3e7776642",
+    "x2": "f167c138a1e86dc04b1b40b4ed6b1a77a52da8a0246964fc10306ea598331704"
+  },
+  {
+    "AFNI_s": 24.789073958992958,
+    "AR-full": {
+      "df": 174.99999999938862,
+      "selected": 19374
+    },
+    "FAST-full": {
+      "df": 174.99999999628847,
+      "selected": 19374
+    },
+    "FILM_s": 18.526950708124787,
+    "SPM-AR_s": 7.775587250012904,
+    "SPM-FAST_s": 9.18303137505427,
+    "afni_design_error": 2.0314547732880328e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "a1cd8867e94fec73f2a7a5ce4e769430aa145300bcbfaa93d3de66f289dd033e",
+    "index": 52,
+    "interval_hash": "4e134ec8bc42cfcb9fc5b71b32d67c1dbc4731564e8bda9557662cbe22fe0d59",
+    "loss_hash": "4080235b6b3180c7bb7c52e74ceb8f0b700ba54c2710a11f1c3611c8ca9faf77",
+    "pair_id": "ds003592-sub-154",
+    "period": 40.0,
+    "prediction_hash": "8abe5d72d2dfec2f40922723d5ff16fa19ec800d2927fd495f1761449be93776",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.1094275,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 8,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.409970125
+          },
+          "REML": {
+            "diagnostic": 20843,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.022153875
+          },
+          "REML-wide": {
+            "diagnostic": 33322,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.033829542
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 4.958514042
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.143781667
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.454463292
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.442525333
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 3.982353125
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.427210333
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.261398334
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 15.851459708064795,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 19685,
+    "targets": 512,
+    "tr": 3,
+    "train": "1e9572dda4944e22c910f7ca56db0002e4355328fca6875ac471fb9927fad68b",
+    "x": "45b5bb82a43d2a1111100a5b5da0750990301846d7da14d09b31ee7695c07750",
+    "x2": "62d614a1410b96243f01efb484f23584da08f432f5f33ed84a942a3a49bb1267"
+  },
+  {
+    "AFNI_s": 19.905686042038724,
+    "AR-full": {
+      "df": 174.99999999988407,
+      "selected": 15447
+    },
+    "FAST-full": {
+      "df": 174.99999999747465,
+      "selected": 15447
+    },
+    "FILM_s": 15.868004333926365,
+    "SPM-AR_s": 8.372873124899343,
+    "SPM-FAST_s": 9.429737915983424,
+    "afni_design_error": 3.1062300198669845e-07,
+    "afni_labels": [
+      "Full_Fstat",
+      "target#0_Coef",
+      "target#0_Tstat"
+    ],
+    "film_df": 175.0,
+    "film_lags": 12,
+    "ids": "ab3f8b3b322d99264c59f9c624be1c68ee2ddd580fa69bf7021684b884fde74e",
+    "index": 53,
+    "interval_hash": "50b08fe71f87a8064e38a43baa5a4d32bbdddb9479e7acd991a8441c5e95152d",
+    "loss_hash": "9eaf801a101ed36ba36c60dbb238bef622f9ab8928a8ac6d6e9d5878f2d1dffe",
+    "pair_id": "ds003592-sub-165",
+    "period": 40.0,
+    "prediction_hash": "baafed9d76edb27c478c4e13aae2dbc8c8c0bfe2f87b4708761147ee3c132172",
+    "rust": [
+      {
+        "backend": "Accelerate",
+        "setup_s": 0.108229167,
+        "threads": 1
+      },
+      {
+        "map": 0,
+        "methods": {
+          "FAST-Rust": {
+            "diagnostic": 10,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.198158834
+          },
+          "REML": {
+            "diagnostic": 21511,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.10248675
+          },
+          "REML-wide": {
+            "diagnostic": 35085,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.040493417
+          },
+          "adaptive": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.76719325
+          },
+          "library": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 2.715091833
+          },
+          "local-AR1": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.368217916
+          },
+          "local-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.322117083
+          },
+          "nonspatial": {
+            "diagnostic": 18,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.977673875
+          },
+          "shared-shape": {
+            "diagnostic": 1,
+            "error": null,
+            "failures": 0,
+            "seconds": 1.14705925
+          },
+          "voxel-AR6": {
+            "diagnostic": 0,
+            "error": null,
+            "failures": 0,
+            "seconds": 0.463406791
+          }
+        }
+      }
+    ],
+    "rust_elapsed": 10.906155958073214,
+    "shift": 1.0,
+    "study": "ds003592",
+    "support": 16303,
+    "targets": 512,
+    "tr": 3,
+    "train": "c178ec120a26314ef97df346bdac11f0b08c45f8d3fe2139c46a9b7077b760bd",
+    "x": "b322fa2d4f494c4800bdc4164e80343e11fda4a67586d886f1a3a7bf0a7b16fc",
+    "x2": "79753dfde701db1f64bd241dc592a2a1fc96982c4e111e5279f887dbac0078cb"
+  }
+]

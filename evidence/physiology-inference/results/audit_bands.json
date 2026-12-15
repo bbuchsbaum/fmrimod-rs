@@ -1,0 +1,13 @@
+{
+  "panel": "bands",
+  "input": "93dd8eacd64e6679bdbc1cade31408c958a5d769dd9691d0db1539120dfb752e",
+  "auditor": "0da041f0c8e19faeda186271adfdfd47b50e635d4ec14b2330ac998412584fda",
+  "max_unit_sd_difference": 1.1934897514720433e-15,
+  "counts": {
+    "cells": 66,
+    "independent_datasets": 2640000,
+    "known_failed": 0,
+    "comparisons": 330,
+    "failed_fits": 0
+  }
+}

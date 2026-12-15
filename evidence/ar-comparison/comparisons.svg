@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="588" viewBox="0 0 1080 588" role="img" aria-labelledby="title desc">
+<title id="title">How well does the adaptive model estimate noise?</title>
+<desc id="desc">Paired differences from each of five prespecified methods. Negative means less error with the adaptive model. Values and 99% intervals appear in the detailed tables.</desc>
+<rect width="1080" height="588" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="30.00" y="42.00" font-size="28" text-anchor="start" fill="#122b41" font-weight="700">How well does the adaptive model estimate noise?</text>
+<text x="30.00" y="76.00" font-size="18" text-anchor="start" fill="#455c70" font-weight="400">Adaptive minus each comparator, with paired 99% intervals. Negative values favor the adaptive model.</text>
+<rect x="20.00" y="187" width="1040" height="52" rx="4" fill="#f1f5f8"/>
+<text x="32.00" y="219.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="700">AFNI</text>
+<text x="32.00" y="275.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="700">FILM</text>
+<rect x="20.00" y="299" width="1040" height="52" rx="4" fill="#f1f5f8"/>
+<text x="32.00" y="331.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="700">SPM-AR</text>
+<text x="32.00" y="387.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="700">SPM-FAST</text>
+<rect x="20.00" y="411" width="1040" height="52" rx="4" fill="#f1f5f8"/>
+<text x="32.00" y="443.00" font-size="18" text-anchor="start" fill="#122b41" font-weight="700">REML</text>
+<text x="289.00" y="122.00" font-size="20" text-anchor="middle" fill="#122b41" font-weight="700">Simulated maps</text>
+<text x="289.00" y="149.00" font-size="16" text-anchor="middle" fill="#455c70" font-weight="400">ACF error × 1,000</text>
+<text x="168.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−40</text>
+<line x1="168.00" y1="187" x2="168.00" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="228.50" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−30</text>
+<line x1="228.50" y1="187" x2="228.50" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="289.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−20</text>
+<line x1="289.00" y1="187" x2="289.00" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="349.50" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−10</text>
+<line x1="349.50" y1="187" x2="349.50" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="410.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0</text>
+<line x1="410.00" y1="187" x2="410.00" y2="463" stroke="#61788b" stroke-width="1.6"/>
+<line x1="333.05" y1="213" x2="333.63" y2="213" stroke="#00685e" stroke-width="3"/>
+<line x1="333.05" y1="206" x2="333.05" y2="220" stroke="#00685e" stroke-width="2"/>
+<line x1="333.63" y1="206" x2="333.63" y2="220" stroke="#00685e" stroke-width="2"/>
+<circle cx="333.34" cy="213" r="5.5" fill="#00685e"/>
+<line x1="235.12" y1="269" x2="235.77" y2="269" stroke="#00685e" stroke-width="3"/>
+<line x1="235.12" y1="262" x2="235.12" y2="276" stroke="#00685e" stroke-width="2"/>
+<line x1="235.77" y1="262" x2="235.77" y2="276" stroke="#00685e" stroke-width="2"/>
+<circle cx="235.44" cy="269" r="5.5" fill="#00685e"/>
+<line x1="201.60" y1="325" x2="202.17" y2="325" stroke="#00685e" stroke-width="3"/>
+<line x1="201.60" y1="318" x2="201.60" y2="332" stroke="#00685e" stroke-width="2"/>
+<line x1="202.17" y1="318" x2="202.17" y2="332" stroke="#00685e" stroke-width="2"/>
+<circle cx="201.89" cy="325" r="5.5" fill="#00685e"/>
+<line x1="279.56" y1="381" x2="280.14" y2="381" stroke="#00685e" stroke-width="3"/>
+<line x1="279.56" y1="374" x2="279.56" y2="388" stroke="#00685e" stroke-width="2"/>
+<line x1="280.14" y1="374" x2="280.14" y2="388" stroke="#00685e" stroke-width="2"/>
+<circle cx="279.85" cy="381" r="5.5" fill="#00685e"/>
+<line x1="333.05" y1="437" x2="333.63" y2="437" stroke="#00685e" stroke-width="3"/>
+<line x1="333.05" y1="430" x2="333.05" y2="444" stroke="#00685e" stroke-width="2"/>
+<line x1="333.63" y1="430" x2="333.63" y2="444" stroke="#00685e" stroke-width="2"/>
+<circle cx="333.34" cy="437" r="5.5" fill="#00685e"/>
+<text x="594.00" y="122.00" font-size="20" text-anchor="middle" fill="#122b41" font-weight="700">Rest, TR 1 s</text>
+<text x="594.00" y="149.00" font-size="16" text-anchor="middle" fill="#455c70" font-weight="400">Log loss × 1,000</text>
+<text x="473.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−12.5</text>
+<line x1="473.00" y1="187" x2="473.00" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="521.40" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−10</text>
+<line x1="521.40" y1="187" x2="521.40" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="569.80" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−7.5</text>
+<line x1="569.80" y1="187" x2="569.80" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="618.20" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−5</text>
+<line x1="618.20" y1="187" x2="618.20" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="666.60" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−2.5</text>
+<line x1="666.60" y1="187" x2="666.60" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="715.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0</text>
+<line x1="715.00" y1="187" x2="715.00" y2="463" stroke="#61788b" stroke-width="1.6"/>
+<line x1="670.56" y1="213" x2="690.48" y2="213" stroke="#00685e" stroke-width="3"/>
+<line x1="670.56" y1="206" x2="670.56" y2="220" stroke="#00685e" stroke-width="2"/>
+<line x1="690.48" y1="206" x2="690.48" y2="220" stroke="#00685e" stroke-width="2"/>
+<circle cx="680.52" cy="213" r="5.5" fill="#00685e"/>
+<line x1="519.76" y1="269" x2="607.32" y2="269" stroke="#00685e" stroke-width="3"/>
+<line x1="519.76" y1="262" x2="519.76" y2="276" stroke="#00685e" stroke-width="2"/>
+<line x1="607.32" y1="262" x2="607.32" y2="276" stroke="#00685e" stroke-width="2"/>
+<circle cx="563.54" cy="269" r="5.5" fill="#00685e"/>
+<line x1="514.24" y1="325" x2="590.04" y2="325" stroke="#00685e" stroke-width="3"/>
+<line x1="514.24" y1="318" x2="514.24" y2="332" stroke="#00685e" stroke-width="2"/>
+<line x1="590.04" y1="318" x2="590.04" y2="332" stroke="#00685e" stroke-width="2"/>
+<circle cx="552.14" cy="325" r="5.5" fill="#00685e"/>
+<line x1="591.76" y1="381" x2="656.90" y2="381" stroke="#00685e" stroke-width="3"/>
+<line x1="591.76" y1="374" x2="591.76" y2="388" stroke="#00685e" stroke-width="2"/>
+<line x1="656.90" y1="374" x2="656.90" y2="388" stroke="#00685e" stroke-width="2"/>
+<circle cx="624.33" cy="381" r="5.5" fill="#00685e"/>
+<line x1="670.55" y1="437" x2="690.47" y2="437" stroke="#00685e" stroke-width="3"/>
+<line x1="670.55" y1="430" x2="670.55" y2="444" stroke="#00685e" stroke-width="2"/>
+<line x1="690.47" y1="430" x2="690.47" y2="444" stroke="#00685e" stroke-width="2"/>
+<circle cx="680.51" cy="437" r="5.5" fill="#00685e"/>
+<text x="899.00" y="122.00" font-size="20" text-anchor="middle" fill="#122b41" font-weight="700">Rest, TR 3 s</text>
+<text x="899.00" y="149.00" font-size="16" text-anchor="middle" fill="#455c70" font-weight="400">Log loss × 1,000</text>
+<text x="778.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−20</text>
+<line x1="778.00" y1="187" x2="778.00" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="838.50" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−15</text>
+<line x1="838.50" y1="187" x2="838.50" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="899.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−10</text>
+<line x1="899.00" y1="187" x2="899.00" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="959.50" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">−5</text>
+<line x1="959.50" y1="187" x2="959.50" y2="463" stroke="#d5dfe7" stroke-width="1"/>
+<text x="1020.00" y="177.00" font-size="15" text-anchor="middle" fill="#455c70" font-weight="400">0</text>
+<line x1="1020.00" y1="187" x2="1020.00" y2="463" stroke="#61788b" stroke-width="1.6"/>
+<line x1="971.66" y1="213" x2="1009.66" y2="213" stroke="#00685e" stroke-width="3"/>
+<line x1="971.66" y1="206" x2="971.66" y2="220" stroke="#00685e" stroke-width="2"/>
+<line x1="1009.66" y1="206" x2="1009.66" y2="220" stroke="#00685e" stroke-width="2"/>
+<circle cx="990.66" cy="213" r="5.5" fill="#00685e"/>
+<line x1="798.44" y1="269" x2="883.56" y2="269" stroke="#00685e" stroke-width="3"/>
+<line x1="798.44" y1="262" x2="798.44" y2="276" stroke="#00685e" stroke-width="2"/>
+<line x1="883.56" y1="262" x2="883.56" y2="276" stroke="#00685e" stroke-width="2"/>
+<circle cx="841.00" cy="269" r="5.5" fill="#00685e"/>
+<line x1="840.20" y1="325" x2="901.49" y2="325" stroke="#00685e" stroke-width="3"/>
+<line x1="840.20" y1="318" x2="840.20" y2="332" stroke="#00685e" stroke-width="2"/>
+<line x1="901.49" y1="318" x2="901.49" y2="332" stroke="#00685e" stroke-width="2"/>
+<circle cx="870.84" cy="325" r="5.5" fill="#00685e"/>
+<line x1="896.74" y1="381" x2="938.42" y2="381" stroke="#00685e" stroke-width="3"/>
+<line x1="896.74" y1="374" x2="896.74" y2="388" stroke="#00685e" stroke-width="2"/>
+<line x1="938.42" y1="374" x2="938.42" y2="388" stroke="#00685e" stroke-width="2"/>
+<circle cx="917.58" cy="381" r="5.5" fill="#00685e"/>
+<line x1="971.64" y1="437" x2="1009.64" y2="437" stroke="#00685e" stroke-width="3"/>
+<line x1="971.64" y1="430" x2="971.64" y2="444" stroke="#00685e" stroke-width="2"/>
+<line x1="1009.64" y1="430" x2="1009.64" y2="444" stroke="#00685e" stroke-width="2"/>
+<circle cx="990.64" cy="437" r="5.5" fill="#00685e"/>
+<text x="30.00" y="507.00" font-size="17" text-anchor="start" fill="#455c70" font-weight="400">Simulation measures squared autocorrelation error at lags 1–24 over 10,000 independent maps.</text>
+<text x="30.00" y="534.00" font-size="17" text-anchor="start" fill="#455c70" font-weight="400">Each resting cohort measures residual-direction loss in another run for 27 people. The axes differ.</text>
+<text x="30.00" y="561.00" font-size="17" text-anchor="start" fill="#455c70" font-weight="400">Intervals adjust for the five comparisons in each panel. A dot can cover a very narrow interval.</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "input": "3a9f096356b584e13e8442bdb5d2249d2d1cce8d6a9478999b21070ae78c3417",
+  "sources": {
+    "check_pulse.py": "6242ac2bb01ba816cc9c6108af36a54e65d9eb66e476296b5a0ed82daff144b3",
+    "pulse_reference.R": "9b46bdcfd52efeef369ec2d8dff08fdfbe214e2b0de462f6586cf9c6efe48f1a",
+    "pulse_power.py": "2dff64a4c54b79c79975119e5810fd883299034385ff85a6bcff0441bf712176"
+  },
+  "verified_rows": 6,
+  "version": "R version 4.5.1 (2025-06-13)",
+  "seed": 4610101,
+  "reference": {
+    "draws": 131072.0,
+    "dual": 0.647405240257496,
+    "margin": 0.00513332204077825,
+    "upper": 0.652538562298274,
+    "block_se": 0.00112829791862526,
+    "reference": 0.795537000068208
+  },
+  "dual_difference": -0.0012179561792122762,
+  "hashes": {
+    "design": "fee7f0691a56f61db82153ec8647c4c179cce624c490b801e4c42f963087559e",
+    "laws": "0baa738cc36a49e0e6f213f18a17f24cbdd6098c25edcdc56552ef7a632f5a68",
+    "answer": "4fa874052ea5355bfddbca9b0ea16bebc4c6c708f791e0c6b31ff64da0bb1628"
+  }
+}

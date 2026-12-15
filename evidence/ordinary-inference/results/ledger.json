@@ -1,0 +1,157 @@
+{
+  "issue": "bd-01M9NFK6N60ZPHG6W9TYN5DD8A",
+  "protocol": "942c09d4ef613adcfb42f349a52fcb32bf37b677",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "rust": "1.91.1",
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "nibabel": "5.5.0",
+  "R": {
+    "R": "R version 4.5.1 (2025-06-13)",
+    "blas": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib",
+    "lapack": "/Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib",
+    "provider": {
+      "Rscript": "012158609399914d68d1621d9a9525741725697fb514e571003c7d4362aad13f",
+      "libRlapack.dylib": "f5f9cf7041a4cf34287f93b4aba6e64d28bbb22b09fe353ea7fcd289b110dec5",
+      "stats.so": "8499abc7deb75094406f8b741f9b1d9dae224f0bd05769535812317a9e6e5b55",
+      "stats.rdb": "8a3e80365a0d27981fce8c699efd89a41ecd116eb347fe920e5ec536da511458",
+      "libR.dylib": "0f20ce050f5d61722323f38858009d4d1a85905cf6ce7306cff7c452390380bc"
+    },
+    "input_sha256": "979fe088d1271a58008faab2d996a98dcf0c033b81e6cfc3931e8ac440e36bc5",
+    "table_sha256": "4976e99baf4a75b0ab3752b120c9c0f0db7e87fdd5a33f3246b1b1d4141a633c",
+    "targets_sha256": "1db9b2f2739d3b1fe58b399400fcdd5feea129d6fdb31417b70dfe262d0ab1bb"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "VECLIB_MAXIMUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1
+  },
+  "hashes": {
+    "CONFIRMATION.md": "185378f71f275b30e456bfe27ac08ca63551a6f304e3ffc55a4ba08dadf241e6",
+    "METHODS.md": "efe2d638a8dfc71816b2d15c128d6ecb4cf8b3dee0defe79576d1fe26f50a0e7",
+    "PLAN.md": "333222737e55a9de1db23522ab9f9dc1892560b5cd38234cf32ee27e3196010a",
+    "SUPPLEMENT.md": "853d3c4cf1c2161e25c7b50095e70a0b293ec8cb9d6933ebe90099e0c76f5b11",
+    "assignment.py": "df1b241a3c1365d083d4c74a9db7af11287685181ac1d5dd64123555a398011a",
+    "audit.py": "9ddf062f1d2740ca8f0f1779b166251946745b9d5ce817fe2076ec1ac0e38add",
+    "broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+    "check_randomization.py": "a7a4ff73bb1bae6992bac078e6541a1d710f20d4fbe4806e447a2d4409dd41e2",
+    "confirm.py": "e16585ac936fa9854b3a5d664d94a27c00e0c4f15d0c0330c7460287d46b7973",
+    "cost.py": "f4234341ac868763536a24e4e19046b5b2882397bc5f30a01a5e2dfb995b9bad",
+    "designs.py": "ced68cc2b99ee62c3c1054c953b56b396f5f7c36ffeb06a4c2eec957e70ec706",
+    "diagnose.py": "45b26da347137b15cbff0a46b59835b9f71f6b6c56fc1fc8d8e172adf8e6979a",
+    "external.py": "308bdab1e5fb7e73721c3ebe713ca8b24ec025d734f8dae17ae626f7b64498ed",
+    "finite.py": "5fb5261749961a0790259e49fcbdfdd849273fe6dd5685cd6096e631bbf29330",
+    "independent.R": "3ea1082956164581c15b5a56d5cbed5b1ef7ab272df5e129108013d1359c0c81",
+    "lag_screen.py": "198fb92687b6b90ec637eec613dfe6df1e6fee1f2e4152a9f6fa3b97aefde60f",
+    "library.py": "d120d1f8c3c0a12461825a60c7c7c28ba634b90f16d71394e6c4f3a3c4a29133",
+    "pivots.py": "fb89506673280abdfa17739108558166353bed19f566e27f422618dd41327a61",
+    "randomized.R": "b12ba68af5cdfde2b963e9e48ccb7f7798784d112a4a3989b54f0a552b92eb9a",
+    "report.py": "291f0dc491edc371f90ea87a14c06c9c926c69c73d448602996839e05d42e496",
+    "results/assignment.json": "de1e1d0c46a7dd41cd093cb0168fe3bdcb9d3ec057b30e0944ec4883d8a80313",
+    "results/broader.json": "fc737b5bd2785a19fd5cfb2849ce6e241f4cd9b04873b53168c86aecdb167b31",
+    "results/confirmation.json": "019547c90461f7c4894d3142a1622c436adc9809d3bef148a6e8b4e1ca5fe0f4",
+    "results/diagnosis.json": "69d901b1e18528d0d16fa93c3bf539cedf7846036e28b654502f7bb28248e49b",
+    "results/external.json": "b15eb7b807a8a096f657ea040bf9dcdb13a3554c78e455626d9b6e0b6d05c65c",
+    "results/finite.json": "68c9176baad146aa36c547443f398620f6684dfb796c7e80d4c1290da58c6407",
+    "results/lag.json": "a9b12ad30cc492e2097442efe088c2458360eb09f721c88bfcb7fd4a0b146388",
+    "results/library.json": "26292979dc941661c380a15da2dd9dbe38c3ec37b32f405532516fde025df89e",
+    "results/matrix.json": "d61efa4a01316a8c995a654b82f93231569eb28b0d427bfc86f7877d9dc518de",
+    "results/performance.json": "d2baff7a51e97b59886bc8c68dbdd81b13ce8e7da2e9e49254c57104ac8ff947",
+    "results/pivots.json": "efdec961a362b7155dac3d303e249dfd34b17812df228da352a35fbd7c66627d",
+    "results/randomization.json": "062a5b1b1f99486eb8592309dfcba9841b8e425e280e14590ca1027e95c2d097",
+    "results/small_sample.json": "e9d8025426b200e119e793e0b47d9c376458278f6222e4020b883b05bffce0a8",
+    "results/sources.json": "25d3c1d65eebf91efcd56af1a7f7ee259a77e4a5b169f24d67b0954688d443b6",
+    "results/spatial.json": "4e62ee2ac6be48e851e85d038c63508c867384c65b166571888376ccd6dcd9f3",
+    "results/verify.json": "3765588ac28664efe10e0bc9767807727fe7707e0a7116e87f319330a6a4bb51",
+    "runner.py": "3bb30dec63cb33bc1af19bcc35a7d86b1b7ec53977303f2cd39e50f397fc78ec",
+    "small_sample.py": "f79eab31faed1a47b7d88009d73656fe5e95beacf55bca104b83aa965046cc8a",
+    "spatial_screen.py": "ff7fd6f36033425c1860cfde6752c03065c1bbbb7f8c9f2f6778caa7d3b9a7fd",
+    "stage.py": "896025266cf011fa954c181c66bf173be9a875830d54c23870d1ff6b36535ae7",
+    "verify.py": "65620aaa09a39d4d0808964360066bf7505f9bff38a6d9d37c2bddf16e4ef372"
+  },
+  "capabilities": [
+    {
+      "entry": "fmri_reg::output::ordinary::{DirectionalDesign,PreparedDirectional,arma_grid}",
+      "revision": "4d61f119811b63f3d570cb3deb3b4bd564bd59bf",
+      "scope": "One pointwise fixed-design GLS contrast on a finite ARMA grid",
+      "oracle": "Partial peer. ARMAacf, QR and independent L-BFGS-B in R. Independent dense Python, analytic Student and direct simulation conditional on residual direction for novel calibration.",
+      "binary_sha256": "8fd1aa9a356cf90bee0f22ca372d87ebd7a8d1d7d459762400ac1d15466f39e8",
+      "tolerances": {
+        "raw": [
+          2e-09,
+          1e-08
+        ],
+        "optimizer": [
+          2e-05,
+          2e-05
+        ],
+        "cdf": [
+          2e-08,
+          2e-08
+        ]
+      },
+      "sources": {
+        "crates/fmri-reg/src/output/ordinary.rs": "957fd9f79ea7bb7dc310fbe74914a2aedfc8a139a38c5fc94498b656d2d27048",
+        "crates/fmri-reg/src/output.rs": "bff51d4b956eeff914ccc574ffd7450aff76efb764dce045e26cd26fdb53fb70",
+        "crates/fmri-reg/src/reml.rs": "7388541ad12525892f859058f2717032adda80096c33afdd3e810d2df2622fe3",
+        "crates/fmri-reg/examples/ordinary.rs": "0b3b57e3106d1b994da55607c58d6776ef48e1be5b0c1731afb2812158da0b38",
+        "crates/fmri-reg/tests/ordinary.rs": "ab463363414612982251a81c7bfd0a4019584504ef39330f315f9eb69970f4a8",
+        "crates/fmri-noise/src/stationary_arma.rs": "c7a06ed6cb7f35e25e8bea39dbf71cafcc37f79c459e9ba016458ab5568c74ed",
+        "Cargo.lock": "bbe832addc0e0253ba486dd6919a31653e94cf9601d01dd5551db9b70db9839b",
+        "evidence/ordinary-inference/independent.R": "3ea1082956164581c15b5a56d5cbed5b1ef7ab272df5e129108013d1359c0c81",
+        "evidence/ordinary-inference/verify.py": "65620aaa09a39d4d0808964360066bf7505f9bff38a6d9d37c2bddf16e4ef372",
+        "evidence/ordinary-inference/broader.py": "d9cb2fb2ef5bc6e8660c651915d9aa8c2ff53e3c29fa255163ec316a766d9c49",
+        "evidence/ordinary-inference/pivots.py": "fb89506673280abdfa17739108558166353bed19f566e27f422618dd41327a61",
+        "evidence/ordinary-inference/spatial_screen.py": "ff7fd6f36033425c1860cfde6752c03065c1bbbb7f8c9f2f6778caa7d3b9a7fd",
+        "evidence/ordinary-inference/runner.py": "3bb30dec63cb33bc1af19bcc35a7d86b1b7ec53977303f2cd39e50f397fc78ec",
+        "evidence/ordinary-inference/diagnose.py": "45b26da347137b15cbff0a46b59835b9f71f6b6c56fc1fc8d8e172adf8e6979a",
+        "evidence/ordinary-inference/small_sample.py": "f79eab31faed1a47b7d88009d73656fe5e95beacf55bca104b83aa965046cc8a"
+      },
+      "commands": [
+        "cargo build --release --locked -p fmri-reg --all-features --example ordinary",
+        "python evidence/ordinary-inference/verify.py \"$D/verify.json\"",
+        "python evidence/ordinary-inference/confirm.py \"$D/confirm\"",
+        "python evidence/ordinary-inference/external.py \"$D/public\" \"$D/ext\""
+      ],
+      "artifacts": [
+        "results/verify.json",
+        "results/confirmation.json",
+        "results/external.json",
+        "results/performance.json"
+      ]
+    },
+    {
+      "entry": "fmri_reg::output::randomization::RandomizedContrast",
+      "revision": "ed055f87509de56f37a1914ffe26908b0c18a5df",
+      "scope": "Sharp additive coefficient under a known assignment mechanism, fixed nuisance projection",
+      "oracle": "Partial peer. Direct R QR ranks, exhaustive finite assignment tests and independent Python inversion.",
+      "binary_sha256": "afc7b7a1deb6cb5517ff0e425af9c6e8bcdceceab410b947378cd22f189000dd",
+      "tolerances": {
+        "rank": "exact",
+        "endpoints_atol": 2e-08,
+        "endpoints_rtol": 2e-08
+      },
+      "sources": {
+        "evidence/ordinary-inference/check_randomization.py": "a7a4ff73bb1bae6992bac078e6541a1d710f20d4fbe4806e447a2d4409dd41e2",
+        "evidence/ordinary-inference/assignment.py": "df1b241a3c1365d083d4c74a9db7af11287685181ac1d5dd64123555a398011a",
+        "evidence/ordinary-inference/randomized.R": "b12ba68af5cdfde2b963e9e48ccb7f7798784d112a4a3989b54f0a552b92eb9a",
+        "evidence/ordinary-inference/external.py": "308bdab1e5fb7e73721c3ebe713ca8b24ec025d734f8dae17ae626f7b64498ed",
+        "evidence/ordinary-inference/results/sources.json": "25d3c1d65eebf91efcd56af1a7f7ee259a77e4a5b169f24d67b0954688d443b6",
+        "crates/fmri-reg/src/output/randomization.rs": "6236958bac0ccae330f8eee3ead79c19bd92c3823bc8632aedde59afb21481fa",
+        "crates/fmri-reg/src/output.rs": "7e1f83b7425fa262b2eb45ee4e6eaa53c82908749fef27c8c5bac1634ca178ea",
+        "crates/fmri-reg/src/lib.rs": "60cdb735f9906b66b3cf573f94702f3dfe4163c8eef5c20963138eaefd9cb9ae",
+        "crates/fmri-reg/tests/randomization.rs": "b88a15acf868b8cd556c863b22ebf07edfb0ce40e631f98a97ff99c0dc9479ed",
+        "crates/fmri-reg/examples/randomized_labels.rs": "e4633d729e4add2c9a898587900501640feafa3d9c2d095dc1b35763b390292c"
+      },
+      "commands": [
+        "cargo build --release --locked -p fmri-reg --all-features --example randomized_labels",
+        "python evidence/ordinary-inference/check_randomization.py \"$D/public\" \"$D/randomization.json\""
+      ],
+      "artifacts": [
+        "results/assignment.json",
+        "results/randomization.json"
+      ]
+    }
+  ]
+}
